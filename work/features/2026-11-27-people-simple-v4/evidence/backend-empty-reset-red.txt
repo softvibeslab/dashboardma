@@ -29,10 +29,10 @@ test at test/people-v4-projection.test.js:50:1
 ✖ missing canonical state cannot replace a previously published directory with an empty projection (18.974084ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   + actual - expected
-  
+
   + 'published'
   - 'pending'
-  
+
       at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:52:33)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1208:7)

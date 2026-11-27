@@ -1,4 +1,3 @@
 
 > mobilityapps-control-tower@0.1.0 check:people
 > node --check src/people/store.js && node --check src/people/server.js && node --check src/people/v4-directory.js && node --check public/people/app.js && node --check public/equipo/app.js
-

@@ -36,10 +36,10 @@ test at test/v4-team-directory-active.test.js:28:1
 ✖ directory content hash normalizes legacy active values and ordering but binds archive state (9.128125ms)
   AssertionError [ERR_ASSERTION]: directory consumers need the same semantic content hash
   + actual - expected
-  
+
   + 'undefined'
   - 'function'
-  
+
       at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:29:9)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1201:25)
@@ -70,9 +70,9 @@ test at test/v4-team-directory-active.test.js:37:1
 test at test/v4-team-directory-active.test.js:47:1
 ✖ archived areas reject new question classifications without removing historical membership (10.753834ms)
   AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
-  
+
   Caught error:
-  
+
   Error: El directorio de áreas requiere una configuración válida.
       at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:48:9)
       at Test.runInAsyncScope (node:async_hooks:227:14)
@@ -136,7 +136,7 @@ test at test/v4-team-directory-active.test.js:70:1
 ✖ diagnosis sends only active areas and rejects model classifications into archived areas (9.102625ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
   + actual - expected
-  
+
     [
       {
   +     id: 'qa',
@@ -147,7 +147,7 @@ test at test/v4-team-directory-active.test.js:70:1
         name: 'Backend'
       }
     ]
-  
+
       at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:73:149)
       at async Test.run (node:internal/test_runner/test:1208:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
@@ -162,9 +162,9 @@ test at test/v4-team-directory-active.test.js:70:1
 test at test/v4-team-directory-status.test.js:10:1
 ✖ team directory status uses exact SSO identity, reveals only revision/hash, and consumes atomic updates (287.149459ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   404 !== 200
-  
+
       at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-status.test.js:20:69)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1208:7)

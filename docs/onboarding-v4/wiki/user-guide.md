@@ -50,7 +50,7 @@ También puedes **Añadir pregunta** manualmente y **Guardar preguntas**. Guarda
 
 La pantalla muestra primero tu área principal y ofrece filtros **Todas**, **Sin área**, **Asignadas a mí** y **Solo bloqueantes**. **Ver todas las bloqueantes** permite revisar pendientes de otras áreas; el contador global sigue visible aunque filtres tu área.
 
-El área es una pertenencia de equipo configurada por identidad. No se deduce del nombre, correo ni rol técnico. Si aparece **Sin área asignada**, puedes trabajar según tus permisos y recibir una asignación individual; pide al coordinador que gestione con operación la pertenencia correcta. La interfaz no inventa esa pertenencia.
+El área es una pertenencia de equipo configurada por identidad. No se deduce del nombre, correo ni rol técnico. Si aparece **Sin área asignada**, puedes trabajar según tus permisos y recibir una asignación individual; pide al coordinador que revise la pertenencia y el estado de aplicación desde Equipo. La interfaz no inventa esa pertenencia.
 
 - Un coordinador puede seleccionar un área o una persona y **Guardar asignación**.
 - Una asignación solo a un área crea una bandeja sin responsable individual.
@@ -62,17 +62,19 @@ El rol de coordinador permite distribuir el trabajo, pero no sustituye al respon
 
 ### Administrar áreas y miembros
 
-La administración existente está en [Personas](https://iamobilityappsinc.com/dashboard/people/) (`/dashboard/people/`). Para guardar cambios necesitas una cuenta corporativa con rol `coordinator` en ese servicio.
+La vista sencilla [Equipo](https://iamobilityappsinc.com/dashboard/equipo/) implementa la administración de personas y áreas sobre los mismos datos de la [vista completa Personas](https://iamobilityappsinc.com/dashboard/people/). **Estado de este incremento: pendiente de verificación de despliegue**; el [manual de Equipo](../../people/equipo.md) enlaza el resultado de publicación. Para guardar necesitas una cuenta corporativa con rol `coordinator` en People.
 
-1. Entra en **Personas** e inicia sesión corporativa.
-2. Abre **Administrar áreas de negocio y frentes**. En **Áreas de negocio**, selecciona **Nueva área** o un área existente, escribe el nombre, establece **Área activa**, marca **Confirmo este cambio de catálogo** y pulsa **Guardar área**.
-3. Para retirar un área con personas asignadas, desactívala. **Eliminar área sin asignaciones** solo permite eliminar áreas sin asignaciones.
-4. Busca y selecciona a la persona. En su ficha **Organización**, marca las **Áreas de negocio** correspondientes.
-5. Marca **Confirmo estas áreas y responsabilidades; no concede permisos** y pulsa **Guardar organización**. La ficha conserva historial de los cambios.
+1. Entra en **Equipo**, inicia sesión con Microsoft y busca por nombre o correo.
+2. Pulsa **Editar áreas** en la persona. Marca una o varias áreas.
+3. Con una sola área, la principal queda seleccionada automáticamente. Con varias, elige **Área principal** entre las marcadas.
+4. Pulsa **Guardar áreas**. Se conservan notas, responsabilidades y otros datos de la vista completa.
+5. Comprueba **Aplicado en V4** y recarga el requerimiento para ver su área actual. Si aparece pendiente, la decisión de People sigue guardada; usa el reintento disponible. Si falta el vínculo de la persona, operación debe verificar su identidad y autorización V4.
 
-Las personas y sus correos proceden de la copia de Azure configurada. Esta pantalla administra su ficha organizacional; no da de alta ni elimina identidades de Azure y no concede permisos por asignar un área. La fecha de la copia indica la antigüedad de la fuente; **Recargar datos** no equivale a sincronizar Azure en vivo.
+La pestaña **Áreas** permite crear, renombrar, archivar y restaurar. Archivar impide nuevas asignaciones y conserva miembros, preguntas previas e historial. El enlace **Vista completa** mantiene los formularios anteriores, incluido su selector de área principal.
 
-**Personas todavía no sincroniza las áreas ni membresías con V4.** Los cambios anteriores se guardan en Personas; para que aparezcan en **Mi área** y en la asignación de preguntas de V4, operación debe actualizar su directorio privado versionado y comprobar el vínculo de identidad corporativa. V4 no tiene todavía una pantalla propia para administrar ese directorio. La proyección explícita desde Personas hacia V4 queda pendiente de implementación.
+Las personas y correos proceden de la copia Azure configurada. **Ver fecha de actualización** indica su antigüedad; **Recargar lista** no equivale a sincronizar Azure en vivo. Asignar áreas no crea una identidad ni concede permisos de acceso.
+
+La conexión Personas → V4 ya está implementada mediante un directorio derivado versionado y vínculos exactos. La pantalla confirma aplicación comparando revisión y huella con V4; no basta con guardar un archivo. Con los montajes configurados, las ediciones ordinarias no requieren reiniciar V4 ni editar su directorio a mano. Los pasos, conflictos y estados se detallan en el [manual](../../people/equipo.md#entender-el-resultado-en-v4).
 
 ## 5. Preparar una respuesta y consultar a Hermes
 
@@ -125,8 +127,8 @@ Las preguntas anteriores sin gestión nueva conservan las reglas de avance que y
 
 | Situación | Qué hacer |
 | --- | --- |
-| No aparece mi área | Verificar la pertenencia en el directorio privado; tu rol no determina tu área |
-| Cambié un área en Personas y V4 no la muestra | La sincronización Personas → V4 está pendiente; solicitar a operación la actualización del directorio privado de V4 |
+| No aparece mi área | Revisar pertenencia, principal y vínculo desde Equipo; tu rol no determina tu área |
+| Cambié un área en Personas y V4 no la muestra | Revisar el estado de aplicación en Equipo y recargar el requerimiento; si falta vínculo o sigue pendiente tras reintentar, solicitar revisión operativa |
 | No aparece una persona al asignar | Verificar su acceso previo al expediente y, si ya tiene área configurada, su pertenencia al área elegida |
 | No puedo tomar una pregunta | Debe estar libre, pertenecer a tu área y ser de un expediente autorizado |
 | No puedo confirmar | Debes ser el responsable y completar respuesta y fundamento |

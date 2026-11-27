@@ -38,27 +38,35 @@ El perfil nativo `onboarding-v4` atiende diagnóstico, chat y asistencia documen
 
 Los IDs de actor corresponden a identidades ya configuradas. La membresía no crea una cuenta ni concede acceso. El área principal debe formar parte de `areaIds`; todas las áreas referenciadas deben existir. El directorio por defecto incluye Producto/BA, Backend, Frontend, Móvil, QA, Datos, DevOps y Seguridad, con membresías vacías.
 
-El loader exige ruta absoluta, archivo regular sin symlink, máximo 1 MiB y esquema/IDs válidos. Recarga el archivo y rechaza revisiones menores a la última observada por su instancia, o contenido distinto con la misma revisión. El operador incrementa `revision` al editar; no hay contador monotónico persistente separado al reiniciar el proceso. Un archivo inválido produce `team-directory-invalid` y no se sustituye silenciosamente por membresías supuestas.
+El loader exige ruta absoluta, archivo regular sin symlink, máximo 1 MiB y esquema/IDs válidos. Recarga el archivo y rechaza revisiones menores a la última observada por su instancia, o contenido distinto con la misma revisión. Con la proyección People configurada, el publicador incrementa `revision` cuando cambia su huella semántica; no se edita el derivado a mano. No hay contador monotónico persistente separado al reiniciar el consumidor. Un archivo inválido produce `team-directory-invalid` y no se sustituye silenciosamente por membresías supuestas.
 
-La sesión corporativa de V4 se vincula a la identidad configurada mediante coincidencia exacta de `tid` y `oid`; el nombre, el correo o un ID de Azure DevOps no sustituyen esa vinculación. El archivo de identidades y roles se lee al arrancar el servicio, por lo que sus cambios requieren reinicio o recreación de V4. El directorio de áreas se relee durante el uso. Si se reemplaza atómicamente un archivo montado individualmente en Docker, debe comprobarse que el contenedor ve el archivo nuevo; recrearlo actualiza el montaje. La membresía de área permanece separada de roles y permisos por expediente.
+La sesión corporativa de V4 se vincula a la identidad configurada mediante coincidencia exacta de `tid` y `oid`; el nombre, el correo o un ID de Azure DevOps no sustituyen esa vinculación. El archivo de identidades y roles se lee al arrancar el servicio, por lo que sus cambios requieren reinicio o recreación de V4. El directorio de áreas se relee durante el uso. La integración People monta su directorio padre completo como solo lectura para que el reemplazo atómico del archivo sea visible sin reiniciar V4 por cada edición. La membresía de área permanece separada de roles y permisos por expediente.
 
-### Administración existente en Personas y conexión pendiente
+### Administración canónica en Personas y proyección hacia V4
 
-El servicio desplegado [Personas](https://iamobilityappsinc.com/dashboard/people/) (`/dashboard/people/`) ofrece administración de áreas y fichas organizacionales. La [guía de usuario](user-guide.md#administrar-áreas-y-miembros) describe los pasos. Esta revisión se verificó en el código desplegado del servicio; no implica que sus archivos estén incluidos en el release local de V4.
+La vista [Equipo](https://iamobilityappsinc.com/dashboard/equipo/) y la [vista completa Personas](https://iamobilityappsinc.com/dashboard/people/) usan el mismo escritor organizativo. La conexión con V4 está implementada; **su despliegue está pendiente de verificación** en [CP5 del incremento](../../../work/features/2026-11-27-people-simple-v4/cp5-closure.md). La [guía de usuario](user-guide.md#administrar-áreas-y-miembros) y el [manual operativo de Equipo](../../people/equipo.md) describen el uso y la configuración.
 
-| Función en Personas | Contrato existente |
+| Función en Personas | Contrato |
 | --- | --- |
-| Consultar directorio y configuración | `GET /dashboard/people/api/state`; sesión corporativa vinculada por `tid` y `oid` a una identidad configurada con algún rol |
+| Consultar directorio y configuración | `GET /dashboard/people/api/state` o alias `/dashboard/equipo/api/state`; sesión exacta `tid+oid`, estado y proyección |
 | Crear o editar área | `POST /dashboard/people/api/action`, `type: area.save`, datos `name` y `active` |
-| Eliminar área | Misma ruta, `type: area.delete`; rechaza áreas asignadas |
-| Configurar una persona | Misma ruta, `type: person.save`; áreas, responsabilidades organizacionales, habilitación y notas de una identidad presente en la copia Azure |
+| Editar solo áreas | Misma ruta o alias Equipo, `type: person.areas`, datos `areas` y `primaryAreaId`; conserva los otros campos |
+| Eliminar área desde la vista completa | `type: area.delete`; rechaza áreas asignadas o ya publicadas a V4; se deben archivar |
+| Configurar una persona | `type: person.save`; conserva el contrato completo y añade principal compatible; no inventa identidad |
+| Reintentar publicación | `POST /api/v4/publish` bajo ambos prefijos, `{revision,confirm:true}`; no vuelve a guardar ni duplica historia |
 | Autorizar y registrar cambios | Rol `coordinator`, `confirm: true`, revisión vigente e historial con autor y fecha |
 
-Su estado contiene `revision`, `areas`, `people` e `history`. Las áreas tienen ID estable, nombre y estado activo; la ficha puede pertenecer a varias áreas y no define un área principal. La fuente Azure es una copia de solo lectura: Personas no crea ni elimina identidades corporativas y no modifica roles de acceso mediante responsabilidades o áreas. Deshabilitar la ficha organizacional no equivale a revocar el acceso corporativo.
+Su estado contiene `revision`, `areas`, `people` e `history`. Las áreas tienen ID estable, nombre y estado activo. La ficha admite varias áreas y `primaryAreaId`: una seleccionada la define automáticamente; ninguna la deja en `null`; varias requieren elección válida. Guardar desde la vista completa conserva el principal mientras siga seleccionado. La fuente Azure es una copia de solo lectura. Deshabilitar la ficha organizacional no equivale a revocar acceso ni elimina sus membresías de la proyección.
 
-Los frentes y participaciones de Personas usan el catálogo `/dashboard/onboarding-v2/api/people-catalog`; la interfaz verifica su consumo en `/dashboard/onboarding-v3/api/classifications` y `/dashboard/onboarding-v3/api/staffing`. **Esta integración no incluye V4.** No hay CRUD del directorio organizativo de V4 ni sincronización automática desde Personas en este incremento; el contrato vigente mantiene la gestión operativa de `V4_TEAM_DIRECTORY_FILE`.
+Los frentes y participaciones de Personas mantienen el catálogo `/dashboard/onboarding-v2/api/people-catalog` y su consumo por V3. La conexión de áreas hacia V4 es independiente: no cambia esos catálogos, ni copia frentes, notas, responsabilidades o roles al directorio derivado.
 
-**Pendiente, no implementado:** una proyección explícita desde Personas hacia V4 debe resolver el vínculo verificado entre el ID de la copia Azure y `actorId`, el mapeo estable de áreas, la elección de `primaryAreaId`, el tratamiento de desactivaciones y la publicación versionada. No debe inferir identidad por correo ni otorgar roles o acceso a proyectos por pertenencia. Esa ampliación requiere su contrato; editar Personas por sí solo no cambia el directorio que consume V4.
+`PeopleV4Directory` valida un archivo privado `people.v4-bindings.v1` con vínculos `personId → actorId,tid,oid` exactos contra las identidades autorizadas V4. Un vínculo inválido o duplicado impide publicar y conserva la última versión buena. Personas sin vínculo permanecen en People, con aviso de vinculación pendiente. No se infieren permisos de correos o membresías.
+
+El único escritor People serializa guardado y publicación mediante cola de proceso; usa reemplazos atómicos y no depende de locks persistentes que sobrevivan a un crash. Guarda primero la decisión canónica. Si falla la publicación, la devuelve como pendiente; arranque, lectura o reintento la recuperan sin otra entrada de historial. El derivado incluye áreas archivadas y conserva referencias, pero el consumidor excluye esas áreas de nuevas clasificaciones/asignaciones. `active` es opcional en el esquema V4 y su omisión equivale a `true`.
+
+`GET /dashboard/onboarding-v4/api/team-directory-status` usa SSO vigente y devuelve solo `{revision,contentHash}`. `teamDirectoryHash` normaliza y ordena áreas/membresías y excluye la revisión. La interfaz compara ambos valores con la proyección People antes de mostrar aplicación; `published` por sí solo solo confirma el archivo. Cambiar notas no invalida el diagnóstico por una revisión organizativa innecesaria.
+
+Configuración, montaje del directorio completo, GID privado, migración y reversión: [operación de Equipo](../../people/equipo.md#operación-y-despliegue). El contrato normativo de este incremento es [CP2 de Equipo](../../../work/features/2026-11-27-people-simple-v4/cp2-spec.md).
 
 ### Permisos del flujo de preguntas de V4
 
