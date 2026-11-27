@@ -19,6 +19,7 @@ import {HermesProfileClient} from './hermes-profile-client.js';
 import {profileDocumentaryIntegrations} from './profile-documentary.js';
 import {QuestionService} from './question-service.js';
 import {TeamDirectory,teamDirectoryHash} from './team-directory.js';
+import {AttachmentService} from './attachments.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -57,7 +58,8 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const store=new CaseStore({dataDir}),sessions=new Map(),running=new Map();
  const profile=chatProfile?serializeProfile(chatProfile):null;
  const catalog=knowledgeCatalog instanceof KnowledgeCatalog?knowledgeCatalog:new KnowledgeCatalog(knowledgeCatalog?{catalog:knowledgeCatalog}:{});
- const baseServices=integrations||createIntegrations({azureIntake:azureIntake||new AzureIntake(),documentaryAI});
+ const attachmentConnector=azureIntake||new AzureIntake();
+ const baseServices=integrations||createIntegrations({azureIntake:attachmentConnector,documentaryAI});
  const services=profile?profileDocumentaryIntegrations({base:baseServices,profile,catalog}):baseServices;
  const identities=users.map(publicUser);
  const loginUrl='/dashboard/auth/login?returnTo='+encodeURIComponent(basePath);
@@ -75,6 +77,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
   safe.aiExecutions=(safe.aiExecutions||[]).map(j=>j.status==='in-progress'&&!running.has(j.executionId)?{...j,status:'interrupted',code:'interrupted-no-retry'}:j);
   return {...result,case:safe,actor,identities,integrations:await integrationStatus(),...await questions.project(state,actor)};
  };
+ const attachments=new AttachmentService({azureIntake:attachmentConnector,catalog,readCase:get});
  const questions=new QuestionService({caseStore:store,catalog,profile,users,teamDirectory,view});
  const chat=new ChatService({caseStore:store,catalog,profile,users,view,deadlineMs:chatDeadlineMs});
  const receipt=(state,type,input,actor)=>{
@@ -100,11 +103,14 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  };
  const server=http.createServer(async(req,res)=>{
   try{
-   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
    res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');
    const url=new URL(req.url,'http://localhost');
    if(url.pathname!==basePath&&!url.pathname.startsWith(basePath+'/'))return send(res,404,{error:{code:'not-found',message:'Ruta fuera de V4.'}});
    const route=url.pathname.slice(basePath.length)||'/';
+   // Attachment errors may be displayed by the same-origin PDF frame. This does
+   // not admit a request: the normal session and source grants still run below.
+   if(req.method==='GET'&&/^\/api\/cases\/[a-fA-F0-9-]+\/sources\/[^/]+\/items\/[1-9]\d*\/attachments\/(?:0|[1-9]\d*)$/.test(route))res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
    const origin=publicOrigin||`http://${req.headers.host}`;
    if(req.method==='POST'&&req.headers.origin!==origin)fail(403,'origin','Origen no permitido.');
    if(route==='/api/config'&&req.method==='GET')return send(res,200,{authMode,basePath,loginUrl:authMode==='sso'?loginUrl:null});
@@ -208,6 +214,17 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
       }
       fail(404,'not-found','Acción de conversación no disponible.');
      }
+     const attachmentMatch=tail.match(/^\/sources\/([^/]+)\/items\/([1-9]\d*)\/attachments\/(0|[1-9]\d*)$/);
+     if(attachmentMatch&&req.method==='GET'){
+      if([...url.searchParams.keys()].some(key=>key!=='mode')||url.searchParams.getAll('mode').length!==1||!['preview','download'].includes(url.searchParams.get('mode')))fail(400,'attachment-input','Elige vista previa o descarga sin parámetros adicionales.');
+      const controller=new AbortController(),cancel=()=>controller.abort();req.once('aborted',cancel);res.once('close',cancel);
+      try{
+       const result=await attachments.read(await get(id),actor,{sourceId:routeId(attachmentMatch[1]),workItemId:Number(attachmentMatch[2]),attachmentIndex:Number(attachmentMatch[3]),mode:url.searchParams.get('mode')},{signal:controller.signal});
+       if(res.destroyed)return;
+       res.setHeader('Content-Security-Policy',result.contentType==='application/pdf'?"default-src 'none'; script-src 'none'; object-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'":"default-src 'none'; sandbox; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
+       res.writeHead(200,{'content-type':result.contentType,'content-disposition':result.disposition,'content-length':result.body.length,'cache-control':'private, no-store','x-content-type-options':'nosniff'});return res.end(result.body);
+      }finally{req.off('aborted',cancel);res.off('close',cancel);}
+     }
      if(!tail&&req.method==='GET')return send(res,200,await view(await get(id),actor));
      if(tail==='/functional-export'&&req.method==='GET'){
       const format=url.searchParams.get('format')||'markdown';if([...url.searchParams.keys()].some(k=>k!=='format')||!['json','markdown'].includes(format))fail(400,'format','Formato inválido.');const state=await get(id);
@@ -306,7 +323,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/context.js':'context.js','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/context.js':'context.js','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);

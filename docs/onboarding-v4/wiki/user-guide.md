@@ -11,6 +11,23 @@ Esta guía cubre el panel **Entender y enriquecer con IA** y la sección **Pregu
 
 Si aparece **Token de revisión local**, estás en un entorno de pruebas con identidades sintéticas. Ese token no es una credencial de Azure. En producción debe usarse el ingreso corporativo; comunica al operador el entorno y la ruta si la pantalla no corresponde.
 
+### Consultar los archivos adjuntos
+
+**Entrega en preparación:** visor aprobado el 2026-11-27; el estado de publicación se registra en [CP5 del visor](../../../work/features/2026-11-27-onboarding-v4-attachment-viewer/cp5-closure.md).
+
+En **Contexto → Recursos y límites de lectura → Adjuntos**, cada tarjeta identifica el archivo y el requerimiento de origen. Los adjuntos de hijos conservan el identificador de su propio requerimiento.
+
+- **Ver archivo** abre un lector para TXT, Markdown, SQL, CSV y JSON, una imagen PNG/JPEG/WebP o un PDF. Los archivos de texto se muestran literalmente; SQL no se ejecuta y Markdown se conserva como texto.
+- **Descargar original** recupera el archivo original desde Azure. Excel, Word, PowerPoint y otros formatos sin vista previa se consultan mediante esta descarga.
+- **Abrir origen en Azure** abre el requerimiento raíz o hijo que contiene el adjunto. Allí puedes consultar los archivos disponibles con tu sesión de Azure.
+- Cuando existe **Texto extraído**, corresponde al snapshot conservado. El original se consulta a demanda y puede haber dejado de estar disponible en Azure.
+
+Cerrar el lector devuelve el foco a la tarjeta y conserva los borradores del expediente. Si tu navegador no dispone de visor PDF, usa la opción de apertura o descarga que ofrece el lector.
+
+La vista previa de texto admite hasta 1 MiB y 500.000 caracteres; imágenes, PDF y descargas admiten hasta 20 MiB. Si se supera el límite o el archivo no está disponible, la pantalla indica el problema y conserva el acceso al requerimiento. Un nombre mencionado en un comentario no se convierte automáticamente en un adjunto; puede referirse a un archivo eliminado.
+
+**Ver o descargar no equivale a que Hermes haya leído el archivo.** El estado de extracción y sus límites siguen visibles y no cambian por abrir el visor. Esta función no añade OCR ni extracción de Office/PDF.
+
 ## 2. Analizar si falta contexto
 
 En **Entender y enriquecer con IA**, pulsa **Analizar contexto**. Si ya existe un resultado, el control se llama **Analizar de nuevo**. La solicitud permanece visible mientras Hermes trabaja.

@@ -1,0 +1,34 @@
+✔ attachment cards offer scoped preview and download actions with the precise parent or child origin (2.695417ms)
+✔ extracted attachment text remains literal and is clearly separate from original preview (0.299125ms)
+✔ untrusted URLs and text mentions never become attachment actions or external links (0.418333ms)
+✔ child Azure origin requires the same bound project and exact work item URL (0.086958ms)
+✖ download filename uses the server UTF-8 name and sanitizes malformed fallback names (1.301458ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.178209
+
+✖ failing tests:
+
+test at test/v4-attachment-cards.test.js:49:1
+✖ download filename uses the server UTF-8 name and sanitizes malformed fallback names (1.301458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'pruebas ñ.xlsx'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachment-cards.test.js:51:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'pruebas ñ.xlsx',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,45 @@
+✔ attachment service enforces deadline even when the source does not settle (19.357083ms)
+✖ attachment service cancels an in-progress response when the browser abandons reading (11.743875ms)
+✔ attachment service rejects truncated streams without disclosing their partial bytes (1.707125ms)
+✖ attachment service safely encodes a long Unicode download name without splitting a codepoint (0.276209ms)
+✔ attachment service rechecks a source removed during retrieval (0.998334ms)
+✔ attachment service rejects an upstream redirect without returning its payload (0.314ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83.652208
+
+✖ failing tests:
+
+test at test/v4-attachments.test.js:24:1
+✖ attachment service cancels an in-progress response when the browser abandons reading (11.743875ms)
+  AssertionError [ERR_ASSERTION]: The source stream must be canceled, not left locked
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments.test.js:29:92)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments.test.js:37:1
+✖ attachment service safely encodes a long Unicode download name without splitting a codepoint (0.276209ms)
+  Error: Este formato no tiene vista previa en V4. Descarga el original o abre su origen en Azure.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/src/onboarding-v4/model.js:11:79)
+      at AttachmentService.read (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/src/onboarding-v4/attachments.js:69:91)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments.test.js:39:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 415,
+    code: 'attachment-format'
+  }

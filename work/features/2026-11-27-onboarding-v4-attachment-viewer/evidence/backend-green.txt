@@ -1,0 +1,26 @@
+✔ attachment endpoint serves literal UTF-8 from root and child without changing source or case (35.042666ms)
+✔ attachment previews verify supported binary types and Office downloads preserve original bytes (31.773083ms)
+✔ attachment endpoint denies unauthenticated and unauthorized users and rechecks grants (7.208ms)
+✔ attachment endpoint rechecks access after fetching and does not expose bytes after revocation (4.28725ms)
+✔ attachment endpoint requires exact source, work item, attachment and immutable snapshot integrity (7.400083ms)
+✔ attachment retrieval rejects absent relation, external origin and unsafe path before fetching (22.663708ms)
+✔ attachment route rejects unsupported query parameters and invalid modes (5.16025ms)
+✔ attachment preview rejects invalid UTF-8 and binary/type masquerading without altering originals (17.339167ms)
+✔ attachment text limits apply independently to UTF-8 bytes and character count (24.576334ms)
+✔ attachment byte limits are enforced with and without Content-Length, preserving exact 20 MiB download (104.9435ms)
+✔ attachment transport exposes actionable errors without raw upstream details (44.001125ms)
+✔ attachment filenames cannot inject headers or paths and active downloads cannot render inline (4.995833ms)
+✔ attachment service enforces deadline even when the source does not settle (18.670958ms)
+✔ attachment service cancels an in-progress response when the browser abandons reading (10.853833ms)
+✔ attachment service rejects truncated streams without disclosing their partial bytes (0.614916ms)
+✔ attachment service safely encodes a long Unicode download name without splitting a codepoint (1.478875ms)
+✔ attachment service rechecks a source removed during retrieval (0.39475ms)
+✔ attachment service rejects an upstream redirect without returning its payload (0.2895ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 396.934834
