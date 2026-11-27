@@ -1,0 +1,82 @@
+// Read-only presentation inherited from V3. Never write this projection to source snapshots.
+const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const array=value=>Array.isArray(value)?value:[];
+const date=value=>value&&!Number.isNaN(Date.parse(value))?new Intl.DateTimeFormat('es-MX',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value)):'Sin fecha';
+
+export function azureText(value){
+ if(typeof value!=='string')return '';
+ let text=value;
+ const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',bull:'•',hellip:'…'};
+ for(let i=0;i<3;i++)text=text.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi,(all,key)=>{
+  if(key[0]!=='#')return entities[key.toLowerCase()]??all;
+  const code=key[1]?.toLowerCase()==='x'?parseInt(key.slice(2),16):Number(key.slice(1));
+  return code>0&&code<=0x10ffff&&!(code>=0xd800&&code<=0xdfff)?String.fromCodePoint(code):'';
+ });
+ return text.replace(/<!--[\s\S]*?(?:-->|$)/g,'').replace(/<(script|style|iframe|object|template)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi,'')
+  .replace(/<li\b[^>]*>/gi,'\n• ').replace(/<\/?(?:p|div|ul|ol|h[1-6]|br|tr|blockquote)\b[^>]*>/gi,'\n').replace(/<[^>]*>/g,'')
+  .replace(/[\t \r\f]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+export function canonicalSourceUrl(snapshot){
+ const root=snapshot?.root,id=Number(root?.id);
+ if(snapshot?.organization!=='https://dev.azure.com/MobileappsAmerica'||snapshot.project!=='agileNestCorp'||root?.fields?.['System.TeamProject']!=='agileNestCorp'||!Number.isSafeInteger(id)||id<=0)return '';
+ const expected=`https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/${id}`;
+ return root.webUrl===expected?expected:'';
+}
+
+export function documentaryContext(c){
+ const source=array(c.sourceSnapshots).filter(s=>s.kind==='azure'||s.snapshot?.root).at(-1);
+ const summary=source&&array(c.proposals).filter(p=>p.purpose==='summary'&&p.sourceHash===source.sourceHash).at(-1);
+ const seed=source&&array(c.seedVersions).filter(s=>s.sourceHash===source.sourceHash).at(-1);
+ const reviewed=Boolean(summary&&array(c.summaryReviews).some(r=>r.proposalId===summary.id&&r.version===(summary.version||summary.revision)&&r.outputHash===summary.outputHash&&r.sourceHash===summary.sourceHash));
+ return {source,summary,seed,reviewed};
+}
+
+// This explains known obsolescence using saved metadata. The server remains the
+// authority for binding/integrity checks when reviewing or incorporating.
+export function proposalAvailability(p,c){
+ const selected=documentaryContext(c),seed=selected.seed,captured=p.derivatives?.seed;
+ if(p.caseId!==c.id||p.sourceHash!==selected.source?.sourceHash||p.functionalVersion!==c.functionalVersion)return {current:false,reason:'La fuente o la versión funcional cambió. Genera una nueva propuesta para incorporar.'};
+ if(p.status!=='generated-pending-review'||!captured)return {current:false,reason:'No hay una vinculación verificable de la guía utilizada. Genera una nueva propuesta.'};
+ if(captured.version!==(seed?.version||0)||captured.text!==(seed?.text||'')||(seed?.hash&&captured.hash!==seed.hash))return {current:false,reason:'La guía guardada cambió. Genera una nueva propuesta con las indicaciones actuales.'};
+ const included=p.derivatives.reviewedSummary;
+ if(p.includeSummary&&(!selected.reviewed||!included||included.version!==(selected.summary?.version||selected.summary?.revision)||included.outputHash!==selected.summary?.outputHash))return {current:false,reason:'El resumen incluido cambió o está pendiente de revisión. Genera una nueva propuesta con el contexto actual.'};
+ return {current:true,reason:''};
+}
+
+function sourceText(label,value){
+ const text=azureText(value)||'No registrado en la fuente',short=text.length>550;
+ return `<section class="context-text"><h3>${e(label)}</h3><p class="read-text">${e(short?text.slice(0,550)+'…':text)}</p>${short?`<details><summary>Leer contenido completo</summary><p class="read-text">${e(text)}</p></details>`:''}</section>`;
+}
+function attachmentStatus(a){return a.status==='extracted'?'Texto extraído · revisar límites':a.status==='metadata-only'?'Contenido no leído · solo metadatos':a.status==='partial'?'Lectura parcial · revisar límites':'Contenido no leído · extracción fallida o no compatible';}
+function comments(item){const c=item.comments||{},items=array(c.items);return `<details class="context-resource"><summary>Comentarios de Azure · ${items.length} leídos${c.status==='partial'?' · lectura parcial':''}</summary>${items.map(comment=>`<article class="source"><small>Comentario #${e(comment.id)}${comment.version?' · v'+e(comment.version):''}</small><p class="read-text">${e(azureText(comment.text))}</p></article>`).join('')||'<p class="hint">No hay comentarios leídos en este snapshot.</p>'}${c.status&&c.status!=='complete'?`<p class="hint">Estado informado: ${e(c.status==='partial'?'Lectura parcial':c.status)}</p>`:''}</details>`;}
+function attachments(item){return array(item.attachments).map(a=>`<article class="attachment-card"><strong>${e(a.name||a.fileName||'Adjunto sin nombre')}</strong><small>#${e(item.id)} · ${e(attachmentStatus(a))}</small>${a.warning?`<p class="hint">${e(a.warning)}</p>`:''}${a.status==='extracted'&&a.text?`<details><summary>Revisar texto extraído</summary><p class="read-text">${e(azureText(a.text))}</p></details>`:''}</article>`).join('');}
+
+export function renderSourceContext(c){
+ const {source}=documentaryContext(c);
+ if(!source)return `<section class="panel"><p class="eyebrow">PUNTO DE PARTIDA</p><h2>Una idea que el equipo puede definir</h2><p>Este requerimiento se creó manualmente. Empieza con la necesidad, el alcance y las condiciones que permiten comprobar el resultado.</p><div class="callout">No hay fuentes externas leídas. Puedes completar la ficha funcional y registrar las preguntas del equipo.</div></section>`;
+ const s=source.snapshot,r=s.root||{},f=r.fields||{},children=array(s.children),read=children.filter(x=>x.fields),items=[r,...read],link=canonicalSourceUrl(s),assigned=f['System.AssignedTo'];
+ const totalAttachments=items.reduce((n,x)=>n+array(x.attachments).length,0),totalComments=items.reduce((n,x)=>n+array(x.comments?.items).length,0);
+ return `<section class="panel context-source"><div class="panel-title"><div><p class="eyebrow">EL CONTEXTO, ANTES DEL ACUERDO</p><h2>Qué recibimos de Azure</h2></div><span class="badge">Solo lectura</span></div><h3 class="context-source-title">${e(f['System.Title']||`Requerimiento #${r.id}`)}</h3><p class="hint">#${e(r.id)} · ${e(f['System.WorkItemType']||'Tipo no informado')} · ${e(f['System.State']||'Estado no informado')} · revisión ${e(r.rev||source.version||'—')}</p>${link?`<a class="source-link" href="${e(link)}" target="_blank" rel="noopener noreferrer">Abrir requerimiento en Azure ↗</a>`:'<p class="hint">Enlace humano no disponible en la fuente validada.</p>'}${sourceText('Descripción original',f['System.Description'])}${sourceText('Criterios originales',f['Microsoft.VSTS.Common.AcceptanceCriteria'])}<div class="context-facts"><div><small>LECTURA REGISTRADA</small><span>${e(date(source.retrievedAt||s.fetchedAt))}</span></div>${assigned?`<div><small>ASIGNADO EN AZURE</small><span>${e(typeof assigned==='string'?assigned:assigned.displayName||'Sin nombre')}</span></div>`:''}<div><small>RECURSOS DEL SNAPSHOT</small><span>${read.length}/${children.length} hijos leídos · ${totalComments} comentarios · ${totalAttachments} adjuntos</span></div></div><p class="hint">Vista de la fuente conservada, sin análisis IA. Leer o navegar no modifica Azure ni acepta el alcance.</p></section>
+ <section class="panel"><div class="panel-title"><h2>Recursos y límites de lectura</h2></div>${comments(r)}<details class="context-resource"><summary>Requerimientos hijos · ${read.length} de ${children.length} leídos</summary>${children.map(child=>`<article class="source"><strong>#${e(child.id)} · ${e(child.fields?.['System.Title']||'Lectura no disponible')}</strong>${child.fields?`${sourceText('Descripción',child.fields['System.Description'])}${sourceText('Criterios',child.fields['Microsoft.VSTS.Common.AcceptanceCriteria'])}${comments(child)}`:'<p class="hint">Lectura fallida o no disponible. No se presume contenido.</p>'}</article>`).join('')||'<p class="hint">No hay hijos inventariados.</p>'}</details><h3>Adjuntos · ${totalAttachments}</h3><div class="attachment-grid">${items.map(attachments).join('')||'<p class="hint">No hay adjuntos inventariados.</p>'}</div>${array(s.warnings).length?`<div class="callout warning"><strong>Límites informados</strong><ul>${s.warnings.map(w=>`<li>${e(typeof w==='string'?w:w.message||w.code||'Límite registrado')}</li>`).join('')}</ul></div>`:''}<p class="hint">Un nombre o enlace no demuestra lectura. Solo el texto extraído está disponible como contexto; no se descargan aquí URLs ni repositorios.</p><details class="context-resource"><summary>Evidencia original del snapshot</summary><pre>${e(JSON.stringify(s,null,2))}</pre></details></section>`;
+}
+
+function cited(value){const item=typeof value==='string'?{text:value}:value||{};return `<p class="read-text">${e(item.text||'Sin contenido')}<small class="citation">${array(item.sourceRefs).length?'Fuentes: '+e(item.sourceRefs.join(' · ')):'Sin referencia adicional'}</small></p>`;}
+function group(label,items){return `<section class="summary-group"><h3>${e(label)}</h3>${array(items).length?items.map(cited).join(''):'<p class="hint">No registrado en la propuesta. Confirma con la fuente y el equipo.</p>'}</section>`;}
+
+export function renderProposalSummary(proposal,c){
+ const out=proposal.output||{},source=array(c.sourceSnapshots).find(s=>s.sourceHash===proposal.sourceHash),snapshot=source?.snapshot;
+ let result=proposal.purpose==='summary'?group('Qué necesita el negocio',out.businessNeed?[out.businessNeed]:[])+group('Alcance propuesto',out.scope):group('Contexto propuesto',out.context?[out.context]:[])+group('Restricciones',out.constraints?[out.constraints]:[]);
+ result+=group('Criterios propuestos',out.criteria)+group('Ambigüedades',out.ambiguities)+group('Preguntas pendientes',out.questions);
+ if(out.limitations)result+=group('Límites de la propuesta',array(out.limitations).length?out.limitations:[out.limitations]);
+ if(snapshot){const items=[snapshot.root,...array(snapshot.children).filter(x=>x.fields)].filter(Boolean),cards=items.flatMap(item=>array(item.attachments).map((a,i)=>{
+  const ref=`AZ-${item.id}-r${item.rev}:attachment-${i}`,analysis=a.status==='extracted'?array(out.attachments).find(x=>x.sourceRef===ref):null;
+  return `<article class="attachment-card"><strong>${e(a.name||'Adjunto')}</strong><small>${e(attachmentStatus(a))}</small>${analysis?`<p><strong>Aporte propuesto:</strong> ${e(analysis.contribution)}</p><p><strong>Uso sugerido:</strong> ${e(analysis.usage)}</p><p><strong>Limitaciones:</strong> ${e(analysis.limitations)}</p><small class="citation">Fuente: ${e(ref)}</small>`:'<p class="hint">Aporte no verificado. Revisión humana antes de usar como evidencia.</p>'}</article>`;
+ }));if(cards.length)result+=`<details class="context-resource"><summary>Aporte de adjuntos y sus límites</summary><div class="attachment-grid">${cards.join('')}</div></details>`;}
+ return `<div class="summary-groups">${result}</div><p class="hint">Las citas indican procedencia. La propuesta requiere revisión humana y no constituye aceptación funcional.</p>`;
+}
+
+export function renderDocumentaryHistory(c){
+ const selected=documentaryContext(c),seeds=array(c.seedVersions),summaries=array(c.proposals).filter(p=>p.purpose==='summary');
+ return `<details class="context-resource"><summary>Versiones de resúmenes y guía · ${seeds.length+summaries.length}</summary>${summaries.slice().reverse().map(s=>`<article class="source"><strong>Resumen v${e(s.version||s.revision||'—')}</strong><small>${e(date(s.at||s.createdAt))} · ${s.id===selected.summary?.id?'Último de la fuente actual':'Histórico'}</small><p class="read-text">${e(s.output?.businessNeed?.text||'Sin necesidad registrada')}</p></article>`).join('')}${seeds.slice().reverse().map(s=>`<article class="source"><strong>Guía v${e(s.version)}</strong><small>${e(date(s.at))} · ${s.sourceHash===selected.source?.sourceHash?'Fuente actual':'Otra versión de fuente'} · ${e(s.actor||'Autor no informado')}</small><p class="read-text">${e(s.text)}</p></article>`).join('')||'<p class="hint">No hay guías guardadas.</p>'}</details>`;
+}

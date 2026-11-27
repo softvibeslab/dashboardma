@@ -1,0 +1,17 @@
+**
+!package.json
+!src/
+!src/auth.js
+!src/onboarding-v2/
+!src/onboarding-v2/*.js
+!src/onboarding-v3/
+!src/onboarding-v3/*.js
+!src/onboarding-v4/
+!src/onboarding-v4/*.js
+!public/
+!public/onboarding-v4/
+!public/onboarding-v4/*.html
+!public/onboarding-v4/*.js
+!public/onboarding-v4/*.css
+!Dockerfile.onboarding-v4
+!Dockerfile.onboarding-v4.dockerignore

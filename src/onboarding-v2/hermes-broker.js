@@ -3,7 +3,7 @@ import {createHmac,timingSafeEqual,randomUUID} from 'node:crypto';
 import {failure} from './hermes-enrichment.js';
 const sign=(key,payload)=>createHmac('sha256',key).update(JSON.stringify(payload)).digest('hex');
 // Dedicated Unix socket only. Never talks to provider APIs, CLI, gateway, or auth pools.
-export function brokerTransport({socketPath='',key='',approved=false,exchange}={}){
+export function brokerTransport({socketPath='',key='',approved=false,expectedModel='',exchange}={}){
  if(!approved||!socketPath.startsWith('/')||key.length<32)return undefined;
  const call=exchange||((body,signal,route='/v1/onboarding/enrich')=>new Promise((resolve,reject)=>{
  const req=http.request({socketPath,path:route,method:'POST',signal,headers:{'content-type':'application/json'}},res=>{
@@ -20,7 +20,7 @@ export function brokerTransport({socketPath='',key='',approved=false,exchange}={
  transport.health=async(requiredSchema)=>{
   const payload={schema:'onboarding.health.v1',nonce:randomUUID()};
   try{const result=await call({payload,mac:sign(key,payload)},AbortSignal.timeout(3500),'/v1/onboarding/health');const response=result.payload;
-   return typeof result.mac==='string'&&/^[a-f0-9]{64}$/.test(result.mac)&&timingSafeEqual(Buffer.from(result.mac),Buffer.from(sign(key,response)))&&response.schema===payload.schema&&response.nonce===payload.nonce&&response.runtime==='stateless-llm-inference-v1'&&response.ready===true&&(!requiredSchema||response.schemas?.includes(requiredSchema));
+   return typeof result.mac==='string'&&/^[a-f0-9]{64}$/.test(result.mac)&&timingSafeEqual(Buffer.from(result.mac),Buffer.from(sign(key,response)))&&response.schema===payload.schema&&response.nonce===payload.nonce&&response.runtime==='stateless-llm-inference-v1'&&response.ready===true&&(!requiredSchema||response.schemas?.includes(requiredSchema))&&(!expectedModel||response.model===expectedModel);
   }catch{return false;}
  };
  return transport;

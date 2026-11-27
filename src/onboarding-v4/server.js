@@ -1,0 +1,274 @@
+import http from 'node:http';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {readFile} from 'node:fs/promises';
+import {randomBytes,randomUUID,timingSafeEqual} from 'node:crypto';
+import {getSession} from '../auth.js';
+import {displayIdentity} from '../onboarding-v3/identity.js';
+import {AzureIntake,azureIntakeFromEnv} from '../onboarding-v2/azure-intake.js';
+import {DocumentaryAI} from '../onboarding-v3/documentary-ai.js';
+import {brokerTransport} from '../onboarding-v2/hermes-broker.js';
+import {sensitive} from '../onboarding-v2/documentary-contract.js';
+import {createCase,applyAction,caseView,hash,functionalHash} from './model.js';
+import {CaseStore} from './store.js';
+import {createIntegrations,importSnapshot,adoption,assertProposalCurrent} from './integrations.js';
+import {resolveV4Runtime} from './runtime-config.js';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const roles=new Set(['editor','reviewer','qa','coordinator']);
+const fail=(status,code,message)=>{throw Object.assign(new Error(message),{status,code});};
+const fields=(input,allowed)=>{
+ if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!allowed.includes(k)))fail(400,'invalid-fields','La solicitud contiene campos no admitidos.');
+};
+const routeId=value=>{try{return decodeURIComponent(value);}catch{fail(400,'invalid-path','Identificador de ruta inválido.');}};
+const requestId=id=>{if(typeof id!=='string'||!uuid.test(id))fail(400,'request-id','Identificador de solicitud inválido.');};
+const revision=(state,input)=>{if(!Number.isSafeInteger(input.expectedRevision)||input.expectedRevision!==state.revision)throw Object.assign(new Error('La versión cambió; compara tus cambios con la versión vigente.'),{status:409,code:'stale-revision',currentRevision:state.revision});};
+const editor=actor=>{if(!actor.roles.includes('editor'))fail(403,'forbidden','Se requiere permiso de edición.');};
+const publicUser=u=>({id:u.id,roles:[...u.roles],...displayIdentity(u)});
+const timestamp=()=>new Date().toISOString();
+const jobBinding=s=>hash({functionalVersion:s.functionalVersion,sources:s.sourceSnapshots,seeds:s.seedVersions||[],reviews:s.summaryReviews||[]});
+const markdown=state=>{
+ const f=state.functional;
+ const label=state.workflowState==='accepted'?'Aceptación funcional vigente':'Borrador — pendiente de aceptación';
+ const out=[`# ${f.title}`,`Estado: ${label}`,`Versión funcional: ${state.functionalVersion}`,`Huella funcional: ${functionalHash(state)}`,`\n## Necesidad\n${f.need||'Pendiente'}`];
+ for(const [key,title] of [['inScope','Incluye'],['outOfScope','Fuera de alcance'],['actors','Actores'],['processSteps','Proceso'],['businessRules','Reglas de negocio'],['preconditions','Precondiciones'],['dependencies','Dependencias'],['wireframes','Maqueta']])out.push(`\n## ${title}\n`+((f[key]||[]).map(x=>'- '+(typeof x==='string'?x:JSON.stringify(x))).join('\n')||state.sectionDeclarations?.[key]?.rationale||'Pendiente'));
+ out.push('\n## Criterios de aceptación\n'+f.criteria.map(c=>`- ${c.id}: ${c.text}\n  Resultado esperado: ${c.expectedOutcome}`).join('\n'));
+ out.push('\n## Escenarios\n'+f.scenarios.map(s=>`### ${s.id} · ${s.criterionId}\nPrecondiciones: ${s.preconditions}\n${s.steps.map((step,i)=>`${i+1}. ${step}`).join('\n')}\nResultado esperado: ${s.expectedResult}\nDatos de prueba: ${s.testData}\nEstado: planeado, sin ejecución de software`).join('\n\n'));
+ out.push('\n## Preguntas\n'+f.questions.map(q=>`- ${q.id}: ${q.text}${q.blocking?' (bloqueante)':''}\n  Respuesta: ${q.answer||'Pendiente'}\n  Fundamento: ${q.rationale||'Pendiente'}`).join('\n'));
+ out.push('\n## Fuentes\n'+(state.sourceSnapshots||[]).map(s=>`- ${s.id} · ${s.kind} · ${s.retrievedAt||''}`).join('\n'));
+ return out.join('\n')+'\n';
+};
+
+/** An isolated, single-writer V4 application. Integrations are injected and never auto-run. */
+export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,documentaryAI}={}){
+ if(!/^\/[a-zA-Z0-9/_-]+$/.test(basePath))throw Error('V4_BASE_PATH inválido.');
+ basePath=basePath.replace(/\/$/,'');
+ if(!['sso','local-review'].includes(authMode))throw Error('V4_AUTH_MODE inválido.');
+ if(authMode==='sso'&&!sessionSecret)throw Error('SSO requiere SESSION_SECRET; no hay fallback local.');
+ if(publicOrigin&&new URL(publicOrigin).origin!==publicOrigin)throw Error('V4_PUBLIC_ORIGIN debe ser un origen exacto.');
+ if(!Array.isArray(users)||new Set(users.map(u=>u.id)).size!==users.length||users.some(u=>!u.id||!Array.isArray(u.roles)||u.roles.some(r=>!roles.has(r))))throw Error('Identidades V4 inválidas.');
+ const store=new CaseStore({dataDir}),sessions=new Map(),running=new Map();
+ const services=integrations||createIntegrations({azureIntake:azureIntake||new AzureIntake(),documentaryAI});
+ const identities=users.map(publicUser);
+ const loginUrl='/dashboard/auth/login?returnTo='+encodeURIComponent(basePath);
+ const send=(res,status,value)=>{res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store'});res.end(JSON.stringify(value));};
+ const get=async id=>{if(!uuid.test(id))fail(404,'not-found','Expediente no encontrado.');const state=await store.read(id);if(!state)fail(404,'not-found','Expediente no encontrado.');return state;};
+ const integrationStatus=async()=>{let a;try{a=await services.available();}catch{a={azure:false,ai:false};}return {azure:{enabled:Boolean(a.azure),mode:'read-only'},ai:{enabled:Boolean(a.ai),mode:'documentary-proposals'}};};
+ const view=async(state,actor)=>{
+  const result=caseView(state,actor,users);
+  const safe=structuredClone(result.case||state);
+  safe.aiExecutions=(safe.aiExecutions||[]).map(j=>j.status==='in-progress'&&!running.has(j.executionId)?{...j,status:'interrupted',code:'interrupted-no-retry'}:j);
+  return {...result,case:safe,actor,identities,integrations:await integrationStatus()};
+ };
+ const receipt=(state,type,input,actor)=>{
+  requestId(input.clientRequestId);const payloadHash=hash({type,input});
+  const prev=(state.requestReceipts||[]).find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);
+  if(prev&&(prev.type!==type||prev.payloadHash!==payloadHash))fail(409,'request-conflict','Esta solicitud ya se usó con otro contenido.');
+  return {previous:prev,payloadHash};
+ };
+ const mutate=async(id,type,input,actor,fn)=>store.serial(async()=>{
+  const state=await get(id),r=receipt(state,type,input,actor);if(r.previous)return view(state,actor);revision(state,input);
+  let next=await fn(state);
+  if(next.revision===state.revision){next=structuredClone(next);next.revision++;next.updatedAt=timestamp();next.audit||=[];next.audit.push({type,actor:actor.id,at:next.updatedAt,revision:next.revision});}
+  next.requestReceipts=(next.requestReceipts||[]).filter(x=>!(x.actor===actor.id&&x.clientRequestId===input.clientRequestId));
+  next.requestReceipts.push({actor:actor.id,clientRequestId:input.clientRequestId,type,payloadHash:r.payloadHash,revision:next.revision});
+  await store.write(next);return view(next,actor);
+ });
+ const parseBody=async req=>{
+  let size=0;const chunks=[];
+  for await(const chunk of req){size+=chunk.length;if(size<=1024*1024)chunks.push(chunk);}
+  if(size>1024*1024)fail(413,'input-limit','La solicitud supera el límite de 1 MiB.');
+  if(!(req.headers['content-type']||'').startsWith('application/json'))fail(400,'content-type','Envía contenido JSON.');
+  try{return JSON.parse(Buffer.concat(chunks).toString('utf8')||'{}');}catch{fail(400,'invalid-json','JSON inválido.');}
+ };
+ const server=http.createServer(async(req,res)=>{
+  try{
+   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');
+   const url=new URL(req.url,'http://localhost');
+   if(url.pathname!==basePath&&!url.pathname.startsWith(basePath+'/'))return send(res,404,{error:{code:'not-found',message:'Ruta fuera de V4.'}});
+   const route=url.pathname.slice(basePath.length)||'/';
+   const origin=publicOrigin||`http://${req.headers.host}`;
+   if(req.method==='POST'&&req.headers.origin!==origin)fail(403,'origin','Origen no permitido.');
+   if(route==='/api/config'&&req.method==='GET')return send(res,200,{authMode,basePath,loginUrl:authMode==='sso'?loginUrl:null});
+   if(route==='/api/login'&&req.method==='POST'){
+    if(authMode!=='local-review')fail(403,'local-disabled','Usa el inicio de sesión corporativo.');
+    const input=await parseBody(req);fields(input,['token']);
+    const user=users.find(u=>typeof input.token==='string'&&typeof u.token==='string'&&input.token.length>=16&&Buffer.byteLength(u.token)===Buffer.byteLength(input.token)&&timingSafeEqual(Buffer.from(u.token),Buffer.from(input.token)));
+    if(!user)fail(401,'login','Clave de revisión inválida.');
+    const key=randomBytes(32).toString('hex');sessions.set(key,{...publicUser(user),authenticated:true,mode:'local-review',expires:Date.now()+4*3600000});
+    res.setHeader('set-cookie',`v4_session=${key}; Path=${basePath}; HttpOnly; SameSite=Strict; Max-Age=14400${origin.startsWith('https:')?'; Secure':''}`);return send(res,200,{ok:true});
+   }
+   if(route.startsWith('/api/')){
+    let actor,key;
+    if(authMode==='sso'){
+     let claims;try{claims=getSession(req,{enabled:true,sessionSecret});}catch{claims=null;}
+     if(!claims?.tid||!claims?.oid)fail(401,'authentication','Sesión corporativa requerida.');
+     const user=users.find(u=>u.tid===claims.tid&&u.oid===claims.oid);if(!user)fail(403,'unassigned','Identidad sin asignación V4.');
+     actor={...publicUser(user),...displayIdentity(user,claims),authenticated:true,mode:'sso'};
+    }else{
+     key=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('v4_session='))?.slice(11);
+     const saved=sessions.get(key);if(!saved||saved.expires<Date.now()){sessions.delete(key);fail(401,'authentication','Identificación requerida.');}
+     const {expires,...identity}=saved;actor=identity;
+    }
+    if(route==='/api/access'&&req.method==='GET')return send(res,200,{actor,identities,permissions:{canEdit:actor.roles.includes('editor')},mode:authMode,loginUrl:authMode==='sso'?loginUrl:null});
+    if(route==='/api/logout'&&req.method==='POST'){
+     if(authMode==='sso')return send(res,200,{logoutUrl:'/dashboard/auth/logout'});
+     sessions.delete(key);res.setHeader('set-cookie',`v4_session=; Path=${basePath}; HttpOnly; SameSite=Strict; Max-Age=0`);return send(res,200,{ok:true});
+    }
+    if(route==='/api/cases'&&req.method==='GET'){
+     const allowed=['scope','q','state','owner','limit','offset'];if([...url.searchParams.keys()].some(k=>!allowed.includes(k)||url.searchParams.getAll(k).length!==1))fail(400,'query','Filtro inválido.');
+     const scope=url.searchParams.get('scope')||'team',stateFilter=url.searchParams.get('state')||'',owner=url.searchParams.get('owner')||'',query=url.searchParams.get('q')||'';
+     const limit=Number(url.searchParams.get('limit')||20),offset=Number(url.searchParams.get('offset')||0);
+     if(!['mine','team'].includes(scope)||!['','draft','in-review','returned','accepted'].includes(stateFilter)||query.length>120||!Number.isInteger(limit)||limit<1||limit>50||!Number.isInteger(offset)||offset<0)fail(400,'query','Filtro o paginación inválidos.');
+     const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+     const all=await store.list();
+     const mine=c=>c.assignments.functionalOwnerId===actor.id||c.assignments.functionalApproverId===actor.id||c.functional.criteria.some(x=>x.reviewerId===actor.id)||c.functional.questions.some(x=>x.ownerId===actor.id);
+     const matches=all.filter(c=>(scope!=='mine'||mine(c))&&(!stateFilter||c.workflowState===stateFilter)&&(!owner||c.assignments.functionalOwnerId===owner)&&normalize([c.id,c.functional.title,c.functional.initiative,identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name].join(' ')).includes(normalize(query))).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)||a.id.localeCompare(b.id));
+     const summaries=matches.map(c=>{const v=caseView(c,actor,users);return {id:c.id,title:c.functional.title,initiative:c.functional.initiative,revision:c.revision,functionalVersion:c.functionalVersion,workflowState:c.workflowState,status:c.workflowState,assignments:c.assignments,ownerId:c.assignments.functionalOwnerId,ownerName:identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name||'Por asignar',updatedAt:c.updatedAt,blockers:v.blockers,nextActions:v.nextActions,nextAction:v.nextActions?.[0]||'Revisar expediente',mine:mine(c)};});
+     return send(res,200,{items:summaries.slice(offset,offset+limit),total:summaries.length,hasMore:offset+limit<summaries.length,counts:{total:summaries.length,blocked:summaries.filter(c=>c.blockers.length).length,inReview:summaries.filter(c=>c.workflowState==='in-review').length,accepted:summaries.filter(c=>c.workflowState==='accepted').length,mine:summaries.filter(c=>c.mine).length},actor,identities,integrations:await integrationStatus()});
+    }
+    if(route==='/api/cases'&&req.method==='POST'){
+     editor(actor);const input=await parseBody(req);fields(input,['clientRequestId','title']);requestId(input.clientRequestId);
+     const result=await store.serial(async()=>{
+      const records=await store.list();
+      if(records.some(c=>c.requestReceipts?.some(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId&&r.type==='import-ticket')))fail(409,'request-conflict','Solicitud utilizada para una importación.');
+      const existing=records.find(c=>c.creationRequest?.actor===actor.id&&c.creationRequest.clientRequestId===input.clientRequestId);
+      const payloadHash=hash({type:'create',input});if(existing){if(existing.creationRequest.payloadHash!==payloadHash)fail(409,'request-conflict','Solicitud de creación ya utilizada.');return {state:existing,replayed:true};}
+      const state=createCase({id:randomUUID(),title:input.title,actor,clientRequestId:input.clientRequestId,payloadHash});await store.write(state);return {state,replayed:false};
+     });return send(res,result.replayed?200:201,await view(result.state,actor));
+    }
+    if(route==='/api/azure/search'&&req.method==='GET'){
+     editor(actor);if([...url.searchParams.keys()].some(k=>k!=='q')||url.searchParams.getAll('q').length!==1)fail(400,'query','Busca por ID o título.');
+     if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está configurada.');return send(res,200,await services.search(url.searchParams.get('q')));
+    }
+    if(route==='/api/cases/import-azure'&&req.method==='POST'){
+     editor(actor);const input=await parseBody(req);fields(input,['clientRequestId','workItemId']);requestId(input.clientRequestId);if(!Number.isSafeInteger(input.workItemId)||input.workItemId<=0)fail(400,'work-item','ID Azure inválido.');
+     if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está configurada.');
+     const state=await store.serial(async()=>{
+      const all=await store.list(),payloadHash=hash({type:'import',input});const replay=all.find(c=>c.creationRequest?.actor===actor.id&&c.creationRequest.clientRequestId===input.clientRequestId);
+      if(replay){if(replay.creationRequest.payloadHash!==payloadHash)fail(409,'request-conflict','Solicitud de importación ya utilizada.');return replay;}
+      const alias=all.find(c=>c.requestReceipts?.some(r=>r.type==='import-ticket'&&r.actor===actor.id&&r.clientRequestId===input.clientRequestId));
+      if(alias){const stored=alias.requestReceipts.find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);if(stored.payloadHash!==payloadHash)fail(409,'request-conflict','Solicitud de importación ya utilizada.');return alias;}
+      const snapshot=await services.read(input.workItemId);const existing=all.find(c=>c.sourceSnapshots?.some(s=>s.snapshot?.root?.id===snapshot.root.id&&s.snapshot?.project===snapshot.project&&s.snapshot?.organization===snapshot.organization));if(existing){existing.revision++;existing.updatedAt=timestamp();existing.requestReceipts.push({actor:actor.id,clientRequestId:input.clientRequestId,type:'import-ticket',payloadHash,revision:existing.revision});existing.audit.push({type:'source.link-existing',actor:actor.id,at:existing.updatedAt,revision:existing.revision});await store.write(existing);return existing;}
+      let created=createCase({id:randomUUID(),title:String(snapshot.root.fields?.['System.Title']||'Requerimiento Azure'),actor,clientRequestId:input.clientRequestId,payloadHash});
+      const imported=importSnapshot(created,snapshot,actor);created=applyAction(created,{type:'source-import',expectedRevision:created.revision,clientRequestId:randomUUID(),...imported,initial:true},actor,users);await store.write(created);return created;
+     });return send(res,200,await view(state,actor));
+    }
+    const matched=route.match(/^\/api\/cases\/([a-fA-F0-9-]+)(.*)$/);
+    if(matched){
+     const [,id,tail]=matched;
+     if(!tail&&req.method==='GET')return send(res,200,await view(await get(id),actor));
+     if(tail==='/functional-export'&&req.method==='GET'){
+      const format=url.searchParams.get('format')||'markdown';if([...url.searchParams.keys()].some(k=>k!=='format')||!['json','markdown'].includes(format))fail(400,'format','Formato inválido.');const state=await get(id);
+      res.setHeader('Content-Disposition',`attachment; filename="functional-${id}.${format==='markdown'?'md':'json'}"`);
+      if(format==='json')return send(res,200,{schema:'mobilityapps.onboarding.v4.functional',id:state.id,state:state.workflowState,functionalVersion:state.functionalVersion,functional:state.functional,functionalHash:functionalHash(state),sectionDeclarations:state.sectionDeclarations,criteriaReviews:state.criterionReviews,sourceReferences:state.sourceSnapshots.map(s=>({id:s.id,sourceHash:s.sourceHash})),decisions:state.functionalDecisions});
+      res.writeHead(200,{'content-type':'text/markdown; charset=utf-8','cache-control':'no-store'});return res.end(markdown(state));
+     }
+     const packageMatch=tail.match(/^\/handoffs\/([a-fA-F0-9-]+)$/);
+     if(packageMatch&&req.method==='GET'){const state=await get(id),bundle=state.handoffs.find(h=>h.id===packageMatch[1]);if(!bundle)fail(404,'not-found','Entrega no encontrada.');res.setHeader('Content-Disposition',`attachment; filename="handoff-${bundle.id}.json"`);return send(res,200,bundle);}
+     if(tail==='/ai/preview'&&req.method==='GET'){
+      editor(actor);if([...url.searchParams.keys()].some(k=>!['purpose','includeSummary'].includes(k)))fail(400,'query','Parámetros inválidos.');const state=await get(id);return send(res,200,services.preview(state,{purpose:url.searchParams.get('purpose')||'enrich',includeSummary:url.searchParams.get('includeSummary')==='true'}));
+     }
+     if(req.method!=='POST')fail(404,'not-found','Acción no disponible.');
+     const input=await parseBody(req);const common=['expectedRevision','clientRequestId'];
+     const actions={
+      '/functional':['functional',['functional','sectionDeclarations']],
+      '/assignments':['assignments',['functionalOwnerId','functionalApproverId','criterionReviewers']],
+      '/submit-review':['submit-review',[]],
+      '/functional-decision':['functional-decision',['functionalVersion','functionalHash','decision','reason']],
+      '/comments':['comment',['targetType','targetId','subjectHash','text','parentId']],
+      '/handoffs':['handoff',['functionalVersion','functionalHash']]
+     };
+     let mapping=actions[tail],extra={};
+     const criterion=tail.match(/^\/criteria\/([^/]+)\/review$/),answer=tail.match(/^\/questions\/([^/]+)\/answer$/),resolve=tail.match(/^\/comments\/([^/]+)\/resolve$/);
+     if(criterion){mapping=['criterion-review',['criterionVersion','subjectHash','decision','reason']];extra={criterionId:routeId(criterion[1])};}
+     if(answer){mapping=['answer',['answer','rationale']];extra={questionId:routeId(answer[1])};}
+     if(resolve){mapping=['resolve-comment',['resolution']];extra={commentId:routeId(resolve[1])};}
+     if(mapping){fields(input,[...common,...mapping[1]]);return send(res,200,await mutate(id,mapping[0]+(Object.values(extra)[0]?':'+Object.values(extra)[0]:''),input,actor,state=>applyAction(state,{...input,...extra,type:mapping[0]},actor,users)));}
+     if(tail==='/azure-refresh'){
+      editor(actor);fields(input,common);if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura Azure no está configurada.');
+      return send(res,200,await mutate(id,'azure-refresh',input,actor,async state=>{const source=state.sourceSnapshots.findLast(s=>s.kind==='azure'||s.snapshot?.root);if(!source)fail(409,'source-missing','Este expediente no tiene ticket Azure vinculado.');const snapshot=await services.read(source.snapshot.root.id);const imported=importSnapshot(state,snapshot,actor);return applyAction(state,{...input,type:'source-import',sourceSnapshot:imported.sourceSnapshot,initial:false},actor,users);}));
+     }
+     if(tail==='/ai/seed'){
+      editor(actor);fields(input,[...common,'text']);if(typeof input.text!=='string'||input.text.length>4000||sensitive(input.text))fail(400,'seed','Instrucción inválida o sensible.');
+      return send(res,200,await mutate(id,'ai.seed',input,actor,state=>{const next=structuredClone(state);next.seedVersions||=[];next.seedVersions.push({text:input.text,version:state.revision+1,hash:hash(input.text),sourceHash:state.sourceSnapshots.at(-1)?.sourceHash,actor:actor.id,at:timestamp()});return next;}));
+     }
+     if(tail==='/ai/review-summary'||tail==='/ai/adopt'){
+      editor(actor);fields(input,[...common,'proposalId','outputHash',...(tail.endsWith('/adopt')?['selection']:[])]);
+      const type=tail.endsWith('/adopt')?'ai.adopt':'ai.review-summary';
+      return send(res,200,await mutate(id,type,input,actor,state=>{
+       const proposal=state.proposals?.find(p=>p.id===input.proposalId);if(!proposal||proposal.outputHash!==input.outputHash)fail(409,'proposal','La propuesta cambió o no existe.');assertProposalCurrent(state,proposal);
+       if(type==='ai.review-summary'){
+        if(proposal.purpose!=='summary')fail(400,'purpose','Selecciona una propuesta de resumen.');const next=structuredClone(state);next.summaryReviews||=[];next.summaryReviews.push({proposalId:proposal.id,version:proposal.version||proposal.revision,outputHash:proposal.outputHash,sourceHash:proposal.sourceHash,actor:actor.id,at:timestamp(),revision:state.revision+1});return next;
+       }
+       const dto=adoption(state,proposal,input.selection,actor);return applyAction(state,{expectedRevision:input.expectedRevision,clientRequestId:input.clientRequestId,type:'functional',functional:dto,sectionDeclarations:state.sectionDeclarations},actor,users);
+      }));
+     }
+     if(tail==='/ai/generate'){
+      editor(actor);fields(input,['expectedRevision','executionId','purpose','includeSummary']);requestId(input.executionId);
+      if(!['summary','enrich'].includes(input.purpose)||typeof input.includeSummary!=='boolean')fail(400,'purpose','Propósito IA inválido.');
+      let launch;const admitted=await store.serial(async()=>{
+       const state=await get(id);const previous=state.aiExecutions?.find(j=>j.executionId===input.executionId);
+       if(previous){if(previous.actor!==actor.id||previous.requestHash!==hash(input))fail(409,'execution-conflict','Ejecución ya utilizada con otro contenido.');return running.has(input.executionId)||previous.status!=='in-progress'?previous:{...previous,status:'interrupted',code:'interrupted-no-retry'};}
+       if((await store.list()).some(c=>c.id!==id&&c.aiExecutions?.some(j=>j.executionId===input.executionId)))fail(409,'execution-conflict','La ejecución pertenece a otro expediente.');
+       revision(state,input);if(!(await services.available()).ai)fail(503,'ai-disabled','La asistencia IA no está configurada.');
+       services.preview(state,{purpose:input.purpose,includeSummary:input.includeSummary});
+       if(running.size)fail(429,'busy','Hay otra generación en curso.');if((state.aiExecutions?.length||0)>=100)fail(409,'execution-limit','El expediente alcanzó el límite de generaciones.');
+       const snapshot=structuredClone(state);const binding=jobBinding(state);const entry={executionId:input.executionId,caseId:id,actor:actor.id,purpose:input.purpose,requestHash:hash(input),status:'in-progress',at:timestamp(),sourceHash:state.sourceSnapshots.at(-1)?.sourceHash,reserveRevision:state.revision+1};
+       state.aiExecutions||=[];state.aiExecutions.push(entry);state.revision++;state.updatedAt=timestamp();state.audit.push({type:'ai.started',actor:actor.id,at:state.updatedAt,revision:state.revision});await store.write(state);running.set(input.executionId,id);
+       launch=async()=>{
+        let proposal,error;try{proposal=await services.generate(snapshot,actor,input);}catch(e){error=e;}
+        await store.serial(async()=>{
+         const current=await get(id),record=current.aiExecutions.find(j=>j.executionId===input.executionId);
+         if(error){record.status='failed';record.code=['timeout','invalid-output','not-configured'].includes(error.code)?error.code:'generation-failed';}
+         else if(current.revision!==entry.reserveRevision||jobBinding(current)!==binding){record.status='obsolete';record.code='stale-context';}
+         else{assertProposalCurrent(current,proposal);current.proposals||=[];current.proposals.push({...proposal,id:input.executionId,version:current.revision+1});record.status='completed';record.proposalId=input.executionId;}
+         record.finishedAt=timestamp();current.revision++;current.updatedAt=timestamp();current.audit.push({type:'ai.finished',actor:actor.id,at:current.updatedAt,revision:current.revision});await store.write(current);
+        });
+       };return entry;
+      });
+      if(launch)void launch().catch(async()=>{try{await store.serial(async()=>{const current=await get(id),job=current.aiExecutions.find(j=>j.executionId===input.executionId);job.status='failed';job.code='generation-failed';current.revision++;await store.write(current);});}catch{/* Durable in-progress is displayed interrupted after restart. */}}).finally(()=>running.delete(input.executionId));
+      return send(res,admitted.status==='in-progress'?202:200,{execution:admitted});
+     }
+     fail(404,'not-found','Acción no disponible.');
+    }
+    fail(404,'not-found','Ruta no disponible.');
+   }
+   if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/context.js':'context.js','/styles.css':'styles.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   let data=await readFile(path.join(root,'public/onboarding-v4',asset));
+   if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
+   res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);
+  }catch(e){const status=Number.isInteger(e.status)?e.status:500;send(res,status,{error:{code:e.code||'server-error',message:e.status?e.message:'No se pudo completar la operación. El expediente se conserva.'},...(e.currentRevision!==undefined?{currentRevision:e.currentRevision}:{}),...(status===401&&authMode==='sso'?{loginUrl}:{})});}
+ });
+ server.requestTimeout=60000;server.headersTimeout=15000;
+ return server;
+}
+
+/** Resolve only explicitly supplied runtime configuration; never discover env files. */
+export async function createV4ServerFromEnv(env=process.env){
+ const config=resolveV4Runtime(env);
+ if(config.inheritance.enabled&&config.authMode==='sso'&&!config.usersFile)throw Error('La herencia V3 requiere un archivo de identidades autorizado.');
+ const users=config.usersFile?JSON.parse(await readFile(config.usersFile,'utf8')):[];
+ const documentaryAI=new DocumentaryAI({model:config.documentary.model,transport:brokerTransport({...config.documentary,expectedModel:config.documentary.model})});
+ return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),documentaryAI});
+}
+
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const env=process.argv.includes('--inherit-v3')?{...process.env,V4_INHERIT_V3:'true'}:process.env;
+ const config=resolveV4Runtime(env);
+ if(process.argv.includes('--check-config')){
+  const users=config.usersFile?JSON.parse(await readFile(config.usersFile,'utf8')):[];
+  const azure=azureIntakeFromEnv(config.azureEnv);
+  const ai=new DocumentaryAI({model:config.documentary.model,transport:brokerTransport({...config.documentary,expectedModel:config.documentary.model})});
+  let runtimeValid=true;try{await createV4ServerFromEnv(env);}catch{runtimeValid=false;}
+  const sso=runtimeValid&&config.authMode==='sso'&&Boolean(config.sessionSecret)&&users.length>0&&users.every(u=>u.tid&&u.oid&&Array.isArray(u.roles));
+  console.log(JSON.stringify({mode:config.authMode,inheritance:config.inheritance,identityCount:users.length,runtimeValid,ssoConfigured:sso,azureConfigured:azure.configured(),documentaryReady:runtimeValid&&await ai.available(),data:'dedicated-v4',basePath:config.basePath},null,2));
+  if(!sso)process.exitCode=1;
+ }else{
+  const server=await createV4ServerFromEnv(env);
+  server.listen(config.port,config.host,()=>console.log(`V4 Equipo: http://${config.host}:${config.port}${config.basePath}/ (${config.inheritance.enabled?'configuración heredada explícitamente de V3':config.authMode})`));
+ }
+}

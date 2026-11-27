@@ -1,0 +1,94 @@
+# V4 · Espacio del equipo
+
+V4 organiza el análisis por funcionalidad y por responsabilidad. El equipo completa la ficha, resuelve preguntas asignadas, revisa cada criterio y acepta una versión funcional antes de preparar su entrega técnica. Es un espacio interno compartido: «Mi trabajo» es un filtro; todos los integrantes autorizados pueden consultar el equipo.
+
+## Revisar localmente
+
+Requiere Node.js 20 o superior. Desde la raíz de dashboardma:
+
+```sh
+npm run review:v4
+```
+
+Abrir http://127.0.0.1:4194/dashboard/onboarding-v4/. El comando genera cuatro identidades sintéticas y conserva sus claves en `.runtime/onboarding-v4-review/users.json` con permisos privados. Copia el token de la identidad deseada al acceso local; nunca lo publiques. La interfaz identifica explícitamente este modo y sus decisiones de prueba. El archivo permanece fuera de Git. No se precargan expedientes.
+
+| Identidad local | Responsabilidad |
+|---|---|
+| ba | Crear, editar y asignar responsables |
+| qa | Responder preguntas asignadas y revisar criterios |
+| reviewer | Aceptar o devolver el funcional cuando está asignado |
+| dev | Consultar y editar funcionales; preparar entregas aceptadas |
+
+`npm run setup:v4` prepara las identidades sin arrancar el servidor. `Ctrl+C` detiene el proceso. Los expedientes de revisión persisten en `data/onboarding-v4-local-review`; no comparten datos con V2/V3. El arranque local deshabilita Azure/IA y escucha únicamente en 127.0.0.1.
+
+## Recorrido del equipo
+
+1. Crear un requerimiento en **Equipo**, o importar explícitamente un ticket cuando Azure esté configurado.
+2. Recorrer Contexto → Funcional → Preguntas → Revisión → Entrega. Completar necesidad, alcance, actores, proceso y criterios. Las secciones opcionales admiten «no aplica» con explicación. Los escenarios son planes de prueba, no evidencia de software ejecutado.
+3. Asignar responsable funcional, aprobador independiente y revisores de criterios. Las preguntas bloqueantes necesitan respuesta y fundamento de su responsable.
+4. Enviar a revisión. Cada revisor decide sobre su criterio; el aprobador acepta la versión funcional completa cuando se cumplen las condiciones. Una devolución requiere motivo.
+5. Descargar la ficha o preparar un paquete histórico con decisiones, fuentes y huellas de integridad. La entrega conserva el alcance aprobado y deja pendiente la preparación técnica.
+
+Los comentarios sirven para conversar sobre una sección o un criterio. No aceptan ni modifican el funcional. Cambiar contenido invalida las decisiones afectadas; volver al texto anterior no recupera aprobaciones antiguas. Si otra persona guardó antes, se muestra conflicto y se conserva el borrador para compararlo con la versión vigente.
+
+## Configuración interna
+
+`npm run start:v4` utiliza SSO por defecto y falla si falta `SESSION_SECRET`. Reutiliza la cookie firmada `ma_ct_session` y el ingreso corporativo `/dashboard/auth/login`. El servicio de autenticación/proxy existente debe estar disponible en ese origen; el servidor V4 no implementa otro proveedor de identidad.
+
+| Variable | Uso |
+|---|---|
+| V4_IDENTITY_ROLES_FILE | JSON privado de integrantes: id, name, email, tid, oid y roles |
+| SESSION_SECRET | Secreto del firmante SSO existente; sin fallback local |
+| V4_DATA_DIR | Almacenamiento exclusivo, por defecto data/onboarding-v4 |
+| V4_PUBLIC_ORIGIN | Origen exacto permitido para POST, sin barra final |
+| V4_LISTEN_HOST / V4_PORT | Por defecto 127.0.0.1 y 4194 |
+| V4_BASE_PATH | Por defecto /dashboard/onboarding-v4 |
+| V4_AZURE_PAT | Credencial de lectura del adaptador existente |
+| V4_AZURE_IMPORT_POLICY | ids o project, según la autorización del operador |
+| V4_AZURE_ALLOWED_IDS | IDs autorizados separados por comas para política ids |
+| V4_AZURE_ALLOWED_PROJECT | Proyecto autorizado del adaptador para política project |
+| V4_HERMES_MODEL | Modelo documental configurado |
+| V4_HERMES_BROKER_SOCKET / V4_HERMES_BROKER_KEY | Socket privado y clave del broker existente |
+| V4_HERMES_AUTHORIZED | true solo para un transporte previamente autorizado |
+
+Los roles admitidos son editor, coordinator, reviewer y qa. La autorización SSO cruza exactamente tid+oid con la configuración del servidor. Los nombres/correos solo se usan para presentación. El adaptador Azure conserva el ámbito fijo ya definido en V3 y no escribe en Azure.
+
+La asistencia IA requiere fuente Azure compatible y transporte documental disponible. **Ver contexto** no genera inferencia. **Generar propuesta** crea una ejecución explícita; la salida no modifica la ficha. La incorporación es selectiva, humana y solo sobre contexto vigente. Se muestra la indisponibilidad real, incluyendo fuentes sin contenido extraído. No se activa el puente nativo Hermes candidato.
+
+## Heredar la V3 publicada
+
+Estado del 2026-11-26: adaptación local verificada (78/78 pruebas); conexión remota pendiente del acceso SSH autorizado. No se ha publicado V4 en ese origen.
+
+El arranque `start:v4:inherit` habilita deliberadamente `V4_INHERIT_V3=true`. Reutiliza únicamente las variables autorizadas de identidad, origen, lectura Azure y broker documental de V3. Una variable V4 presente gana sobre V3, incluso si está vacía para desactivar una integración. El puerto, ruta, directorio de expedientes y modo local V3 nunca se heredan.
+
+Con el archivo runtime privado suministrado por el operador, sin copiar sus valores al repositorio:
+
+```sh
+node --env-file=/ruta/privada/runtime-v3.env src/onboarding-v4/server.js --inherit-v3 --check-config
+node --env-file=/ruta/privada/runtime-v3.env src/onboarding-v4/server.js --inherit-v3
+```
+
+`--check-config` informa configuración SSO, cantidad de identidades, lectura Azure configurada y readiness firmado del broker. No imprime secretos, no lee tickets ni ejecuta inferencia. Configuración detectada no equivale a una prueba de acceso corporativo o a una llamada real al proveedor. No se inicia con identidades sintéticas heredadas de `V3_REVIEW_USERS_FILE`.
+
+Las claves heredables son `V3_IDENTITY_ROLES_FILE`, `V3_PUBLIC_ORIGIN`, `V3_AZURE_PAT`, `V3_AZURE_IMPORT_POLICY`, `V3_AZURE_ALLOWED_IDS`, `V3_AZURE_ALLOWED_PROJECT` y `V3_HERMES_MODEL`, `V3_HERMES_BROKER_SOCKET`, `V3_HERMES_BROKER_KEY`, `V3_HERMES_AUTHORIZED`. `SESSION_SECRET` se suministra explícitamente. No se descubren archivos `.env` ni se lee el estado operativo de V3.
+
+El destino solicitado es `https://iamobilityappsinc.com/dashboard/onboarding-v4/`, junto a la V3 existente. Publicar esta ruta requiere instalar el servicio V4 aislado en el servidor; configurar variables localmente no la publica. La [receta de despliegue](deploy.md) conserva las conexiones autorizadas y mantiene datos propios.
+
+## Onboarding heredado y adaptado
+
+V4 recupera la presentación de fuentes y la guía de V3 dentro de cada expediente. El contexto original es legible y conserva descripción, criterios, hijos, comentarios y el estado real de los adjuntos. Los resúmenes IA se presentan por contenido funcional y referencias; una sugerencia puede llevarse a la guía editable, guardarse por separado y usarse después en una generación explícita.
+
+Los pasos guían la navegación; no cambian estados ni conceden aprobaciones por haber visitado una pantalla. El historial sigue disponible. Se mantienen la incorporación selectiva de propuestas, los responsables de preguntas y la aceptación independiente sobre la versión exacta.
+
+## Verificar
+
+```sh
+npm run check:v4
+npm run test:v4
+```
+
+Las pruebas de navegador localizan Google Chrome en macOS o usan `CHROME_BIN`. Ejecutan un servidor temporal con fixtures sintéticos, sin credenciales corporativas ni llamadas pagadas. Guardan capturas en un directorio temporal e indican su ruta. Las pruebas V4 no requieren paquetes adicionales.
+
+La aplicación usa un proceso escritor y JSON por expediente. Límites: 200 expedientes, 100 versiones funcionales, 200 criterios/preguntas y 1 MiB por solicitud editable. No está diseñada para varios procesos que escriban el mismo directorio. No hay migración de V3 ni despliegue incluido en esta entrega.
+
+Contrato y evidencia: [feature aprobada](../../work/features/2026-11-26-onboarding-v4-team/README.md), [CP2](../../work/features/2026-11-26-onboarding-v4-team/cp2-spec.md), [CP4](../../work/features/2026-11-26-onboarding-v4-team/cp4-validation.md).
