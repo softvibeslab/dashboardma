@@ -16,6 +16,10 @@ Historia LISTA y diseño v3 aprobado mediante «hazlo», conversación Codex 202
 | T04 | GREEN | node --test test/v4-context-http.test.js test/v4-http-integrations.test.js | 10/10 aprobadas: flujo completo archivos+URL→grafo→propuesta→pregunta→asignación y regresión documental heredada |
 | T05 | RED | Pruebas dirigidas de integridad, recuperación, locales OCR/CSV/macros y socket aislado | Se reprodujeron hash de fragmento cambiado aceptado, carrera de recuperación y arranque Unix con resolución DNS; archivos context-integrity-red.txt, context-recovery-red.txt y files-worker-review-red.txt |
 | T05 | GREEN | Suites dirigidas y contenedor real con red deshabilitada | Backend contexto84/84; lectura real de SQL/HTML/PNG/PDF escaneado/DOCX/XLSX; salud y protocolo Unix verificados |
+| T06 | RED | node --test test/v4-context-upload-browser.test.js | Cambiar de requerimiento durante un lote enviaba el segundo archivo al nuevo expediente; evidence/ui-upload-race-red.txt |
+| T06 | GREEN | node --test test/v4-context-upload-browser.test.js | Lote fijado al requerimiento y navegación iniciales; pendientes detenidos,409 refresca revisión y respuesta incierta no reenvía; evidence/ui-upload-race-green.txt |
+| T07 | RED | python3 test/v4-context-egress.test.py | Política IPv6 impedía descubrimiento de vecinos; evidence/egress-nd-red.txt |
+| T07 | GREEN | python3 test/v4-context-egress.test.py y canary real |10/10; solo NS/NA135/136 con hoplimit255, HTTP IPv6 funciona y TCP al host sigue rechazado; evidence/egress-nd-green.txt y egress-final.json |
 
 Excepcion TDD: Docker/Compose, documentación y artefactos de operación se verifican por build real, configuración, aislamiento, extracción real, lectura y publicación con respaldo. Las pruebas de comportamiento del producto sí tienen evidencia RED→GREEN.
 
@@ -23,7 +27,7 @@ No se cuentan los fallos de importación temporal durante integración como RED 
 
 ## TRUST 5
 
-- **Tested:** suites de backend, HTTP y navegador; fixtures binarios reales y contenedor aislado. Los totales finales y logs se agregan al completar los gates.
+- **Tested:**321 pruebas del producto,10 de política de red, fixtures binarios reales y contenedor aislado; evidencia detallada abajo.
 - **Readable:** módulos de archivos, captura URL, extractor, grafo y popup separados; guía de usuario/operación enlazada desde docs/onboarding-v4.
 - **Unified:** misma cola serial, ACL de catálogo, catálogo de Equipo y dominio de Preguntas. Puntos incorporados no crean un sistema paralelo de asignación.
 - **Secured:** Origin/sesión, revisión/recibos, hashes/versiones, URL pública con DNS fijado y redirecciones validadas, extractor sin red/credenciales; texto del modelo/archivos mostrado como texto. Propuestas privadas filtradas por autor.
@@ -35,13 +39,15 @@ Las 13 comprobaciones del prototipo pertenecen al diseño, no a pruebas del prod
 
 ## Resultado final del producto antes de publicación
 
-- `TESSDATA_PREFIX=<runtime local con eng/spa> npm run test:v4`: **320/320 PASS, cero fallos y cero omitidas**, en `evidence/suite-final.txt`.
+- `TESSDATA_PREFIX=<runtime local con eng/spa> npm run test:v4`: **321/321 PASS, cero fallos y cero omitidas**, en `evidence/suite-final.txt`.
 - `npm run check:v4`: **PASS**, en `evidence/check-final.txt`.
 - Gobierno estricto con perfil de producto y feature absoluta: **PASS**, en `evidence/governance.txt`.
-- Cuatro recorridos Chrome seriales: **4/4 PASS**, en `evidence/ui-browser-regression-final.txt`; escritorio y móvil inspeccionados en `evidence/screenshots/`.
+- Cinco recorridos Chrome seriales: **5/5 PASS**, en `evidence/ui-upload-regression-green.txt`; escritorio y móvil inspeccionados en `evidence/screenshots/`.
 - Extractor de la imagen real sin red, usuario1000, datos de solo lectura, 512MiB/1CPU: SQL, HTML, DOCX, XLSX, PNG OCR y PDF escaneado **PASS**, más health/protocolo Unix; `evidence/extractor-container-preflight.json`.
 - Hermes nativo real: diagnóstico v2 y documental v2 leyeron fragmentos sintéticos cargados; **3 puntos** generados y validados. Captura real de example.org exitosa. **Cero expedientes productivos escritos**; `evidence/native-profile-preflight.json`. La extracción de este smoke del proveedor es fixture explícita; la extracción real se verifica por separado en la imagen aislada.
 
 El primer preflight del proveedor no recibió el grupo suplementario del socket; falló cerrado. Se corrigió el comando del contenedor temporal para heredar el grupo ya configurado en Compose; el servicio publicado no requirió cambios de credenciales.
 
-Control de red adicional: nueve pruebas de política/rollback/idempotencia de `scripts/v4-context-egress.py` aprobadas. Canary real aislado del servicio publicado comprobó DNS y HTTPS públicos, rechazo de destinos privados/metadatos y conservación de DTRACK-ACCESS; aplicación idempotente y retiro de sus reglas verificados (`evidence/egress-container-preflight.json`). No se cambian políticas globales ni reglas de otros contenedores.
+Control de red adicional: diez pruebas de política/rollback/idempotencia de `scripts/v4-context-egress.py` aprobadas (`evidence/egress-unit-final.txt`). Canary real aislado del servicio publicado comprobó DNS y HTTPS públicos, HTTP entrante IPv4/IPv6, rechazo directo con contadores de destinos privados/metadatos y conservación de DTRACK-ACCESS; aplicación idempotente y retiro de sus reglas verificados (`evidence/egress-final.json`). El descubrimiento IPv6 se limita a NS/NA con hoplimit255. Los hashes completos de reglas se restauraron y los servicios publicados permanecieron intactos. No se cambian políticas globales ni reglas de otros contenedores.
+
+La imagen preparada en e8a5f1d se verificó con seis formatos reales (`evidence/extractor-release.json`). Los cambios posteriores afectan la carga del navegador y la política del host; no modifican el worker OCR ni sus dependencias.

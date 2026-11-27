@@ -28,6 +28,16 @@ class PolicyTests(unittest.TestCase):
         self.assertIn(['!','-d','2000::/3','-j','REJECT'], rules)
         for subnet in ['2001::/23','2001:db8::/32','2002::/16','3fff::/20']:
             self.assertIn(['-d',subnet,'-j','REJECT'], rules)
+    def test_ipv6_neighbor_discovery_allows_only_ns_na_with_hop_limit_255(self):
+        for kind in ('outbound','input'):
+            rules = egress.rules_for(6, kind)
+            expected = [['-p','ipv6-icmp','-m','icmp6','--icmpv6-type',t,'-m','hl','--hl-eq','255','-j','RETURN'] for t in ('135','136')]
+            self.assertEqual(rules[1:3],expected,'Kernel neighbor discovery must precede local-address rejection')
+            actual = [rule for rule in rules if 'ipv6-icmp' in rule]
+            self.assertEqual(actual,expected,'No echo, router advertisements, or other ICMPv6 exception')
+            self.assertEqual(rules[-1],['-j','REJECT'])
+        self.assertFalse(any('ipv6-icmp' in rule for rule in egress.rules_for(4,'outbound')))
+
     def test_host_control_rejects_new_connections(self):
         self.assertEqual(egress.rules_for(4, 'input'), [['-m','conntrack','--ctstate','ESTABLISHED,RELATED','-j','RETURN'],['-j','REJECT']])
 

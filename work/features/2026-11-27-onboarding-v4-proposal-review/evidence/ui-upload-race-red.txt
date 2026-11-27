@@ -1,0 +1,32 @@
+✖ upload batch stays in its originating case, stops on conflict and waits for fresh metadata (1549.862375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1636.595792
+
+✖ failing tests:
+
+test at test/v4-context-upload-browser.test.js:36:1
+✖ upload batch stays in its originating case, stops on conflict and waits for fresh metadata (1549.862375ms)
+  AssertionError [ERR_ASSERTION]: navigation must stop the remaining files instead of uploading them to B
+  + actual - expected
+  
+    [
+      '/cases/11111111-1111-4111-8111-111111111111/context/files',
+  +   '/cases/22222222-2222-4222-8222-222222222222/context/files'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-upload-browser.test.js:44:501)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '/cases/11111111-1111-4111-8111-111111111111/context/files', '/cases/22222222-2222-4222-8222-222222222222/context/files' ],
+    expected: [ '/cases/11111111-1111-4111-8111-111111111111/context/files' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

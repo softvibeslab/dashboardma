@@ -25,6 +25,10 @@ def rules_for(family, kind):
     if family not in (4, 6) or kind not in ('outbound', 'input'):
         raise ValueError('Invalid policy family or chain')
     rules = [['-m','conntrack','--ctstate','ESTABLISHED,RELATED','-j','RETURN']]
+    # Docker IPv6 still needs kernel neighbor discovery to reach its gateway.
+    # Hop limit 255 confines this exception to the directly connected link.
+    if family == 6:
+        rules += [['-p','ipv6-icmp','-m','icmp6','--icmpv6-type',message_type,'-m','hl','--hl-eq','255','-j','RETURN'] for message_type in ('135','136')]
     if kind == 'outbound':
         if family == 6:
             rules.append(['!','-d','2000::/3','-j','REJECT'])

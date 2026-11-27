@@ -1,0 +1,44 @@
+{
+  "revision": "e8a5f1d40cc07bd5f83bb5b044c62066732d10a8",
+  "container": "v4-context-egress-canary-final",
+  "checks": {
+    "applyIdempotent": true,
+    "incomingHttpResponse": true,
+    "publicDnsHttps": {
+      "dnsResolved": true,
+      "httpStatus": 200
+    },
+    "directMetadata80": {
+      "connected": false,
+      "code": "ECONNREFUSED",
+      "elapsedMs": 5,
+      "rejectCounterDelta": 1
+    },
+    "localIpv6Gateway22": {
+      "connected": false,
+      "code": "timeout",
+      "elapsedMs": 2511,
+      "routeTablePresent": true,
+      "inputRejectCounterDelta": 4,
+      "directTcpRejectionVerified": false,
+      "observation": "INPUT rejection counters increased but no IPv6 outbound TCP packets were observed. Neighbor discovery may have been rejected before the TCP attempt."
+    },
+    "incomingEstablishedCounter": 4
+  },
+  "cleanup": {
+    "containerAbsent": true,
+    "receiptAbsent": true,
+    "allFilterRulesRestored": true,
+    "protectedServicesUnchanged": true,
+    "errors": []
+  },
+  "filterRuleHashesBefore": {
+    "iptables": "78e9f7c287499c76690835a0d3ee0b05ef7124b50bb0e12fe93bc9d9220223c1",
+    "ip6tables": "34fe448d12e3e9cb549767ef5d6ac802173c95adfd3dc8cb37dfafdb65e20212"
+  },
+  "filterRuleHashesAfter": {
+    "iptables": "78e9f7c287499c76690835a0d3ee0b05ef7124b50bb0e12fe93bc9d9220223c1",
+    "ip6tables": "34fe448d12e3e9cb549767ef5d6ac802173c95adfd3dc8cb37dfafdb65e20212"
+  },
+  "result": "IPv4 and cleanup checks passed; IPv6 transport observation requires review"
+}
