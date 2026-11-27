@@ -1,5 +1,5 @@
 # CP4 — Validación del visor
-**Estado:** validación local aprobada; publicación pendiente.
+**Estado:** validación local y publicación aprobadas; evidencia productiva en CP5.
 
 ## Evidencia TDD
 | Tarea | Estado | Comando | Resultado observado |
@@ -31,6 +31,6 @@ Ajustes del harness documentados: la importación Azure devuelve 200 (no necesar
 - Secured: grants antes/después de obtener bytes, fuente íntegra, vínculo exacto, allowlist y query canónica, límites de bytes/tiempo, tipo verificado, HTML descargable sin ejecución; tests negativos PASS.
 - Trackable: historia y CP2 aprobados por «hazlo y publicalo»; ADR-006 y evidencia de cada fallo/corrección.
 
-Revisión independiente del backend (18/18 ejecutadas) y del frontend/evidencia: sin hallazgos materiales pendientes. La publicación y comprobación con Azure real se documentarán en CP5; no confundir fixtures con una sesión Microsoft humana.
+Revisión independiente del backend (18/18 ejecutadas) y del frontend/evidencia: sin hallazgos materiales pendientes. La publicación y comprobación con Azure real están documentadas en CP5; no confundir fixtures o la comprobación interna con una sesión Microsoft humana.
 
-Gobierno estricto y anti-drift PASS: `evidence/governance.txt`. TRUST 5 local **PASA**; falta comprobar publicación. Logs versionados normalizan únicamente espacios finales; salidas originales de pruebas focalizadas permanecen en el workspace principal.
+Gobierno estricto y anti-drift PASS: `evidence/governance.txt`. TRUST 5 **PASA**; publicación comprobada. Logs versionados normalizan únicamente espacios finales; salidas originales de pruebas focalizadas permanecen en el workspace principal.

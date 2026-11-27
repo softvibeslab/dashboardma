@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "probe": "internal-read-only-not-human-sso",
+  "checks": [
+    {
+      "format": "md",
+      "mode": "preview",
+      "ok": true,
+      "bytes": 12870,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "62d1e9e23b86ff78247bbfdc50039743cdb00ded0a3b3d4930463c81aa312284"
+    },
+    {
+      "format": "html",
+      "mode": "download",
+      "ok": true,
+      "bytes": 10812,
+      "contentType": "application/octet-stream",
+      "sha256": "694ef975533baf7c227fc1b1e0079e570baad9356f0155c0b3af82c780e2d376"
+    },
+    {
+      "format": "png",
+      "mode": "preview",
+      "ok": true,
+      "bytes": 526869,
+      "contentType": "image/png",
+      "sha256": "f8ac5e7709176e9fdcc26d5591b392acc73e18a8ff9d84a4534c2d49573db7d6"
+    },
+    {
+      "format": "sql",
+      "mode": "preview",
+      "ok": true,
+      "bytes": 7918,
+      "contentType": "text/plain; charset=utf-8",
+      "sha256": "87b63a0d8dda68462dc8fd081ef6b41537f8c5ac9e7953ceff70ef856207a573"
+    },
+    {
+      "format": "xlsx",
+      "mode": "download",
+      "ok": true,
+      "bytes": 130801,
+      "contentType": "application/octet-stream",
+      "sha256": "1a7aa07369d45f0f0e8be06f8f4a7dc234ed380f6bc8e5e630ff680e9bce7f37"
+    },
+    {
+      "name": "case-unmodified",
+      "ok": true
+    }
+  ],
+  "unavailableFormats": []
+}

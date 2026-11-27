@@ -13,7 +13,7 @@ Si aparece **Token de revisión local**, estás en un entorno de pruebas con ide
 
 ### Consultar los archivos adjuntos
 
-**Entrega en preparación:** visor aprobado el 2026-11-27; el estado de publicación se registra en [CP5 del visor](../../../work/features/2026-11-27-onboarding-v4-attachment-viewer/cp5-closure.md).
+**Publicado el 2026-11-27** en [V4](https://iamobilityappsinc.com/dashboard/onboarding-v4/). Recarga la página para recibir el visor. La evidencia de publicación se registra en [CP5 del visor](../../../work/features/2026-11-27-onboarding-v4-attachment-viewer/cp5-closure.md).
 
 En **Contexto → Recursos y límites de lectura → Adjuntos**, cada tarjeta identifica el archivo y el requerimiento de origen. Los adjuntos de hijos conservan el identificador de su propio requerimiento.
 

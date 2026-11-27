@@ -1,0 +1,7 @@
+ Container dashboardma-onboarding-v4 Stopping
+ Container dashboardma-onboarding-v4 Stopped
+ Container dashboardma-onboarding-v4 Recreate
+ Container dashboardma-onboarding-v4 Recreated
+ Container dashboardma-onboarding-v4 Starting
+ Container dashboardma-onboarding-v4 Started
+{"published": true, "revision": "11a07919c2bef44d6be7537d77c2a8400e2fb512", "at": "2026-11-27T16:40:49.673809+00:00", "backup": "/root/.config/dashboardma-onboarding-v4/backups/attachment-viewer-20261127T163947Z", "dataPreserved": true, "fileCount": 4, "privateConfigurationPreserved": true, "otherServicesPreserved": true, "service": {"id": "b1a392186439e67c7285cddaf3c8a0440a98bc61b3f27a560e9c7a18e150192b", "image": "dashboardma-onboarding-v4:11a07919c2bef44d6be7537d77c2a8400e2fb512", "imageId": "sha256:967428bacd2854cb3b7ae70170bee8aa5370e9bf083f0085c7a930a7330841c8", "startedAt": "2026-11-27T16:40:18.854126992Z"}, "healthy": true, "drain": {"documentary": 0, "context": 0, "chat": 0, "hermes": {"available": true, "activeRuns": 0, "profileId": "onboarding-v4"}}}
