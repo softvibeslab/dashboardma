@@ -1,6 +1,6 @@
 # CP4 — Validación de contexto y revisión de propuestas
 
-Historia LISTA y diseño v3 aprobado mediante «hazlo», conversación Codex 2026-11-27. La implementación está integrada. Gates del producto aprobados; publicación pendiente de recibo en CP5.
+Historia LISTA y diseño v3 aprobado mediante «hazlo», conversación Codex 2026-11-27. La implementación está integrada. Gates del producto aprobados; publicación registrada en CP5.
 
 ## Evidencia TDD
 
@@ -19,7 +19,7 @@ Historia LISTA y diseño v3 aprobado mediante «hazlo», conversación Codex 202
 | T06 | RED | node --test test/v4-context-upload-browser.test.js | Cambiar de requerimiento durante un lote enviaba el segundo archivo al nuevo expediente; evidence/ui-upload-race-red.txt |
 | T06 | GREEN | node --test test/v4-context-upload-browser.test.js | Lote fijado al requerimiento y navegación iniciales; pendientes detenidos,409 refresca revisión y respuesta incierta no reenvía; evidence/ui-upload-race-green.txt |
 | T07 | RED | python3 test/v4-context-egress.test.py | Política IPv6 impedía descubrimiento de vecinos; evidence/egress-nd-red.txt |
-| T07 | GREEN | python3 test/v4-context-egress.test.py y canary real |10/10; solo NS/NA135/136 con hoplimit255, HTTP IPv6 funciona y TCP al host sigue rechazado; evidence/egress-nd-green.txt y egress-final.json |
+| T07 | GREEN | python3 test/v4-context-egress.test.py y canary real | 10/10; solo NS/NA135/136 con hoplimit255, HTTP IPv6 funciona y TCP al host sigue rechazado; evidence/egress-nd-green.txt y egress-final.json |
 
 Excepcion TDD: Docker/Compose, documentación y artefactos de operación se verifican por build real, configuración, aislamiento, extracción real, lectura y publicación con respaldo. Las pruebas de comportamiento del producto sí tienen evidencia RED→GREEN.
 
@@ -27,7 +27,7 @@ No se cuentan los fallos de importación temporal durante integración como RED 
 
 ## TRUST 5
 
-- **Tested:**321 pruebas del producto,10 de política de red, fixtures binarios reales y contenedor aislado; evidencia detallada abajo.
+- **Tested:** 321 pruebas del producto,10 de política de red, fixtures binarios reales y contenedor aislado; evidencia detallada abajo.
 - **Readable:** módulos de archivos, captura URL, extractor, grafo y popup separados; guía de usuario/operación enlazada desde docs/onboarding-v4.
 - **Unified:** misma cola serial, ACL de catálogo, catálogo de Equipo y dominio de Preguntas. Puntos incorporados no crean un sistema paralelo de asignación.
 - **Secured:** Origin/sesión, revisión/recibos, hashes/versiones, URL pública con DNS fijado y redirecciones validadas, extractor sin red/credenciales; texto del modelo/archivos mostrado como texto. Propuestas privadas filtradas por autor.
@@ -51,3 +51,7 @@ El primer preflight del proveedor no recibió el grupo suplementario del socket;
 Control de red adicional: diez pruebas de política/rollback/idempotencia de `scripts/v4-context-egress.py` aprobadas (`evidence/egress-unit-final.txt`). Canary real aislado del servicio publicado comprobó DNS y HTTPS públicos, HTTP entrante IPv4/IPv6, rechazo directo con contadores de destinos privados/metadatos y conservación de DTRACK-ACCESS; aplicación idempotente y retiro de sus reglas verificados (`evidence/egress-final.json`). El descubrimiento IPv6 se limita a NS/NA con hoplimit255. Los hashes completos de reglas se restauraron y los servicios publicados permanecieron intactos. No se cambian políticas globales ni reglas de otros contenedores.
 
 La imagen preparada en e8a5f1d se verificó con seis formatos reales (`evidence/extractor-release.json`). Los cambios posteriores afectan la carga del navegador y la política del host; no modifican el worker OCR ni sus dependencias.
+
+## Verificación publicada
+
+Revisión `ee15c662a64489203a01bc3b5b0494588570c0d1`, registrada en CP5. Siete comprobaciones públicas y nueve de rutas/lectura autorizada aprobadas; nueve archivos corresponden a la revisión publicada. El HTML requiere la sustitución normal de basePath: una primera comparación contra la plantilla sin renderizar detectó únicamente ese marcador; se corrigió el verificador, sin cambiar código productivo. DNS/HTTPS y rechazo directo de metadatos aprobados. Extractor eng/spa y Hermes disponibles. Los detalles, hashes y límites del smoke están en `evidence/production-*.json`.

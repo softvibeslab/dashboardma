@@ -20,7 +20,7 @@ Ejecutar en el host como root, usando el script de la revisión publicada:
 
 ```sh
 python3 scripts/v4-context-egress.py apply dashboardma-onboarding-v4 --dry-run
-python3 scripts/v4-context-egress.py apply dashboardma-onboarding-v4 --receipt /root/.config/dashboardma-onboarding-v4/private/context-egress.json
+python3 scripts/v4-context-egress.py apply dashboardma-onboarding-v4
 ```
 
 El recibo privado, escrito de forma atómica con modo0600, contiene únicamente schema, nombre/ID de contenedor, IPs y hash de política; no inspecciona ni guarda variables de entorno o credenciales. Sin `--receipt` se usa `/var/lib/dashboardma-v4-egress/<hash del nombre>.json`.
@@ -30,10 +30,12 @@ Repetir `apply` con el mismo contenedor/reglas no duplica hooks. Tras una recrea
 Retirada explícita, incluso si el contenedor ya no existe:
 
 ```sh
-python3 scripts/v4-context-egress.py remove /root/.config/dashboardma-onboarding-v4/private/context-egress.json
+python3 scripts/v4-context-egress.py remove dashboardma-onboarding-v4
 ```
 
 También admite `remove <nombre>` con el recibo predeterminado. No elimina cadenas que tengan referencias adicionales. No utiliza `iptables -F` sobre cadenas compartidas, `iptables-restore` global ni cambios de políticas del host.
+
+La publicación del 2026-11-27 usa el recibo predeterminado `/var/lib/dashboardma-v4-egress/cd9d4dc465.json`. Conservar esa misma ruta al reaplicar; no crear un recibo alternativo para el mismo contenedor.
 
 Reaplicar y comprobar después de recrear el contenedor, cambiar sus redes o reiniciar el firewall/host. El recibo por sí solo no restaura reglas del kernel. La receta de publicación debe ejecutar `apply` y validar el resultado antes de declarar disponible la captura. Durante rollback, retirar mediante el recibo solo si la versión restaurada no utiliza este control; nunca restaurar un volcado global que pueda sobrescribir cambios ajenos.
 

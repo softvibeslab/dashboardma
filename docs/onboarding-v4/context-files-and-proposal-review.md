@@ -1,6 +1,6 @@
 # Contexto, grafo y revisión de propuestas V4
 
-Estado de entrega y evidencia: [CP4](../../work/features/2026-11-27-onboarding-v4-proposal-review/cp4-validation.md). Diseño aprobado: [wireframes](../../work/features/2026-11-27-onboarding-v4-proposal-review/design/wireframes.html) y [diagramas](../../work/features/2026-11-27-onboarding-v4-proposal-review/design/diagrams.md).
+Publicado en V4 el 2026-11-27. Entrega: [CP5](../../work/features/2026-11-27-onboarding-v4-proposal-review/cp5-closure.md); evidencia: [CP4](../../work/features/2026-11-27-onboarding-v4-proposal-review/cp4-validation.md). Diseño aprobado: [wireframes](../../work/features/2026-11-27-onboarding-v4-proposal-review/design/wireframes.html) y [diagramas](../../work/features/2026-11-27-onboarding-v4-proposal-review/design/diagrams.md).
 
 ## Preparar la propuesta
 
@@ -12,6 +12,8 @@ Estado de entrega y evidencia: [CP4](../../work/features/2026-11-27-onboarding-v
 6. Elige **Resumir contexto** o **Enriquecer funcional** y pulsa **Generar propuesta**. Para incorporar un resumen revisado al enriquecimiento, primero debes revisar la última versión contra su fuente. Cambiar fuentes invalida su vigencia.
 
 Una fuente extraída no significa que Hermes haya leído todos sus fragmentos. La cobertura distingue lo disponible, recuperado y leído. Si la selección contiene fuentes incompletas, la persona debe aceptar explícitamente trabajar con cobertura parcial. El análisis conserva esa limitación.
+
+Si cambias de requerimiento mientras cargas varios archivos, el lote se detiene y muestra los pendientes; vuelve al requerimiento original para seleccionarlos de nuevo. Si la respuesta de una carga es incierta, consulta las fuentes antes de volver a adjuntarla.
 
 ## Revisar y asignar
 
