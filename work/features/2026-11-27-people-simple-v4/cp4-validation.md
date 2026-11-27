@@ -1,5 +1,5 @@
 # CP4 — validación
-Estado: pruebas locales completas; publicación pendiente.
+Estado: pruebas locales completas y publicación verificada el 2026-11-27.
 | Tarea | Fase | Comando | Salida observada |
 |---|---|---|---|
 | T01/T02 | RED | node --test test/people-simple-domain.test.js test/people-v4-projection.test.js test/people-v4-integration.test.js | 11 fallos de comportamiento antes de implementar; backend-red.txt |
@@ -14,4 +14,6 @@ Estado: pruebas locales completas; publicación pendiente.
 | T04-vinculo | GREEN | npm run test:people | No anuncia aplicación personal desde verificación global; people-suite-green.txt |
 Sintaxis People/V4 y git diff --check: PASS. Evidencia detallada en backend-validation.md, backend-orphan-lock-validation.md, v4-active-validation.md y frontend-validation.md dentro de evidence.
 Excepcion TDD: recuperación íntegra fuente People publicada, diseño, configuración, despliegue y documentación se verifican por hashes, preflight, smoke y revisión, sin inventar RED.
-TRUST 5: Tested con 260 pruebas y RED/GREEN; Readable con manual y mensajes en español; Unified con un escritor People y proyección V4; Secured con SSO/Origin/roles intactos y bindings explícitos; Trackable con historia aprobada, ADR005, commits/recibo de publicación por registrar. Prueba humana de login Azure queda como UAT; no se usaron cookies productivas fabricadas.
+TRUST 5: Tested con 260 pruebas y RED/GREEN; Readable con manual y mensajes en español; Unified con un escritor People y proyección V4; Secured con SSO/Origin/roles intactos y bindings explícitos; Trackable con historia aprobada, ADR005 y commits/recibo de publicación en CP5. Prueba humana de login Azure queda como UAT; no se usaron cookies productivas fabricadas.
+
+Publicación: preflight aislado con UID 1000/GID 984 PASS; SSO, Azure y Hermes disponibles. Ambos contenedores healthy. Las 12 comprobaciones públicas de Equipo/Personas/estado/login y las 7 de V4 pasan; HTML/JS/CSS de las dos vistas coinciden byte a byte con el release. El productor y consumidor leen revisión 1 y la misma huella; el canónico contiene nueve áreas y once membresías. Roles, fuente, catálogo y los cuatro archivos de expedientes/chat se conservaron; V2/V3 mantienen contenedor, imagen e inicio. [Recibo](evidence/deployment.json), [smoke público](evidence/public-smoke.json) y [cierre](cp5-closure.md).

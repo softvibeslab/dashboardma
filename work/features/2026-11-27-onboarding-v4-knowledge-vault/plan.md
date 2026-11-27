@@ -2,6 +2,8 @@
 
 **Avance 2026-11-27:** primer incremento de perfil Hermes y chat contextual implementado y publicado en V4. El mismo perfil atiende resumen y enriquecimiento; la aplicación requiere una orden explícita. [Entrega y evidencia CP5](cp5-closure.md). La bóveda, OCR y generación completa de grafos permanecen como siguientes entregas. El catálogo de cliente/proyectos/permisos está pendiente de información autoritativa; mientras tanto se usa la ficha y sus fuentes vinculadas, sin búsqueda global.
 
+**Administración del equipo publicada 2026-11-27:** la vista alterna [Equipo](https://iamobilityappsinc.com/dashboard/equipo/) conserva Personas y la copia Azure; permite varias áreas, principal y catálogo de áreas, y publica las membresías vinculadas al directorio V4. Se preservaron once asignaciones y nueve áreas. [Entrega CP5](../2026-11-27-people-simple-v4/cp5-closure.md) · [Manual](../../../docs/people/equipo.md). Esta entrega organiza el área prioritaria de las preguntas; no amplía accesos ni implementa la bóveda o los grafos pendientes.
+
 **Segundo incremento 2026-11-27:** diagnóstico de suficiencia, preguntas por área, sugerencias, asignación, confirmación y chat de pregunta publicados. [Cierre y pruebas](../2026-11-27-onboarding-v4-context-questions/cp5-closure.md) · [Base de wiki/manual](../../../docs/onboarding-v4/wiki/README.md). Las membresías reales por área requieren configuración explícita; no se infieren de roles.
 
 Fecha: 2026-11-27.

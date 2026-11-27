@@ -1,6 +1,6 @@
 # Equipo — personas y áreas
 
-**Estado de despliegue: pendiente de verificación.** La implementación y sus pruebas están disponibles en este incremento; el resultado de publicación se registra en [CP5](../../work/features/2026-11-27-people-simple-v4/cp5-closure.md).
+**Publicado y verificado el 2026-11-27.** Las rutas de Equipo y Personas, el acceso Microsoft y la lectura del directorio desde V4 se comprobaron en producción. Evidencia y límites en [CP5](../../work/features/2026-11-27-people-simple-v4/cp5-closure.md).
 
 La vista sencilla se sirve en [Equipo](https://iamobilityappsinc.com/dashboard/equipo/). La [vista completa de Personas](https://iamobilityappsinc.com/dashboard/people/) conserva organización, notas, responsabilidades, frentes y participaciones. Ambas vistas guardan las áreas y membresías en el mismo documento de People. El [contrato CP2](../../work/features/2026-11-27-people-simple-v4/cp2-spec.md) y [ADR-005](../../work/features/2026-11-27-people-simple-v4/adr-005-canonical-team-directory.md) describen la fuente y la proyección a V4.
 
@@ -112,7 +112,7 @@ La operación admite **un solo proceso escritor People**. Su cola por ruta canó
 
 ## Operación y despliegue
 
-**Publicación: pendiente de verificación.** Consultar el recibo final en CP5 antes de considerar actualizadas las rutas públicas.
+**Publicación verificada:** People y V4 ejecutan la revisión `f581c5f2765d102d76693e100c35d04031cdf5d2`. Se conservaron nueve áreas, once membresías, las identidades y los permisos existentes. El directorio derivado y V4 coinciden en revisión y huella. La copia Azure contiene 28 personas y mantiene su fecha `2026-11-13T22:56:17.104Z`; las otras 17 no reciben automáticamente identidad ni permisos V4. Recibo y pruebas en CP5.
 
 Se conservan la sesión corporativa, roles People, copia Azure y volumen propios. La integración añade estas variables de runtime:
 

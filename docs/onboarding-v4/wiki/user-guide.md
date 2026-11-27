@@ -62,7 +62,7 @@ El rol de coordinador permite distribuir el trabajo, pero no sustituye al respon
 
 ### Administrar áreas y miembros
 
-La vista sencilla [Equipo](https://iamobilityappsinc.com/dashboard/equipo/) implementa la administración de personas y áreas sobre los mismos datos de la [vista completa Personas](https://iamobilityappsinc.com/dashboard/people/). **Estado de este incremento: pendiente de verificación de despliegue**; el [manual de Equipo](../../people/equipo.md) enlaza el resultado de publicación. Para guardar necesitas una cuenta corporativa con rol `coordinator` en People.
+La vista sencilla [Equipo](https://iamobilityappsinc.com/dashboard/equipo/) administra personas y áreas sobre los mismos datos de la [vista completa Personas](https://iamobilityappsinc.com/dashboard/people/). Está **publicada y conectada con V4 desde el 2026-11-27**; el [manual de Equipo](../../people/equipo.md) enlaza la evidencia de publicación. Para guardar necesitas una cuenta corporativa con rol `coordinator` en People.
 
 1. Entra en **Equipo**, inicia sesión con Microsoft y busca por nombre o correo.
 2. Pulsa **Editar áreas** en la persona. Marca una o varias áreas.

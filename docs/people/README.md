@@ -2,7 +2,7 @@
 
 La vista sencilla [Equipo](https://iamobilityappsinc.com/dashboard/equipo/) permite buscar una persona de Azure y asignarle una o varias áreas. La [vista completa Personas](https://iamobilityappsinc.com/dashboard/people/) conserva responsabilidades, notas, frentes y participaciones. Ambas usan el mismo documento organizativo.
 
-**Estado del incremento Equipo → V4: pendiente de verificación de despliegue.** Implementación, manual, configuración y recuperación en [Equipo — personas y áreas](equipo.md). El resultado de publicación pertenece a [CP5](../../work/features/2026-11-27-people-simple-v4/cp5-closure.md).
+**Equipo → V4 publicado y verificado el 2026-11-27.** Implementación, manual, configuración y recuperación en [Equipo — personas y áreas](equipo.md). Evidencia de publicación y límites de UAT en [CP5](../../work/features/2026-11-27-people-simple-v4/cp5-closure.md).
 
 ## Fuente y responsabilidades
 

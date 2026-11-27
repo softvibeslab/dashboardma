@@ -44,7 +44,7 @@ La sesión corporativa de V4 se vincula a la identidad configurada mediante coin
 
 ### Administración canónica en Personas y proyección hacia V4
 
-La vista [Equipo](https://iamobilityappsinc.com/dashboard/equipo/) y la [vista completa Personas](https://iamobilityappsinc.com/dashboard/people/) usan el mismo escritor organizativo. La conexión con V4 está implementada; **su despliegue está pendiente de verificación** en [CP5 del incremento](../../../work/features/2026-11-27-people-simple-v4/cp5-closure.md). La [guía de usuario](user-guide.md#administrar-áreas-y-miembros) y el [manual operativo de Equipo](../../people/equipo.md) describen el uso y la configuración.
+La vista [Equipo](https://iamobilityappsinc.com/dashboard/equipo/) y la [vista completa Personas](https://iamobilityappsinc.com/dashboard/people/) usan el mismo escritor organizativo. La conexión con V4 está **publicada y verificada desde el 2026-11-27**, con evidencia en [CP5 del incremento](../../../work/features/2026-11-27-people-simple-v4/cp5-closure.md). La [guía de usuario](user-guide.md#administrar-áreas-y-miembros) y el [manual operativo de Equipo](../../people/equipo.md) describen el uso y la configuración.
 
 | Función en Personas | Contrato |
 | --- | --- |
