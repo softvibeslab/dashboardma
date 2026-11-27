@@ -2,9 +2,11 @@
 
 **Avance 2026-11-27:** primer incremento de perfil Hermes y chat contextual implementado y publicado en V4. El mismo perfil atiende resumen y enriquecimiento; la aplicación requiere una orden explícita. [Entrega y evidencia CP5](cp5-closure.md). La bóveda, OCR y generación completa de grafos permanecen como siguientes entregas. El catálogo de cliente/proyectos/permisos está pendiente de información autoritativa; mientras tanto se usa la ficha y sus fuentes vinculadas, sin búsqueda global.
 
+**Segundo incremento 2026-11-27:** diagnóstico de suficiencia, preguntas por área, sugerencias, asignación, confirmación y chat de pregunta publicados. [Cierre y pruebas](../2026-11-27-onboarding-v4-context-questions/cp5-closure.md) · [Base de wiki/manual](../../../docs/onboarding-v4/wiki/README.md). Las membresías reales por área requieren configuración explícita; no se infieren de roles.
+
 Fecha: 2026-11-27.
-Carril: Contrato — planificación documental, sin implementación.
-Estado: plan ampliado por el solicitante; RK-001 y el flujo propuesta → aplicación confirmados. [Contrato detallado de perfil y chat](cp2-spec.md) preparado para revisión, pendiente de aprobación antes de desarrollar.
+Carril: Contrato — plan general; los incrementos publicados se describen arriba.
+Estado: RK-001 y el flujo propuesta → aplicación confirmados; el contrato y la historia del perfil/chat fueron aprobados antes de su implementación. La bóveda y los grafos conservan su alcance pendiente. [Contrato de perfil/chat](cp2-spec.md).
 
 ## Objetivo
 
@@ -12,7 +14,7 @@ Unificar los adjuntos importados de Azure y los cargados en requerimientos manua
 
 Crear un perfil Hermes exclusivo `onboarding-v4`, con SOUL, contexto, skills, conocimiento y automatizaciones propios. Integrarlo en un botón flotante inferior derecho que abre una conversación sobre el expediente activo. Las tareas de completar o enriquecer generan propuestas revisables; la orden explícita «aplica estos cambios» guarda la selección y actualiza la interfaz.
 
-Destino del incremento: https://iamobilityappsinc.com/dashboard/onboarding-v4/. Esta URL ya existe; el perfil y el chat nuevos todavía no están implementados ni publicados.
+Destino del incremento: https://iamobilityappsinc.com/dashboard/onboarding-v4/. El perfil y el chat están publicados; el estado de cada incremento y sus límites se encuentra en los cierres enlazados arriba.
 
 ## RK-001 — orden y alcance de consulta de Hermes
 

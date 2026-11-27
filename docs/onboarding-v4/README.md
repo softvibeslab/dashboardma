@@ -4,7 +4,7 @@ V4 organiza el análisis por funcionalidad y por responsabilidad. El equipo comp
 
 **Versión publicada:** https://iamobilityappsinc.com/dashboard/onboarding-v4/. «Ingresar con mi cuenta» dirige al acceso Microsoft existente. Los comandos locales siguientes sirven para desarrollo con identidades de prueba.
 
-El diagnóstico de contexto, las preguntas por área, las sugerencias de Hermes y la confirmación humana tienen una [guía de usuario y base de wiki](wiki/README.md). El contrato y el estado de entrega están en [la feature de diagnóstico y preguntas](../../work/features/2026-11-27-onboarding-v4-context-questions/cp5-closure.md).
+**Publicado el 2026-11-27:** el diagnóstico de contexto, las preguntas por área, las sugerencias de Hermes y la confirmación humana tienen una [guía de usuario y base de wiki](wiki/README.md). El contrato y el estado de entrega están en [la feature de diagnóstico y preguntas](../../work/features/2026-11-27-onboarding-v4-context-questions/cp5-closure.md).
 
 ## Revisar localmente
 

@@ -1,0 +1,66 @@
+{"stage": "building", "revision": "b911161538eec84c01ef0cac402a0fa745efaa35", "backup": "/root/.config/dashboardma-onboarding-v4/backups/context-cutover-20261127T140450Z"}
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.onboarding-v4
+#1 transferring dockerfile: 1.43kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24-alpine
+#2 DONE 0.6s
+
+#3 [1/9] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#3 resolve docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 0.1s done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 2.71kB done
+#4 DONE 0.0s
+
+#5 [6/9] COPY --chown=node:node src/onboarding-v3 ./src/onboarding-v3
+#5 CACHED
+
+#6 [7/9] COPY --chown=node:node src/onboarding-v4 ./src/onboarding-v4
+#6 CACHED
+
+#7 [2/9] WORKDIR /app
+#7 CACHED
+
+#8 [3/9] COPY --chown=node:node package.json ./
+#8 CACHED
+
+#9 [4/9] COPY --chown=node:node src/auth.js ./src/auth.js
+#9 CACHED
+
+#10 [5/9] COPY --chown=node:node src/onboarding-v2 ./src/onboarding-v2
+#10 CACHED
+
+#11 [8/9] COPY --chown=node:node public/onboarding-v4 ./public/onboarding-v4
+#11 CACHED
+
+#12 [9/9] RUN mkdir -p /app/data/onboarding-v4 && chown -R node:node /app/data
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:bf26677d3775f5adeeff46d063a015c5ea8fbba9243a39671fada2788b515dba done
+#13 exporting config sha256:9cf4570b4f8ca2ab36c2aea288f7e001299de5073dbe04f1e25bd2d9a0ddf570 done
+#13 exporting attestation manifest sha256:8b4dcd4cabbd1c2b1073abde9641bd18dbb665e92c2c0c32fef6906ec065ac66
+#13 exporting attestation manifest sha256:8b4dcd4cabbd1c2b1073abde9641bd18dbb665e92c2c0c32fef6906ec065ac66 0.2s done
+#13 exporting manifest list sha256:443574a687832864a28360c46467ab2a389d95cbafe165598d1882d346061201
+#13 exporting manifest list sha256:443574a687832864a28360c46467ab2a389d95cbafe165598d1882d346061201 0.1s done
+#13 naming to docker.io/library/dashboardma-onboarding-v4:b911161538eec84c01ef0cac402a0fa745efaa35 done
+#13 unpacking to docker.io/library/dashboardma-onboarding-v4:b911161538eec84c01ef0cac402a0fa745efaa35 0.0s done
+#13 DONE 0.4s
+
+ 1 warning found (use docker --debug to expand):
+ - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "V4_AUTH_MODE") (line 5)
+{"stage": "profile-updated", "profileRevision": "6d42dd53a884c02f3202d865a4c8206b4b4b73f461c6a6c5a70833518a65201b"}
+{"result": "PASS", "nativeLoop": true, "inference": "deterministic-fixture", "cases": [{"intent": "ask", "profileRevision": "6d42dd53a884c02f3202d865a4c8206b4b4b73f461c6a6c5a70833518a65201b", "isolation": {"hostHomeHidden": true, "hostWorkspacesHidden": true, "credentialsHidden": true, "networkDisabled": true, "runtimeReadOnly": true, "profileReadOnly": true, "capabilitiesDropped": true}, "inferenceRequests": 2, "providerRequests": 0, "sourceIds": ["synthetic-need"]}, {"intent": "propose", "profileRevision": "6d42dd53a884c02f3202d865a4c8206b4b4b73f461c6a6c5a70833518a65201b", "isolation": {"hostHomeHidden": true, "hostWorkspacesHidden": true, "credentialsHidden": true, "networkDisabled": true, "runtimeReadOnly": true, "profileReadOnly": true, "capabilitiesDropped": true}, "inferenceRequests": 2, "providerRequests": 0, "sourceIds": ["synthetic-need"]}, {"intent": "documentary", "profileRevision": "6d42dd53a884c02f3202d865a4c8206b4b4b73f461c6a6c5a70833518a65201b", "isolation": {"hostHomeHidden": true, "hostWorkspacesHidden": true, "credentialsHidden": true, "networkDisabled": true, "runtimeReadOnly": true, "profileReadOnly": true, "capabilitiesDropped": true}, "inferenceRequests": 2, "providerRequests": 0, "sourceIds": ["synthetic-need"]}, {"intent": "diagnose", "profileRevision": "6d42dd53a884c02f3202d865a4c8206b4b4b73f461c6a6c5a70833518a65201b", "isolation": {"hostHomeHidden": true, "hostWorkspacesHidden": true, "credentialsHidden": true, "networkDisabled": true, "runtimeReadOnly": true, "profileReadOnly": true, "capabilitiesDropped": true}, "inferenceRequests": 2, "providerRequests": 0, "sourceIds": ["synthetic-need"]}]}
+
+{"stage": "candidate-config", "config": {"mode": "sso", "inheritance": {"enabled": true, "sources": ["V3_AZURE_PAT", "V3_AZURE_IMPORT_POLICY", "V3_AZURE_ALLOWED_PROJECT", "V3_HERMES_MODEL", "V3_HERMES_BROKER_KEY", "V3_HERMES_AUTHORIZED"]}, "identityCount": 5, "runtimeValid": true, "ssoConfigured": true, "azureConfigured": true, "documentaryReady": true, "hermesProfile": "onboarding-v4", "data": "dedicated-v4", "basePath": "/dashboard/onboarding-v4"}}
+{"stage": "real-provider-validation-reused", "evidence": {"result": "PASS", "identity": "synthetic", "productionCaseWrites": 0, "profileId": "onboarding-v4", "profileRevision": "6d42dd53a884c02f3202d865a4c8206b4b4b73f461c6a6c5a70833518a65201b", "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c", "modelMode": "real-provider", "results": [{"intent": "diagnose", "status": "completed", "readSources": 14, "questions": 2}, {"intent": "question-chat", "status": "completed", "copyToDraft": true, "noAutomaticWrite": true}, {"intent": "confirm-and-reanalyze", "status": "completed"}, {"intent": "enrich", "status": "completed", "reviewRequired": true}], "sourceRevision": "b911161538eec84c01ef0cac402a0fa745efaa35", "validationEnvironment": "isolated-native-broker-on-vps", "providerRequestsRepeatedForPublication": false}}
+ Container dashboardma-onboarding-v4 Recreate
+ Container dashboardma-onboarding-v4 Recreated
+ Container dashboardma-onboarding-v4 Starting
+ Container dashboardma-onboarding-v4 Started
+{"result": "published", "sourceRevision": "b911161538eec84c01ef0cac402a0fa745efaa35", "image": "dashboardma-onboarding-v4:b911161538eec84c01ef0cac402a0fa745efaa35", "imageId": "sha256:443574a687832864a28360c46467ab2a389d95cbafe165598d1882d346061201", "backup": "/root/.config/dashboardma-onboarding-v4/backups/context-cutover-20261127T140450Z", "profile": {"available": true, "profileId": "onboarding-v4", "profileRevision": "6d42dd53a884c02f3202d865a4c8206b4b4b73f461c6a6c5a70833518a65201b", "resourceHashes": {"SOUL.md": "04ed014142d89f009d5c1ada6629cb0e8264b3a345ff79a3f53059a2e8b65be2", "AGENTS.md": "0a363b4aa29de088ef2b56c467a43c39eae3786d2976ad015a72f1fe40784c6b", "skills/v4-case-context/SKILL.md": "d28392547fa8882f8282e6675c8373ce98396ef0e48185bc6f8d2b58da505dd0", "skills/v4-document-analysis/SKILL.md": "d24d90e5e1a8aa6a589773e003577d76bfd9c52013a4f02213b5707717fb52c3", "skills/v4-functional-summary/SKILL.md": "b59abbdf58ee316b76bca7cdf16a33fd5533719c84f5a4d2436243366b3997c7", "skills/v4-functional-enrichment/SKILL.md": "23c95211a43bf8627f1fb7aa898ad65472727107380c320a6db64465b70edaed", "skills/v4-gap-analysis/SKILL.md": "df6a1d3257e44cf2edc7a6bd5c5e7e01f531627118b9d9d5fa39faeee4f5d193", "skills/v4-project-connections/SKILL.md": "53af2337fe87527f9cb27632229cda23877f74106173a2aaeb6a0861f7e16303", "skills/v4-proposal-apply/SKILL.md": "76f9c0c295f71111d9d7fa9d63fc93b4f69b370d7249e9bdc907c40f24963cc2", "skills/v4-job-status/SKILL.md": "02f897413bf451c5f55bee535317cb58e129afaadc8f059d382f291077a335a8"}, "skills": ["v4-case-context", "v4-document-analysis", "v4-functional-summary", "v4-functional-enrichment", "v4-gap-analysis", "v4-project-connections", "v4-proposal-apply", "v4-job-status"], "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c", "model": "gpt-6.1-sol", "modelMode": "real-provider", "capabilities": {"ask": true, "propose": true, "documentary": true, "diagnose": true, "tools": ["authorized_context", "search_project_knowledge", "search_related_knowledge", "read_authorized_source", "v4_job_status"], "binaryExtraction": false, "ocr": false}, "isolation": {"hostHomeHidden": true, "hostWorkspacesHidden": true, "credentialsHidden": true, "networkDisabled": true, "runtimeReadOnly": true, "profileReadOnly": true, "capabilitiesDropped": true}, "activeRuns": 0}, "v3Unchanged": true, "existingCasesUnchanged": 1, "candidateConfig": {"mode": "sso", "inheritance": {"enabled": true, "sources": ["V3_AZURE_PAT", "V3_AZURE_IMPORT_POLICY", "V3_AZURE_ALLOWED_PROJECT", "V3_HERMES_MODEL", "V3_HERMES_BROKER_KEY", "V3_HERMES_AUTHORIZED"]}, "identityCount": 5, "runtimeValid": true, "ssoConfigured": true, "azureConfigured": true, "documentaryReady": true, "hermesProfile": "onboarding-v4", "data": "dedicated-v4", "basePath": "/dashboard/onboarding-v4"}, "teamMemberships": 0}
