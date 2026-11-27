@@ -222,7 +222,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
         let proposal,error;try{proposal=await services.generate(snapshot,actor,input);}catch(e){error=e;}
         await store.serial(async()=>{
          const current=await get(id),record=current.aiExecutions.find(j=>j.executionId===input.executionId);
-         if(error){record.status='failed';record.code=['timeout','invalid-output','not-configured'].includes(error.code)?error.code:'generation-failed';}
+         if(error){record.status='failed';record.code=['timeout','invalid-output','not-configured','input-limit','context-limit'].includes(error.code)?error.code:'generation-failed';}
          else if(current.revision!==entry.reserveRevision||jobBinding(current)!==binding){record.status='obsolete';record.code='stale-context';}
          else{assertProposalCurrent(current,proposal);current.proposals||=[];current.proposals.push({...proposal,id:input.executionId,version:current.revision+1});record.status='completed';record.proposalId=input.executionId;}
          record.finishedAt=timestamp();current.revision++;current.updatedAt=timestamp();current.audit.push({type:'ai.finished',actor:actor.id,at:current.updatedAt,revision:current.revision});await store.write(current);

@@ -151,3 +151,16 @@ test('V4 HTTP execution identifiers cannot be reused for a different case',async
   assert.equal(r.status,409,'Execution IDs must remain bound to their original case');
   assert.equal(f.requests.length,1);
 });
+
+test('V4 HTTP preserves actionable generation failure codes without raw provider errors',async t=>{
+  for(const code of ['input-limit','context-limit','unknown-provider-error']){
+    const f=await fixture(t,{transport:async()=>{throw Object.assign(new Error('PRIVATE_PROVIDER_DETAIL'),{code,status:413});}});
+    const v=await f.imported(),execution=await f.generate(v);
+    assert.equal(execution.status,202);
+    const done=await f.finished(v.case.id,execution.body.executionId);
+    assert.equal(done.job.status,'failed');
+    assert.equal(done.job.code,code==='unknown-provider-error'?'generation-failed':code);
+    assert.doesNotMatch(JSON.stringify(done.view),/PRIVATE_PROVIDER_DETAIL/);
+    assert.equal(done.view.case.proposals.length,0);
+  }
+});

@@ -239,7 +239,7 @@ test('V4 projects source-bound seeds and includes a summary only after an explic
   assert.throws(()=>contract().assertProposalCurrent(s,result),e=>e.code==='proposal-stale');
 });
 
-test('V4 preserves state after provider failure or input limits and rejects forged metadata-only citations', async () => {
+test('V4 preserves state after provider failure and validates citations after bounding oversized sources', async () => {
   const s=sourced(),before=structuredClone(s),bad=summary();
   bad.attachments=[{sourceRef:'AZ-901-r3:attachment-1',contribution:'Invented PDF detail',usage:'None',limitations:'None'}];
   const service=contract().createIntegrations({documentaryAI:new DocumentaryAI({model:'fixture',transport:async()=>bad})});
@@ -250,7 +250,9 @@ test('V4 preserves state after provider failure or input limits and rejects forg
   assert.deepEqual(s,before);
   const large=snapshot();large.root.fields['System.Description']='x'.repeat(50000);
   const dto=contract().importSnapshot(manual(),large,actor),oversized={...manual(),sourceSnapshots:[dto.sourceSnapshot]};
-  await assert.rejects(service.generate(oversized,actor,input(oversized)),e=>e.status===413);
+  // Large evidence now reaches the bounded transport; it still cannot justify a
+  // fabricated citation to a metadata-only file in the fixture output.
+  await assert.rejects(service.generate(oversized,actor,input(oversized)),e=>e.code==='invalid-output');
 });
 
 test('V4 integration DTOs persist through the real model without bypassing authorship or functional versions', async () => {

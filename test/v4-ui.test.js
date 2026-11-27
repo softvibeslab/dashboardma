@@ -53,3 +53,26 @@ test('V4 editor without coordination cannot change a question assignee from the 
  const view=fixture();view.permissions.canEdit=true;
  assert.match(renderCase(view,'questions'),/<select data-field="questions\.0\.ownerId" disabled>/);
 });
+
+test('V4 failed generation explains safe codes and keeps unknown details private',()=>{
+ const view=fixture();
+ view.case.aiExecutions=[{purpose:'summary',status:'failed',code:'input-limit'},{purpose:'enrich',status:'failed',code:'context-limit'},{purpose:'summary',status:'failed',code:'PRIVATE_ERROR',error:'PRIVATE_PROVIDER_DETAIL'}];
+ const html=renderCase(view,'context');
+ assert.match(html,/El contexto supera el límite/);
+ assert.match(html,/La guía o el resumen revisado/);
+ assert.match(html,/No se generó una propuesta/);
+ assert.doesNotMatch(html,/PRIVATE_ERROR|PRIVATE_PROVIDER_DETAIL/);
+});
+
+test('V4 preview and proposals disclose partial context with escaped source references',()=>{
+ const coverage={partial:true,originalBytes:142438,sentBytes:39000,maxInputBytes:40000,truncatedRefs:['AZ-1-r1:description'],omittedRefs:['AZ-1-r1:<img src=x>']};
+ const preview=ui.renderAIPreview?.({contextCoverage:coverage,snapshot:{root:{title:'Synthetic'}}})||'';
+ assert.match(preview,/Contexto parcial/);
+ assert.match(preview,/Los documentos originales se conservan completos/);
+ assert.match(preview,/AZ-1-r1:description/);
+ assert.match(preview,/AZ-1-r1:&lt;img src=x&gt;/);
+ assert.doesNotMatch(preview,/<img src=x>/);
+ const view=fixture();view.case.proposals=[{id:'proposal-one',purpose:'summary',contextCoverage:coverage,output:{},fields:[]}];
+ assert.match(renderCase(view,'context'),/Contexto parcial/);
+ assert.doesNotMatch(ui.renderAIPreview?.({contextCoverage:{partial:false}})||'',/Contexto parcial/);
+});

@@ -4,6 +4,7 @@ import {validateDocumentaryOutput, sensitive} from '../onboarding-v2/documentary
 import {DocumentaryAI, sourceRefs, derivatives} from '../onboarding-v3/documentary-ai.js';
 import {v3AzureLinks, snapshotUrl} from '../onboarding-v3/azure-links.js';
 import {hash} from './model.js';
+import {boundedContext} from './bounded-context.js';
 
 const fail = (status, code, message) => {
   throw Object.assign(new Error(message), {status, code});
@@ -150,9 +151,10 @@ export function createIntegrations({azureIntake = new AzureIntake(), documentary
     },
     preview(state, input = {}) {
       const selected = options(input), source = sourceOf(state);
-      const preview = documentaryAI.preview(documentaryState(state), selected);
+      const bounded = boundedContext(documentaryState(state), selected, documentaryAI);
+      const preview = documentaryAI.preview(bounded.state, selected);
       return {...preview, caseId: state.id, functionalVersion: state.functionalVersion,
-        documentarySourceHash: preview.sourceHash, sourceHash: source.sourceHash};
+        documentarySourceHash: preview.sourceHash, sourceHash: source.sourceHash,contextCoverage:bounded.contextCoverage};
     },
     async generate(state, actor, input) {
       requireEditor(actor);
@@ -166,12 +168,14 @@ export function createIntegrations({azureIntake = new AzureIntake(), documentary
       const selected = options(input), source = sourceOf(state);
       // Keep V4 provenance separate from V3 journal entries before payload hashing.
       const brokerExecutionId = 'v4-' + hash({caseId:state.id,actorId:actor.id,executionId:input.executionId});
-      const result = await documentaryAI.generate(documentaryState(state), actor, {
+      const bounded = boundedContext(documentaryState(state), selected, documentaryAI);
+      const result = await documentaryAI.generate(bounded.state, actor, {
         revision: state.revision, executionId: brokerExecutionId, ...selected
       });
       return {...result, id: input.executionId, executionId: input.executionId, brokerExecutionId, caseId: state.id,
         functionalVersion: state.functionalVersion, functionalBinding: hash(state.functional),
         documentarySourceHash: result.sourceHash, sourceHash: source.sourceHash,
+        contextCoverage:bounded.contextCoverage,
         includeSummary: selected.includeSummary, status:'generated-pending-review',
         fields: fieldsFor(result.output, selected.purpose)};
     }
@@ -189,8 +193,14 @@ export function assertProposalCurrent(state, proposal) {
       || proposal.functionalBinding !== hash(state.functional)) {
     fail(409, 'proposal-stale', 'La propuesta está obsoleta respecto al alcance o las fuentes actuales.');
   }
-  validateDocumentaryOutput(proposal.output, proposal.purpose, sourceRefs(source.snapshot));
-  const legacy = documentaryState(state);
+  const selected = options({purpose:proposal.purpose,includeSummary:Boolean(proposal.includeSummary)});
+  // Existing proposals without coverage used the complete historical projection.
+  const legacy = proposal.contextCoverage
+    ? boundedContext(documentaryState(state),selected,{model:proposal.model}).state : documentaryState(state);
+  if(proposal.contextCoverage && documentaryHash(legacy.azureIntakes[0].snapshot)!==proposal.documentarySourceHash) {
+    fail(409,'proposal-stale','El contexto enviado de la propuesta ya no coincide.');
+  }
+  validateDocumentaryOutput(proposal.output, proposal.purpose, sourceRefs(legacy.azureIntakes[0].snapshot));
   if (documentaryHash(derivatives(legacy, Boolean(proposal.includeSummary))) !== proposal.derivativesHash) {
     fail(409, 'proposal-stale', 'La orientación o el resumen seleccionado cambiaron.');
   }
