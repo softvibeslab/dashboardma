@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "uid": 1000,
+  "rootReadOnly": true,
+  "authMode": "sso",
+  "currentAssets": [
+    200,
+    200,
+    200,
+    200
+  ],
+  "anonymousCases": 401,
+  "inheritedSyntheticIdentity": true,
+  "createCase": 201,
+  "v3SentinelUnchanged": true,
+  "externalNetwork": false
+}

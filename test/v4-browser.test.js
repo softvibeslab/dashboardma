@@ -87,6 +87,13 @@ test('V4 real-browser team flow: separate cases, functional editing, questions, 
   await evaluate('document.querySelector("[data-form=functional]").requestSubmit()');await wait('document.querySelector("#modal[open] #modal-title")?.textContent.includes("comparar")');
   assert.equal(await evaluate('document.querySelector("[data-field=need]").value'),'Mi edición humana aún no guardada.','human draft survives conflict');
   assert.match(await evaluate('document.querySelector("#modal").innerText'),/Edición concurrente del equipo/);
+  for(const [width,height,label]of [[1440,1000,'desktop'],[390,844,'mobile']]){
+   await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390},sessionId);
+   await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && document.querySelector("#modal").scrollWidth<=document.querySelector("#modal").clientWidth'),true,`Conflict comparison fits width ${width}`);
+   assert.equal(await evaluate('[...document.querySelectorAll("[data-merge-choice]")].every(input=>input.getBoundingClientRect().width<=24)'),true,`Conflict choices leave room for readable labels at width ${width}`);
+   await cdp('Page.captureScreenshot',{format:'png'},sessionId).then(r=>writeFile(path.join(dir,`conflict-${label}.png`),Buffer.from(r.data,'base64')));
+  }
   await click('[data-action="close-modal"]');
   await evaluate('document.querySelector("[data-field=need]").focus()');await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9},sessionId);await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9},sessionId);
   assert.equal(await evaluate('document.activeElement.tagName'), 'TEXTAREA','keyboard moves between labeled editable fields');
@@ -117,9 +124,13 @@ test('V4 real-browser team flow: separate cases, functional editing, questions, 
   assert.equal(inferenceCalls,1,'copying instruction does not generate');
   await fill('[data-form="ai-seed"] textarea','Guía humana pendiente, conservada hasta guardar.');
   await click('[data-action="ai-preview"]');assert.match(await evaluate('document.querySelector("#message").textContent'),/Guarda la ficha y la guía/);
-  await evaluate('window.confirm=()=>false');await click('[data-tab="functional"]');
-  assert.equal(await evaluate('document.querySelector("[data-form=ai-seed] textarea").value'),'Guía humana pendiente, conservada hasta guardar.','unsaved guidance is not discarded without confirmation');
-  await evaluate('window.confirm=()=>true');await click('[data-tab="functional"]');await click('[data-tab="context"]');
+  await click('[data-tab="functional"]');await click('[data-tab="context"]');
+  assert.equal(await evaluate('document.querySelector("[data-form=ai-seed] textarea").value'),'Guía humana pendiente, conservada hasta guardar.','guided navigation preserves unsaved guidance');
+  await evaluate('window.confirm=()=>false');await click('[data-form="ai-seed"] [data-action="discard-form-draft"]');
+  assert.equal(await evaluate('document.querySelector("[data-form=ai-seed] textarea").value'),'Guía humana pendiente, conservada hasta guardar.','cancelled discard preserves guidance');
+  await evaluate('window.confirm=()=>true');await click('[data-form="ai-seed"] [data-action="discard-form-draft"]');
+  assert.equal(await evaluate('document.querySelector("[data-form=ai-seed] textarea").value'),'','explicit discard restores the saved guidance');
+  assert.equal((await readCase()).case.revision,beforeSuggestion.case.revision,'navigation and discarding guidance do not persist');
   await evaluate('document.querySelector("[data-form=ai-adopt] input[value=need]").checked=true;document.querySelector("[data-form=ai-adopt]").requestSubmit()');
   await wait('document.querySelector("#message").textContent.includes("Selección incorporada")');
   assert.equal((await readCase()).case.functional.need,'Necesidad propuesta por fixture de IA.');

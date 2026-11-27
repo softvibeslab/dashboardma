@@ -21,3 +21,6 @@ evidence.json
 classification-research/
 coverage/
 .DS_Store
+
+# Local runtime profile and team identities
+/team-bootstrap/project-profile.local.yml

@@ -75,6 +75,16 @@ docker compose -p dashboardma-v4 \
 
 Comprobar imagen y revisión, health, raíz y assets V4, respuesta 401 sin sesión en `/dashboard/onboarding-v4/api/cases` y sesión corporativa/roles con usuario autorizado. El router tiene prioridad12000, puerto4194 y coincidencia exacta de raíz o descendiente; no captura `/dashboard/onboarding-v40`. Verificar también que la URL V3 existente sigue respondiendo. No usar generación IA ni importación corporativa como prueba automática de salud.
 
+La comprobación pública reproducible desde el checkout es:
+
+```sh
+npm run smoke:v4
+# Para otro origen autorizado:
+npm run smoke:v4 -- --origin https://ejemplo.test
+```
+
+Realiza siete GET anónimos: configuración SSO y ruta V4, HTML identificado por su título, JavaScript/CSS y rechazo 401 JSON de `access`/`cases`. No sigue redirecciones al login ni muestra su contenido. Devuelve exit 0 únicamente si todos cumplen el contrato; un 302 del middleware genérico no demuestra que V4 esté instalada. Cada consulta tiene un máximo de cinco segundos y lectura acotada. Este smoke no inicia sesión ni comprueba roles corporativos, Azure o inferencia; esas verificaciones se realizan por separado con el acceso autorizado.
+
 Para retirar V4, ejecutar `stop onboarding-v4` y luego `rm -f onboarding-v4` con el mismo proyecto y los mismos tres `-f`. Conservar el volumen; no usar `down -v`. Para volver a una imagen V4 anterior, seleccionar su SHA en `V4_RELEASE` y volver a crear solo `onboarding-v4`, comprobando compatibilidad del esquema. No recrear V3, su broker ni el proxy. Las tres capas son un único manifiesto operativo y se conservan juntas.
 
 ## Evidencia de preparación local

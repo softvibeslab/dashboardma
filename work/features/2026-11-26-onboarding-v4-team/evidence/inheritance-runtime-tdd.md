@@ -1,0 +1,20 @@
+# Evidencia TDD — herencia explícita de runtime V3 → V4
+
+Fecha: 2026-11-26. Par H01-test / H01-impl de `v3-inheritance-plan.md`. Configuración sintética exclusivamente; sin lectura de archivos privados, conexión Azure, llamadas al broker ni inferencia pagada.
+
+| Tarea | Fase | Comando | Resultado observado |
+|---|---|---|---|
+| H01 runtime | RED | `node --test test/v4-runtime-config.test.js` | 7 pruebas fallan en la aserción explícita «V4 must resolve explicitly authorized runtime inheritance» porque no existe resolveV4Runtime. Sin error de sintaxis o compilación. Exit 1. |
+| H01 runtime | GREEN | `node --test test/v4-runtime-config.test.js` | 7 pruebas pasan, 0 fallan: opt-in exacto, allowlist, precedencia incluyendo vacíos, aislamiento, modo sintético y no enumeración del entorno. Exit 0. |
+| H01 readiness de modelo | RED | `node --test test/v4-broker-readiness.test.js` | 3 pasan y 1 falla: el health firmado de un broker con modelo distinto devuelve true, esperado false. Aserción funcional `true !== false`, exit 1. |
+| H01 readiness de modelo | GREEN | `node --test test/v4-broker-readiness.test.js test/v2-hermes-broker.test.js test/v3-broker-readiness.test.js test/v3-purpose-broker.test.js` | 8 pruebas pasan, 0 fallan: modelo esperado, schema/runtime, defaults heredados y regresión del transporte/broker V2/V3. Exit 0. |
+| H01 identidad de ejecución broker | RED | `node --test test/v4-integrations.test.js` | 12 pasan y 2 fallan: el transporte recibe el UUID local sin ámbito V4 y una generación V4 reutiliza el journal V3 del mismo UUID (1 ejecución de runtime, esperadas 2). Aserciones funcionales, exit 1. |
+| H01 identidad de ejecución broker | GREEN | `node --test test/v4-integrations.test.js test/v4-http-integrations.test.js test/v3-purpose-broker.test.js` | 21 pruebas pasan, 0 fallan: 14 del adaptador V4, 6 HTTP V4 y 1 del broker documental V3. Dos ejecuciones separadas V3/V4 y replay V4 propio estable. Exit 0. |
+
+Contrato implementado: `resolveV4Runtime(env)` resuelve únicamente nombres admitidos y no enumera el entorno. `V4_INHERIT_V3=true` habilita fallback para identidades SSO aprobadas, origen, cuatro variables Azure y cuatro de broker documental. Una variable V4 presente prevalece aunque esté vacía. `inheritance.sources` contiene solo nombres V3 efectivamente utilizados, nunca sus valores.
+
+No se heredan ruta, puerto, host, almacenamiento, modo local V3, usuarios sintéticos `V3_REVIEW_USERS_FILE`, catálogo ni directorio. `SESSION_SECRET` se recibe directamente. La ausencia de `V4_DATA_DIR` conserva `undefined` para usar el directorio propio del servidor V4. `local-review` requiere `V4_AUTH_MODE` explícito. Las pruebas comprueban las formas de configuración con AzureIntake/brokerTransport reales sin invocar red y preservan la desconexión del arranque sintético mediante sus overrides explícitos.
+
+Corrección de disponibilidad: `brokerTransport` admite `expectedModel` opcional y exige que el modelo declarado por el health firmado coincida cuando se suministra. V4 lo pasa desde su configuración efectiva. V2/V3 conservan sus llamadas y semántica anteriores porque omiten la opción. La ruta, payload, firma y verificación del resultado de inferencia permanecen iguales. Schema desconocido y runtime Hermes nativo siguen rechazados. La validación usa intercambios firmados sintéticos, sin credenciales reales ni llamadas a proveedor.
+
+Identidad del transporte compartido: V4 deriva `v4-` + hash canónico de `{caseId, actorId, executionId}` antes de que DocumentaryAI calcule `inputHash`. La propuesta conserva `id`/`executionId` locales y registra `brokerExecutionId` como procedencia; el `inputHash` permanece el realmente enviado. El mismo expediente/actor/UUID tiene replay estable y expedientes/actores distintos producen IDs distintos. V3 mantiene su journal y contrato. Esta separación evita mezclas de identidad y replays accidentales entre aplicaciones; no se presenta como una frontera de seguridad frente a un cliente malicioso con capacidad de firmar payloads arbitrarios con la misma clave. La validación original del identificador local sigue vigente antes de derivarlo.

@@ -1,0 +1,479 @@
+
+> mobilityapps-control-tower@0.1.0 test
+> node --test
+
+✔ questions start collapsed with native summaries exposing title and human approval badge (1.368792ms)
+﹣ native answer accordion retains independent expansion through polling, edits, approval and requirement remounts (24.716ms) # Chromium not installed
+✔ controller binds once, confirms human approval and sends exact visible text, then uses returned draft (6.321334ms)
+✔ 409 keeps visible edits and selection epochs discard stale responses (0.595458ms)
+✔ manual question form posts explicit question and role without triggering assistance (0.392167ms)
+✔ suggest sends unsaved text; generation updates untouched editor but retains subsequent edits (7.771875ms)
+✔ late GET from a previous selection cannot repaint the current selection (0.2705ms)
+✔ pending-only polling stops at five minutes and on hidden document (4.101166ms)
+✔ initially hidden panel loads on visibility restoration and idle answers never poll (0.3215ms)
+✔ proposal rendering never presents a suggestion as approved and escapes history (0.212583ms)
+✔ draft reconciliation retains local edits and their base revision during polling (0.329917ms)
+✔ section is independent, requirement-scoped and escapes untrusted identifiers (0.165ms)
+✔ response drafts require explicit version-bound human approval with immutable evidence (66.363459ms)
+✔ manual questions support rejection and cannot approve a rejected proposal (25.304458ms)
+✔ assistance redacts common credential patterns from full draft context (17.158334ms)
+✔ Hermes assistance remains unapproved and cannot overwrite a newer human draft (51.247917ms)
+✔ searches synchronized Azure work items with filters and bounded pagination (42.73775ms)
+✔ returns synchronized Azure users filtered by project and area without exposing write access (11.314833ms)
+✔ requirements page exposes session status and Azure search controls (18.044458ms)
+✔ GET /api/health returns service status (5.390958ms)
+✔ GET /dashboard/api/health aliases API under dashboard path (2.76575ms)
+✔ GET /api/summary aggregates lifecycle and quality metrics (3.891083ms)
+✔ collection API reads and creates governed records (14.4385ms)
+✔ user and assignment CRUD supports ownership tracking (29.389834ms)
+✔ repository governance CRUD supports repos, responsibles and alerts (16.092584ms)
+✔ serves repository governance dashboard under /dashboard/repositories (3012.151208ms)
+✔ API rejects unknown collections and unsafe payloads (2.691208ms)
+✔ serves dashboard shell under /dashboard (1.978541ms)
+✔ serves users module under /dashboard/users (1.627417ms)
+✔ serves operational module detail pages and API slices (7.167875ms)
+✔ Azure login protects dashboard when configured and callback creates a session (2.897333ms)
+✔ invalid synchronized references cannot create an untrusted source link (25.964417ms)
+✔ one click Azure import atomically creates one requirement and its linked source (41.193708ms)
+✔ import rejects unknown/manual items and malformed requests without creating records (18.747042ms)
+✔ Azure import reuses a previously manually linked requirement without changing its content (14.155ms)
+✔ Azure import requires authentication when dashboard authentication is configured (2.7715ms)
+✔ workspace exposes scoped sections without raw requirement HTML (4.508666ms)
+✔ initialization mounts one persistent labelled dialog and binds delegated handlers once (0.312583ms)
+✔ Azure URLs permit only HTTPS dev.azure.com without credentials (0.106417ms)
+✔ Azure states are actionable and attachment links are validated (0.264416ms)
+✔ chat and forum escape raw messages, expose provenance, and cap history (0.475208ms)
+﹣ native browser: pinned chat, safe stale responses, idempotent retries and draft retention (7.591875ms) # Chromium no está instalado
+✔ real enrichment queues a durable job without fabricating completed artifacts (32.073041ms)
+✔ worker result becomes one version and pending QA package, with idempotent reconciliation (38.912459ms)
+✔ failed or invalid worker output cannot create successful artifacts (13.811542ms)
+✔ generated artifacts cannot be forged through collection CRUD (8.141542ms)
+✔ Azure sources reads cached ticket then explicitly queues and polls metadata only (0.7145ms)
+✔ Azure source controller isolates late responses and blocks duplicate writes (0.154416ms)
+✔ Azure source errors preserve cached metadata and allow explicit retry (0.77625ms)
+✔ newer searches and clearing the query invalidate late responses including failures (8.55725ms)
+✔ import confirms before writing, deduplicates concurrent clicks and reloads before selecting returned ID (0.594125ms)
+✔ search view escapes snapshot data and shows timestamp, totals, paging and action states (0.312292ms)
+✔ page places a single synchronized search before the existing selector with responsive results (10.580375ms)
+✔ mounted search/import interaction preserves dirty edits on cancel, locks races and selects imported requirement (2.584625ms)
+✔ a newly imported requirement without versions offers explicit inline enrichment without inference (0.801375ms)
+✔ import/search failures unlock retry and failed wizard selection keeps its own error instead of a success notice (0.301125ms)
+✔ Azure search is explicit, skips blank queries and paginates synchronized data only (0.149209ms)
+﹣ native onboarding: inline sources, generation, retained editors/version, answer approval and mobile (24.014458ms) # Chromium not installed
+✔ source intake validates URLs and multipart size, preserves errors, and ignores destroyed async work (15.810875ms)
+✔ a failed post-write readback reports failure instead of clearing an unverified editor (0.18775ms)
+✔ inline intake reads only on open, saves context via PUT, queues explicitly once and reports durable completion (0.276875ms)
+✔ stage zero offers inline intake and the existing answer workspace before and after enrichment (0.706709ms)
+✔ model content and error messages are escaped as text (9.407167ms)
+✔ navigation gates use server blockers, not inferred ownership or test rules (0.211ms)
+✔ seven stage views expose concrete actions and do not render model markup (4.015084ms)
+✔ signature display is bound to the current hash and authorized role options only (0.405291ms)
+✔ poll eligibility is limited to active jobs, visible document and six minutes (0.150917ms)
+✔ API helper sends explicit revisions and gives login/conflict messages (0.76675ms)
+✔ poller ignores stale selections and never overlaps a request (0.247208ms)
+✔ signature owner summary reports only matching-hash decisions and preserves distinct roles (0.150792ms)
+✔ one email assigned to several roles still needs each distinct role acceptance (0.172875ms)
+✔ final delivery exposes document-only prompt checks and disables invalid export controls (0.171917ms)
+✔ poller does not overlap when restarting during an interrupted selection (0.14525ms)
+✔ form payloads retain source tracks in stage zero and bind signatures to displayed hash (0.176417ms)
+✔ page provides semantic navigation, session link and its own responsive stylesheet (8.297333ms)
+✔ session indicator distinguishes signed-in, signed-out and unconfigured states safely (2.258416ms)
+✔ store transactions commit complete enrichment artifacts and serialize concurrent mutations (88.95425ms)
+✔ mergeAzureWorkItems maps Azure assigned users and assignments without deleting manual records (9.839583ms)
+﹣ native Etapa2 retains edits through polling; reviewed apply requires confirmation then separate save (13.689875ms) # Chromium not installed
+✔ Etapa 2 integrates suggestion review beside the existing manual save form only (8.259916ms)
+✔ consult, review and explicit apply only changes editor after confirmation (0.671791ms)
+✔ selection and stage races discard old results; polling never writes editor (0.112791ms)
+✔ stale server context and unsaved version selection block apply (0.083583ms)
+✔ review markup shows owner rationale and pending correction with escaped content (0.151583ms)
+✔ trusted Azure users cannot be forged or retargeted; manual users remain editable (41.762958ms)
+✔ explicit suggestion queues project-scoped evidence and never saves configuration (41.64275ms)
+✔ server rejects invented email (28.024625ms)
+✔ server rejects other project email (17.158125ms)
+✔ server rejects wrong assignment (25.778625ms)
+✔ server rejects forged input hash (25.061333ms)
+✔ server rejects tools used (35.27075ms)
+✔ server rejects extra track fields (38.235542ms)
+✔ no candidates yields pending owner, never fabricated email (43.677916ms)
+✔ source invalidation: requirement (56.714042ms)
+✔ source invalidation: version (16.073167ms)
+✔ source invalidation: candidate (23.448208ms)
+✔ source invalidation: stage (42.609583ms)
+✔ concurrent requests share one durable job; daily per actor quota cannot be reset by retries (124.157667ms)
+✔ stage zero and unsaved selected versions never queue inference (9.592125ms)
+✔ context edited while reading a worker result is rejected before publishing proposal (13.985959ms)
+✔ stale pending jobs retain their concurrency slot until the durable worker terminates (16.621209ms)
+✔ sixth active suggestion is rejected and completed unvisited jobs release capacity (68.194583ms)
+✔ snapshot uses only selected-version approved answers and never browser supplied candidates (20.524291ms)
+✔ SSO access status returns only the signed caller identity, without granting roles or exposing state (23.057084ms)
+✔ approvals require assigned role, exact object hash, return reason and invalidate after upstream changes (8.613042ms)
+✔ an edit and content revert never resurrect historical approval versions (0.581083ms)
+✔ server rejects malformed shapes and unexpected claims rather than persisting forged metadata (0.371875ms)
+✔ assignment changes require coordinator; human review cannot be forged by an editor payload (0.39325ms)
+✔ front confirmation is assigned-owner action, not a client boolean; comments are version-bound (0.204ms)
+﹣ Etapa1 browser with real backend: import, provenance, human edit, confirm replacement, versions and mobile (15.657833ms) # Chromium not installed
+✔ phase1 intake UI is role/config gated, escapes sources and labels documentary generation and publication pending (0.49825ms)
+✔ SSO intake rejects unassigned/expired sessions, hostile origin; source failure is atomic and concurrent imports serialize (38.234792ms)
+✔ authenticated intake creates a documentary version, preserves original, locks revision and requires replacement confirmation (25.629583ms)
+✔ first-level children are capped at ten without recursive traversal (20.196833ms)
+✔ security boundaries reject redirects, cross-org URLs, oversized bodies and mismatched projects (3.190459ms)
+✔ unsupported attachments remain metadata-only, attachment failures explicit and comment continuation bounded (1.326667ms)
+✔ Azure child project GUID references are canonicalized to configured project, partial failures are explicit (0.539375ms)
+✔ Azure read-only intake reads full fields, paginated comments, bounded children and safe text attachments (0.884708ms)
+✔ explicit authorized project policy permits search and import beyond ID allowlist (3.50775ms)
+✔ runtime policy factory requires exact explicit approved project and fails closed (0.282708ms)
+✔ project policy validates search metadata and every root/child project before use (2.339916ms)
+✔ project import HTTP enforces editor/coordinator, keeps source failure atomic and never changes staffing (32.747125ms)
+✔ documentary proposal includes actually read comments and extracted attachments, never invents unavailable evidence (1.999042ms)
+﹣ Etapa1 browser with real backend: import, provenance, human edit, confirm replacement, versions and mobile (7.266083ms) # Chromium not installed
+✔ search scopes escaped title WIQL and projects only bounded safe metadata without extending import roots (3.500625ms)
+✔ HTTP search fails closed, validates input and method, never writes state (27.893875ms)
+✔ search accepts single digit IDs, rejects malformed inputs, caps sources and sanitizes failures (1.124958ms)
+﹣ V2 real Chromium: seven phases, assignments, human reviews, approvals, package, receipt and responsive persistence (5.504959ms) # Chromium unavailable
+✔ SSO review uses verified tenant+oid assignment, not name/email or submitted roles (20.439417ms)
+✔ private review API requires assigned session, coordinator, exact origin, trusted source, and no-store (13.082917ms)
+﹣ private review real browser/backend: import, filters, accept, correct, reject, staffing and public privacy (6.438375ms) # Chromium missing
+✔ independent Node process cannot bypass an active catalog snapshot lock (61.534084ms)
+✔ reference DTO retains historical caveats and work-item date provenance, never raw text or identities (16.01375ms)
+✔ competing accept/reject commits one whole decision and catalog remains readable after restart (20.645375ms)
+✔ source schema, exact batch, current directory and required reason fail closed without changes (56.292792ms)
+✔ real research schema includes low-confidence suggestions which stay non-confirmable (36.200625ms)
+✔ single-writer file lock fails closed without touching catalog and resumes after operator recovery (34.97425ms)
+✔ shared catalog instances serialize competing import and decisions with optimistic revision (43.788459ms)
+✔ unknown, absent, insufficient and missing-evidence proposals remain pending and cannot create candidates (10.4535ms)
+✔ exact decision and validated participation commit together; replay and invalid projects leave no decision (21.528541ms)
+✔ correct and reject retain reasons, batches and immutable prior decisions without implicit assignments (53.961542ms)
+✔ fixed private source imports deterministically without activating or copying raw operational evidence (35.710541ms)
+﹣ classifications real Chromium CRUD, filters, persistence and mobile layout (3.609167ms) # Chromium not installed
+✔ catalog endpoints enforce SSO, RBAC and origin, persist separately and expose module page (37.432958ms)
+✔ Azure directory projection excludes operational data and preserves stable IDs and observed projects (4.546666ms)
+✔ catalog CRUD restricts writes, keeps revision and audit, and prevents dangling classifications (15.803875ms)
+✔ participation CRUD binds trusted Azure identities, validates scope and preserves one principal front (22.707666ms)
+✔ directory refresh preserves history and permits retiring an identity absent from the latest snapshot (17.305334ms)
+✔ Unix broker transport sends signed bounded contract, rejects wrong binding and response size (16.734292ms)
+✔ specialized broker accepts only MAC-authenticated bound output; no generic proxy fallback (0.792ms)
+﹣ Hermes browser + real backend over Unix socket: generate, edit, compare, fail atomic, mobile (6.278542ms) # Chromium not installed
+✔ Hermes UI has separate action, honest states and escaped provenance; does not grant approval (0.506875ms)
+✔ missing broker is 503 without mutations; interrupted durable executions cannot rerun after restart (22.179125ms)
+✔ SSO HTTP enrichment: authorization, revision, idempotency, running status, atomic failure and concurrent human edit (53.11425ms)
+✔ standalone broker launcher is authenticated Unix-only and cleans ownership without inference (89.843125ms)
+✖ worker runs in kernel namespaces with host memory and Hermes code hidden (7.398333ms)
+✔ stateless runtime requires explicit authorization and fixed provider/model (0.816125ms)
+✔ rejects altered policy, schema, hash, model and snapshot before runtime (17.547083ms)
+✔ durable reservation prevents retries across restart and conflicting replay (56.284084ms)
+✔ unavailable runtime fails closed and never silently retries an ID (24.825791ms)
+✔ rejects invalid or sensitive runtime output before signing or caching (74.908167ms)
+✔ bounds time, aborts runtime and fails closed after timeout (35.758208ms)
+✖ serves real HTTP on private Unix socket compatible with existing adapter (44.906417ms)
+✔ shared socket directory is separate from private journal and group-traversable only (46.829459ms)
+✔ HTTP body timeout must not abort authorized inference longer than five seconds (5232.650625ms)
+✔ authenticates and signs a bound synthetic result, never provider inference (24.22575ms)
+✔ synthetic broker creates a version with immutable source and bounded data-only input (3.3705ms)
+✔ output schema, source tampering, stale revision, injected identities, token bounds, concurrency and timeout fail closed (22.383958ms)
+✔ credential-shaped source text is rejected before any broker call (0.414167ms)
+✔ new enrichment invalidates exact-version approval but preserves human decisions and original (0.60425ms)
+✔ delivery limits distinguish stage-one enrichment from unexecuted stage-four consistency AI (1.060125ms)
+✔ bounded enrichment fails closed without a specialized authenticated broker (0.174583ms)
+✔ isolated HTTP auth, CSRF, role controls, optimistic serialization, persistence and private routes (43.05475ms)
+✔ blocking decisions need owner and rationale; sources and findings maintain valid IDs (1.0125ms)
+✔ software failed critical coverage, unsupported exceptions and dependency cycles block delivery (0.330375ms)
+✔ structured export manifest can be verified and exact receipt is not an approval (3.241625ms)
+﹣ public directory real Chromium works without cookies, filters users and keeps admin hidden (2.879833ms) # Chromium not installed
+✔ explicit public directory exposes only names/fronts without session while private APIs stay protected (54.085041ms)
+✖ local review setup creates only fresh scratch identities, restrictive permissions and no fixed secrets (31.804542ms)
+✖ isolated prefix and shared signed-session consumer require explicit RBAC, exact origin and no local bypass (1.109875ms)
+✔ Etapa 2 HTTP uses governed candidates and token, linked confirmation and stale catalog gates (99.356292ms)
+✔ classification writes serialize behind a staffing read/commit snapshot (14.677791ms)
+﹣ Etapa 2 real browser+backend: filtered candidates, persistence, owner confirmation and catalog invalidation (3.964416ms) # Chromium not installed
+✔ governed selection remains unconfirmed until the explicitly linked owner confirms, and records provenance (17.010667ms)
+✔ project or catalog scope reassignment requires coordinator even when selected people stay the same (0.457917ms)
+✔ a front approval uses explicit Azure identity binding without granting a reviewer role (0.60475ms)
+✔ scope changes reset assignments, update discipline and preserve deliverable fields (0.726417ms)
+✔ phase two payload sends fresh token without granting candidate permissions (0.303292ms)
+✔ governed permissions require explicit Azure mapping and RBAC; legacy stays RBAC based (0.157625ms)
+✔ governed editor renders named catalog choices, stale values, empty recovery and identity warning (1.106334ms)
+✔ catalog drift invalidates historical confirmation and blocks governed decisions until explicit save (0.15475ms)
+✔ governed candidates match active front, project, role and independent reviewer (0.085542ms)
+﹣ Chromium governed stage two wires filtering, explicit save, permissions and refresh without directory access (4.95075ms) # Chromium unavailable
+✔ staffing options use active classifications and enabled project/capability memberships, never infer RBAC (20.94575ms)
+✔ governed staffing resolves server provenance and rejects stale, ineligible or self-review selections (17.341083ms)
+✔ name search ignores accents/case, remains literal and does not change source (0.525834ms)
+✔ stage two exposes named front and authorized candidate search controls (1.787458ms)
+✔ V2 accessible seven-phase standalone UI exposes real server actions, version diff and honest integration states (2.831584ms)
+✔ phase gates enforce confirmed fronts, shared traceability, human review and distinguish plans from software QA (1.20175ms)
+✔ V2 preserves immutable versions, refuses stale writes and never trusts source extraction claims (1.729209ms)
+﹣ V3 advanced Etapa 2 real browser+backend: filtered candidates, persistence, owner confirmation and catalog invalidation (4.419209ms) # Chromium not installed
+✔ agent context capability is scoped by trusted grants, not prompt project names (15.976541ms)
+✔ scope resolver binds actor and persisted exact snapshot, not browser input (0.258542ms)
+✔ V3 adapter is fail-closed without an authorized native mediator (0.150292ms)
+✔ documentary adapter binds native evidence and keeps context refs separate from Azure evidence (injected fixture) (4.554042ms)
+✖ actual Unix mediator runs native tool with synthetic model and refuses to advertise it as real inference (12148.404834ms)
+✔ V3 advanced source link is visible outside collapsed snapshot details (0.911208ms)
+✔ V3 link renderers reject malicious URL, scope or ID mismatch and escape title (0.594667ms)
+✔ V3 search and explicit import retain canonical source URL, version, hash and audit without Azure writes (52.510041ms)
+✔ signed health requires successful live isolation and credential readiness, unsigned denied (43.125208ms)
+✖ V3 V1 journey: search select import, visible questions, answer save reload diff, filters desktop mobile (3.807584ms)
+✔ V3 catalog adapter rereads approved read-only source, omits research/audit and rejects writes (26.36175ms)
+✖ V3 continuity actual-backend Chromium: questions -> exact review -> manual-preserving SPEC -> honest CP3 desktop/mobile (17.566833ms)
+✔ V3 HTTP continuity RBAC, hash409, questions409, no autoaccept and preserved source/manual drafts (35.721209ms)
+✔ CP1 exact context review uses assigned independent reviewer, not coordinator or staffing (2.870292ms)
+✔ CP2 explicit deterministic draft keeps manual specs/history and binds reviewed source/decisions (1.154875ms)
+✔ V3 package cannot bypass continuity gates; approved manual spec is not overwritten (0.201584ms)
+✔ CP3 existing approvals plus CP1 review produce manifest provenance and stable exact receipt (1.498084ms)
+✔ seed is bounded, source/version bound, immutable history, no credentials; output stale after seed change (2.960792ms)
+✔ summary request is purpose allowlisted, citations validated, no metadata-only attachment text or stale application (2.261167ms)
+✖ documentary actual-backend Chromium: explicit summary, seed save/reload, suggestion confirmation, reviewed inclusion and provenance desktop/mobile (15.841459ms)
+✔ documentary HTTP persists reservations, seed/review/result provenance; duplicate/stale/failure/restart are terminal (238.997625ms)
+✖ V3 actual-backend Chromium signed synthetic identity across entry, seven phases, catalog/review and public privacy (35.366ms)
+✔ Missing or technical display names are explicit without exposing IDs; fixture profiles remain usable (0.834375ms)
+✔ V3 signed identity name/email is consistent across private endpoints without granting email-based access (26.596958ms)
+✔ Missing source fields are explicit and long source text is bounded with accessible full-text disclosure (1.3185ms)
+✔ Children retain recorded titles and failures; attachments retain names and extraction status (0.774625ms)
+✔ Azure summary presents source title, readable description, criteria and recorded metadata without mutation (0.419083ms)
+✔ signed fixed-purpose summary traverses broker; bad purpose/output refs are rejected without runtime (58.02825ms)
+✔ V3 isolated V1 entry, protected APIs, own cookie and versioned answers (59.895125ms)
+✖ isolated prefix and shared signed-session consumer require explicit RBAC, exact origin and no local bypass (1.492209ms)
+✔ supervised runtime uses fixed private socket and requires complete isolation audit (7.870916ms)
+✔ supervised runtime fails closed without socket or readiness (0.826583ms)
+V4 browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-team-browser-veHMVO
+✔ V4 real-browser team flow: separate cases, functional editing, questions, independent review, handoff, conflict and mobile (1650.589875ms)
+✔ V4 HTTP isolates sessions, routes, input origins and private exports (33.860958ms)
+✔ V4 HTTP creates independent durable cases with idempotent creation and contextual filters (26.651041ms)
+✔ V4 HTTP enforces independent reviews and immutable accepted handoff; old acceptance cannot revive (40.803083ms)
+✔ V4 HTTP serializes conflicting writes and keeps comments non-authoritative (22.221291ms)
+✔ V4 HTTP SSO consumes exact signed identities without local fallback (3.582084ms)
+✔ V4 HTTP GET does not infer or read Azure and absent integrations remain explicit (9.104208ms)
+✔ V4 functional export preserves scenarios, declarations and acceptance evidence (13.546667ms)
+✔ V4 reports unconfigured integrations and keeps manual cases usable without inventing AI (1.336167ms)
+✔ V4 reads only the admitted Azure scope and never follows an untrusted item URL (0.249292ms)
+✔ V4 imports immutable source DTOs with canonical hashes and only extracted source references (0.535583ms)
+✔ V4 preview is read only, strips metadata-only content and checks source integrity (0.344459ms)
+✔ V4 generates scoped proposals and never applies output or approves human content (1.940625ms)
+✔ V4 rejects invented citations, wrong actors and stale request revisions before output adoption (0.639208ms)
+✔ V4 adoption accepts only selected generated fields and rejects tampering cross-case or stale functional content (0.757666ms)
+✔ V4 projects source-bound seeds and includes a summary only after an explicit review (0.7115ms)
+✔ V4 preserves state after provider failure or input limits and rejects forged metadata-only citations (1.11875ms)
+✔ V4 integration DTOs persist through the real model without bypassing authorship or functional versions (2.498209ms)
+✔ v4 creates independent authenticated drafts and validates strict payloads (2.522792ms)
+✔ v4 requires assigned owners and lets only the exact question owner answer (2.673792ms)
+✔ v4 accepts functional scope independently before technical work and enforces assigned reviewers (1.421208ms)
+✔ v4 binds criterion reviews to exact versions and never revives A B A decisions (2.073583ms)
+✔ v4 comments preserve exact subject versions without invalidating acceptance (1.81275ms)
+✔ v4 rejects stale writes and forged server fields with exact idempotent replay (0.80675ms)
+✔ v4 rejects invalid criteria references, fake executed QA and unsafe IDs (1.611708ms)
+✔ v4 source refresh preserves human scope and blocks until explicit reconciliation (1.487958ms)
+✔ v4 capabilities derive from configured actor and exact assignments without leaking private identity fields (0.963083ms)
+✔ v4 no-op source imports remain idempotent after later case activity (0.38575ms)
+✔ v4 criterion epochs support valid IDs that coincide with object property names (0.48725ms)
+✔ v4 stores independent case files atomically and preserves them across new store instances (9.297583ms)
+✔ v4 serial writer survives rejection and prevents lost updates (32.398834ms)
+✔ v4 store rejects paths, symlinks, corrupted identity and capacity overflow without touching other data (2445.971958ms)
+✔ V4 queue renders actionable independent cases and escapes source text (0.906792ms)
+✔ V4 empty queue is honest and offers creation without seeded examples (0.10675ms)
+✔ V4 question owner can answer without editor privilege (0.246291ms)
+✔ V4 review and handoff actions require server permissions (0.27525ms)
+✔ V4 mutation envelope uses reviewed revision and never grants roles (0.298583ms)
+✔ V4 version comparison reports changed human fields, safe URLs reject executable schemes (0.100833ms)
+✔ guided stages require enriched origin and explicit technology-area ownership (53.450833ms)
+✔ specs are queued without fake documents and document validation is a separate gate (42.91975ms)
+✔ changing the enriched source cannot bypass unanswered-question gates (14.303583ms)
+✔ completed unvisited wizard jobs do not exhaust unrelated generation capacity (111.35475ms)
+✔ terminal wizard job retention preserves other queue kinds and durable artifact metadata (18.095333ms)
+✔ all selected-version approvals reach the generator without older-version displacement (17.083167ms)
+✔ invalid track results never become successful specs (21.0385ms)
+✔ only assigned session emails can sign and payload identity cannot impersonate another owner (72.341ms)
+✔ reported tests and all assigned signatures bind the reviewed package before final export (133.408166ms)
+✔ discussion is scoped, append-only and idempotent with server-owned authors (39.115333ms)
+✔ chat queues only the selected requirement context and does not fabricate answers (15.917916ms)
+✔ chat captures a running enrichment and recorded answers without treating them as approval (6.36375ms)
+✔ workspace rejects malformed JSON objects before creating comments or paid jobs (4.980125ms)
+✔ Azure attachments resolve only a synchronized work item linked to this requirement (7.276666ms)
+✔ local attachment download is scoped to the requirement and forces a safe download (4.938792ms)
+✔ chat answers persist privately and other users cannot inherit their conversation (10.869542ms)
+✔ forged attachment metadata cannot download or enrich from another requirement directory (16.819833ms)
+✔ work item CRUD cannot forge or retarget trusted Azure attachment identities (5.959958ms)
+ℹ tests 289
+ℹ suites 0
+ℹ pass 265
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 14
+ℹ todo 0
+ℹ duration_ms 188863.900292
+
+✖ failing tests:
+
+test at test/v2-hermes-runtime.test.js:4:1
+✖ worker runs in kernel namespaces with host memory and Hermes code hidden (7.398333ms)
+  Error: runtime-launch
+      at denied (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/src/onboarding-v2/hermes-broker-service.js:12:43)
+      at ChildProcess.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/src/onboarding-v2/hermes-broker-service.js:75:63)
+      at ChildProcess.emit (node:events:509:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+      at onErrorNT (node:internal/child_process:508:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    status: 503,
+    code: 'runtime-launch'
+  }
+
+test at test/v2-hermes-service.test.js:67:1
+✖ serves real HTTP on private Unix socket compatible with existing adapter (44.906417ms)
+  Error: write EPIPE
+      at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:87:19) {
+    errno: -32,
+    code: 'EPIPE',
+    syscall: 'write'
+  }
+
+test at test/v2-setup.test.js:2:1
+✖ local review setup creates only fresh scratch identities, restrictive permissions and no fixed secrets (31.804542ms)
+  AssertionError [ERR_ASSERTION]: node:internal/fs/promises:1194
+    return await PromisePrototypeThen(
+           ^
+  
+  Error: ENOENT: no such file or directory, mkdtemp '/root/.hermes/cache/scratch/onboarding-v2-review-9s0zMp'
+      at async mkdtemp (node:internal/fs/promises:1194:10)
+      at async file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/scripts/onboarding-v2-local-review.js:5:17 {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/root/.hermes/cache/scratch/onboarding-v2-review-9s0zMp'
+  }
+  
+  Node.js v24.15.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v2-setup.test.js:3:105)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v2-sso.test.js:2:1
+✖ isolated prefix and shared signed-session consumer require explicit RBAC, exact origin and no local bypass (1.109875ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/root/.hermes/cache/scratch/v2-sso-kLZUKL'
+      at async mkdtemp (node:internal/fs/promises:1194:10)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v2-sso.test.js:3:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/root/.hermes/cache/scratch/v2-sso-kLZUKL'
+  }
+
+test at test/v3-agent-bridge.test.js:46:1
+✖ actual Unix mediator runs native tool with synthetic model and refuses to advertise it as real inference (12148.404834ms)
+  AssertionError [ERR_ASSERTION]: fatal: cannot change to '/usr/local/lib/hermes-agent': No such file or directory
+  Traceback (most recent call last):
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/scripts/v3-hermes-agent-broker.py", line 136, in <module>
+      serve(args.directory,args.manifest,args.key_file,real=args.real)
+      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/scripts/v3-hermes-agent-broker.py", line 101, in serve
+      audit=native.run(audit=True)
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/scripts/v3-hermes-agent-probe.py", line 120, in run
+      directory=Path(directory);code=directory/'runtime';code.mkdir();snapshot(code)
+                                                                      ~~~~~~~~^^^^^^
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/scripts/v3-hermes-agent-probe.py", line 29, in snapshot
+      names=subprocess.check_output(['git','-C',str(RUNTIME),'ls-tree','-r','--name-only','-z',HERMES_COMMIT]).decode().split('\0')
+            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 473, in check_output
+      return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 **kwargs).stdout
+                 ^^^^^^^^^
+    File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+      raise CalledProcessError(retcode, process.args,
+                               output=stdout, stderr=stderr)
+  subprocess.CalledProcessError: Command '['git', '-C', '/usr/local/lib/hermes-agent', 'ls-tree', '-r', '--name-only', '-z', 'ae2a81ccc00e9b7c06301523e5bb09608397149c']' returned non-zero exit status 128.
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v3-agent-bridge.test.js:55:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v3-browser.test.js:11:1
+✖ V3 V1 journey: search select import, visible questions, answer save reload diff, filters desktop mobile (3.807584ms)
+  AssertionError [ERR_ASSERTION]: Chromium required
+  
+  null !== 0
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v3-browser.test.js:12:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v3-continuity-browser.test.js:8:1
+✖ V3 continuity actual-backend Chromium: questions -> exact review -> manual-preserving SPEC -> honest CP3 desktop/mobile (17.566833ms)
+  Error: spawn chromium ENOENT
+      at ChildProcess._handle.onexit (node:internal/child_process:287:19)
+      at onErrorNT (node:internal/child_process:508:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'spawn chromium',
+    path: 'chromium',
+    spawnargs: [ '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--no-zygote', '--user-data-dir=/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v3-continuity-browser-wtvjpx/profile', '--remote-debugging-pipe' ]
+  }
+
+test at test/v3-documentary-browser.test.js:3:1
+✖ documentary actual-backend Chromium: explicit summary, seed save/reload, suggestion confirmation, reviewed inclusion and provenance desktop/mobile (15.841459ms)
+  Error: spawn chromium ENOENT
+      at ChildProcess._handle.onexit (node:internal/child_process:287:19)
+      at onErrorNT (node:internal/child_process:508:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'spawn chromium',
+    path: 'chromium',
+    spawnargs: [ '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--no-zygote', '--user-data-dir=/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v3-doc-browser-ww8v11/profile', '--remote-debugging-pipe' ]
+  }
+
+test at test/v3-identity-browser.test.js:10:1
+✖ V3 actual-backend Chromium signed synthetic identity across entry, seven phases, catalog/review and public privacy (35.366ms)
+  Error: spawn chromium ENOENT
+      at ChildProcess._handle.onexit (node:internal/child_process:287:19)
+      at onErrorNT (node:internal/child_process:508:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'spawn chromium',
+    path: 'chromium',
+    spawnargs: [ '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--no-zygote', '--user-data-dir=/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/staffing-test-9Rwuuk/profile', '--remote-debugging-pipe' ]
+  }
+
+test at test/v3-sso.test.js:2:1
+✖ isolated prefix and shared signed-session consumer require explicit RBAC, exact origin and no local bypass (1.492209ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/root/.hermes/cache/scratch/v3-sso-e0llca'
+      at async mkdtemp (node:internal/fs/promises:1194:10)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v3-sso.test.js:3:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/root/.hermes/cache/scratch/v3-sso-e0llca'
+  }

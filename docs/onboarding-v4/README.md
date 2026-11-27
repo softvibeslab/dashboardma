@@ -31,6 +31,10 @@ Abrir http://127.0.0.1:4194/dashboard/onboarding-v4/. El comando genera cuatro i
 
 Los comentarios sirven para conversar sobre una sección o un criterio. No aceptan ni modifican el funcional. Cambiar contenido invalida las decisiones afectadas; volver al texto anterior no recupera aprobaciones antiguas. Si otra persona guardó antes, se muestra conflicto y se conserva el borrador para compararlo con la versión vigente.
 
+Las respuestas, comentarios y guía pendientes se conservan al recorrer las secciones y guardar otro formulario. Si sigues escribiendo mientras se guarda la ficha, el texto posterior queda pendiente de un nuevo guardado. **Descartar este borrador** pide confirmación y recupera solo el contenido guardado de ese formulario.
+
+Ante un conflicto, **Aplicar combinación al borrador** reúne cambios en campos distintos; si ambos cambiaron el mismo campo, debes elegir qué versión conservar. Después se revisa y guarda la combinación. Los criterios, preguntas y escenarios se comparan como grupos completos. Si tu copia contiene respuestas de otra persona o asignaciones que no puedes cambiar, conserva la versión del equipo y reaplica tu texto. Un comentario cuyo destino cambió conserva su anclaje anterior hasta que revises y confirmes expresamente el nuevo destino.
+
 ## Configuración interna
 
 `npm run start:v4` utiliza SSO por defecto y falla si falta `SESSION_SECRET`. Reutiliza la cookie firmada `ma_ct_session` y el ingreso corporativo `/dashboard/auth/login`. El servicio de autenticación/proxy existente debe estar disponible en ese origen; el servidor V4 no implementa otro proveedor de identidad.
@@ -57,7 +61,7 @@ La asistencia IA requiere fuente Azure compatible y transporte documental dispon
 
 ## Heredar la V3 publicada
 
-Estado del 2026-11-26: adaptación local verificada (78/78 pruebas); conexión remota pendiente del acceso SSH autorizado. No se ha publicado V4 en ese origen.
+Estado del 2026-11-26: adaptación local verificada; resultados actuales en [CP4](../../work/features/2026-11-26-onboarding-v4-team/cp4-validation.md). La conexión remota está pendiente del acceso SSH autorizado. No se ha publicado V4 en ese origen.
 
 El arranque `start:v4:inherit` habilita deliberadamente `V4_INHERIT_V3=true`. Reutiliza únicamente las variables autorizadas de identidad, origen, lectura Azure y broker documental de V3. Una variable V4 presente gana sobre V3, incluso si está vacía para desactivar una integración. El puerto, ruta, directorio de expedientes y modo local V3 nunca se heredan.
 
@@ -88,6 +92,8 @@ npm run test:v4
 ```
 
 Las pruebas de navegador localizan Google Chrome en macOS o usan `CHROME_BIN`. Ejecutan un servidor temporal con fixtures sintéticos, sin credenciales corporativas ni llamadas pagadas. Guardan capturas en un directorio temporal e indican su ruta. Las pruebas V4 no requieren paquetes adicionales.
+
+`npm run smoke:v4` comprueba de forma anónima la publicación en iamobilityappsinc.com: configuración SSO, interfaz, assets y rechazo de API privada. Una redirección al login no se considera una publicación V4 válida. El resultado no acredita que una identidad corporativa pueda iniciar sesión; véase la [receta de despliegue](deploy.md).
 
 La aplicación usa un proceso escritor y JSON por expediente. Límites: 200 expedientes, 100 versiones funcionales, 200 criterios/preguntas y 1 MiB por solicitud editable. No está diseñada para varios procesos que escriban el mismo directorio. No hay migración de V3 ni despliegue incluido en esta entrega.
 
