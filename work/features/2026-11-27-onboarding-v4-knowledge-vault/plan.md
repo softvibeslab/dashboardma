@@ -1,5 +1,7 @@
 # Plan V4 — bóveda documental y asistente Hermes integrado
 
+**Avance 2026-11-27:** primer incremento de perfil Hermes y chat contextual implementado y publicado en V4. El mismo perfil atiende resumen y enriquecimiento; la aplicación requiere una orden explícita. [Entrega y evidencia CP5](cp5-closure.md). La bóveda, OCR y generación completa de grafos permanecen como siguientes entregas. El catálogo de cliente/proyectos/permisos está pendiente de información autoritativa; mientras tanto se usa la ficha y sus fuentes vinculadas, sin búsqueda global.
+
 Fecha: 2026-11-27.
 Carril: Contrato — planificación documental, sin implementación.
 Estado: plan ampliado por el solicitante; RK-001 y el flujo propuesta → aplicación confirmados. [Contrato detallado de perfil y chat](cp2-spec.md) preparado para revisión, pendiente de aprobación antes de desarrollar.

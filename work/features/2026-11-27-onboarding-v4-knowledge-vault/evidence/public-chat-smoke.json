@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "resource": "index.html",
+      "status": 200,
+      "exactReleaseAsset": true
+    },
+    {
+      "resource": "app.js",
+      "status": 200,
+      "exactReleaseAsset": true
+    },
+    {
+      "resource": "context.js",
+      "status": 200,
+      "exactReleaseAsset": true
+    },
+    {
+      "resource": "chat.js",
+      "status": 200,
+      "exactReleaseAsset": true
+    },
+    {
+      "resource": "chat.css",
+      "status": 200,
+      "exactReleaseAsset": true
+    },
+    {
+      "resource": "private-chat",
+      "status": 401
+    },
+    {
+      "resource": "azure-login",
+      "status": 302,
+      "destination": "login.microsoftonline.com"
+    }
+  ],
+  "humanAzureLoginExecuted": false
+}

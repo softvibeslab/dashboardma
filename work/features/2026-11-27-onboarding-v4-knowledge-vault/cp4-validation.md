@@ -54,3 +54,5 @@ La prueba integrada definitiva contra proveedor real se registra en [runtime-rea
 - Proveedor real: **PASS** para propuesta de chat, aplicación exacta/replay, resumen y enriquecimiento, siete comprobaciones de aislamiento. Cero escrituras en casos productivos. [Evidencia](evidence/runtime-real-green.txt).
 
 El candidato queda validado para publicación autorizada. La validación de la URL pública y revisión de imagen se completa en CP5.
+
+Validación posterior a la conmutación: URL pública, assets exactos, redirect Azure, configuración efectiva, preservación del caso existente y compatibilidad de datos para reversión pasan; detalles en CP5. La reversión se ensayó con archivos sintéticos, no deteniendo la versión pública.
