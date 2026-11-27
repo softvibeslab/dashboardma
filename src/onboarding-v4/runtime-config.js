@@ -35,6 +35,7 @@ export function resolveV4Runtime(env = {}) {
       key: select('HERMES_BROKER_KEY'),
       approved: select('HERMES_AUTHORIZED') === 'true'
     },
+    chat: {enabled: own('V4_HERMES_PROFILE_ENABLED','') === 'true',socketPath: own('V4_HERMES_PROFILE_SOCKET',''),key: own('V4_HERMES_PROFILE_KEY',''),catalogFile: own('V4_KNOWLEDGE_CATALOG_FILE','')},
     inheritance: {enabled, sources}
   };
 }

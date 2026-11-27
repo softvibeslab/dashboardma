@@ -1,0 +1,104 @@
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test-support/v4_runtime_contract_test.py", line 7, in <module>
+    assert path.exists(), 'The V4 runtime must implement the approved private profile boundary'
+           ~~~~~~~~~~~^^
+AssertionError: The V4 runtime must implement the approved private profile boundary
+✖ profile client refuses unavailable or fixture profiles and never selects a default profile (0.881959ms)
+✖ profile transport binds results to run actor case and context and sends only Unix authenticated requests (0.102209ms)
+✖ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (80.716375ms)
+✖ dedicated profile loads its own SOUL and eight versioned skills without private memory (1.183625ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.020917
+
+✖ failing tests:
+
+test at test/v4-chat-runtime.test.js:17:1
+✖ profile client refuses unavailable or fixture profiles and never selects a default profile (0.881959ms)
+  AssertionError [ERR_ASSERTION]: The dedicated profile transport must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-runtime.test.js:18:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-runtime.test.js:22:1
+✖ profile transport binds results to run actor case and context and sends only Unix authenticated requests (0.102209ms)
+  AssertionError [ERR_ASSERTION]: The profile transport must bind real outputs
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-runtime.test.js:23:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-runtime.test.js:26:1
+✖ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (80.716375ms)
+  Error: Command failed: python3 test-support/v4_runtime_contract_test.py
+  Traceback (most recent call last):
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test-support/v4_runtime_contract_test.py", line 7, in <module>
+      assert path.exists(), 'The V4 runtime must implement the approved private profile boundary'
+             ~~~~~~~~~~~^^
+  AssertionError: The V4 runtime must implement the approved private profile boundary
+
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:925:11)
+      at execFileSync (node:child_process:961:15)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-runtime.test.js:27:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    status: 1,
+    signal: null,
+    output: [ null, '', `Traceback (most recent call last):\n  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test-support/v4_runtime_contract_test.py", line 7, in <module>\n    assert path.exists(), 'The V4 runtime must implement the approved private profile boundary'\n           ~~~~~~~~~~~^^\nAssertionError: The V4 runtime must implement the approved private profile boundary\n` ],
+    pid: 67872,
+    stdout: '',
+    stderr: `Traceback (most recent call last):\n  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test-support/v4_runtime_contract_test.py", line 7, in <module>\n    assert path.exists(), 'The V4 runtime must implement the approved private profile boundary'\n           ~~~~~~~~~~~^^\nAssertionError: The V4 runtime must implement the approved private profile boundary\n`
+  }
+
+test at test/v4-hermes-profile.test.js:5:1
+✖ dedicated profile loads its own SOUL and eight versioned skills without private memory (1.183625ms)
+  AssertionError [ERR_ASSERTION]: V4 must have a real dedicated SOUL resource
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-hermes-profile.test.js:7:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /Onboarding V4/,
+    operator: 'match',
+    diff: 'simple'
+  }

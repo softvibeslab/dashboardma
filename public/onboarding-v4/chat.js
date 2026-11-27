@@ -1,0 +1,180 @@
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const array = value => Array.isArray(value) ? value : [];
+const copy = value => structuredClone(value);
+const activeStates = new Set(['queued','preparing-context','running']);
+const labels = {title:'Título',initiative:'Iniciativa',need:'Necesidad',inScope:'Incluye',outOfScope:'Fuera de alcance',actors:'Actores',processSteps:'Proceso',preconditions:'Precondiciones',dependencies:'Dependencias',businessRules:'Reglas',wireframes:'Referencias',criteria:'Criterio',scenarios:'Escenario',questions:'Pregunta'};
+const states = {queued:'En cola', 'preparing-context':'Preparando contexto', running:'Hermes está trabajando…',completed:'Respuesta disponible',failed:'No se pudo completar la tarea',cancelled:'Tarea cancelada',obsolete:'El contexto cambió; revisa la versión vigente',interrupted:'Tarea interrumpida; no se repetirá automáticamente'};
+const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().filter(key=>value[key]!==undefined).map(key=>[key,canonical(value[key])])) : value;
+export function chatDraftValues(values={}) {
+ const fields=['title','initiative','need','inScope','outOfScope','actors','processSteps','preconditions','dependencies','businessRules','wireframes','criteria','scenarios','questions'];
+ const rowFields={criteria:['id','text','expectedOutcome','sourceRefs'],scenarios:['id','criterionId','preconditions','steps','expectedResult','testData'],questions:['id','text','blocking']};
+ return Object.fromEntries(Object.entries(values).filter(([key])=>fields.includes(key)).map(([key,value])=>[key,rowFields[key]?array(value).map(row=>Object.fromEntries(Object.entries(row).filter(([name])=>rowFields[key].includes(name)).map(([name,item])=>[name,copy(item)]))):copy(value)]));
+}
+export async function draftDigest(values) {
+ const bytes = new TextEncoder().encode(JSON.stringify(canonical(values)));
+ return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+function describeValue(value) {
+ if(typeof value === 'string')return value;
+ if(Array.isArray(value))return value.map(describeValue).join('\n');
+ if(value&&typeof value === 'object')return Object.entries(value).filter(([key])=>!['sourceRefs','criterionRef'].includes(key)).map(([key,item])=>`${({text:'Texto',expectedOutcome:'Resultado esperado',expectedResult:'Resultado esperado',preconditions:'Precondiciones',steps:'Pasos',testData:'Datos de prueba',blocking:'Bloqueante'}[key]||key)}: ${typeof item==='boolean'?(item?'Sí':'No'):describeValue(item)}`).join('\n');
+ return String(value??'');
+}
+function scopeLabel(coverage) {
+ const status=typeof coverage==='string'?coverage:coverage?.status;
+ if(status==='project-unmapped')return 'Ficha actual · proyecto pendiente de clasificación';
+ if(status==='partial'||coverage?.partial)return 'Fuentes parcialmente disponibles';
+ return 'Ficha guardada y fuentes autorizadas';
+}
+
+/** A persistent UI surface, deliberately outside the case renderer. No inference on open. */
+export function createV4Chat({basePath,getContext,onApplied,request,pollInterval=850}={}) {
+ if(typeof document==='undefined')throw Error('Chat requires a browser document.');
+ const base=String(basePath||'').replace(/\/$/,'');
+ const api=request||(async(path,options={})=>{
+  const response=await fetch(`${base}/api${path}`,{credentials:'same-origin',...options,headers:{...(options.body?{'content-type':'application/json'}:{}),...options.headers},...(options.body?{body:JSON.stringify(options.body)}:{})});
+  const value=await response.json();if(!response.ok)throw Object.assign(Error(value.error?.message||'No se pudo completar la solicitud.'),{status:response.status,code:value.error?.code,...value});return value;
+ });
+ const host=document.createElement('div');host.id='v4-chat';host.hidden=true;
+ host.innerHTML=`<button type="button" class="v4-chat-launcher" data-chat-launcher aria-controls="v4-chat-panel" aria-expanded="false"><span aria-hidden="true">✦</span><span>Preguntar a Hermes</span></button>
+ <section id="v4-chat-panel" class="v4-chat-panel" data-chat-panel role="dialog" aria-labelledby="v4-chat-title" hidden>
+ <header class="v4-chat-header"><div><span class="v4-chat-eyebrow">TU ASISTENTE DE TRABAJO</span><h2 id="v4-chat-title">Hermes</h2></div><button type="button" data-chat-close aria-label="Cerrar conversación">×</button></header>
+ <div class="v4-chat-context"><strong data-chat-context>Selecciona un requerimiento</strong><small data-chat-coverage></small><small data-chat-revision></small></div>
+ <div class="v4-chat-body" data-chat-body><div data-chat-messages class="v4-chat-messages" role="log" aria-label="Conversación con Hermes" aria-relevant="additions"></div><div data-chat-proposals></div></div>
+ <div class="v4-chat-feedback"><p data-chat-status role="status" aria-live="polite"></p><p data-chat-error role="alert" hidden></p><div class="v4-chat-recovery"><button type="button" data-chat-retry hidden>Recuperar conversación</button><button type="button" data-chat-cancel hidden>Cancelar tarea</button><button type="button" data-chat-new hidden>Nueva conversación</button></div></div>
+ <form data-chat-form class="v4-chat-form"><div class="v4-chat-suggestions"><button type="button" data-chat-prompt="¿Qué falta en este requerimiento?">¿Qué falta?</button><button type="button" data-chat-prompt="Resume el contexto disponible de este requerimiento.">Resumir contexto</button><button type="button" data-chat-prompt="Completa la sección actual con una propuesta para revisar." data-chat-intent="propose">Completar sección</button><button type="button" data-chat-prompt="Enriquece el funcional con una propuesta para revisar." data-chat-intent="propose">Enriquecer funcional</button><button type="button" data-chat-prompt="¿Qué conexiones relevantes existen dentro del proyecto y el conocimiento autorizado?">Ver conexiones</button></div>
+ <label class="v4-chat-draft"><input type="checkbox" data-chat-include-draft> Incluir mis cambios sin guardar</label><label class="v4-chat-input"><span class="screen-reader">Mensaje para Hermes</span><textarea data-chat-composer maxlength="6000" rows="2" placeholder="Pregunta sobre este requerimiento…"></textarea></label><div class="v4-chat-send-row"><small>Las propuestas se guardan cuando tú lo indiques.</small><button type="submit" data-chat-send>Enviar <span aria-hidden="true">↑</span></button></div></form></section>`;
+ document.body.append(host);
+ const $=selector=>host.querySelector(selector),panel=$('[data-chat-panel]'),launcher=$('[data-chat-launcher]'),composer=$('[data-chat-composer]');
+ const entries=new Map();let current=null,identity='',open=false,destroyed=false;
+ const context=()=>getContext?.()||{};
+ const isCurrent=entry=>current===entry&&!destroyed;
+ const casePath=entry=>`/cases/${encodeURIComponent(entry.caseId)}/chat`;
+ const sessionPath=entry=>`${casePath(entry)}/sessions/${encodeURIComponent(entry.sessionId)}`;
+ const pendingRun=entry=>entry&&[...entry.runs.values()].find(run=>activeStates.has(run.status));
+ const currentView=entry=>{const latest=context();return latest.view?.case.id===entry.caseId?latest.view:entry.view;};
+ const error=(entry,err)=>{entry.error=err?.message||'No se pudo completar la solicitud.';if(err?.status===401||err?.status===403){entry.available=false;entry.messages=[];entry.proposals.clear();stopEntry(entry);}if(isCurrent(entry))render();};
+ function stopEntry(entry){for(const watcher of entry.watchers.values()){clearTimeout(watcher.timer);watcher.stream?.close();}entry.watchers.clear();}
+ function registerMessage(entry,message){if(message?.id&&!entry.messages.some(item=>item.id===message.id))entry.messages.push(copy(message));}
+ function registerProposal(entry,proposal){if(!proposal?.id)return;const known=entry.proposals.has(proposal.id);entry.proposals.set(proposal.id,copy(proposal));if(!entry.selections.has(proposal.id))entry.selections.set(proposal.id,new Set(array(proposal.operations).map(op=>op.id)));if(!known){const pending=[...entry.proposals.values()].filter(p=>p.status==='pending-review');entry.activeProposal=pending.length===1?pending[0].id:null;}}
+ function operationMarkup(entry,proposal,op){
+  const selected=entry.selections.get(proposal.id)?.has(op.id),before=currentView(entry)?.case.functional?.[op.field];
+  return `<div class="v4-chat-operation"><label><input type="checkbox" data-chat-operation data-proposal-id="${escape(proposal.id)}" data-operation-id="${escape(op.id)}" data-chat-field="${escape(op.field)}" ${selected?'checked':''} ${proposal.status!=='pending-review'?'disabled':''}><span><strong>${escape(labels[op.field]||op.field)} · ${op.op==='append'?'añadir':'sustituir'}</strong><span>${escape(describeValue(op.value))}</span></span></label>${op.explanation?`<p>${escape(op.explanation)}</p>`:''}<details><summary>Comparar con la ficha guardada</summary><div class="v4-chat-comparison"><small>ACTUAL</small><pre>${escape(describeValue(op.targetId?array(before).find(row=>row.id===op.targetId):before)||'Sin contenido')}</pre><small>PROPUESTA</small><pre>${escape(describeValue(op.value))}</pre></div></details></div>`;
+ }
+ function sourcesMarkup(sources){return array(sources).length?`<details class="v4-chat-sources"><summary>Fuentes del contexto · ${sources.length}</summary><ul>${sources.map(source=>`<li><strong>${escape(source.title||source.label||source.id||source.sourceId||source)}</strong><span>${escape(typeof source.locator==='object'?JSON.stringify(source.locator):source.locator||source.ref||'')} · versión ${escape(source.version||'capturada')}</span><span>${escape(source.scope==='common'?'Biblioteca común aprobada':source.projectId||source.kind||'Ficha actual')}${source.coverage==='not-read'?' · contenido sin procesar':source.coverage==='partial'?' · extracto parcial':' · contexto capturado'}</span></li>`).join('')}</ul></details>`:'';}
+ function render(){
+  if(destroyed)return;launcher.setAttribute('aria-expanded',String(open));panel.hidden=!open;
+  const ctx=context(),entry=current,view=entry?currentView(entry):null;
+  const mobile=matchMedia('(max-width: 720px)').matches;panel.setAttribute('aria-modal',String(mobile));const shell=document.querySelector('.app-shell');if(shell)shell.inert=Boolean(open&&mobile&&!host.hidden);
+  $('[data-chat-context]').textContent=view?view.case.functional?.title||'Requerimiento':'Abre un requerimiento para conversar';
+  $('[data-chat-coverage]').textContent=entry?scopeLabel(entry.coverage):'Hermes utilizará el contexto del expediente que elijas.';
+  $('[data-chat-revision]').textContent=view?`${view.case.id.slice(0,8)} · ${labels[ctx.section]||ctx.section||'Contexto'} · revisión ${view.case.revision}${entry?.includeDraft&&ctx.dirty?' · incluirá tu borrador':''}`:'';
+  const focused=document.activeElement,scroll=$('[data-chat-body]'),nearBottom=scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop<60;
+  $('[data-chat-messages]').innerHTML=entry?.messages.length?entry.messages.map(message=>`<article class="v4-chat-message ${message.role==='user'?'v4-chat-user':'v4-chat-assistant'}" data-message-id="${escape(message.id)}"><small>${message.role==='user'?'Tú':'Hermes'}</small><p>${escape(message.text||'')}</p>${sourcesMarkup(message.sources||message.citations)}</article>`).join(''):`<div class="v4-chat-welcome"><span aria-hidden="true">✦</span><h3>Del contexto a una propuesta clara.</h3><p>${entry?'Pregunta por el requerimiento, identifica lo que falta o pide una propuesta para enriquecerlo.':'Selecciona un requerimiento del equipo para empezar.'}</p></div>`;
+  $('[data-chat-proposals]').innerHTML=entry?[...entry.proposals.values()].map(proposal=>`<article class="v4-chat-proposal" data-chat-proposal="${escape(proposal.id)}"><div class="v4-chat-proposal-title"><h3>${escape(proposal.summary||'Propuesta para revisar')}</h3><span>${escape(({applied:'Guardada','partially-applied':'Selección guardada',obsolete:'Obsoleta','pending-review':'Por revisar'})[proposal.status]||proposal.status)}</span></div>${proposal.status==='pending-review'?`<label class="v4-chat-choice"><input type="radio" name="v4-chat-active-proposal" data-chat-active-proposal="${escape(proposal.id)}" ${entry.activeProposal===proposal.id?'checked':''}>Usar esta propuesta al pedir «aplica estos cambios»</label>`:''}${array(proposal.operations).map(op=>operationMarkup(entry,proposal,op)).join('')}${sourcesMarkup(proposal.contextManifest?.sources||proposal.context?.sources||proposal.sources)}${proposal.status==='pending-review'?`<button type="button" data-chat-apply="${escape(proposal.id)}" ${entry.applying||!view?.permissions?.canEdit?'disabled':''}>Aplicar selección</button>`:''}</article>`).join(''):'';
+  if(focused?.dataset.chatOperation){const replacement=[...host.querySelectorAll('[data-chat-operation]')].find(input=>input.dataset.operationId===focused.dataset.operationId&&input.dataset.proposalId===focused.dataset.proposalId);replacement?.focus({preventScroll:true});}
+  if(nearBottom)scroll.scrollTop=scroll.scrollHeight;
+  if(composer.value!==(entry?.composer||''))composer.value=entry?.composer||'';
+  const run=pendingRun(entry),disabled=!entry||entry.loading||entry.sending||entry.applying||Boolean(run)||Boolean(entry.pendingMessage)||Boolean(entry.pendingApply)||entry.available===false;
+  $('[data-chat-status]').textContent=entry?.status||(entry?.loading?'Recuperando conversación…':entry?.available===false?'Hermes no está disponible en este expediente.':run?states[run.status]:'');
+  $('[data-chat-error]').hidden=!entry?.error;$('[data-chat-error]').textContent=entry?.error||'';
+  $('[data-chat-send]').disabled=disabled;composer.disabled=!entry;
+  for(const button of host.querySelectorAll('[data-chat-prompt]'))button.disabled=disabled||(button.dataset.chatIntent==='propose'&&!view?.permissions?.canEdit);
+  const draft=$('[data-chat-include-draft]');draft.checked=Boolean(entry?.includeDraft);draft.disabled=!entry||!ctx.dirty;draft.closest('label').hidden=!entry||!ctx.dirty&&!entry.includeDraft;
+  $('[data-chat-cancel]').hidden=!run;$('[data-chat-cancel]').disabled=Boolean(entry?.cancelling);
+  $('[data-chat-retry]').hidden=!entry?.error||entry?.sending||entry?.applying;$('[data-chat-retry]').textContent=entry?.pendingApply?'Recuperar aplicación':entry?.pendingMessage?'Recuperar envío':'Recuperar conversación';
+  $('[data-chat-new]').hidden=!entry?.sessionId||Boolean(run)||entry?.sending||entry?.applying;
+ }
+ async function load(entry){
+  if(entry.loading)return entry.loadPromise;
+  entry.loading=true;entry.error='';if(isCurrent(entry))render();
+  entry.loadPromise=(async()=>{try{
+   const [cap,sessions]=await Promise.all([api(`${casePath(entry)}/capabilities`),api(`${casePath(entry)}/sessions`)]);
+   entry.available=Boolean(cap.available??cap.enabled);entry.coverage=cap.coverage;entry.capabilities=cap.capabilities;
+   const availableSessions=array(sessions.items);if(entry.sessionId&&!availableSessions.some(item=>item.id===entry.sessionId)){stopEntry(entry);entry.sessionId=null;entry.messages=[];entry.runs.clear();entry.proposals.clear();entry.selections.clear();entry.activeProposal=null;}if(!entry.sessionId)entry.sessionId=availableSessions[0]?.id||null;
+   if(entry.sessionId){const history=await api(`${sessionPath(entry)}/messages?limit=200`);entry.messages=[];for(const message of array(history.items))registerMessage(entry,message);for(const proposal of array(history.proposals))registerProposal(entry,proposal);for(const run of array(history.runs)){entry.runs.set(run.id,copy(run));if(activeStates.has(run.status))watch(entry,run);}}
+   entry.loaded=true;
+  }catch(err){error(entry,err);}finally{entry.loading=false;entry.loadPromise=null;if(isCurrent(entry))render();}})();return entry.loadPromise;
+ }
+ async function session(entry){if(entry.loading)await entry.loadPromise;if(entry.available===false)throw Error('Hermes no está disponible en este expediente.');if(!entry.sessionId){entry.creationRequest||=crypto.randomUUID();const result=await api(`${casePath(entry)}/sessions`,{method:'POST',body:{clientRequestId:entry.creationRequest}});entry.sessionId=result.session.id;}return entry.sessionId;}
+ function watch(entry,run){
+  if(entry.watchers.has(run.id)||!activeStates.has(run.status)||destroyed)return;
+  const watcher={timer:null,stream:null,refreshing:false};entry.watchers.set(run.id,watcher);
+  const refresh=async()=>{if(watcher.refreshing||destroyed)return;watcher.refreshing=true;try{
+   const result=await api(`${sessionPath(entry)}/runs/${encodeURIComponent(run.id)}`),next=result.run;entry.runs.set(run.id,copy(next));if(next.status==='completed'){registerMessage(entry,result.message||next.message);registerProposal(entry,result.proposal||next.proposal);}
+   if(isCurrent(entry)){entry.status=states[next.status]||next.status;if(next.error)entry.error=typeof next.error==='string'?next.error:next.error.message||'No se pudo completar la tarea.';render();}
+   if(!activeStates.has(next.status)){clearTimeout(watcher.timer);watcher.stream?.close();entry.watchers.delete(run.id);return;}
+  }catch(err){if(err.status===401||err.status===403){error(entry,err);return;}if(isCurrent(entry)){entry.status='Reconectando con la tarea existente…';render();}}
+  finally{watcher.refreshing=false;}if(entry.watchers.has(run.id))watcher.timer=setTimeout(refresh,pollInterval);};
+  if(typeof EventSource==='function'){
+   watcher.stream=new EventSource(`${base}/api${sessionPath(entry)}/runs/${encodeURIComponent(run.id)}/events`,{withCredentials:true});
+   for(const name of ['run.queued','context.ready','tool.started','tool.completed','proposal.ready','run.completed','run.failed','run.cancelled','run.obsolete','case.updated'])watcher.stream.addEventListener(name,()=>{clearTimeout(watcher.timer);void refresh();});
+   watcher.stream.onerror=()=>{watcher.stream?.close();watcher.stream=null;};
+  }
+  watcher.timer=setTimeout(refresh,60);
+ }
+ async function submit(entry,text,intent){
+  if(!entry||entry.sending||entry.applying||pendingRun(entry))return;
+  if(/^\s*aplica(?:r)?\b/i.test(text)){
+   const explicit=/^\s*aplica(?:r)?\s+(?:estos cambios|los cambios seleccionados|la selecci[oó]n)\s*[.!]?\s*$/i.test(text),proposal=entry.proposals.get(entry.activeProposal);
+   if(!explicit||!proposal||proposal.status!=='pending-review'){entry.error='Selecciona una propuesta y sus cambios, y pulsa «Aplicar selección» o escribe «aplica estos cambios».';render();return;}
+   return apply(entry,proposal,text);
+  }
+  if(!text.trim())return;if(text.length>6000){error(entry,Error('El mensaje admite hasta 6000 caracteres.'));return;}
+  const ctx=copy(context()),view=ctx.view;if(!view||view.case.id!==entry.caseId)return;
+  entry.sending=true;entry.error='';entry.status='Preparando solicitud…';render();
+  try{
+   await session(entry);
+   const body={clientRequestId:crypto.randomUUID(),expectedRevision:view.case.revision,intent:intent||(/\b(completa|completar|enriquece|enriquecer|prop[oó]n|redacta)\b/i.test(text)?'propose':'ask'),text,section:ctx.section||'context'};
+   if(entry.includeDraft&&ctx.dirty&&ctx.draft){const values=chatDraftValues(ctx.draft);body.draft={baseFunctionalVersion:view.case.functionalVersion,baseFunctionalHash:view.functionalHash,draftHash:await draftDigest(values),values};}
+   entry.pendingMessage={path:`${sessionPath(entry)}/messages`,body};await sendPending(entry);
+  }catch(err){if(err.status&&err.status<500)entry.pendingMessage=null;error(entry,err);}finally{entry.sending=false;if(isCurrent(entry))render();}
+ }
+ async function sendPending(entry){
+  const pending=entry.pendingMessage;if(!pending)return;
+  const result=await api(pending.path,{method:'POST',body:pending.body});entry.pendingMessage=null;
+  registerMessage(entry,result.message||{id:pending.body.clientRequestId,role:'user',text:pending.body.text,runId:result.run.id});entry.runs.set(result.run.id,copy(result.run));if(result.run.status==='completed'){registerMessage(entry,result.run.message);registerProposal(entry,result.run.proposal);}
+  if(entry.composer===pending.body.text)entry.composer='';entry.status=states[result.run.status]||'Solicitud registrada';watch(entry,result.run);
+ }
+ async function apply(entry,proposal,userInstruction){
+  if(entry.applying)return;const selection=[...(entry.selections.get(proposal.id)||[])];if(!selection.length){error(entry,Error('Selecciona al menos un cambio para guardar.'));return;}
+  const view=copy(currentView(entry));entry.pendingApply={path:`${sessionPath(entry)}/proposals/${encodeURIComponent(proposal.id)}/apply`,body:{clientRequestId:crypto.randomUUID(),expectedRevision:view.case.revision,proposalHash:proposal.hash||proposal.proposalHash||proposal.outputHash,selection,userInstruction},baseView:view,proposalId:proposal.id};
+  await applyPending(entry);
+ }
+ async function applyPending(entry){
+  if(entry.applying)return;entry.applying=true;entry.error='';entry.status='Aplicando selección…';if(isCurrent(entry))render();
+  try{
+   const pending=entry.pendingApply,result=await api(pending.path,{method:'POST',body:pending.body});if(!result.receipt)throw Error('Falta confirmar el guardado. Recupera la aplicación antes de repetirla.');
+   const proposal=entry.proposals.get(pending.proposalId);if(proposal)proposal.status=pending.body.selection.length===proposal.operations.length?'applied':'partially-applied';entry.pendingApply=null;entry.activeProposal=null;entry.status='Cambios guardados en la ficha.';
+   if(entry.composer===pending.body.userInstruction)entry.composer='';
+   if(result.view)await onApplied?.(result.view,{caseId:entry.caseId,baseView:pending.baseView,receipt:result.receipt});
+  }catch(err){if(err.status&&err.status<500)entry.pendingApply=null;error(entry,err);}finally{entry.applying=false;if(isCurrent(entry))render();}
+ }
+ function show(){if(host.hidden)return;open=true;render();composer.focus();if(current&&!current.loaded)void load(current);}
+ function close(){open=false;render();launcher.focus();}
+ function update(){
+  if(destroyed)return;const ctx=context(),actor=ctx.actor||ctx.view?.actor,authenticated=ctx.authenticated??Boolean(actor?.id);
+  host.hidden=!authenticated;document.body.classList.toggle('v4-chat-enabled',Boolean(authenticated));
+  const nextIdentity=authenticated?actor?.id||'authenticated':'';
+  if(identity!==nextIdentity){for(const entry of entries.values())stopEntry(entry);entries.clear();current=null;identity=nextIdentity;}
+  if(!authenticated){open=false;render();return;}
+  const id=ctx.view?.case?.id,next=id?entries.get(id)||{caseId:id,view:ctx.view,composer:'',includeDraft:false,sessionId:null,messages:[],runs:new Map(),proposals:new Map(),selections:new Map(),watchers:new Map(),loaded:false,loading:false,error:'',status:'',available:undefined,activeProposal:null}:null;
+  if(next){entries.set(id,next);next.view=ctx.view;for(const proposal of next.proposals.values())if(proposal.status==='pending-review'&&proposal.baseFunctionalHash&&proposal.baseFunctionalHash!==ctx.view.functionalHash)proposal.status='obsolete';}const changed=current!==next;current=next;render();if(open&&current&&(changed||!current.loaded))void load(current);
+ }
+ launcher.addEventListener('click',()=>open?close():show());$('[data-chat-close]').addEventListener('click',close);
+ composer.addEventListener('input',()=>{if(current)current.composer=composer.value;});
+ $('[data-chat-form]').addEventListener('submit',event=>{event.preventDefault();void submit(current,composer.value);});
+ $('[data-chat-include-draft]').addEventListener('change',event=>{if(current){current.includeDraft=event.target.checked;render();}});
+ host.addEventListener('change',event=>{const input=event.target;if(!current)return;if(input.hasAttribute('data-chat-operation')){const selected=current.selections.get(input.dataset.proposalId);if(input.checked)selected?.add(input.dataset.operationId);else selected?.delete(input.dataset.operationId);}if(input.hasAttribute('data-chat-active-proposal'))current.activeProposal=input.dataset.chatActiveProposal;});
+ host.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||!current)return;
+  if(button.hasAttribute('data-chat-prompt')){current.composer=button.dataset.chatPrompt;composer.value=current.composer;void submit(current,current.composer,button.dataset.chatIntent);}
+  if(button.hasAttribute('data-chat-apply')){const proposal=current.proposals.get(button.dataset.chatApply);if(proposal)void apply(current,proposal,'Aplicar selección');}
+  if(button.hasAttribute('data-chat-retry')){const entry=current;if(entry.pendingApply)void applyPending(entry);else if(entry.pendingMessage){entry.sending=true;entry.error='';render();void sendPending(entry).catch(err=>error(entry,err)).finally(()=>{entry.sending=false;if(isCurrent(entry))render();});}else void load(entry);}
+  if(button.hasAttribute('data-chat-cancel')){const entry=current,run=pendingRun(entry);if(!run)return;entry.cancelling=true;render();void api(`${sessionPath(entry)}/runs/${encodeURIComponent(run.id)}/cancel`,{method:'POST',body:{clientRequestId:crypto.randomUUID()}}).then(result=>{const next=result.run||result;entry.runs.set(run.id,next);entry.status=states[next.status]||'Cancelación solicitada';}).catch(err=>error(entry,err)).finally(()=>{entry.cancelling=false;if(isCurrent(entry))render();});}
+  if(button.hasAttribute('data-chat-new')){const entry=current;entry.sessionId=null;entry.creationRequest=null;entry.messages=[];entry.proposals.clear();entry.selections.clear();entry.activeProposal=null;entry.status='Nueva conversación. Envía un mensaje para empezar.';entry.error='';render();composer.focus();}
+ });
+ panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();return;}if(event.key==='Tab'&&matchMedia('(max-width: 720px)').matches){const focusable=[...panel.querySelectorAll('button:not([disabled]),textarea:not([disabled]),input:not([disabled]),summary')].filter(el=>el.getClientRects().length&&!el.closest('[hidden]'));const first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}});
+ const resize=()=>{if(open)render();};window.addEventListener('resize',resize);
+ update();
+ return {update,open:show,close,destroy(){destroyed=true;for(const entry of entries.values())stopEntry(entry);window.removeEventListener('resize',resize);host.remove();document.body.classList.remove('v4-chat-enabled');const shell=document.querySelector('.app-shell');if(shell)shell.inert=false;}};
+}

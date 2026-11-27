@@ -26,8 +26,8 @@ export function canonicalSourceUrl(snapshot){
 
 export function documentaryContext(c){
  const source=array(c.sourceSnapshots).filter(s=>s.kind==='azure'||s.snapshot?.root).at(-1);
- const summary=source&&array(c.proposals).filter(p=>p.purpose==='summary'&&p.sourceHash===source.sourceHash).at(-1);
- const seed=source&&array(c.seedVersions).filter(s=>s.sourceHash===source.sourceHash).at(-1);
+ const summary=array(c.proposals).filter(p=>p.purpose==='summary'&&(source?p.sourceHash===source.sourceHash:p.schema==='onboarding.v4.profile-documentary.v1'&&!p.sourceHash)).at(-1);
+ const seed=array(c.seedVersions).filter(s=>s.sourceHash===source?.sourceHash).at(-1);
  const reviewed=Boolean(summary&&array(c.summaryReviews).some(r=>r.proposalId===summary.id&&r.version===(summary.version||summary.revision)&&r.outputHash===summary.outputHash&&r.sourceHash===summary.sourceHash));
  return {source,summary,seed,reviewed};
 }

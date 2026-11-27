@@ -1,0 +1,2 @@
+runtime-contract: PASS
+documentary-read-and-restart: PASS

@@ -1,0 +1,23 @@
+[Unit]
+Description=Onboarding V4 dedicated Hermes profile mediator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Supervisor reads the existing operator credential. The AIAgent worker is bwrap-isolated.
+User=root
+Group=onboarding-v4-hermes
+WorkingDirectory=/srv/mobilityapps/hermes/onboarding-v4/release
+ExecStart=/usr/bin/python3 scripts/onboarding-v4-hermes-broker.py --directory /srv/mobilityapps/hermes/onboarding-v4/run --profile-dir /root/.hermes/profiles/onboarding-v4 --key-file /srv/mobilityapps/hermes/onboarding-v4/mediator.key --socket-mode 660 --real
+Environment=V4_HERMES_SCRATCH=/srv/mobilityapps/hermes/onboarding-v4/scratch
+UMask=0027
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=70
+KillMode=control-group
+# Do not enable PrivateUsers/RestrictNamespaces here: the worker must create its bwrap namespace.
+# No profile gateway, channels, root memory or cron jobs are started by this service.
+
+[Install]
+WantedBy=multi-user.target

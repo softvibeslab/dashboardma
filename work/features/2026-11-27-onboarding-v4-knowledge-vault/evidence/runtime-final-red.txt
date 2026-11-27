@@ -1,0 +1,6 @@
+runtime-contract: PASS
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test-support/v4_runtime_contract_test.py", line 51, in <module>
+    else:raise AssertionError('Documentary output cited an unread source')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Documentary output cited an unread source

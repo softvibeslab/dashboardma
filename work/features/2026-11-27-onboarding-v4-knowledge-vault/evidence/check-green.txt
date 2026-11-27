@@ -1,0 +1,3 @@
+
+> mobilityapps-control-tower@0.1.0 check:v4
+> node --check src/onboarding-v4/model.js && node --check src/onboarding-v4/store.js && node --check src/onboarding-v4/integrations.js && node --check src/onboarding-v4/bounded-context.js && node --check src/onboarding-v4/server.js && node --check public/onboarding-v4/app.js && node --check scripts/onboarding-v4-local-review.js && node --check src/onboarding-v4/runtime-config.js && node --check public/onboarding-v4/context.js && node --check scripts/v4-deployed-smoke.mjs
