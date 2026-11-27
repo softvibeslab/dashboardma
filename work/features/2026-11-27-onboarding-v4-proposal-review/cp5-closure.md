@@ -39,3 +39,7 @@ Recibo: [deployment.json](evidence/deployment.json). La publicación usa el arch
 ## Operación posterior
 
 Después de reiniciar el host/firewall o recrear V4 hay que reaplicar el control de red con el mismo recibo y comprobar DNS/HTTPS/salud. El extractor tiene arranque explícito (`restart: no`); debe iniciarse y quedar saludable antes de habilitar la captura/extracción. No se agregó un daemon de reaplicación. Receta y límites en [control de red](../../../docs/onboarding-v4/context-egress.md) y [manual](../../../docs/onboarding-v4/context-files-and-proposal-review.md).
+
+## Corrección de contexto compacto
+
+Solicitada después de la entrega original; implementación/publicación de la corrección pendiente. La evidencia de la entrega ee15c66 anterior se conserva y no se presenta como comprobación de la nueva interfaz.

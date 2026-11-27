@@ -368,3 +368,7 @@ Antes de código: historia LISTA y CP2 aprobado. Después: pares RED→GREEN; bu
 ## 24. Estimacion Para Cotizacion
 
 No aplica: no se solicitó cotización. El inventario técnico, dependencias y riesgos están en secciones 10 y 18; el plan por capas se concretará en CP3 tras aprobación.
+
+## Corrección posterior de usabilidad
+
+El PO solicitó lista simple de adjuntos Azure, carga debajo y Agregar al contexto explícito; después del plan reportó «se ve igual». Se retoma la implementación/publicación ya autorizada dentro de esa corrección. Alcance, AC-C01…C05, escenarios simulados y diseño: `work/features/2026-11-27-onboarding-v4-proposal-review/compact-context-correction.md`. No cambiar datos reales como parte de pruebas.

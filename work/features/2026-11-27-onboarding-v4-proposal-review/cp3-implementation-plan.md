@@ -36,3 +36,7 @@ Perfil del producto original: `team-bootstrap/project-profile.local.yml`; `npm r
 ### Aclaración de proyecciones
 
 El endpoint de contexto devuelve la proyección más reciente en `currentGraphId`; el endpoint del grafo declara por separado `current`. La asignación genera proyección nueva sin mutar el grafo histórico ni atribuirle inferencia nueva. No se agrega inferencia externa por asignar.
+
+## Corrección compacta posterior a publicación
+
+Se retoma CP3 con el contrato de `compact-context-correction.md`: C01 backend selección explícita, C02 UI lista única y compacta, C03 integración HTTP. Gate de historia PASS en `evidence/compact/story-ready.txt`. Los cambios de expectativas que eliminan la incorporación automática responden al requisito corregido, no a adaptar pruebas para imitar implementación.

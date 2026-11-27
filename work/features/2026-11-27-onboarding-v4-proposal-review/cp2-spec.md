@@ -169,3 +169,7 @@ TDD RED→GREEN por comportamiento; ejecutar `npm run check:v4`, `npm run test:v
 ## Acceptance Criteria
 
 Los criterios AC-01 a AC-20 de la historia aprobada son normativos para esta entrega; están trazados por los REQ de este documento y sus escenarios de validación.
+
+## Corrección de presentación y selección explícita
+
+La solicitud posterior del PO y su aplicación se concretan en [compact-context-correction.md](compact-context-correction.md). Prevalece en altas nuevas y presentación compacta; mantiene APIs, permisos y selección existente.

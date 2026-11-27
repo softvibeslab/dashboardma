@@ -55,3 +55,33 @@ La imagen preparada en e8a5f1d se verificó con seis formatos reales (`evidence/
 ## Verificación publicada
 
 Revisión `ee15c662a64489203a01bc3b5b0494588570c0d1`, registrada en CP5. Siete comprobaciones públicas y nueve de rutas/lectura autorizada aprobadas; nueve archivos corresponden a la revisión publicada. El HTML requiere la sustitución normal de basePath: una primera comparación contra la plantilla sin renderizar detectó únicamente ese marcador; se corrigió el verificador, sin cambiar código productivo. DNS/HTTPS y rechazo directo de metadatos aprobados. Extractor eng/spa y Hermes disponibles. Los detalles, hashes y límites del smoke están en `evidence/production-*.json`.
+
+## Corrección compacta solicitada después de publicar
+
+Estado: implementación y validación en curso; los resultados anteriores corresponden a la entrega ee15c66. Contrato/AC-C01…C05 en `compact-context-correction.md`.
+
+| Tarea | Estado | Comando | Resultado observado |
+|---|---|---|---|
+| C03 | RED | node --test test/v4-context-http.test.js | 1/3 PASS; dos fallos esperados: upload y captura URL se incorporan automáticamente antes de Agregar al contexto; evidence/compact/http-red.txt |
+
+Excepcion TDD: wireframe, documentación y receta de despliegue se validan por inspección, sintaxis y ejecución controlada; comportamientos backend/UI tienen pruebas RED→GREEN.
+
+| C01 | RED | node --test test/v4-context-files.test.js | Nuevas fuentes alteraban la selección/hash y compatibilidad esperada; evidence/compact/backend-red.txt |
+| C01/C03 | GREEN | node --test test/v4-context-files.test.js test/v4-context-http.test.js |24/24 PASS: altas excluidas, catálogo antes/después, versiones, compatibilidad y HTTP completo; evidence/compact/backend-http-green.txt |
+
+Regresión adicional de dependencias/recuperación/catálogo/grafo:9/9 PASS en `evidence/compact/backend-regression.txt`. Revisión independiente backend sin bloqueantes; preservar selección significa también no incrementar su revisión al introducir fuentes excluidas.
+
+| C02 | RED | node --test test/v4-context-compact.test.js | La lista mezclaba campos/comentarios, faltaba incorporación explícita y seguían los adjuntos duplicados; evidence/compact/ui-red.txt |
+| C02 | GREEN | node --test test/v4-context-compact.test.js test/v4-context-ui.test.js y navegador | UI con lista única/acciones explícitas aprobada; evidence/compact/ui-green.txt y browser-green.txt |
+
+Capturas sintéticas de UI real en `evidence/compact/screenshots/compact-desktop.png` y `compact-mobile.png`. Inspección visual: lista Azure acotada a248/214 px, carga justo debajo y fuente nueva en fila; límites y acciones secundarias colapsados. Los comentarios y campos siguen en información Azure. El fixture del navegador se actualizó para que la carga/URL no seleccionen por defecto, conforme al requisito corregido; se conservan assertions de visor, grafo y asignación.
+
+La primera suite completa detectó una expectativa visual anterior en `v4-browser.test.js`: exigía la etiqueta de lectura de cada tarjeta que el PO pidió simplificar. Se ajustó a la nueva fila y al aviso de cobertura, añadiendo comprobación del endpoint que confirma que `wireframe.pdf` sigue sin leer (`unsupported`, cobertura parcial). No se altera la extracción ni se presenta el archivo como leído. Log anterior preservado en `evidence/compact/suite-first.txt`.
+
+### Gates finales de la corrección compacta
+
+- `TESSDATA_PREFIX=<eng/spa local> npm run test:v4`: **330/330 PASS**, cero omitidas; `evidence/compact/suite-final.txt`. Incluye cinco recorridos de navegador, extracción real y regresiones de propuestas/asignación.
+- `npm run check:v4`: PASS; `evidence/compact/check-final.txt`.
+- UI compacta inspeccionada en escritorio y móvil; red/no reenvío, foco y visor probados.
+- TRUST5: Tested por los resultados anteriores; Readable por lista/acciones/detalles; Unified reutiliza visor y endpoint selección; Secured conserva ACL/recibos y casos separados; Trackable por contrato, diseño, RED→GREEN y recibo de publicación posterior.
+- Receta web-only preparada y revisada: conserva extractor ee15c66/People/V2/V3; respalda todos los originales/fragmentos, verifica hashes y reaplica egress también al rollback. Sintaxis y dos escenarios simulados (corte/rollback) aprobados; no sustituyen el recibo productivo.

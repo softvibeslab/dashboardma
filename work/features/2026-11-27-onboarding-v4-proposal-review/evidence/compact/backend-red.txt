@@ -1,0 +1,186 @@
+✖ upload stores immutable original, extracts asynchronously, exposes version and fragments (23.808542ms)
+✔ upload replay is stable; changed bytes with same request id conflict (10.159209ms)
+✔ file versions preserve prior originals and selected replacement; exclusion is reversible (16.694709ms)
+✔ mutations require case access, editor role, revision and known fields before storing (4.022709ms)
+✔ oversized, empty and unsupported uploads reject without reserving a source (5.90725ms)
+✔ URL registration never fetches; explicit capture creates version and requires-access is truthful (8.369083ms)
+✔ capture stores content and refresh is versioned without network on reads (17.654625ms)
+✔ grant revoked during extraction prevents publication and unauthorized readers see nothing (13.735417ms)
+✔ original corruption is rejected before bytes are served (8.23975ms)
+✔ restart marks reserved jobs interrupted and only an explicit retry runs extraction (17.29175ms)
+✔ source quota includes registered URLs and rejected upload does not leave a manifest (34.5215ms)
+✔ capture replay never refetches and prior capture can be selected explicitly (16.348583ms)
+✔ omitted extractor units cannot be announced as complete reading (7.068583ms)
+✔ recovery removes only unreferenced own version folders and preserves originals and symlinks (10.110458ms)
+✔ failed extraction pins worker identity and retry rejects a different configuration without touching originals (7.674209ms)
+✔ unavailable worker has no reservation; first available retry reserves and validates output identity (11.961375ms)
+✖ new excluded upload preserves effective context until explicit selection and is not retrieved (10.509041ms)
+✖ new URL registration and repeated excluded captures preserve selection and effective hash (3.153166ms)
+✖ versions of excluded files stay excluded without changing another saved selection (19.502958ms)
+✖ selected URL refresh replaces only its source id and retains other saved choices in order (21.377875ms)
+✖ legacy absent selection is frozen before introducing a source while existing choices remain unchanged (33.000834ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 15
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 394.964209
+
+✖ failing tests:
+
+test at test/v4-context-files.test.js:25:1
+✖ upload stores immutable original, extracts asynchronously, exposes version and fragments (23.808542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:29:61)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-context-files.test.js:140:1
+✖ new excluded upload preserves effective context until explicit selection and is not retrieved (10.509041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   revision: 1,
+  +   selectedSourceIds: [
+  +     'FILE-b6c8f6cf-e4f7-44f8-bfff-9670d5f1b008-v1'
+  +   ],
+  +   updatedAt: '2026-11-27T20:05:15.797Z',
+  +   updatedBy: 'synthetic-owner'
+  -   revision: 0,
+  -   selectedSourceIds: [],
+  -   updatedAt: null,
+  -   updatedBy: null
+    }
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:145:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { revision: 1, selectedSourceIds: [ 'FILE-b6c8f6cf-e4f7-44f8-bfff-9670d5f1b008-v1' ], updatedBy: 'synthetic-owner', updatedAt: '2026-11-27T20:05:15.797Z' },
+    expected: { revision: 0, selectedSourceIds: [], updatedBy: null, updatedAt: null },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-context-files.test.js:152:1
+✖ new URL registration and repeated excluded captures preserve selection and effective hash (3.153166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   revision: 1,
+  +   selectedSourceIds: [
+  +     'URL-01e430e6-95e8-4b6c-98b8-62cade332410-v0'
+  +   ],
+  +   updatedAt: '2026-11-27T20:05:15.804Z',
+  +   updatedBy: 'synthetic-owner'
+  -   revision: 0,
+  -   selectedSourceIds: [],
+  -   updatedAt: null,
+  -   updatedBy: null
+    }
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:155:131)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { revision: 1, selectedSourceIds: [ 'URL-01e430e6-95e8-4b6c-98b8-62cade332410-v0' ], updatedBy: 'synthetic-owner', updatedAt: '2026-11-27T20:05:15.804Z' },
+    expected: { revision: 0, selectedSourceIds: [], updatedBy: null, updatedAt: null },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-context-files.test.js:163:1
+✖ versions of excluded files stay excluded without changing another saved selection (19.502958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   revision: 4,
+  -   revision: 2,
+      selectedSourceIds: [
+        'FILE-301b4152-1e35-4629-9a1b-4c664313b74b-v1',
+  +     'FILE-de534604-e8a8-4ef7-88c6-b0a28fa6dc7f-v2'
+      ],
+  +   updatedAt: '2026-11-27T20:05:15.818Z',
+  -   updatedAt: '2026-11-27T20:05:15.811Z',
+      updatedBy: 'synthetic-owner'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:169:46)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { revision: 4, selectedSourceIds: [ 'FILE-301b4152-1e35-4629-9a1b-4c664313b74b-v1', 'FILE-de534604-e8a8-4ef7-88c6-b0a28fa6dc7f-v2' ], updatedBy: 'synthetic-owner', updatedAt: '2026-11-27T20:05:15.818Z' },
+    expected: { revision: 2, selectedSourceIds: [ 'FILE-301b4152-1e35-4629-9a1b-4c664313b74b-v1' ], updatedBy: 'synthetic-owner', updatedAt: '2026-11-27T20:05:15.811Z' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-context-files.test.js:172:1
+✖ selected URL refresh replaces only its source id and retains other saved choices in order (21.377875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'FILE-f2743f55-15ab-4798-88c0-cbab70e59db0-v1',
+      'URL-61db7ede-6867-438f-9d73-d3d1ce809c0a-v2',
+  -   'FILE-f2743f55-15ab-4798-88c0-cbab70e59db0-v1'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:178:136)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'FILE-f2743f55-15ab-4798-88c0-cbab70e59db0-v1', 'URL-61db7ede-6867-438f-9d73-d3d1ce809c0a-v2' ],
+    expected: [ 'URL-61db7ede-6867-438f-9d73-d3d1ce809c0a-v2', 'FILE-f2743f55-15ab-4798-88c0-cbab70e59db0-v1' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-context-files.test.js:182:1
+✖ legacy absent selection is frozen before introducing a source while existing choices remain unchanged (33.000834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   revision: 1,
+  -   revision: 0,
+      selectedSourceIds: [
+        'AZ-8101-r1:title',
+        'FILE-3930a524-4026-49a7-b51d-d0ea95af243c-v1',
+  +     'FILE-c81d34c8-4f11-4fa5-84ca-cf006340b32e-v1'
+      ],
+  +   updatedAt: '2026-11-27T20:05:15.871Z',
+  +   updatedBy: 'synthetic-owner'
+  -   updatedAt: null,
+  -   updatedBy: null
+    }
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:187:46)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { revision: 1, selectedSourceIds: [ 'AZ-8101-r1:title', 'FILE-3930a524-4026-49a7-b51d-d0ea95af243c-v1', 'FILE-c81d34c8-4f11-4fa5-84ca-cf006340b32e-v1' ], updatedBy: 'synthetic-owner', updatedAt: '2026-11-27T20:05:15.871Z' },
+    expected: { revision: 0, selectedSourceIds: [ 'AZ-8101-r1:title', 'FILE-3930a524-4026-49a7-b51d-d0ea95af243c-v1' ], updatedBy: null, updatedAt: null },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

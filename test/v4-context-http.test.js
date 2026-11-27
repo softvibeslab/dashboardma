@@ -31,14 +31,19 @@ test('context HTTP exposes selected sources and denies access before any file re
  assert.equal((await f.request('/context',{user:'outsider'})).status,403);
 });
 
-test('context HTTP uploads a selected immutable source and serves its original under existing permissions',async t=>{
+test('context HTTP keeps an upload outside Hermes until explicit selection and serves its original under existing permissions',async t=>{
  const f=await fixture(t),body=new FormData(),id=randomUUID(),bytes='La reserva dura diez minutos.';
  body.append('metadata',JSON.stringify({expectedRevision:f.state.revision,clientRequestId:id,name:'reglas.txt'}));body.append('file',new Blob([bytes],{type:'text/plain'}),'reglas.txt');
  const r=await f.request('/context/files',{method:'POST',body,multipart:true});assert.equal(r.status,202,await r.clone().text());
  const created=await r.json();assert.ok(created.file.id);assert.ok(created.job.id);
  await f.server.contextFiles.drain();
  const context=await (await f.request('/context')).json();assert.equal(context.files.length,1);
- const file=context.files[0],version=file.activeVersion;assert.ok(context.selection.selectedSourceIds.some(x=>x.includes(file.id)));
+ const file=context.files[0],version=file.activeVersion,sourceId=file.versions[0].sourceId;
+ assert.ok(!context.selection.selectedSourceIds.includes(sourceId),'upload must wait for Add to context');
+ const actor={...users[0],authenticated:true},catalog=f.server.contextFiles.catalog;
+ const excluded=await catalog.capture(await f.store.read(f.state.id),actor,{caseOnly:true});assert.ok(!excluded.sources.some(s=>s.id.startsWith(sourceId)),'Hermes must not receive the uploaded text before selection');
+ const selected=await f.request('/context/selection',{method:'POST',body:{expectedRevision:context.caseRevision,clientRequestId:randomUUID(),selectedSourceIds:[...context.selection.selectedSourceIds,sourceId]}});assert.equal(selected.status,200,await selected.clone().text());
+ const included=await catalog.capture(await f.store.read(f.state.id),actor,{caseOnly:true});assert.ok(included.sources.some(s=>s.id.startsWith(sourceId)&&s.text.includes('diez minutos')),'explicit selection makes the actual extracted evidence available');
  const content='/context/files/'+file.id+'/versions/'+version+'/content?mode=preview';
  const read=await f.request(content);assert.equal(read.status,200,await read.clone().text());assert.equal(await read.text(),bytes);assert.match(read.headers.get('cache-control'),/no-store/);
  assert.equal((await f.request(content,{user:'outsider'})).status,403);
@@ -60,6 +65,8 @@ test('HTTP context file and URL flow yields cited graph, proposal review points 
  assert.equal((await f.request('/context/files',{method:'POST',body,multipart:true})).status,202);await f.server.contextFiles.drain();
  const registered=await json('/context/urls',await input({name:'Referencia',url:'https://example.org/reference.txt'}));assert.equal(captures.length,0);
  await json('/context/urls/'+registered.url.id+'/captures',await input({}));await f.server.contextFiles.drain();assert.equal(captures.length,1);
+ const ready=await json('/context'),ownIds=ready.sources.filter(s=>['file','url'].includes(s.kind)).map(s=>s.id);assert.equal(ownIds.length,2);assert.ok(ownIds.every(id=>!ready.selection.selectedSourceIds.includes(id)),'both new sources stay excluded before Add to context');
+ await json('/context/selection',await input({selectedSourceIds:[...ready.selection.selectedSourceIds,...ownIds]}));
  const analyzed=await json('/context/analyze',await input({allowPartial:false}));await Promise.allSettled([...f.server.questions.running.values()]);
  const job=await json('/context/jobs/'+analyzed.job.id);assert.equal(job.job.status,'completed');
  const graph=await json('/context/graphs/'+job.job.graphId);assert.ok(graph.nodes.some(n=>n.kind==='finding'));

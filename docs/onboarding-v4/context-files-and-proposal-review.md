@@ -5,11 +5,11 @@ Publicado en V4 el 2026-11-27. Entrega: [CP5](../../work/features/2026-11-27-onb
 ## Preparar la propuesta
 
 1. Abre el requerimiento en V4 con Microsoft y entra en Contexto.
-2. Usa **Adjuntar archivos** para cargar documentos al expediente. También puedes registrar una URL con nombre y después solicitar **Capturar**. Registrar el enlace por sí solo no lee su contenido.
-3. Revisa el estado de cada fuente: lista, parcial, sin texto, requiere acceso, fallida o interrumpida. La barra de carga refleja bytes enviados; la extracción/OCR informa únicamente las unidades disponibles del trabajo real.
-4. Selecciona las fuentes que deseas incluir y guarda la selección. Las versiones anteriores conservan sus originales. Reemplazar un archivo o actualizar una URL crea una versión nueva.
-5. Pulsa **Analizar contexto**. Revisa fuentes, fragmentos, hallazgos y preguntas en el grafo o en la lista accesible. Al abrir una fuente aparecen sus fragmentos; selecciona uno para leer su texto y localizador.
-6. Elige **Resumir contexto** o **Enriquecer funcional** y pulsa **Generar propuesta**. Para incorporar un resumen revisado al enriquecimiento, primero debes revisar la última versión contra su fuente. Cambiar fuentes invalida su vigencia.
+2. En **Adjuntos de Azure**, pulsa **Abrir** para consultar el archivo en el visor existente. La lista reúne solo los adjuntos; comentarios y campos permanecen en la información de Azure. Si hay muchos archivos, desplázate dentro de la lista.
+3. Debajo, **Añade fuentes al requerimiento** permite **Adjuntar archivos** o **Añadir enlace**. El archivo se lee automáticamente; registrar una URL no consulta la red: pulsa después **Leer enlace**.
+4. Cada fuente nueva muestra nombre, estado y **Agregar al contexto**. Una carga nueva no se envía a Hermes hasta que pulses esa acción. Después muestra **En contexto** y **Quitar del contexto**, que conserva el original. Las selecciones anteriores siguen vigentes. Reemplazar una fuente elegida conserva su incorporación con la versión nueva; reemplazar una fuente excluida mantiene su exclusión.
+5. Abre **Detalles** para versiones, descarga y cobertura/OCR; **Formatos y límites** contiene las restricciones de lectura. Los errores y trabajos activos continúan visibles. **Ver grafo** abre la evidencia y **Analizar contexto** actualiza su análisis.
+6. Elige **Resumir contexto** o **Enriquecer funcional** y pulsa **Generar propuesta**. Para incorporar un resumen revisado al enriquecimiento, primero revisa la última versión contra su fuente. Cambiar el contexto seleccionado invalida su vigencia.
 
 Una fuente extraída no significa que Hermes haya leído todos sus fragmentos. La cobertura distingue lo disponible, recuperado y leído. Si la selección contiene fuentes incompletas, la persona debe aceptar explícitamente trabajar con cobertura parcial. El análisis conserva esa limitación.
 
