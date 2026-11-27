@@ -40,6 +40,28 @@ Los IDs de actor corresponden a identidades ya configuradas. La membresía no cr
 
 El loader exige ruta absoluta, archivo regular sin symlink, máximo 1 MiB y esquema/IDs válidos. Recarga el archivo y rechaza revisiones menores a la última observada por su instancia, o contenido distinto con la misma revisión. El operador incrementa `revision` al editar; no hay contador monotónico persistente separado al reiniciar el proceso. Un archivo inválido produce `team-directory-invalid` y no se sustituye silenciosamente por membresías supuestas.
 
+La sesión corporativa de V4 se vincula a la identidad configurada mediante coincidencia exacta de `tid` y `oid`; el nombre, el correo o un ID de Azure DevOps no sustituyen esa vinculación. El archivo de identidades y roles se lee al arrancar el servicio, por lo que sus cambios requieren reinicio o recreación de V4. El directorio de áreas se relee durante el uso. Si se reemplaza atómicamente un archivo montado individualmente en Docker, debe comprobarse que el contenedor ve el archivo nuevo; recrearlo actualiza el montaje. La membresía de área permanece separada de roles y permisos por expediente.
+
+### Administración existente en Personas y conexión pendiente
+
+El servicio desplegado [Personas](https://iamobilityappsinc.com/dashboard/people/) (`/dashboard/people/`) ofrece administración de áreas y fichas organizacionales. La [guía de usuario](user-guide.md#administrar-áreas-y-miembros) describe los pasos. Esta revisión se verificó en el código desplegado del servicio; no implica que sus archivos estén incluidos en el release local de V4.
+
+| Función en Personas | Contrato existente |
+| --- | --- |
+| Consultar directorio y configuración | `GET /dashboard/people/api/state`; sesión corporativa vinculada por `tid` y `oid` a una identidad configurada con algún rol |
+| Crear o editar área | `POST /dashboard/people/api/action`, `type: area.save`, datos `name` y `active` |
+| Eliminar área | Misma ruta, `type: area.delete`; rechaza áreas asignadas |
+| Configurar una persona | Misma ruta, `type: person.save`; áreas, responsabilidades organizacionales, habilitación y notas de una identidad presente en la copia Azure |
+| Autorizar y registrar cambios | Rol `coordinator`, `confirm: true`, revisión vigente e historial con autor y fecha |
+
+Su estado contiene `revision`, `areas`, `people` e `history`. Las áreas tienen ID estable, nombre y estado activo; la ficha puede pertenecer a varias áreas y no define un área principal. La fuente Azure es una copia de solo lectura: Personas no crea ni elimina identidades corporativas y no modifica roles de acceso mediante responsabilidades o áreas. Deshabilitar la ficha organizacional no equivale a revocar el acceso corporativo.
+
+Los frentes y participaciones de Personas usan el catálogo `/dashboard/onboarding-v2/api/people-catalog`; la interfaz verifica su consumo en `/dashboard/onboarding-v3/api/classifications` y `/dashboard/onboarding-v3/api/staffing`. **Esta integración no incluye V4.** No hay CRUD del directorio organizativo de V4 ni sincronización automática desde Personas en este incremento; el contrato vigente mantiene la gestión operativa de `V4_TEAM_DIRECTORY_FILE`.
+
+**Pendiente, no implementado:** una proyección explícita desde Personas hacia V4 debe resolver el vínculo verificado entre el ID de la copia Azure y `actorId`, el mapeo estable de áreas, la elección de `primaryAreaId`, el tratamiento de desactivaciones y la publicación versionada. No debe inferir identidad por correo ni otorgar roles o acceso a proyectos por pertenencia. Esa ampliación requiere su contrato; editar Personas por sí solo no cambia el directorio que consume V4.
+
+### Permisos del flujo de preguntas de V4
+
 | Operación | Condición adicional al acceso previo vigente |
 | --- | --- |
 | Analizar/consultar preguntas | Elegibilidad según catálogo y servicio disponible |

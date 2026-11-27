@@ -60,6 +60,20 @@ El área es una pertenencia de equipo configurada por identidad. No se deduce de
 
 El rol de coordinador permite distribuir el trabajo, pero no sustituye al responsable al confirmar una respuesta.
 
+### Administrar áreas y miembros
+
+La administración existente está en [Personas](https://iamobilityappsinc.com/dashboard/people/) (`/dashboard/people/`). Para guardar cambios necesitas una cuenta corporativa con rol `coordinator` en ese servicio.
+
+1. Entra en **Personas** e inicia sesión corporativa.
+2. Abre **Administrar áreas de negocio y frentes**. En **Áreas de negocio**, selecciona **Nueva área** o un área existente, escribe el nombre, establece **Área activa**, marca **Confirmo este cambio de catálogo** y pulsa **Guardar área**.
+3. Para retirar un área con personas asignadas, desactívala. **Eliminar área sin asignaciones** solo permite eliminar áreas sin asignaciones.
+4. Busca y selecciona a la persona. En su ficha **Organización**, marca las **Áreas de negocio** correspondientes.
+5. Marca **Confirmo estas áreas y responsabilidades; no concede permisos** y pulsa **Guardar organización**. La ficha conserva historial de los cambios.
+
+Las personas y sus correos proceden de la copia de Azure configurada. Esta pantalla administra su ficha organizacional; no da de alta ni elimina identidades de Azure y no concede permisos por asignar un área. La fecha de la copia indica la antigüedad de la fuente; **Recargar datos** no equivale a sincronizar Azure en vivo.
+
+**Personas todavía no sincroniza las áreas ni membresías con V4.** Los cambios anteriores se guardan en Personas; para que aparezcan en **Mi área** y en la asignación de preguntas de V4, operación debe actualizar su directorio privado versionado y comprobar el vínculo de identidad corporativa. V4 no tiene todavía una pantalla propia para administrar ese directorio. La proyección explícita desde Personas hacia V4 queda pendiente de implementación.
+
 ## 5. Preparar una respuesta y consultar a Hermes
 
 Solo el responsable puede guardar su borrador y confirmar. Para preparar una respuesta:
@@ -112,6 +126,7 @@ Las preguntas anteriores sin gestión nueva conservan las reglas de avance que y
 | Situación | Qué hacer |
 | --- | --- |
 | No aparece mi área | Verificar la pertenencia en el directorio privado; tu rol no determina tu área |
+| Cambié un área en Personas y V4 no la muestra | La sincronización Personas → V4 está pendiente; solicitar a operación la actualización del directorio privado de V4 |
 | No aparece una persona al asignar | Verificar su acceso previo al expediente y, si ya tiene área configurada, su pertenencia al área elegida |
 | No puedo tomar una pregunta | Debe estar libre, pertenecer a tu área y ser de un expediente autorizado |
 | No puedo confirmar | Debes ser el responsable y completar respuesta y fundamento |
