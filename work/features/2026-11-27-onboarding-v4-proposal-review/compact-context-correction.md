@@ -37,4 +37,4 @@ Wireframe y diagrama entregados al PO en conversación y conservados en design/c
 
 ## Evidencia y TRUST 5
 
-Gates ejecutados:330/330 pruebas V4 y check:v4 PASS; evidencia en CP4 y evidence/compact. Publicación pendiente de recibo en CP5. Tested: comportamientos y navegador; Readable: filas y detalles; Unified: visor/selección existentes; Secured: ACL/revisión preservadas; Trackable: este contrato, RED→GREEN, commit y recibo de publicación.
+Gates ejecutados:330/330 pruebas V4 y check:v4 PASS; evidencia en CP4 y evidence/compact. Publicada ce3534d; recibo y verificación visual real en CP5. Tested: comportamientos y navegador; Readable: filas y detalles; Unified: visor/selección existentes; Secured: ACL/revisión preservadas; Trackable: este contrato, RED→GREEN, commit y recibo de publicación.

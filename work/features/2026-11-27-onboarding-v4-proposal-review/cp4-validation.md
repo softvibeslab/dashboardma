@@ -58,7 +58,7 @@ Revisión `ee15c662a64489203a01bc3b5b0494588570c0d1`, registrada en CP5. Siete c
 
 ## Corrección compacta solicitada después de publicar
 
-Estado: implementación y validación en curso; los resultados anteriores corresponden a la entrega ee15c66. Contrato/AC-C01…C05 en `compact-context-correction.md`.
+Estado: corrección publicada y verificada en ce3534d; los resultados anteriores corresponden a la entrega ee15c66. Contrato/AC-C01…C05 en `compact-context-correction.md`.
 
 | Tarea | Estado | Comando | Resultado observado |
 |---|---|---|---|
@@ -85,3 +85,7 @@ La primera suite completa detectó una expectativa visual anterior en `v4-browse
 - UI compacta inspeccionada en escritorio y móvil; red/no reenvío, foco y visor probados.
 - TRUST5: Tested por los resultados anteriores; Readable por lista/acciones/detalles; Unified reutiliza visor y endpoint selección; Secured conserva ACL/recibos y casos separados; Trackable por contrato, diseño, RED→GREEN y recibo de publicación posterior.
 - Receta web-only preparada y revisada: conserva extractor ee15c66/People/V2/V3; respalda todos los originales/fragmentos, verifica hashes y reaplica egress también al rollback. Sintaxis y dos escenarios simulados (corte/rollback) aprobados; no sustituyen el recibo productivo.
+
+### Comprobación visual publicada de la corrección
+
+`evidence/compact/live-browser-after.json`: lista única14 adjuntos,0 controles de selección de Azure,0 duplicados en Recursos; carga debajo. Bloque real614 px escritorio/718 px móvil; lista248/214 px. Capturas privadas inspeccionadas visualmente. La interfaz conserva la fuente propia que ya estaba seleccionada.7 checks públicos,9 de rutas/lectura y9 assets exactos PASS; red/adaptadores PASS. Ver CP5 y evidencia `production-*.json`.

@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "revision": "ce3534d3a67878406219f8005127696b595bd43b",
+  "dataHashesPreservedAfterReadOnlyChecks": true,
+  "files": 6,
+  "protectedServices": {
+    "dashboardma-onboarding-v4-extractor": true,
+    "dashboardma-people": true,
+    "dashboardma-onboarding-v3": true,
+    "dashboardma-onboarding-v2": true
+  },
+  "webHealthy": true
+}

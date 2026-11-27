@@ -1,6 +1,6 @@
 # Contexto, grafo y revisión de propuestas V4
 
-Publicado en V4 el 2026-11-27. Entrega: [CP5](../../work/features/2026-11-27-onboarding-v4-proposal-review/cp5-closure.md); evidencia: [CP4](../../work/features/2026-11-27-onboarding-v4-proposal-review/cp4-validation.md). Diseño aprobado: [wireframes](../../work/features/2026-11-27-onboarding-v4-proposal-review/design/wireframes.html) y [diagramas](../../work/features/2026-11-27-onboarding-v4-proposal-review/design/diagrams.md).
+Publicado en V4 el 2026-11-27; lista compacta y selección explícita corregidas el mismo día. Entrega: [CP5](../../work/features/2026-11-27-onboarding-v4-proposal-review/cp5-closure.md); evidencia: [CP4](../../work/features/2026-11-27-onboarding-v4-proposal-review/cp4-validation.md). Diseño de la corrección: [wireframe compacto](../../work/features/2026-11-27-onboarding-v4-proposal-review/design/compact-context.html) y [flujo](../../work/features/2026-11-27-onboarding-v4-proposal-review/design/compact-context-flow.md).
 
 ## Preparar la propuesta
 
@@ -50,6 +50,6 @@ La cola de archivos es acotada. Una interrupción marca el trabajo como interrum
 
 El origen público de V4 queda denegado como destino de captura. `V4_CONTEXT_URL_DENIED_HOSTS` agrega hosts de administración/servicios separados por coma; se conserva explícitamente en el archivo privado de despliegue y no se envía al navegador.
 
-Aplicar `deploy/onboarding-v4-context.override.yml` antes de `onboarding-v4-people-directory.override.yml`. Ambas imágenes deben corresponder al mismo commit de entrega. Verificar salud del extractor antes de cambiar V4. Mantener el volumen de datos y las rutas privadas existentes; el rollback cambia imágenes y conserva los datos actuales.
+Aplicar `deploy/onboarding-v4-context.override.yml` antes de `onboarding-v4-people-directory.override.yml`. Para cambios del runtime, ambas imágenes deben corresponder al mismo commit de entrega. La corrección de UI/selección ce3534d conserva el extractor ee15c66 sin reiniciarlo: el preflight verifica que su código, dependencias y configuración no cambiaron, y fija su imagen en un override privado. Verificar salud del extractor antes de cambiar V4. Mantener el volumen de datos y las rutas privadas existentes; el rollback cambia imágenes y conserva los datos actuales.
 
 El despliegue requiere comprobar trabajos de archivos, diagnósticos, documental, chat y Hermes en reposo, respaldar el volumen y configuración privada, comprobar hashes y salud, y verificar que Equipo, V2 y V3 no se reiniciaron. Los comandos y resultados exactos se registran en el expediente de la entrega.

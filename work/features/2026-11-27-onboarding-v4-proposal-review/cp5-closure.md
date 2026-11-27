@@ -42,4 +42,12 @@ Después de reiniciar el host/firewall o recrear V4 hay que reaplicar el control
 
 ## Corrección de contexto compacto
 
-Solicitada después de la entrega original; implementación/publicación de la corrección pendiente. La evidencia de la entrega ee15c66 anterior se conserva y no se presenta como comprobación de la nueva interfaz.
+**Publicada y verificada:** 2026-11-27 18:38 (America/Cancun). Revisión `ce3534d3a67878406219f8005127696b595bd43b`, imagen web `sha256:bc3697c302b64cd2437cbb31535a305d2bda11d199fdb214e5ef78eb0adfdb6b`. Recibo: [compact/deployment.json](evidence/compact/deployment.json).
+
+El cambio actualiza únicamente la web. Extractor ee15c66, People, V2 y V3 conservaron imagen, ID y arranque. Respaldo completo verificado en `/root/.config/dashboardma-onboarding-v4/backups/context-compact-20261127T233702.180652Z`. Los 6 archivos del volumen, incluidos originales y fragmentos, conservaron sus hashes; la configuración privada permanece intacta. Egress se reaplicó con el recibo estable y la misma política. Todos los trabajos estaban en reposo.
+
+Verificación de navegador sobre el requerimiento real, solo lectura:14 adjuntos en una sola lista,0 casillas antiguas,0 tarjetas duplicadas y la carga debajo. Alto del bloque:5659→614 px en escritorio y7616→718 px en móvil; sin desbordamiento horizontal. Evidencia agregada en [live-browser-after.json](evidence/compact/live-browser-after.json); capturas reales privadas fuera de git. No se modificó el expediente ni se generó inferencia para este smoke. Se usó sesión técnica temporal firmada en memoria; no se afirma un login humano Microsoft.
+
+Otros checks publicados:7 públicos,9 rutas/lectura autorizada,9 archivos exactos de la revisión; DNS/HTTPS y rechazo de metadatos; Hermes y extractor disponibles. Archivos `evidence/compact/production-*.json`. Pruebas de producto:330/330 PASS y check/gobierno PASS. [Diseño compacto](design/compact-context.html), [flujo](design/compact-context-flow.md) y [captura sintética de producto](evidence/compact/screenshots/compact-desktop.png).
+
+El rollback restaura exclusivamente la web ee15c66 y reaplica su egress. Conserva el volumen actual y el worker. La excepción a la regla previa de imágenes iguales es intencional: el código/imagen del extractor no cambió y fue comprobado por hash antes del despliegue.
