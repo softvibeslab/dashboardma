@@ -1,0 +1,21 @@
+{
+  "mode": "sso",
+  "inheritance": {
+    "enabled": true,
+    "sources": [
+      "V3_AZURE_PAT",
+      "V3_AZURE_IMPORT_POLICY",
+      "V3_AZURE_ALLOWED_PROJECT",
+      "V3_HERMES_MODEL",
+      "V3_HERMES_BROKER_KEY",
+      "V3_HERMES_AUTHORIZED"
+    ]
+  },
+  "identityCount": 5,
+  "runtimeValid": true,
+  "ssoConfigured": true,
+  "azureConfigured": true,
+  "documentaryReady": true,
+  "data": "dedicated-v4",
+  "basePath": "/dashboard/onboarding-v4"
+}

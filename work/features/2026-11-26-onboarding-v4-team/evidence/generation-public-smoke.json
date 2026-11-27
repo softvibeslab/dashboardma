@@ -1,0 +1,47 @@
+{
+  "ok": false,
+  "checks": [
+    {
+      "name": "config.sso",
+      "ok": true,
+      "status": 200,
+      "detail": "Configuración V4 y modo SSO verificados."
+    },
+    {
+      "name": "routing.index",
+      "ok": true,
+      "status": 200,
+      "detail": "HTML de V4 identificado por su título."
+    },
+    {
+      "name": "assets.app.js",
+      "ok": false,
+      "status": 200,
+      "detail": "La consulta excedió su tiempo de espera."
+    },
+    {
+      "name": "assets.context.js",
+      "ok": true,
+      "status": 200,
+      "detail": "Asset disponible con contenido y MIME compatibles."
+    },
+    {
+      "name": "assets.styles.css",
+      "ok": true,
+      "status": 200,
+      "detail": "Asset disponible con contenido y MIME compatibles."
+    },
+    {
+      "name": "private-auth.access",
+      "ok": true,
+      "status": 401,
+      "detail": "Acceso anónimo rechazado con HTTP 401 y código authentication."
+    },
+    {
+      "name": "private-auth.cases",
+      "ok": true,
+      "status": 401,
+      "detail": "Acceso anónimo rechazado con HTTP 401 y código authentication."
+    }
+  ]
+}

@@ -132,3 +132,9 @@ Evidencia ejecutada: [smoke interno 7/7](evidence/publication-internal-smoke.jso
 Revisión pública independiente: SSO/configuración/assets, API privada anónima, callback Microsoft, continuidad V3 y exclusión de `/onboarding-v40` correctos. La prueba no incluyó una sesión corporativa autenticada, lectura Azure ni inferencia operativa. Los permisos heredados siguen siendo cinco editor/coordinator, sin reviewer/qa; su designación requiere decisión humana.
 
 `verify-governance --strict` posterior a la publicación: exit 0 ([salida](evidence/publication-governance.txt)); `git diff --check`: exit 0. TRUST 5 del incremento de publicación tiene evidencia ejecutada de configuración, aislamiento, conexiones y navegador; se conserva el límite histórico del cierre global y de UAT.
+
+## Corrección de generación — 2026-11-27
+
+[Incidente, RED→GREEN y TRUST 5](generation-fix.md): contexto de unos 142 KB rechazado por el límite de 48 KB antes del modelo. V4 prepara una copia acotada y declara extractos/omisiones; conserva originales, guía y resumen revisado, valida citas solo sobre lo enviado y explica errores conocidos. [ADR-002](adr-002-bounded-documentary-context.md).
+
+V4 **108/108** pruebas, sintaxis y gobierno estricto: exit 0. Chrome real verifica resumen y enriquecimiento, cancelación sin inferencia y ninguna incorporación automática. El expediente productivo se prueba en memoria/solo lectura: solicitudes de 32 218/32 217 bytes, transporte simulado y propuesta validada en ambos propósitos, original idéntico. Publicada revisión `9e323677ebbf00df60f31252fc84c395a69d8b9c` con respaldo, healthy, V3 y broker sin reiniciar. Smoke público desde VPS 7/7; Chrome público confirma ingreso Microsoft. No se ejecutó inferencia real durante la verificación. Evidencia y timeouts iniciales de conectividad preservados en el registro del incidente.

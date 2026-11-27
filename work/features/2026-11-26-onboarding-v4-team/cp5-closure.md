@@ -47,3 +47,9 @@ El servicio está únicamente en su red interna, sin router ni puertos host. La 
 El usuario confirmó «si hazlo» para iamobilityappsinc.com. V4 está pública en https://iamobilityappsinc.com/dashboard/onboarding-v4/, healthy en `coolify`, con router exclusivo, reinicio automático y volumen propio. El smoke público pasó 7/7. Chrome confirmó pantalla corporativa sin token local, legibilidad escritorio/móvil y navegación del botón a Microsoft. V3 continúa healthy y responde 200.
 
 [Registro y recibo final](publication.md). Se ejecutó también el preflight dentro del contenedor publicado: runtime/SSO/Azure configurados y broker documental disponible. Se mantienen los límites de evidencia: no login completo con una identidad humana, no lectura corporativa Azure ni inferencia de prueba; UAT y roles reviewer/qa siguen pendientes. Estos puntos no se presentan como completados ni como condiciones necesarias para que la URL publicada responda.
+
+## Corrección publicada: generación con fuentes extensas
+
+Estado vigente del 2026-11-27: revisión `9e323677ebbf00df60f31252fc84c395a69d8b9c`, healthy en la misma URL. Corregido el rechazo de resumen y enriquecimiento por exceso de contexto. Se conserva la fuente completa y la UI indica qué extractos u omisiones tiene la solicitud. [Registro con evidencia y reversión](generation-fix.md).
+
+108/108 pruebas V4 y flujos Chrome, preflight y smoke público 7/7 desde VPS. El expediente afectado pasa la generación simulada en memoria sin modificarlo; no se invocó el proveedor real. Respaldo previo en el VPS y revisión anterior conservada para reversión; no se reinició V3 ni el broker. Continúan los límites históricos de UAT/suite general/roles, fuera del incidente corregido.

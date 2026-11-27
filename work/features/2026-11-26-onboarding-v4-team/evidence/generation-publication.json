@@ -1,0 +1,14 @@
+{
+  "revision": "9e323677ebbf00df60f31252fc84c395a69d8b9c",
+  "previousRevision": "50dc06db160ea710b4a817c7f1084d805a75b9a8",
+  "image": "dashboardma-onboarding-v4:9e323677ebbf00df60f31252fc84c395a69d8b9c",
+  "imageId": "sha256:e6d2407ab73c65cddfb23f4ebe066adc15ab4ae6a9628b5cd4922e747469e729",
+  "healthy": true,
+  "backup": "/root/.config/dashboardma-onboarding-v4/backups/20261127T084359Z-before-9e323677ebbf.tar.gz",
+  "backupBytes": 63645,
+  "v3ContainerUnchanged": true,
+  "sharedBrokerUnchanged": true,
+  "runtimeMode": "sso",
+  "providerCallsDuringVerification": 0,
+  "publishedAt": "2026-11-27T08:44:41.455267+00:00"
+}
