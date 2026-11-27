@@ -1,6 +1,6 @@
 # V4 — espacio de trabajo del equipo
 
-**Estado:** implementación V4 y recuperación de borradores validadas localmente (98/98); publicación pendiente de acceso al VPS y cierre global condicionado a regresión heredada en su entorno.
+**Estado:** V4 publicada en https://iamobilityappsinc.com/dashboard/onboarding-v4/ (healthy, smoke público 7/7, Microsoft verificado como destino del login) y validada localmente (98/98). Cierre global condicionado a regresión heredada en su entorno; UAT y designación reviewer/qa pendientes.
 **Fecha:** 2026-11-26
 **Solicitud:** «haz una version 4 enfocada a el equipo» — conversación del proyecto.
 
@@ -53,4 +53,4 @@ El usuario aprobó el contrato v1 mediante «si» el 2026-11-26. La historia pas
 
 V4 pasa 98/98 pruebas incluido Chrome real, conservación de borradores y resolución de conflictos; la regresión específica de adaptadores anterior pasó 5/5. El estado exacto de la suite general y su bloqueo de entorno está en [CP4](cp4-validation.md). La entrega local y el límite del cierre global están en [CP5](cp5-closure.md).
 
-Adaptación de V3: [plan de herencia](v3-inheritance-plan.md). Recorrido Contexto → Funcional → Preguntas → Revisión → Entrega y fuentes/IA legibles incorporados. Herencia de configuración y despliegue aislado preparados; la conexión remota está pendiente del acceso SSH autorizado, solicitado al usuario.
+Adaptación de V3: [plan de herencia](v3-inheritance-plan.md). Recorrido Contexto → Funcional → Preguntas → Revisión → Entrega y fuentes/IA legibles incorporados. Configuración heredada comprobada en el VPS; [instalación y pendientes de publicación](publication.md).

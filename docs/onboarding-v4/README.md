@@ -2,6 +2,8 @@
 
 V4 organiza el análisis por funcionalidad y por responsabilidad. El equipo completa la ficha, resuelve preguntas asignadas, revisa cada criterio y acepta una versión funcional antes de preparar su entrega técnica. Es un espacio interno compartido: «Mi trabajo» es un filtro; todos los integrantes autorizados pueden consultar el equipo.
 
+**Versión publicada:** https://iamobilityappsinc.com/dashboard/onboarding-v4/. «Ingresar con mi cuenta» dirige al acceso Microsoft existente. Los comandos locales siguientes sirven para desarrollo con identidades de prueba.
+
 ## Revisar localmente
 
 Requiere Node.js 20 o superior. Desde la raíz de dashboardma:
@@ -61,7 +63,7 @@ La asistencia IA requiere fuente Azure compatible y transporte documental dispon
 
 ## Heredar la V3 publicada
 
-Estado del 2026-11-26: adaptación local verificada; resultados actuales en [CP4](../../work/features/2026-11-26-onboarding-v4-team/cp4-validation.md). La conexión remota está pendiente del acceso SSH autorizado. No se ha publicado V4 en ese origen.
+Estado del 2026-11-26: V4 publicada y healthy en el VPS; SSO configurado, configuración Azure y readiness del broker comprobados. Smoke público 7/7 y Chrome con ingreso dirigido a Microsoft. Se heredaron cinco integrantes editor/coordinator; falta designar reviewer/qa para completar revisiones independientes. [Estado de publicación](../../work/features/2026-11-26-onboarding-v4-team/publication.md) y [validación local](../../work/features/2026-11-26-onboarding-v4-team/cp4-validation.md).
 
 El arranque `start:v4:inherit` habilita deliberadamente `V4_INHERIT_V3=true`. Reutiliza únicamente las variables autorizadas de identidad, origen, lectura Azure y broker documental de V3. Una variable V4 presente gana sobre V3, incluso si está vacía para desactivar una integración. El puerto, ruta, directorio de expedientes y modo local V3 nunca se heredan.
 
@@ -95,6 +97,6 @@ Las pruebas de navegador localizan Google Chrome en macOS o usan `CHROME_BIN`. E
 
 `npm run smoke:v4` comprueba de forma anónima la publicación en iamobilityappsinc.com: configuración SSO, interfaz, assets y rechazo de API privada. Una redirección al login no se considera una publicación V4 válida. El resultado no acredita que una identidad corporativa pueda iniciar sesión; véase la [receta de despliegue](deploy.md).
 
-La aplicación usa un proceso escritor y JSON por expediente. Límites: 200 expedientes, 100 versiones funcionales, 200 criterios/preguntas y 1 MiB por solicitud editable. No está diseñada para varios procesos que escriban el mismo directorio. No hay migración de V3 ni despliegue incluido en esta entrega.
+La aplicación usa un proceso escritor y JSON por expediente. Límites: 200 expedientes, 100 versiones funcionales, 200 criterios/preguntas y 1 MiB por solicitud editable. No está diseñada para varios procesos que escriban el mismo directorio. No se migraron expedientes V3; la publicación posterior autorizada tiene almacenamiento propio.
 
 Contrato y evidencia: [feature aprobada](../../work/features/2026-11-26-onboarding-v4-team/README.md), [CP2](../../work/features/2026-11-26-onboarding-v4-team/cp2-spec.md), [CP4](../../work/features/2026-11-26-onboarding-v4-team/cp4-validation.md).

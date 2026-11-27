@@ -1,6 +1,6 @@
 # Despliegue aislado de V4 con conexiones V3
 
-Estado: receta preparada; publicación remota pendiente de acceso y verificación. Continúa [el plan de herencia](../../work/features/2026-11-26-onboarding-v4-team/v3-inheritance-plan.md) y [CP2](../../work/features/2026-11-26-onboarding-v4-team/cp2-spec.md). La configuración efectiva de la V3 publicada se comprueba en el host antes de reutilizarla.
+Estado: **publicada** en https://iamobilityappsinc.com/dashboard/onboarding-v4/, healthy y con siete comprobaciones públicas correctas. [Registro de instalación y publicación](../../work/features/2026-11-26-onboarding-v4-team/publication.md). Continúa [el plan de herencia](../../work/features/2026-11-26-onboarding-v4-team/v3-inheritance-plan.md) y [CP2](../../work/features/2026-11-26-onboarding-v4-team/cp2-spec.md). La configuración efectiva de la V3 publicada se comprobó en el host antes de reutilizarla.
 
 ## Tres capas
 

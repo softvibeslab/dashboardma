@@ -36,4 +36,4 @@ Excepcion TDD: recetas de despliegue y documentación se comprueban con sintaxis
 
 ## Estado de destino
 
-La URL pública V3 respondió HTTP 200 y declaró SSO el 2026-11-26. No hay configuración V3 local. El acceso SSH autorizado al servidor de esa URL no está disponible en la sesión; se solicitó al usuario alias/usuario/ruta local de clave, sin pedir secretos en el chat. No se copiaron credenciales ni se alteró el servidor remoto. La instalación/conexión real queda pendiente de ese acceso.
+La URL pública V3 respondió HTTP 200 y declaró SSO el 2026-11-26. Después de autorizar la clave SSH y confirmar el dominio, el usuario habilitó la publicación V4. Se reconstruyó su runtime privado mediante la allowlist desde el entorno efectivo V3, conservando secretos en el VPS y exactamente los roles existentes. V4 está publicada en https://iamobilityappsinc.com/dashboard/onboarding-v4/, con smoke público 7/7 y Microsoft como destino del ingreso. [Registro operativo y límites de verificación](publication.md). No se migraron expedientes ni se modificaron los servicios V3/broker/firmante.

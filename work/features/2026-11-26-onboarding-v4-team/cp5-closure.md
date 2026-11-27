@@ -1,6 +1,6 @@
-# CP5 — entrega local V4
+# CP5 — entrega y publicación V4
 
-**Status:** delivered-local; global-closure-environment-blocked
+**Status:** published; global-closure-environment-blocked; uat-pending
 **Feature:** onboarding-v4-team
 **Date:** 2026-11-26
 
@@ -35,3 +35,15 @@ Corregidos los guardados que descartaban otras respuestas/comentarios/guía o te
 Estado local actual: **98/98 pruebas V4**, sintaxis y diff correctos, Chrome escritorio/móvil con inspección visual, revisión independiente sin bloqueos. Imagen actual construida y probada con SSO sintético en contenedor aislado; huella y límites en CP4. `npm run smoke:v4` permite comprobar la publicación sin seguir OAuth ni leer expedientes.
 
 El origen público aún devuelve 302/404 en rutas V4; el acceso SSH disponible fue rechazado. Queda pendiente conectar y publicar V4 con la configuración corporativa de la V3 solicitada, validar ingreso Microsoft y realizar UAT con el equipo. No se anuncian esos puntos como terminados. La instancia local está disponible con los assets actuales; conserva identidades sintéticas y expedientes de revisión.
+
+## Continuación: instalación remota autorizada
+
+Tras autorizar su clave pública el usuario respondió «listo». V4 se transfirió, construyó para amd64 y arrancó en el VPS con estado healthy, configuración SSO compatible, configuración Azure y readiness del broker verificados. Smoke interno 7/7; V3 permanece operativa. La instalación usa la revisión `50dc06db160ea710b4a817c7f1084d805a75b9a8` y datos exclusivos. [Evidencia y estado vigente](publication.md).
+
+El servicio está únicamente en su red interna, sin router ni puertos host. La publicación exterior espera confirmar `iamobilityappsinc.com` (SSO/V3 existentes) frente a `mobilityappsinc.com` (otro alojamiento). Los cinco integrantes heredados tienen editor/coordinator; definir reviewer/qa sigue pendiente de decisión humana. No se afirma login interactivo corporativo, lectura Azure real ni UAT ejecutados.
+
+## Publicación exterior completada
+
+El usuario confirmó «si hazlo» para iamobilityappsinc.com. V4 está pública en https://iamobilityappsinc.com/dashboard/onboarding-v4/, healthy en `coolify`, con router exclusivo, reinicio automático y volumen propio. El smoke público pasó 7/7. Chrome confirmó pantalla corporativa sin token local, legibilidad escritorio/móvil y navegación del botón a Microsoft. V3 continúa healthy y responde 200.
+
+[Registro y recibo final](publication.md). Se ejecutó también el preflight dentro del contenedor publicado: runtime/SSO/Azure configurados y broker documental disponible. Se mantienen los límites de evidencia: no login completo con una identidad humana, no lectura corporativa Azure ni inferencia de prueba; UAT y roles reviewer/qa siguen pendientes. Estos puntos no se presentan como completados ni como condiciones necesarias para que la URL publicada responda.

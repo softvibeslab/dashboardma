@@ -120,3 +120,15 @@ Imagen local actual: `dashboardma-onboarding-v4:local-resume-d5591ea517451c8c`, 
 TRUST 5 del cambio: Tested con 98/98 y pruebas de defectos; Readable con guía y revisión visual; Unified dentro del CP2; Secured con permisos y anclajes conservados, sin credenciales productivas; Trackable con CP3, evidencias y revisión independiente. No se repitió la suite global heredada: su bloqueo de entorno sigue documentado y no se presenta como resuelto. El reintento SSH dirigido al host correcto devolvió `Permission denied`; no hubo cambios remotos. La aceptación UAT y conexión corporativa real permanecen pendientes.
 
 Gate final `verify-governance --strict` con feature/perfil del producto y marco del workspace: **exit 0**, adaptadores sincronizados y metodología completa ([salida](evidence/resume-governance.txt)). No se modificó el paquete central.
+
+## Publicación autorizada en VPS
+
+Dominio confirmado por el usuario mediante «si hazlo»: https://iamobilityappsinc.com/dashboard/onboarding-v4/. [Registro operativo](publication.md) y [recibo](evidence/publication-final.json).
+
+Excepcion TDD: publicación/configuración, sin cambios en código productivo; las fuentes transferidas coinciden byte a byte con las verificadas por 98/98 pruebas. Imagen amd64 construida en el host y etiquetada con la revisión `50dc06db160ea710b4a817c7f1084d805a75b9a8`. Estado healthy; datos y servicio V4 propios; V3 permanece healthy/HTTP200.
+
+Evidencia ejecutada: [smoke interno 7/7](evidence/publication-internal-smoke.json), [smoke público 7/7](evidence/publication-public-smoke.json), [preflight del contenedor publicado](evidence/publication-live-connections.json), [Chrome en 1440/390 con navegación a Microsoft](evidence/publication-browser.json). Sin token local en la UI publicada, sin desborde ni excepciones JS. Las capturas finales de login fueron inspeccionadas. Se conserva la consulta inicial durante health starting como evidencia de arranque, sin confundirla con el resultado final.
+
+Revisión pública independiente: SSO/configuración/assets, API privada anónima, callback Microsoft, continuidad V3 y exclusión de `/onboarding-v40` correctos. La prueba no incluyó una sesión corporativa autenticada, lectura Azure ni inferencia operativa. Los permisos heredados siguen siendo cinco editor/coordinator, sin reviewer/qa; su designación requiere decisión humana.
+
+`verify-governance --strict` posterior a la publicación: exit 0 ([salida](evidence/publication-governance.txt)); `git diff --check`: exit 0. TRUST 5 del incremento de publicación tiene evidencia ejecutada de configuración, aislamiento, conexiones y navegador; se conserva el límite histórico del cierre global y de UAT.
