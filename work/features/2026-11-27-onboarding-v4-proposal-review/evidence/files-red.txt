@@ -1,0 +1,290 @@
+✖ upload stores immutable original, extracts asynchronously, exposes version and fragments (10.571583ms)
+✖ upload replay is stable; changed bytes with same request id conflict (2.257167ms)
+✖ file versions preserve prior originals and selected replacement; exclusion is reversible (1.94025ms)
+✖ mutations require case access, editor role, revision and known fields before storing (2.923042ms)
+✖ oversized, empty and unsupported uploads reject without reserving a source (2.769ms)
+✖ URL registration never fetches; explicit capture creates version and requires-access is truthful (1.81625ms)
+✖ capture stores content and refresh is versioned without network on reads (2.130792ms)
+✖ grant revoked during extraction prevents publication and unauthorized readers see nothing (1.875375ms)
+✖ original corruption is rejected before bytes are served (1.722458ms)
+✖ public URL parser preserves document query and rejects credentials, private hosts, IP forms and schemes (0.364041ms)
+✖ address policy rejects local, metadata, reserved and IPv4-in-IPv6 forms (0.63775ms)
+✖ mixed public/private DNS is blocked before transport (0.713917ms)
+✖ CNAME to internal host is blocked before transport (0.716542ms)
+✖ capture pins approved IP and does not send credentials; redirects revalidate before request (0.116292ms)
+✖ requires-access on HTTP403 or login HTML, no invented captured content (0.10125ms)
+✖ real bytes captured once with original/final URL and deadline enforced (0.069417ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 0
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.577583
+
+✖ failing tests:
+
+test at test/v4-context-files.test.js:24:1
+✖ upload stores immutable original, extracts asynchronously, exposes version and fragments (10.571583ms)
+  Error: Not implemented
+      at ContextFileService.upload (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-files.js:1:121)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:25:50)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    status: 501
+  }
+
+test at test/v4-context-files.test.js:33:1
+✖ upload replay is stable; changed bytes with same request id conflict (2.257167ms)
+  Error: Not implemented
+      at ContextFileService.upload (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-files.js:1:121)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:35:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 501
+  }
+
+test at test/v4-context-files.test.js:40:1
+✖ file versions preserve prior originals and selected replacement; exclusion is reversible (1.94025ms)
+  Error: Not implemented
+      at ContextFileService.upload (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-files.js:1:121)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:41:45)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 501
+  }
+
+test at test/v4-context-files.test.js:49:1
+✖ mutations require case access, editor role, revision and known fields before storing (2.923042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   status: 501
+  -   status: 403
+    }
+  
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:51:2)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Not implemented
+        at ContextFileService.upload (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-files.js:1:121)
+        at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:51:33)
+        at async Test.run (node:internal/test_runner/test:1208:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    expected: { status: 403 },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/v4-context-files.test.js:58:1
+✖ oversized, empty and unsupported uploads reject without reserving a source (2.769ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   status: 501
+  -   status: 413
+    }
+  
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:59:170)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Not implemented
+        at ContextFileService.upload (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-files.js:1:121)
+        at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:59:201)
+        at async Test.run (node:internal/test_runner/test:1208:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    expected: { status: 413 },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/v4-context-files.test.js:63:1
+✖ URL registration never fetches; explicit capture creates version and requires-access is truthful (1.81625ms)
+  Error: Not implemented
+      at ContextFileService.registerUrl (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-files.js:1:279)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:65:31)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 501
+  }
+
+test at test/v4-context-files.test.js:70:1
+✖ capture stores content and refresh is versioned without network on reads (2.130792ms)
+  Error: Not implemented
+      at ContextFileService.registerUrl (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-files.js:1:279)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:72:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 501
+  }
+
+test at test/v4-context-files.test.js:78:1
+✖ grant revoked during extraction prevents publication and unauthorized readers see nothing (1.875375ms)
+  Error: Not implemented
+      at ContextFileService.upload (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-files.js:1:121)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:80:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 501
+  }
+
+test at test/v4-context-files.test.js:86:1
+✖ original corruption is rejected before bytes are served (1.722458ms)
+  Error: Not implemented
+      at ContextFileService.upload (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-files.js:1:121)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:87:45)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 501
+  }
+
+test at test/v4-context-url.test.js:5:1
+✖ public URL parser preserves document query and rejects credentials, private hosts, IP forms and schemes (0.364041ms)
+  Error: Not implemented
+      at validateContextUrl (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-url.js:1:58)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-url.test.js:6:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    status: 501
+  }
+
+test at test/v4-context-url.test.js:9:1
+✖ address policy rejects local, metadata, reserved and IPv4-in-IPv6 forms (0.63775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-url.test.js:11:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-context-url.test.js:15:1
+✖ mixed public/private DNS is blocked before transport (0.713917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + Comparison {}
+  - Comparison {
+  -   code: 'url-target-blocked'
+  - }
+  
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-url.test.js:17:2)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Not implemented
+        at ContextUrlCapture.capture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-url.js:3:120)
+        at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-url.test.js:17:25)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1201:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+        at Test.postRun (node:internal/test_runner/test:1330:19)
+        at Test.run (node:internal/test_runner/test:1258:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    expected: { code: 'url-target-blocked' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/v4-context-url.test.js:19:1
+✖ CNAME to internal host is blocked before transport (0.716542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + Comparison {}
+  - Comparison {
+  -   code: 'url-target-blocked'
+  - }
+  
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-url.test.js:21:2)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Not implemented
+        at ContextUrlCapture.capture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-url.js:3:120)
+        at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-url.test.js:21:25)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1201:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+        at Test.postRun (node:internal/test_runner/test:1330:19)
+        at Test.run (node:internal/test_runner/test:1258:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    expected: { code: 'url-target-blocked' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/v4-context-url.test.js:23:1
+✖ capture pins approved IP and does not send credentials; redirects revalidate before request (0.116292ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  Error: Not implemented
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-url.test.js:25:2)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Not implemented
+        at ContextUrlCapture.capture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-url.js:3:120)
+        at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-url.test.js:25:25)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1201:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+        at Test.postRun (node:internal/test_runner/test:1330:19)
+        at Test.run (node:internal/test_runner/test:1258:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:831:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/v4-context-url.test.js:28:1
+✖ requires-access on HTTP403 or login HTML, no invented captured content (0.10125ms)
+  Error: Not implemented
+      at ContextUrlCapture.capture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-url.js:3:120)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-url.test.js:30:89)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 501
+  }
+
+test at test/v4-context-url.test.js:33:1
+✖ real bytes captured once with original/final URL and deadline enforced (0.069417ms)
+  Error: Not implemented
+      at ContextUrlCapture.capture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/context-url.js:3:120)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-url.test.js:34:98)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 501
+  }

@@ -1,0 +1,1 @@
+{"native":true,"profileId":"onboarding-v4","modelMode":"real-provider","diagnosisSchema":"onboarding.v4.diagnosis.v2","diagnosisReadUploadedFragments":true,"proposalSchema":"onboarding.v4.profile-documentary.v2","proposalReadUploadedFragments":true,"reviewPoints":3,"publicUrlCapture":{"status":"captured","mediaType":"text/html","sizeBytes":577},"productionCasesWritten":0}

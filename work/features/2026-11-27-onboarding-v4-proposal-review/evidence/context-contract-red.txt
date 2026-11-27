@@ -1,0 +1,43 @@
+✖ diagnosis binding changes on selection and keeps operational jobs irrelevant (2.408ms)
+✖ native v2 validates real reads and derives review points from exact targets (3.023917ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.332584
+
+✖ failing tests:
+
+test at test/v4-context-contract.test.js:9:1
+✖ diagnosis binding changes on selection and keeps operational jobs irrelevant (2.408ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'd07da319947773c25f0cded3c1a05d49bd79d8a326edcb6302b4f525a9c9ea46'
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-contract.test.js:9:195)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'd07da319947773c25f0cded3c1a05d49bd79d8a326edcb6302b4f525a9c9ea46',
+    expected: 'd07da319947773c25f0cded3c1a05d49bd79d8a326edcb6302b4f525a9c9ea46',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-context-contract.test.js:10:1
+✖ native v2 validates real reads and derives review points from exact targets (3.023917ms)
+  Error: invalid-output
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v2/documentary-contract.js:16:38)
+      at validateDocumentaryOutput (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v2/documentary-contract.js:24:217)
+      at Object.generate (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/src/onboarding-v4/profile-documentary.js:19:1202)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-contract.test.js:10:616)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 502,
+    code: 'invalid-output'
+  }

@@ -50,7 +50,8 @@ async function fixture(t,{transport}={}){
   const imported=async(workItemId=901,clientRequestId=randomUUID())=>{const r=await req('/api/cases/import-azure',{method:'POST',body:{clientRequestId,workItemId}});assert.ok([200,201].includes(r.status),JSON.stringify(r.data));return r.data;};
   const post=async(id,route,view,extra={},actor='ba')=>req(`/api/cases/${id}/${route}`,{actor,method:'POST',body:{clientRequestId:randomUUID(),expectedRevision:view.case.revision,...extra}});
   const generate=async(view,{executionId=randomUUID(),purpose='summary',includeSummary=false}={})=>{
-    const body={executionId,expectedRevision:view.case.revision,purpose,includeSummary};
+    // Fixture explicitly consents to the metadata-only Azure PDF in this selection.
+    const body={executionId,expectedRevision:view.case.revision,purpose,includeSummary,allowPartial:true};
     const result=await req(`/api/cases/${view.case.id}/ai/generate`,{method:'POST',body});
     return {...result,body};
   };

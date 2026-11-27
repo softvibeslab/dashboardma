@@ -1,0 +1,48 @@
+✖ context HTTP exposes selected sources and denies access before any file retrieval (39.120125ms)
+✖ context HTTP uploads a selected immutable source and serves its original under existing permissions (9.327334ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.8945
+
+✖ failing tests:
+
+test at test/v4-context-http.test.js:27:1
+✖ context HTTP exposes selected sources and denies access before any file retrieval (39.120125ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-http.test.js:28:64)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-context-http.test.js:34:1
+✖ context HTTP uploads a selected immutable source and serves its original under existing permissions (9.327334ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"content-type","message":"Envía contenido JSON."}}
+  
+  400 !== 202
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-http.test.js:37:87)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 202,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,36 @@
+✔ context offers the mounted file and graph workspace for manual cases (1.633083ms)
+✔ summary selection hides reviewed-summary inclusion until enrichment is chosen (0.162208ms)
+✔ documentary binding carries selection revision and explicit partial consent (0.50075ms)
+✔ history provides explicit reopen for a proposal and explains obsolete execution (0.582792ms)
+✔ selected registered and OCR partial sources require consent; excluded sources do not (0.130291ms)
+✔ source inventory preserves explicit registered URL, immutable capture date and literal names (0.334ms)
+✔ OCR coverage reports only actual engine units and scale, never confidence about facts (0.200458ms)
+✔ graph projects only server edges, explicit basis and equivalent textual list (0.335708ms)
+✔ point filters preserve explicit no-area and never derive areas from actor roles (0.168625ms)
+✔ only the initiating tab same-case completed proposal opens once and receipt retains shared IDs (0.263542ms)
+✔ question workspace orders the current area first without deriving it from roles (1.720666ms)
+✔ suggestion is distinct from human response and does not confirm or autofill it (0.282667ms)
+✔ diagnosis explains incomplete coverage and preserves question proposals for explicit adoption (0.264166ms)
+✔ rendering escapes source/user content and unknown suggestions are honest (0.155ms)
+✔ manual local rows remain editable and do not expose server actions before being saved (0.187916ms)
+✔ managed questions retain text editing without bypassing assignment or answer actions (26.950917ms)
+✔ unread sources and server analysis permissions remain explicit (0.209917ms)
+✔ legacy answers disclose first adoption and saved drafts are not confirmations (0.263833ms)
+✔ new manual questions offer only previously eligible assignees with display-name fallback (0.889625ms)
+✔ question edit permission overrides generic editor controls without removing assigned response actions (0.3325ms)
+✔ V4 inherited source projection strips active markup and decodes readable paragraphs without mutating input (0.924583ms)
+✔ V4 canonical source link accepts only the server-bound Azure project and item URL (0.216167ms)
+✔ V4 Contexto is the default first step and distinguishes read source, partial comments and unread attachments (25.105083ms)
+✔ V4 summary presents cited groups and attachment limits instead of raw JSON as primary content (0.132875ms)
+✔ V4 reviewed summary and saved guidance are bound to current documentary source and latest summary (0.13325ms)
+✔ V4 instruction is an explicit editable guidance action and inclusion requires exact reviewed summary (0.607166ms)
+✔ V4 proposal incorporation becomes unavailable when saved guidance changes after generation (0.440834ms)
+✔ V4 enrichment proposal becomes unavailable if its included reviewed summary is superseded (0.098542ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.702334

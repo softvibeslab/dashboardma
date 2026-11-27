@@ -60,6 +60,7 @@ test('V4 Chrome generates bounded summary and enrichment only after confirmation
     assert.equal(requests.length,0,'Cancelling generation leaves the transport untouched');
     assert.equal((await read()).aiExecutions.length,0,'Cancelling does not reserve an execution');
     await evaluate('window.confirm=()=>true');await click('[data-action="ai-generate"]');await wait('document.querySelectorAll("[data-form=ai-adopt]").length===1');
+    if(await evaluate('document.querySelector(".proposal-review-dialog")?.open'))await click('[data-review-close]');
     assert.equal(requests.length,1);
     assert.equal(requests[0].purpose,'summary');
     assert.ok(Buffer.byteLength(JSON.stringify(requests[0]))<=40000);
@@ -69,6 +70,7 @@ test('V4 Chrome generates bounded summary and enrichment only after confirmation
     await click('[data-action="review-summary"]');await wait('document.querySelector("#ai-include-summary").disabled===false');
     await fill('#ai-purpose','enrich');await evaluate('document.querySelector("#ai-include-summary").checked=true');
     await click('[data-action="ai-generate"]');await wait('document.querySelectorAll("[data-form=ai-adopt]").length===2');
+    if(await evaluate('document.querySelector(".proposal-review-dialog")?.open'))await click('[data-review-close]');
     assert.equal(requests.length,2);assert.equal(requests[1].purpose,'enrich');
     assert.ok(requests[1].derivatives.reviewedSummary,'Explicitly reviewed summary is included');
     assert.ok(Buffer.byteLength(JSON.stringify(requests[1]))<=40000);

@@ -2,6 +2,7 @@ import path from 'node:path';
 import {readFile,lstat} from 'node:fs/promises';
 import {hash,functionalHash,fail} from './model.js';
 import {CHAT_FIELDS,validateDraft} from './chat-contract.js';
+import {azureContextSourceRecords,contextSourceRecords,getContextSelection,contextDependencyHash,assertContextReady} from './context-state.js';
 
 const SCHEMA='onboarding.v4.knowledge-catalog.v1';
 const ID=/^[A-Za-z0-9][A-Za-z0-9_.@:-]{0,119}$/;
@@ -74,20 +75,7 @@ function caseSources(state){
   const value=state.functional[field];if(value===undefined)continue;
   result.push({id:`case.${state.id}.${field}`,kind:'case-field',scope:'case',projectId:null,version:state.functionalVersion,contentHash:hash(value),locator:`functional.${field}`,coverage:'complete',text:typeof value==='string'?value:JSON.stringify(value),field});
  }
- for(const snapshot of state.sourceSnapshots||[]){
-  if(!snapshot.snapshot?.root)continue;
-  for(const item of [snapshot.snapshot.root,...(snapshot.snapshot.children||[]).filter(x=>x.fields)]){
-   const prefix=`AZ-${item.id}-r${item.rev}`,base={kind:'azure',scope:'project',projectId:null,version:snapshot.version,parentId:snapshot.id,coverage:'complete'};
-   for(const [key,name]of [['System.Title','title'],['System.Description','description'],['Microsoft.VSTS.Common.AcceptanceCriteria','acceptanceCriteria']]){
-    const text=String(item.fields?.[key]||'');if(text.trim())result.push({...base,id:`${prefix}:${name}`,contentHash:hash(text),locator:`${snapshot.id}/${prefix}/${name}`,text});
-   }
-   for(const comment of item.comments?.items||[]){const text=String(comment.text||'');if(text.trim())result.push({...base,id:`${prefix}:comment-${comment.id}-v${comment.version}`,contentHash:hash(text),locator:`${snapshot.id}/${prefix}/comments/${comment.id}`,text});}
-   for(const [index,attachment]of (item.attachments||[]).entries()){
-    const text=attachment.status==='extracted'?String(attachment.text||''):'';
-    result.push({...base,id:`${prefix}:attachment-${index}`,contentHash:hash(text||{name:attachment.name,status:attachment.status}),locator:`${snapshot.id}/${prefix}/attachments/${index}`,coverage:text.trim()?'complete':'not-read',text,name:String(attachment.name||'')});
-   }
-  }
- }
+ result.push(...azureContextSourceRecords(state));
  // Later versions of the same source reference supersede duplicate capture metadata.
  return [...new Map(result.map(x=>[x.id,x])).values()];
 }
@@ -102,10 +90,11 @@ function excerpt(text,query,limit){
 
 /** Resolves explicit grants; source readers are trusted server connectors, never model paths. */
 export class KnowledgeCatalog{
- constructor({filePath,catalog,readSource}={}){
+ constructor({filePath,catalog,readSource,readContextSource}={}){
   if(filePath!==undefined&&(typeof filePath!=='string'||!path.isAbsolute(filePath)))invalid();
-  this.filePath=filePath;this.catalog=copy(catalog??emptyKnowledgeCatalog());this.readSource=readSource;this.lastVersion=null;
+  this.filePath=filePath;this.catalog=copy(catalog??emptyKnowledgeCatalog());this.readSource=readSource;this.lastVersion=null;this.readContextSource=readContextSource;
  }
+ setContextReader(reader){this.readContextSource=reader;return this;}
  async load(){
   let input=this.catalog;
   if(this.filePath){
@@ -116,12 +105,32 @@ export class KnowledgeCatalog{
   this.lastVersion={revision:catalog.revision,hash:digest};return catalog;
  }
  async resolve(state,actor){return resolveFrom(await this.load(),state,actor);}
- async capture(state,actor,{section='functional',draft,query='',includeRelated=true,caseOnly=false,maxBytes=22000}={}){
+ async capture(state,actor,{section='functional',draft,query='',includeRelated=true,caseOnly=false,maxBytes=22000,contextSelectionRevision,allowPartial=true,useGraph=true}={}){
   if(typeof query!=='string'||query.length>6000||!Number.isInteger(maxBytes)||maxBytes<4000||maxBytes>30000)fail(400,'invalid-input','Selección de contexto inválida.');
   const catalog=await this.load(),scope=resolveFrom(catalog,state,actor),capturedDraft=draft===undefined?undefined:validateDraft(draft,state);
-  const candidates=caseSources(state).map(source=>({...source,projectId:scope.projectId}));
+  const selection=assertContextReady(state,{contextSelectionRevision,allowPartial}),selectedIds=new Set(selection.selectedSourceIds),dependencyHash=contextDependencyHash(state);
+  const candidates=caseSources(state).filter(s=>s.kind==='case-field'||selectedIds.has(s.id)).map(source=>({...source,projectId:scope.projectId}));
+  const own=contextSourceRecords(state).filter(s=>['file','url'].includes(s.kind)&&selectedIds.has(s.id));
+  const graph=useGraph&&(state.contextGraphs||[]).findLast(g=>g.contextDependencyHash===dependencyHash&&g.binding?.functionalHash===functionalHash(state)&&g.binding.catalogHash===scope.catalogHash);
+  const cited=new Set((graph?.edges||[]).filter(e=>e.kind==='cites').map(e=>e.to));
+  const search=[query,state.functional.title,state.functional.need,...(state.functional.questions||[]).map(q=>q.text+' '+(q.answer||''))].join(' ').slice(0,12000).toLocaleLowerCase();
+  const terms=[...new Set(search.split(/[^\p{L}\p{N}_-]+/u).filter(t=>t.length>=3))];
+  const batches=[];let totalFragments=0;
+  for(const source of own){
+   let fragments=[];
+   if(['ready','partial'].includes(source.status)&&this.readContextSource)try{fragments=await this.readContextSource(state,source);if(!Array.isArray(fragments)||fragments.length>800||fragments.some(f=>f.sourceId!==source.id||f.version!==source.version||f.originalHash!==source.originalHash||f.extractedHash!==source.extractedHash||typeof f.text!=='string'||f.text.length>2000||f.textHash!==hash(f.text)))throw Error('fragment-integrity');}catch{fragments=[];}
+   totalFragments+=source.record?.fragmentCount||fragments.length;
+   if(!fragments.length){candidates.push({id:source.id,kind:source.kind,scope:'case',projectId:scope.projectId,version:source.version,contentHash:source.contentHash,parentId:source.parentId,name:source.name,locator:source.id,coverage:'not-read',text:''});continue;}
+   const entries=fragments.map(f=>{const score=terms.reduce((n,t)=>n+Number(f.text.toLocaleLowerCase().includes(t)),0),boost=cited.has(f.id)?2:0;return {id:f.id,sourceId:source.id,fragmentId:f.id,kind:source.kind,scope:'case',projectId:scope.projectId,version:source.version,contentHash:f.textHash,originalHash:f.originalHash,extractedHash:f.extractedHash,parentId:source.parentId,name:source.name,locator:f.locator?.label||source.id,fragmentLocator:f.locator,coverage:source.status==='partial'?'partial':'complete',text:f.text,ordinal:f.ordinal,retrievalReason:boost?'graph-citation':'text-match',score:score+boost};}).sort((a,b)=>b.score-a.score||a.ordinal-b.ordinal);
+   batches.push(entries);
+  }
+  // Round robin gives every selected document its best fragment before subsequent fragments.
+  batches.sort((a,b)=>a[0].sourceId.localeCompare(b[0].sourceId));
+  const primary=batches.map(b=>b.shift()),remaining=[];
+  while(batches.some(b=>b.length))for(const batch of batches)if(batch.length)remaining.push(batch.shift());
+  candidates.push(...primary,...remaining);
   candidates.sort((a,b)=>Number(b.field===section)-Number(a.field===section));
-  const retrievalOrder=[{scope:'project',projectId:scope.projectId,status:scope.projectId?'captured':'project-unmapped',sourceIds:candidates.map(x=>x.id)}];
+  const retrievalOrder=[{scope:'project',projectId:scope.projectId,status:scope.projectId?'captured':'project-unmapped',sourceIds:candidates.slice(0,40).map(x=>x.id),...(candidates.length>40?{omittedCount:candidates.length-40}:{})}];
   const unavailableSourceIds=[];
   if(capturedDraft)for(const [field,value]of Object.entries(capturedDraft.values))candidates.unshift({id:`draft.${state.id}.${field}`,kind:'case-field',scope:'case',projectId:scope.projectId,version:state.functionalVersion,contentHash:hash(value),locator:`draft.${field}`,coverage:'complete',text:typeof value==='string'?value:JSON.stringify(value),draft:true});
   // Shared question material must be filtered before an external reader is invoked.
@@ -144,20 +153,24 @@ export class KnowledgeCatalog{
    }
    retrievalOrder.push(trace);
   }
-  const context={scope,...(caseOnly?{audience:'case'}:{}),manifest:{sources:[],retrievalOrder,hash:'0'.repeat(64)},sources:[],functional:{title:state.functional.title.slice(0,1000),need:state.functional.need.slice(0,1000)},revision:state.revision,functionalVersion:state.functionalVersion,functionalHash:functionalHash(state),section,...(capturedDraft?{draft:capturedDraft}:{}),coverage:{partial:false,unavailableSourceIds,omittedSourceIds:[],partialSourceIds:[]},primarySearchCompleted:Boolean(scope.projectId)};
-  const metadata=source=>Object.fromEntries(['id','kind','scope','projectId','version','contentHash','locator','coverage','parentId','name','draft'].filter(key=>source[key]!==undefined).map(key=>[key,source[key]]));
+  const seenDocuments=new Set(),priority=new Map();
+  for(const source of candidates){let rank=source.kind==='case-field'?(['title','need'].includes(source.field)?100:60):70;if(source.fragmentId){rank=seenDocuments.has(source.sourceId)?10:80;seenDocuments.add(source.sourceId);}priority.set(source.id,rank);}
+  candidates.sort((a,b)=>priority.get(b.id)-priority.get(a.id));
+  const binding={selectionRevision:selection.revision,functionalHash:functionalHash(state),catalogHash:scope.catalogHash,scopeHash:scope.scopeHash,sources:contextSourceRecords(state).filter(s=>selectedIds.has(s.id)).map(s=>({id:s.id,version:s.version,contentHash:s.contentHash,originalHash:s.originalHash||null,extractedHash:s.extractedHash||null})),manifestHash:'0'.repeat(64),fragmentIds:[],retrievalVersion:'text-graph-round-robin.v1',graphId:graph?.id||null,graphHash:graph?.graphHash||null};
+  const context={scope,binding,contextDependencyHash:dependencyHash,...(caseOnly?{audience:'case'}:{}),manifest:{sources:[],retrievalOrder,hash:'0'.repeat(64)},sources:[],functional:{title:state.functional.title.slice(0,1000),need:state.functional.need.slice(0,1000)},revision:state.revision,functionalVersion:state.functionalVersion,functionalHash:functionalHash(state),section,...(capturedDraft?{draft:capturedDraft}:{}),coverage:{partial:false,unavailableSourceIds,omittedSourceIds:[],partialSourceIds:[]},primarySearchCompleted:Boolean(scope.projectId)};
+  const metadata=source=>Object.fromEntries(['id','kind','scope','projectId','version','contentHash','locator','coverage','parentId','name','draft','sourceId','fragmentId','originalHash','extractedHash','fragmentLocator','retrievalReason'].filter(key=>source[key]!==undefined).map(key=>[key,source[key]]));
   if(bytes(context)>maxBytes)fail(413,'context-limit','El borrador y la información de contexto superan el límite permitido.');
   for(const source of candidates){
    const meta=metadata(source);
    if(source.coverage==='not-read'){
     context.manifest.sources.push(meta);if(bytes(context)>maxBytes){context.manifest.sources.pop();context.coverage.omittedSourceIds.push(source.id);}context.coverage.partial=true;continue;
    }
-   let low=0,high=Math.min(source.text.length,2500),best=null;
+   let low=0,high=Math.min(source.text.length,source.fragmentId?2000:Math.max(200,Math.floor((maxBytes-4000)/(Math.min(candidates.length,30)*2)))),best=null;
    while(low<=high){
     const size=Math.floor((low+high)/2),part=excerpt(source.text,query,size),partial=part.text.length<source.text.length;
     const entry={...meta,coverage:partial?'partial':meta.coverage,locator:partial?`${meta.locator}#chars=${part.start}-${part.end}`:meta.locator,text:part.text};
     context.sources.push(entry);context.manifest.sources.push(metadata(entry));
-    const fits=bytes(context)+512<=maxBytes;context.sources.pop();context.manifest.sources.pop();
+    const fits=bytes(context)+2500<=maxBytes;context.sources.pop();context.manifest.sources.pop();
     if(fits){best=entry;low=size+1;}else high=size-1;
    }
    if(best&&(best.text.length||!source.text.length)){
@@ -168,18 +181,27 @@ export class KnowledgeCatalog{
   context.coverage.partial||=Boolean(unavailableSourceIds.length||context.coverage.omittedSourceIds.length);
   // Bound metadata for unusually large captures without claiming omitted sources were read.
   for(const trace of context.manifest.retrievalOrder)if(trace.sourceIds.length>40){trace.omittedCount=trace.sourceIds.length-40;trace.sourceIds=trace.sourceIds.slice(0,40);}
-  for(const key of ['omittedSourceIds','unavailableSourceIds','partialSourceIds'])if(context.coverage[key].length>40){context.coverage[key+'Count']=context.coverage[key].length;context.coverage[key]=context.coverage[key].slice(0,40);}
+  for(const key of ['omittedSourceIds','unavailableSourceIds','partialSourceIds'])if(context.coverage[key].length>8){context.coverage[key+'Count']=context.coverage[key].length;context.coverage[key]=context.coverage[key].slice(0,8);}
+  context.coverage.omittedFragmentCount=Math.max(0,totalFragments-context.sources.filter(s=>s.fragmentId).length);
+  context.coverage.partial||=context.coverage.omittedFragmentCount>0;
+  context.binding.fragmentIds=context.sources.filter(s=>s.fragmentId).map(s=>s.id);
   context.manifest.hash=hash({...context.manifest,hash:undefined});
+  context.binding.manifestHash=context.manifest.hash;
   if(bytes(context)>maxBytes)fail(413,'context-limit','El contexto supera el límite permitido; acota la sección.');
   return context;
  }
  async revalidate(state,actor,context,{allowStaleContent=false}={}){
   const catalog=await this.load(),current=resolveFrom(catalog,state,actor),captured=context?.scope;
   if(!captured||captured.actorId!==actor.id||captured.caseId!==state.id||captured.projectId!==current.projectId||captured.clientId!==current.clientId)fail(409,'scope-changed','Cambió el ámbito de la conversación.');
+  if(!allowStaleContent&&context.contextDependencyHash!==undefined&&context.contextDependencyHash!==contextDependencyHash(state))fail(409,'proposal-stale','Cambió la selección o extracción de contexto.');
   const localSources=new Map(caseSources(state).map(x=>[x.id,x]));
+  const ownSources=new Map(contextSourceRecords(state).filter(s=>['file','url'].includes(s.kind)).map(s=>[s.id,s]));
+  const verifiedFragments=new Map();
   for(const source of context.manifest?.sources||[]){
    if(source.draft)continue;
-   if(source.kind==='case-field'||source.parentId){
+   if(['file','url'].includes(source.kind)){
+    if(!allowStaleContent){const now=ownSources.get(source.sourceId||source.id);if(!now||source.version!==now.version||source.fragmentId&&(source.originalHash!==now.originalHash||source.extractedHash!==now.extractedHash))fail(409,'proposal-stale','Cambió la evidencia original.');if(source.fragmentId){if(!verifiedFragments.has(now.id)){let fragments;try{fragments=await this.readContextSource?.(state,now);}catch{fail(409,'context-integrity','No se pudo verificar la evidencia original.');}if(!Array.isArray(fragments))fail(409,'context-integrity','No se pudo verificar la evidencia original.');verifiedFragments.set(now.id,new Map(fragments.map(f=>[f.id,f])));}const fragment=verifiedFragments.get(now.id).get(source.id);if(!fragment||fragment.sourceId!==now.id||fragment.version!==now.version||fragment.originalHash!==now.originalHash||fragment.extractedHash!==now.extractedHash||fragment.textHash!==source.contentHash||hash(fragment.text)!==source.contentHash)fail(409,'proposal-stale','Cambió un fragmento de la evidencia original.');}}
+   }else if(source.kind==='case-field'||source.parentId){
     const now=localSources.get(source.id);if(!allowStaleContent&&(!now||now.contentHash!==source.contentHash||now.version!==source.version))fail(409,'proposal-stale','Cambió una fuente del expediente.');
    }else{
     const now=catalog.sources.find(x=>x.id===source.id);if(!now||!current.sourceIds.includes(source.id))fail(403,'forbidden','Una fuente ya no está autorizada.');

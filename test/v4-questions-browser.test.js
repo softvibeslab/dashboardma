@@ -47,7 +47,7 @@ test('V4 question workspace browser flow with explicit protocol fixtures',{timeo
      return response(f.view);
     }
     if(route?.endsWith('/ai/preview'))return response({purpose:'enrich',contextCoverage:{partial:false,sources:[]}});
-    if(route?.endsWith('/ai/generate')&&body){await new Promise(resolve=>setTimeout(resolve,150));if(body.expectedRevision!==f.view.case.revision)return response({error:{code:'stale-revision',message:'La versión del expediente cambió.'}},409);f.aiAccepted=(f.aiAccepted||0)+1;return response({executionId:body.executionId});}
+    if(route?.endsWith('/ai/generate')&&body){await new Promise(resolve=>setTimeout(resolve,150));if(body.expectedRevision!==f.view.case.revision)return response({error:{code:'stale-revision',message:'La versión del expediente cambió.'}},409);f.aiAccepted=(f.aiAccepted||0)+1;const execution={executionId:body.executionId,caseId:f.view.case.id,actor:'ba',purpose:body.purpose,status:'in-progress',at:new Date().toISOString()};f.view.case.aiExecutions=[...(f.view.case.aiExecutions||[]),execution];return response({execution},202);}
     if(route?.endsWith('/chat/capabilities'))return response({available:true,coverage:'project-unmapped'});
     if(route?.endsWith('/chat/sessions')&&!body)return response({items:[]});
     if(route?.endsWith('/chat/sessions')&&body){await new Promise(resolve=>setTimeout(resolve,150));return response({session:{id:'synthetic-session'}});}
@@ -85,6 +85,7 @@ test('V4 question workspace browser flow with explicit protocol fixtures',{timeo
   assert.equal(await ev('window.questionFixture.aiAccepted||0'),0);
   await click('[data-form=ai-seed] [data-action=discard-form-draft]');await fill('#ai-purpose','enrich');await click('[data-action=ai-generate]');await wait('document.querySelector("#message").textContent.includes("Solicitud registrada")');
   assert.equal(await ev('window.questionFixture.aiAccepted'),1);
+  if(await ev('document.querySelector(".proposal-review-dialog")?.open'))await click('[data-review-close]');
   assert.equal(await ev('(()=>{const calls=window.questionFixture.requests.filter(r=>r.route.endsWith("/ai/generate"));return calls.length===2&&calls[0].body.executionId!==calls[1].body.executionId&&calls[1].body.purpose==="enrich";})()'),true,'only explicit retry creates a new execution');
   await click('[data-action=question-workspace-tab][data-value=questions]');
   await click('[data-action=question-copy-suggestion][data-question-id=Q-Q]');

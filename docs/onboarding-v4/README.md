@@ -6,6 +6,8 @@ V4 organiza el análisis por funcionalidad y por responsabilidad. El equipo comp
 
 **Publicado el 2026-11-27:** el diagnóstico de contexto, las preguntas por área, las sugerencias de Hermes y la confirmación humana tienen una [guía de usuario y base de wiki](wiki/README.md). El contrato y el estado de entrega están en [la feature de diagnóstico y preguntas](../../work/features/2026-11-27-onboarding-v4-context-questions/cp5-closure.md).
 
+La carga de documentos/URLs, el grafo de evidencia y la revisión de puntos por área se describen en la [guía de contexto y propuestas](context-files-and-proposal-review.md). El estado de validación y publicación está enlazado desde esa guía.
+
 ## Revisar localmente
 
 Requiere Node.js 20 o superior. Desde la raíz de dashboardma:

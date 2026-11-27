@@ -1,0 +1,35 @@
+# Apply before people-directory so the published team mounts remain last.
+services:
+  onboarding-v4:
+    environment:
+      V4_CONTEXT_EXTRACTOR_SOCKET: /run/v4-extractor/extractor.sock
+      V4_CONTEXT_URL_DENIED_HOSTS: ${V4_CONTEXT_URL_DENIED_HOSTS:-}
+    volumes:
+      - onboarding_v4_extractor_socket:/run/v4-extractor:rw
+    depends_on:
+      onboarding-v4-extractor:
+        condition: service_healthy
+  onboarding-v4-extractor:
+    image: dashboardma-onboarding-v4-extractor:${V4_RELEASE:?Set the reviewed full commit}
+    build:
+      context: ..
+      dockerfile: Dockerfile.onboarding-v4-extractor
+      args:
+        V4_REVISION: ${V4_RELEASE:?Set the reviewed full commit}
+    container_name: dashboardma-onboarding-v4-extractor
+    network_mode: none
+    volumes:
+      - onboarding_v4_data:/data:ro
+      - onboarding_v4_extractor_socket:/run/v4-extractor:rw
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: '1.0'
+    restart: 'no'
+volumes:
+  onboarding_v4_extractor_socket:
+    name: dashboardma-onboarding-v4-extractor-socket

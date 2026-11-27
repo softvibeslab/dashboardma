@@ -1,0 +1,26 @@
+✔ case-only retrieval reads selected own fragments including matching final fragment (10.519083ms)
+✔ explicit exclusion prevents reading own sources and invalidates prior binding (5.780084ms)
+✖ revalidation rereads immutable evidence and refuses changed fragment content (4.391375ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.469583
+
+✖ failing tests:
+
+test at test/v4-context-retrieval.test.js:10:1
+✖ revalidation rereads immutable evidence and refuses changed fragment content (4.391375ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-retrieval.test.js:10:435)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

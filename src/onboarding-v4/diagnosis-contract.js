@@ -1,4 +1,5 @@
 import {hash,functionalHash} from './model.js';
+import {contextDependencyHash} from './context-state.js';
 import {questionBindingHash,normalizedQuestion} from './question-state.js';
 
 const fail=()=>{throw Object.assign(Error('Hermes no devolvió un diagnóstico válido.'),{status:502,code:'invalid-output'});};
@@ -7,7 +8,8 @@ const text=(value,max=600,{empty=false}={})=>{if(typeof value!=='string'||value.
 export const normalizedQuestionText=normalizedQuestion;
 export const diagnosisQuestionId=(caseId,text)=>'DQ-'+hash({caseId,text:normalizedQuestionText(text)}).slice(0,20);
 /** Operational revisions, jobs, draft answers and suggestions are not decision input. */
-export const diagnosisInputHash=state=>hash({functionalHash:functionalHash(state),questionBinding:questionBindingHash(state)});
+export const legacyDiagnosisInputHash=state=>hash({functionalHash:functionalHash(state),questionBinding:questionBindingHash(state)});
+export const diagnosisInputHash=state=>hash({version:2,functionalHash:functionalHash(state),questionBinding:questionBindingHash(state),contextDependencyHash:contextDependencyHash(state)});
 
 export function validateDiagnosisOutput(value,{context,areas=[],readSourceIds=[],unconfirmedBlockingCount=0}={}){
  exact(value,['status','summary','findings','questions']);

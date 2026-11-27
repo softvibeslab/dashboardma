@@ -1,0 +1,16 @@
+✔ public URL parser preserves document query and rejects credentials, private hosts, IP forms and schemes (5.615209ms)
+✔ address policy rejects local, metadata, reserved and IPv4-in-IPv6 forms (0.57275ms)
+✔ IPv6 policy applies CIDRs independent of zero-padding and compressed spelling (0.144917ms)
+✔ mixed public/private DNS is blocked before transport (0.721084ms)
+✔ CNAME to internal host is blocked before transport (0.198583ms)
+✔ capture pins approved IP and does not send credentials; redirects revalidate before request (0.332583ms)
+✔ requires-access on HTTP403 or login HTML, no invented captured content (2.059541ms)
+✔ real bytes captured once with original/final URL and deadline enforced (22.854167ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.307583

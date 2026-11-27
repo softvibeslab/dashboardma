@@ -1,0 +1,43 @@
+✖ case-only retrieval reads selected own fragments including matching final fragment (4.864291ms)
+✖ explicit exclusion prevents reading own sources and invalidates prior binding (1.351667ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.018542
+
+✖ failing tests:
+
+test at test/v4-context-retrieval.test.js:8:1
+✖ case-only retrieval reads selected own fragments including matching final fragment (4.864291ms)
+  AssertionError [ERR_ASSERTION]: selected immutable own evidence must be retrieved beyond its beginning
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-retrieval.test.js:8:332)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v4-context-retrieval.test.js:9:1
+✖ explicit exclusion prevents reading own sources and invalidates prior binding (1.351667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-retrieval.test.js:9:477)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

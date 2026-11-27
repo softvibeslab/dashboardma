@@ -113,6 +113,7 @@ test('V4 real-browser team flow: separate cases, functional editing, questions, 
   const readCase=()=>evaluate(`fetch(${JSON.stringify(base+'/api/cases/')}+${JSON.stringify(importedId)}).then(r=>r.json())`);
   const originalNeed=(await readCase()).case.functional.need;
   await click('[data-action="ai-generate"]');await wait('!!document.querySelector("[data-form=ai-adopt]")');
+  if(await evaluate('document.querySelector(".proposal-review-dialog")?.open'))await click('[data-review-close]');
   assert.equal(inferenceCalls,1);assert.equal((await readCase()).case.functional.need,originalNeed,'proposal is not applied by generation');
   assert.equal(await evaluate('document.querySelector("#ai-include-summary").disabled'),true,'unreviewed summary cannot be included');
   await click('[data-action="review-summary"]');await wait('document.querySelector("#message").textContent.includes("Resumen revisado")');

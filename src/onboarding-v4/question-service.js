@@ -1,5 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {hash,fail} from './model.js';
+import {assertContextReady,contextDependencyHash} from './context-state.js';
 import {TeamDirectory,areaProfile} from './team-directory.js';
 import {applyQuestionAction,projectQuestionWorkspace} from './question-workflow.js';
 import {createDiagnosisService,diagnosisInputHash} from './diagnosis-service.js';
@@ -20,7 +21,7 @@ export class QuestionService{
   this.directory=teamDirectory instanceof TeamDirectory?teamDirectory:new TeamDirectory(teamDirectory?{directory:teamDirectory}:{});
   this.diagnosis=createDiagnosisService({profile,catalog,teamDirectory:this.directory});this.running=new Map();this.automatic=new Map();this.ready=this.recover();
  }
- async recover(){for(const state of await this.store.list()){let changed=false;for(const job of state.contextJobs||[])if(active.has(job.status)){job.status='interrupted';job.finishedAt=now();job.error={code:'interrupted-no-retry',message:'El análisis fue interrumpido; no se repitió automáticamente.'};changed=true;}if(changed)await this.store.write(state);}}
+ async recover(){for(const listed of await this.store.list())await this.store.serial(async()=>{const state=await this.store.read(listed.id);if(!state)return;let changed=false;for(const job of state.contextJobs||[])if(active.has(job.status)){job.status='interrupted';job.finishedAt=now();job.error={code:'interrupted-no-retry',message:'El análisis fue interrumpido; no se repitió automáticamente.'};changed=true;}if(changed)await this.store.write(state);});}
  async state(id){const state=await this.store.read(id);if(!state)fail(404,'not-found','Requerimiento no encontrado.');return state;}
  async eligible(state){const ids=[];for(const user of this.users)try{await this.catalog.resolve(state,{...user,authenticated:true});ids.push(user.id);}catch(e){if(![403,409].includes(e.status))throw e;}return ids;}
  async assertAccess(state,actor){await this.catalog.resolve(state,actor);}
@@ -33,18 +34,20 @@ export class QuestionService{
   if(analysis?.current)try{await this.diagnosis.assertCurrent(state,actor,record);}catch{analysis={...analysis,current:false};}
   return {team:{areas:directory.areas,currentAreaId:membership.primaryAreaId,actorAreaIds:membership.areaIds,eligibleActors:this.users.filter(u=>eligibleActorIds.includes(u.id)).map(u=>({id:u.id,displayName:u.name||u.displayName||u.id,areaIds:areaProfile(directory,u.id).areaIds}))},questionWorkspace:{...projection,enabled:Boolean(this.profile),canAnalyze:allowed&&Boolean(this.profile),canAdopt:allowed&&actor.roles.includes('editor'),canEditQuestions:allowed&&actor.roles.includes('editor'),analysis:allowed?analysis:null,jobs:allowed?(state.contextJobs||[]).slice(-10).map(publicJob):[]}};
  }
- async runDiagnostic(caseId,actor,{clientRequestId,expectedRevision,cause='manual',internal=false}={}){
+ async runDiagnostic(caseId,actor,{clientRequestId,expectedRevision,cause='manual',internal=false,allowPartial=true,reuseCurrent=false}={}){
   await this.ready;
   let launch=false,snapshot;
   const admitted=await this.store.serial(async()=>{
-   const state=await this.state(caseId);await this.assertAccess(state,actor);const input={clientRequestId,expectedRevision},type='context.diagnosis';let r;
+   const state=await this.state(caseId);await this.assertAccess(state,actor);const input={clientRequestId,expectedRevision,...(cause==='context-analyze'?{allowPartial}:{})},type=cause==='context-analyze'?'context.analyze':'context.diagnosis';let r;
    if(!internal){r=receipt(state,actor,type,input);if(r.prior){const prior=state.contextJobs?.find(j=>j.id===r.prior.resultId);if(!prior)fail(409,'request-conflict','No se encontró el trabajo registrado.');return prior;}sameRevision(state,input);}
+   assertContextReady(state,{allowPartial});
+   if(reuseCurrent){const record=await this.current(state,actor),directory=await this.directory.load(),graph=(state.contextGraphs||[]).findLast(g=>g.inputHash===diagnosisInputHash(state)&&g.contextDependencyHash===contextDependencyHash(state)&&g.directoryRevision===directory.revision),priorJob=record&&(state.contextJobs||[]).find(j=>j.id===record.id&&j.status==='completed');if(record&&graph&&priorJob){if(!internal){state.requestReceipts.push({actor:actor.id,clientRequestId,type,payloadHash:r.payloadHash,resultId:priorJob.id,revision:state.revision});await this.store.write(state);}return priorJob;}}
    const inputHash=diagnosisInputHash(state),existing=(state.contextJobs||[]).find(j=>active.has(j.status)&&j.inputHash===inputHash&&j.actorId===actor.id);
    if(existing){if(!internal){state.requestReceipts.push({actor:actor.id,clientRequestId,type,payloadHash:r.payloadHash,resultId:existing.id,revision:state.revision});await this.store.write(state);}return existing;}
    if(!await this.supported())fail(503,'profile-unavailable','El diagnóstico de Hermes no está disponible.');
    if((state.contextJobs?.length||0)>=100)fail(409,'analysis-limit','Este expediente alcanzó el límite de análisis.');
    if(this.running.size>=50)fail(429,'capacity','La cola de análisis está completa.');
-   const job={id:randomUUID(),actorId:actor.id,inputHash,status:'queued',cause,createdAt:now()};snapshot=structuredClone(state);state.contextJobs||=[];state.contextJobs.push(job);state.revision++;state.updatedAt=now();state.audit.push({type:'context.analysis.started',actor:actor.id,at:state.updatedAt,revision:state.revision,jobId:job.id});
+   const job={id:randomUUID(),actorId:actor.id,inputHash,status:'queued',cause,allowPartial,createdAt:now()};snapshot=structuredClone(state);state.contextJobs||=[];state.contextJobs.push(job);state.revision++;state.updatedAt=now();state.audit.push({type:'context.analysis.started',actor:actor.id,at:state.updatedAt,revision:state.revision,jobId:job.id});
    if(!internal)state.requestReceipts.push({actor:actor.id,clientRequestId,type,payloadHash:r.payloadHash,resultId:job.id,revision:state.revision});
    await this.store.write(state);launch=true;return job;
   });
@@ -53,17 +56,17 @@ export class QuestionService{
  }
  async execute(caseId,actor,job,snapshot){
   let record,error;
-  try{await this.store.serial(async()=>{const state=await this.state(caseId),current=state.contextJobs.find(j=>j.id===job.id);current.status='in-progress';await this.store.write(state);});record=await this.diagnosis.generate(snapshot,actor,{executionId:job.id});}catch(e){error=e;}
-  await this.store.serial(async()=>{const state=await this.state(caseId),current=state.contextJobs.find(j=>j.id===job.id);if(error){current.status='failed';current.error=safeError(error);}else try{await this.diagnosis.assertCurrent(state,actor,record);state.contextAnalyses||=[];state.contextAnalyses.push(record);state.contextAnalyses=state.contextAnalyses.slice(-20);current.status='completed';}catch(e){current.status=e.status===409?'obsolete':'failed';current.error=safeError(e);}current.finishedAt=now();state.revision++;state.updatedAt=now();state.audit.push({type:'context.analysis.finished',actor:actor.id,at:state.updatedAt,revision:state.revision,jobId:job.id,status:current.status});await this.store.write(state);});
+  try{await this.store.serial(async()=>{const state=await this.state(caseId),current=state.contextJobs.find(j=>j.id===job.id);current.status='in-progress';await this.store.write(state);});record=await this.diagnosis.generate(snapshot,actor,{executionId:job.id,allowPartial:job.allowPartial});}catch(e){error=e;}
+  await this.store.serial(async()=>{const state=await this.state(caseId),current=state.contextJobs.find(j=>j.id===job.id);if(error){current.status='failed';current.error=safeError(error);}else try{await this.diagnosis.assertCurrent(state,actor,record);state.contextAnalyses||=[];state.contextAnalyses.push(record);state.contextAnalyses=state.contextAnalyses.slice(-20);if(this.graphs){const graph=await this.graphs.build(state,actor,record);state.contextGraphs||=[];state.contextGraphs.push(graph);state.contextGraphs=state.contextGraphs.slice(-20);current.graphId=graph.id;}current.status='completed';}catch(e){current.status=e.status===409?'obsolete':'failed';current.error=safeError(e);}current.finishedAt=now();state.revision++;state.updatedAt=now();state.audit.push({type:'context.analysis.finished',actor:actor.id,at:state.updatedAt,revision:state.revision,jobId:job.id,status:current.status});await this.store.write(state);});
  }
- async ensureCurrent(caseId,actor,cause='before-enrich'){
+ async ensureCurrent(caseId,actor,cause='before-enrich',{allowPartial=true}={}){
   const state=await this.state(caseId);await this.assertAccess(state,actor);const current=await this.current(state,actor);if(current)return current;
-  const {job}=await this.runDiagnostic(caseId,actor,{internal:true,cause});await this.running.get(job.id);
+  const {job}=await this.runDiagnostic(caseId,actor,{internal:true,cause,allowPartial});await this.running.get(job.id);
   const fresh=await this.state(caseId),result=await this.current(fresh,actor);if(!result){const saved=fresh.contextJobs?.find(j=>j.id===job.id);throw Object.assign(Error(saved?.error?.message||'Vuelve a analizar el contexto actual.'),{code:saved?.error?.code||'diagnosis-stale',status:409});}return result;
  }
  schedule(caseId,actor,cause){
   const key=caseId+':'+actor.id;if(this.automatic.has(key))return this.automatic.get(key);
-  const task=(async()=>{await this.ready;if(!await this.supported())return;const state=await this.state(caseId);if(await this.current(state,actor))return;const inputHash=diagnosisInputHash(state);if((state.contextJobs||[]).some(job=>job.actorId===actor.id&&job.inputHash===inputHash&&['answer-confirmed','enrichment-applied'].includes(job.cause)))return;await this.runDiagnostic(caseId,actor,{internal:true,cause});})().catch(()=>{/* A saved human decision is not undone by unavailable analysis. */}).finally(()=>this.automatic.delete(key));this.automatic.set(key,task);return task;
+  const task=(async()=>{await this.ready;if(!await this.supported())return;const state=await this.state(caseId);if(await this.current(state,actor))return;const inputHash=diagnosisInputHash(state);if((state.contextJobs||[]).some(job=>job.actorId===actor.id&&job.inputHash===inputHash&&['answer-confirmed','enrichment-applied','review-points-adopted'].includes(job.cause)))return;await this.runDiagnostic(caseId,actor,{internal:true,cause});})().catch(()=>{/* A saved human decision is not undone by unavailable analysis. */}).finally(()=>this.automatic.delete(key));this.automatic.set(key,task);return task;
  }
  async act(caseId,actor,type,input,{questionId,diagnosisId}={}){
   await this.ready;
@@ -73,6 +76,7 @@ export class QuestionService{
    if(type==='adopt'){const record=state.contextAnalyses?.find(d=>d.id===diagnosisId);await this.diagnosis.assertCurrent(state,actor,record);proposedQuestions=record.output.questions.map(({suggestedAnswer,...q})=>({...q,suggestion:suggestedAnswer}));}
    const next=applyQuestionAction(state,{type,...input,...(questionId?{questionId}:{})},actor,{users:this.users,directory,eligibleActorIds,proposedQuestions,analysisId:diagnosisId});
    if(next.revision===state.revision){next.revision++;next.updatedAt=now();}
+   if(this.graphs&&type!=='draft')await this.graphs.reproject(next,actor);
    next.requestReceipts.push({actor:actor.id,clientRequestId:input.clientRequestId,type:routeType,payloadHash:r.payloadHash,revision:next.revision});await this.store.write(next);return {state:next,replay:false};
   });
   if(type==='confirm'&&!result.replay)await this.schedule(caseId,actor,'answer-confirmed');return this.view(await this.state(caseId),actor);

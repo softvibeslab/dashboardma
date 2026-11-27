@@ -1,0 +1,12 @@
+FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+ARG V4_REVISION=uncommitted
+LABEL org.opencontainers.image.revision=$V4_REVISION
+RUN apk add --no-cache python3=3.12.16-r0 py3-pillow=11.2.1-r0 poppler-utils=25.04.0-r0 tesseract-ocr=5.5.0-r2 tesseract-ocr-data-eng=5.5.0-r2 tesseract-ocr-data-spa=5.5.0-r2 font-dejavu=2.37-r6 \
+    && addgroup -g 1000 extractor && adduser -D -u 1000 -G extractor extractor \
+    && mkdir -p /run/v4-extractor /app /data && chown extractor:extractor /run/v4-extractor /app
+WORKDIR /app
+COPY --chown=extractor:extractor scripts/v4-context-extractor.py ./v4-context-extractor.py
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 V4_DATA_DIR=/data V4_CONTEXT_EXTRACTOR_SOCKET=/run/v4-extractor/extractor.sock
+USER extractor
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s CMD python3 /app/v4-context-extractor.py --health
+CMD ["python3", "/app/v4-context-extractor.py"]

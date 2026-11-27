@@ -1,0 +1,17 @@
+✔ diagnosis binding changes on selection and keeps operational jobs irrelevant (2.325959ms)
+✔ native v2 validates real reads and derives review points from exact targets (3.614291ms)
+✔ v2 rejects unread references, fabricated targets and inactive areas (3.478ms)
+✔ explicit partial consent and selection revision are enforced before inference (1.114375ms)
+✔ graph contains exact provenance and paginated fragment inspector with all endpoints (79.536125ms)
+✔ graph omits private proposal points for other authorized readers and reprojects without inference (71.882917ms)
+✔ point batch creates one managed identity and exact replay never duplicates it (11.140584ms)
+✔ all-duplicate adoption preserves managed question but consumes proposal version (2.530542ms)
+✔ adoption rejects foreign actor, manipulated selection and canonical points atomically (2.2865ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.8775

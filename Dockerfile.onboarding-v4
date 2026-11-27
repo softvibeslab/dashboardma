@@ -9,7 +9,7 @@ COPY --chown=node:node src/onboarding-v2 ./src/onboarding-v2
 COPY --chown=node:node src/onboarding-v3 ./src/onboarding-v3
 COPY --chown=node:node src/onboarding-v4 ./src/onboarding-v4
 COPY --chown=node:node public/onboarding-v4 ./public/onboarding-v4
-RUN mkdir -p /app/data/onboarding-v4 && chown -R node:node /app/data
+RUN mkdir -p /app/data/onboarding-v4 /run/v4-extractor && chown -R node:node /app/data /run/v4-extractor
 USER node
 EXPOSE 4194
 HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://127.0.0.1:4194/dashboard/onboarding-v4/api/config').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

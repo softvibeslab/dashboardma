@@ -1,0 +1,11 @@
+✔ graph contains exact provenance and paginated fragment inspector with all endpoints (74.638375ms)
+✔ graph omits private proposal points for other authorized readers and reprojects without inference (66.345167ms)
+✔ diagnosis recovery rereads under store serialization and preserves concurrent file recovery (2.040792ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 200.207667

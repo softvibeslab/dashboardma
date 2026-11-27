@@ -1,0 +1,34 @@
+V4 browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-team-browser-SRncCf
+✔ V4 real-browser team flow: separate cases, functional editing, questions, independent review, handoff, conflict and mobile (3040.108833ms)
+✖ Chrome uses live UI contracts for files, graph, deferred review, drafts and shared assignments (5945.993875ms)
+V4 generation browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-generation-browser-15xFHR
+✔ V4 Chrome generates bounded summary and enrichment only after confirmation and preserves the human draft (1407.179917ms)
+✔ V4 question workspace browser flow with explicit protocol fixtures (4911.075791ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15607.358208
+
+✖ failing tests:
+
+test at test/v4-context-workflow-browser.test.js:40:1
+✖ Chrome uses live UI contracts for files, graph, deferred review, drafts and shared assignments (5945.993875ms)
+  AssertionError [ERR_ASSERTION]: closing progress restores its initiating action after page refresh
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-workflow-browser.test.js:51:44)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
