@@ -28,7 +28,7 @@ function scopeLabel(coverage) {
 }
 
 /** A persistent UI surface, deliberately outside the case renderer. No inference on open. */
-export function createV4Chat({basePath,getContext,onApplied,request,pollInterval=850}={}) {
+export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,request,pollInterval=850}={}) {
  if(typeof document==='undefined')throw Error('Chat requires a browser document.');
  const base=String(basePath||'').replace(/\/$/,'');
  const api=request||(async(path,options={})=>{
@@ -39,7 +39,7 @@ export function createV4Chat({basePath,getContext,onApplied,request,pollInterval
  host.innerHTML=`<button type="button" class="v4-chat-launcher" data-chat-launcher aria-controls="v4-chat-panel" aria-expanded="false"><span aria-hidden="true">✦</span><span>Preguntar a Hermes</span></button>
  <section id="v4-chat-panel" class="v4-chat-panel" data-chat-panel role="dialog" aria-labelledby="v4-chat-title" hidden>
  <header class="v4-chat-header"><div><span class="v4-chat-eyebrow">TU ASISTENTE DE TRABAJO</span><h2 id="v4-chat-title">Hermes</h2></div><button type="button" data-chat-close aria-label="Cerrar conversación">×</button></header>
- <div class="v4-chat-context"><strong data-chat-context>Selecciona un requerimiento</strong><small data-chat-coverage></small><small data-chat-revision></small></div>
+ <div class="v4-chat-context"><strong data-chat-context>Selecciona un requerimiento</strong><small data-chat-coverage></small><small data-chat-revision></small></div><div class="v4-chat-question-focus" data-chat-question-focus hidden></div>
  <div class="v4-chat-body" data-chat-body><div data-chat-messages class="v4-chat-messages" role="log" aria-label="Conversación con Hermes" aria-relevant="additions"></div><div data-chat-proposals></div></div>
  <div class="v4-chat-feedback"><p data-chat-status role="status" aria-live="polite"></p><p data-chat-error role="alert" hidden></p><div class="v4-chat-recovery"><button type="button" data-chat-retry hidden>Recuperar conversación</button><button type="button" data-chat-cancel hidden>Cancelar tarea</button><button type="button" data-chat-new hidden>Nueva conversación</button></div></div>
  <form data-chat-form class="v4-chat-form"><div class="v4-chat-suggestions"><button type="button" data-chat-prompt="¿Qué falta en este requerimiento?">¿Qué falta?</button><button type="button" data-chat-prompt="Resume el contexto disponible de este requerimiento.">Resumir contexto</button><button type="button" data-chat-prompt="Completa la sección actual con una propuesta para revisar." data-chat-intent="propose">Completar sección</button><button type="button" data-chat-prompt="Enriquece el funcional con una propuesta para revisar." data-chat-intent="propose">Enriquecer funcional</button><button type="button" data-chat-prompt="¿Qué conexiones relevantes existen dentro del proyecto y el conocimiento autorizado?">Ver conexiones</button></div>
@@ -68,10 +68,12 @@ export function createV4Chat({basePath,getContext,onApplied,request,pollInterval
   const mobile=matchMedia('(max-width: 720px)').matches;panel.setAttribute('aria-modal',String(mobile));const shell=document.querySelector('.app-shell');if(shell)shell.inert=Boolean(open&&mobile&&!host.hidden);
   $('[data-chat-context]').textContent=view?view.case.functional?.title||'Requerimiento':'Abre un requerimiento para conversar';
   $('[data-chat-coverage]').textContent=entry?scopeLabel(entry.coverage):'Hermes utilizará el contexto del expediente que elijas.';
-  $('[data-chat-revision]').textContent=view?`${view.case.id.slice(0,8)} · ${labels[ctx.section]||ctx.section||'Contexto'} · revisión ${view.case.revision}${entry?.includeDraft&&ctx.dirty?' · incluirá tu borrador':''}`:'';
+  $('[data-chat-revision]').textContent=view?`${view.case.id.slice(0,8)} · ${labels[ctx.section]||ctx.section||'Contexto'} · revisión ${view.case.revision}${entry?.question?' · '+entry.question.id:entry?.includeDraft&&ctx.dirty?' · incluirá tu borrador':''}`:'';
   const focused=document.activeElement,scroll=$('[data-chat-body]'),nearBottom=scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop<60;
-  $('[data-chat-messages]').innerHTML=entry?.messages.length?entry.messages.map(message=>`<article class="v4-chat-message ${message.role==='user'?'v4-chat-user':'v4-chat-assistant'}" data-message-id="${escape(message.id)}"><small>${message.role==='user'?'Tú':'Hermes'}</small><p>${escape(message.text||'')}</p>${sourcesMarkup(message.sources||message.citations)}</article>`).join(''):`<div class="v4-chat-welcome"><span aria-hidden="true">✦</span><h3>Del contexto a una propuesta clara.</h3><p>${entry?'Pregunta por el requerimiento, identifica lo que falta o pide una propuesta para enriquecerlo.':'Selecciona un requerimiento del equipo para empezar.'}</p></div>`;
-  $('[data-chat-proposals]').innerHTML=entry?[...entry.proposals.values()].map(proposal=>`<article class="v4-chat-proposal" data-chat-proposal="${escape(proposal.id)}"><div class="v4-chat-proposal-title"><h3>${escape(proposal.summary||'Propuesta para revisar')}</h3><span>${escape(({applied:'Guardada','partially-applied':'Selección guardada',obsolete:'Obsoleta','pending-review':'Por revisar'})[proposal.status]||proposal.status)}</span></div>${proposal.status==='pending-review'?`<label class="v4-chat-choice"><input type="radio" name="v4-chat-active-proposal" data-chat-active-proposal="${escape(proposal.id)}" ${entry.activeProposal===proposal.id?'checked':''}>Usar esta propuesta al pedir «aplica estos cambios»</label>`:''}${array(proposal.operations).map(op=>operationMarkup(entry,proposal,op)).join('')}${sourcesMarkup(proposal.contextManifest?.sources||proposal.context?.sources||proposal.sources)}${proposal.status==='pending-review'?`<button type="button" data-chat-apply="${escape(proposal.id)}" ${entry.applying||!view?.permissions?.canEdit?'disabled':''}>Aplicar selección</button>`:''}</article>`).join(''):'';
+  const messages=array(entry?.messages).filter(message=>entry?.question?message.questionId===entry.question.id:!message.questionId);
+  const questionFocus=$('[data-chat-question-focus]');questionFocus.hidden=!entry?.question;questionFocus.innerHTML=entry?.question?`<strong>${escape(entry.question.id)} · ${escape(entry.question.text)}</strong><p>Hermes consulta esta pregunta y las fuentes de la ficha. Su respuesta será una propuesta para revisar.</p><button type="button" data-chat-question-back>Volver al requerimiento</button>`:'';
+  $('[data-chat-messages]').innerHTML=messages.length?messages.map(message=>`<article class="v4-chat-message ${message.role==='user'?'v4-chat-user':'v4-chat-assistant'}" data-message-id="${escape(message.id)}"><small>${message.role==='user'?'Tú':'Hermes'}</small><p>${escape(message.text||'')}</p>${sourcesMarkup(message.sources||message.citations)}${message.role==='assistant'&&message.questionId&&message.canCopyToQuestion?`<button type="button" class="v4-chat-copy-question" data-chat-copy-question="${escape(message.id)}">Llevar a mi borrador</button>`:''}</article>`).join(''):`<div class="v4-chat-welcome"><span aria-hidden="true">✦</span><h3>${entry?.question?'Aclaremos esta pregunta.':'Del contexto a una propuesta clara.'}</h3><p>${entry?.question?'Pide alternativas, fundamento o ayuda para preparar una respuesta. Copiarla a tu borrador no la guarda ni confirma.':entry?'Pregunta por el requerimiento, identifica lo que falta o pide una propuesta para enriquecerlo.':'Selecciona un requerimiento del equipo para empezar.'}</p></div>`;
+  $('[data-chat-proposals]').innerHTML=entry&&!entry.question?[...entry.proposals.values()].map(proposal=>`<article class="v4-chat-proposal" data-chat-proposal="${escape(proposal.id)}"><div class="v4-chat-proposal-title"><h3>${escape(proposal.summary||'Propuesta para revisar')}</h3><span>${escape(({applied:'Guardada','partially-applied':'Selección guardada',obsolete:'Obsoleta','pending-review':'Por revisar'})[proposal.status]||proposal.status)}</span></div>${proposal.status==='pending-review'?`<label class="v4-chat-choice"><input type="radio" name="v4-chat-active-proposal" data-chat-active-proposal="${escape(proposal.id)}" ${entry.activeProposal===proposal.id?'checked':''}>Usar esta propuesta al pedir «aplica estos cambios»</label>`:''}${array(proposal.operations).map(op=>operationMarkup(entry,proposal,op)).join('')}${sourcesMarkup(proposal.contextManifest?.sources||proposal.context?.sources||proposal.sources)}${proposal.status==='pending-review'?`<button type="button" data-chat-apply="${escape(proposal.id)}" ${entry.applying||!view?.permissions?.canEdit?'disabled':''}>Aplicar selección</button>`:''}</article>`).join(''):'';
   if(focused?.dataset.chatOperation){const replacement=[...host.querySelectorAll('[data-chat-operation]')].find(input=>input.dataset.operationId===focused.dataset.operationId&&input.dataset.proposalId===focused.dataset.proposalId);replacement?.focus({preventScroll:true});}
   if(nearBottom)scroll.scrollTop=scroll.scrollHeight;
   if(composer.value!==(entry?.composer||''))composer.value=entry?.composer||'';
@@ -79,8 +81,8 @@ export function createV4Chat({basePath,getContext,onApplied,request,pollInterval
   $('[data-chat-status]').textContent=entry?.status||(entry?.loading?'Recuperando conversación…':entry?.available===false?'Hermes no está disponible en este expediente.':run?states[run.status]:'');
   $('[data-chat-error]').hidden=!entry?.error;$('[data-chat-error]').textContent=entry?.error||'';
   $('[data-chat-send]').disabled=disabled;composer.disabled=!entry;
-  for(const button of host.querySelectorAll('[data-chat-prompt]'))button.disabled=disabled||(button.dataset.chatIntent==='propose'&&!view?.permissions?.canEdit);
-  const draft=$('[data-chat-include-draft]');draft.checked=Boolean(entry?.includeDraft);draft.disabled=!entry||!ctx.dirty;draft.closest('label').hidden=!entry||!ctx.dirty&&!entry.includeDraft;
+  for(const button of host.querySelectorAll('[data-chat-prompt]')){button.disabled=disabled||(button.dataset.chatIntent==='propose'&&!view?.permissions?.canEdit);button.hidden=Boolean(entry?.question);}
+  const draft=$('[data-chat-include-draft]');draft.checked=Boolean(entry?.includeDraft);draft.disabled=!entry||Boolean(entry.question)||!ctx.dirty;draft.closest('label').hidden=!entry||Boolean(entry.question)||!ctx.dirty&&!entry.includeDraft;
   $('[data-chat-cancel]').hidden=!run;$('[data-chat-cancel]').disabled=Boolean(entry?.cancelling);
   $('[data-chat-retry]').hidden=!entry?.error||entry?.sending||entry?.applying;$('[data-chat-retry]').textContent=entry?.pendingApply?'Recuperar aplicación':entry?.pendingMessage?'Recuperar envío':'Recuperar conversación';
   $('[data-chat-new]').hidden=!entry?.sessionId||Boolean(run)||entry?.sending||entry?.applying;
@@ -115,26 +117,27 @@ export function createV4Chat({basePath,getContext,onApplied,request,pollInterval
  }
  async function submit(entry,text,intent){
   if(!entry||entry.sending||entry.applying||pendingRun(entry))return;
-  if(/^\s*aplica(?:r)?\b/i.test(text)){
+  if(!entry.question&&/^\s*aplica(?:r)?\b/i.test(text)){
    const explicit=/^\s*aplica(?:r)?\s+(?:estos cambios|los cambios seleccionados|la selecci[oó]n)\s*[.!]?\s*$/i.test(text),proposal=entry.proposals.get(entry.activeProposal);
    if(!explicit||!proposal||proposal.status!=='pending-review'){entry.error='Selecciona una propuesta y sus cambios, y pulsa «Aplicar selección» o escribe «aplica estos cambios».';render();return;}
    return apply(entry,proposal,text);
   }
   if(!text.trim())return;if(text.length>6000){error(entry,Error('El mensaje admite hasta 6000 caracteres.'));return;}
-  const ctx=copy(context()),view=ctx.view;if(!view||view.case.id!==entry.caseId)return;
+  const ctx=copy(context()),view=ctx.view,question=entry.question?copy(entry.question):null;if(!view||view.case.id!==entry.caseId)return;
   entry.sending=true;entry.error='';entry.status='Preparando solicitud…';render();
   try{
    await session(entry);
-   const body={clientRequestId:crypto.randomUUID(),expectedRevision:view.case.revision,intent:intent||(/\b(completa|completar|enriquece|enriquecer|prop[oó]n|redacta)\b/i.test(text)?'propose':'ask'),text,section:ctx.section||'context'};
-   if(entry.includeDraft&&ctx.dirty&&ctx.draft){const values=chatDraftValues(ctx.draft);body.draft={baseFunctionalVersion:view.case.functionalVersion,baseFunctionalHash:view.functionalHash,draftHash:await draftDigest(values),values};}
+   const body={clientRequestId:crypto.randomUUID(),expectedRevision:view.case.revision,intent:question?'ask':intent||(/\b(completa|completar|enriquece|enriquecer|prop[oó]n|redacta)\b/i.test(text)?'propose':'ask'),text,section:ctx.section||'context'};
+   if(question)body.questionId=question.id;
+   if(!question&&entry.includeDraft&&ctx.dirty&&ctx.draft){const values=chatDraftValues(ctx.draft);body.draft={baseFunctionalVersion:view.case.functionalVersion,baseFunctionalHash:view.functionalHash,draftHash:await draftDigest(values),values};}
    entry.pendingMessage={path:`${sessionPath(entry)}/messages`,body};await sendPending(entry);
   }catch(err){if(err.status&&err.status<500)entry.pendingMessage=null;error(entry,err);}finally{entry.sending=false;if(isCurrent(entry))render();}
  }
  async function sendPending(entry){
   const pending=entry.pendingMessage;if(!pending)return;
   const result=await api(pending.path,{method:'POST',body:pending.body});entry.pendingMessage=null;
-  registerMessage(entry,result.message||{id:pending.body.clientRequestId,role:'user',text:pending.body.text,runId:result.run.id});entry.runs.set(result.run.id,copy(result.run));if(result.run.status==='completed'){registerMessage(entry,result.run.message);registerProposal(entry,result.run.proposal);}
-  if(entry.composer===pending.body.text)entry.composer='';entry.status=states[result.run.status]||'Solicitud registrada';watch(entry,result.run);
+  registerMessage(entry,result.message||{id:pending.body.clientRequestId,role:'user',text:pending.body.text,runId:result.run.id,questionId:pending.body.questionId});entry.runs.set(result.run.id,copy(result.run));if(result.run.status==='completed'){registerMessage(entry,result.run.message);registerProposal(entry,result.run.proposal);}
+  if((entry.question?.id||'general')===(pending.body.questionId||'general')&&entry.composer===pending.body.text)entry.composer='';entry.composers.set(pending.body.questionId||'general','');entry.status=states[result.run.status]||'Solicitud registrada';watch(entry,result.run);
  }
  async function apply(entry,proposal,userInstruction){
   if(entry.applying)return;const selection=[...(entry.selections.get(proposal.id)||[])];if(!selection.length){error(entry,Error('Selecciona al menos un cambio para guardar.'));return;}
@@ -151,6 +154,8 @@ export function createV4Chat({basePath,getContext,onApplied,request,pollInterval
   }catch(err){if(err.status&&err.status<500)entry.pendingApply=null;error(entry,err);}finally{entry.applying=false;if(isCurrent(entry))render();}
  }
  function show(){if(host.hidden)return;open=true;render();composer.focus();if(current&&!current.loaded)void load(current);}
+ function setQuestion(question){if(!current)return;current.composers.set(current.question?.id||'general',current.composer);current.question=question?copy(question):null;current.composer=current.composers.get(question?.id||'general')||'';current.error='';current.status='';render();}
+ function openQuestion(question){update();if(!current||!currentView(current)?.case.functional?.questions?.some(q=>q.id===question?.id))return;setQuestion(question);show();}
  function close(){open=false;render();launcher.focus();}
  function update(){
   if(destroyed)return;const ctx=context(),actor=ctx.actor||ctx.view?.actor,authenticated=ctx.authenticated??Boolean(actor?.id);
@@ -158,7 +163,7 @@ export function createV4Chat({basePath,getContext,onApplied,request,pollInterval
   const nextIdentity=authenticated?actor?.id||'authenticated':'';
   if(identity!==nextIdentity){for(const entry of entries.values())stopEntry(entry);entries.clear();current=null;identity=nextIdentity;}
   if(!authenticated){open=false;render();return;}
-  const id=ctx.view?.case?.id,next=id?entries.get(id)||{caseId:id,view:ctx.view,composer:'',includeDraft:false,sessionId:null,messages:[],runs:new Map(),proposals:new Map(),selections:new Map(),watchers:new Map(),loaded:false,loading:false,error:'',status:'',available:undefined,activeProposal:null}:null;
+  const id=ctx.view?.case?.id,next=id?entries.get(id)||{caseId:id,view:ctx.view,composer:'',composers:new Map(),question:null,includeDraft:false,sessionId:null,messages:[],runs:new Map(),proposals:new Map(),selections:new Map(),watchers:new Map(),loaded:false,loading:false,error:'',status:'',available:undefined,activeProposal:null}:null;
   if(next){entries.set(id,next);next.view=ctx.view;for(const proposal of next.proposals.values())if(proposal.status==='pending-review'&&proposal.baseFunctionalHash&&proposal.baseFunctionalHash!==ctx.view.functionalHash)proposal.status='obsolete';}const changed=current!==next;current=next;render();if(open&&current&&(changed||!current.loaded))void load(current);
  }
  launcher.addEventListener('click',()=>open?close():show());$('[data-chat-close]').addEventListener('click',close);
@@ -167,6 +172,8 @@ export function createV4Chat({basePath,getContext,onApplied,request,pollInterval
  $('[data-chat-include-draft]').addEventListener('change',event=>{if(current){current.includeDraft=event.target.checked;render();}});
  host.addEventListener('change',event=>{const input=event.target;if(!current)return;if(input.hasAttribute('data-chat-operation')){const selected=current.selections.get(input.dataset.proposalId);if(input.checked)selected?.add(input.dataset.operationId);else selected?.delete(input.dataset.operationId);}if(input.hasAttribute('data-chat-active-proposal'))current.activeProposal=input.dataset.chatActiveProposal;});
  host.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||!current)return;
+  if(button.hasAttribute('data-chat-question-back')){setQuestion(null);composer.focus();return;}
+  if(button.hasAttribute('data-chat-copy-question')){const entry=current,message=entry.messages.find(m=>m.id===button.dataset.chatCopyQuestion);if(message?.role!=='assistant'||!message.questionId||!message.canCopyToQuestion)return;Promise.resolve().then(()=>onQuestionDraft?.({caseId:entry.caseId,questionId:message.questionId,messageId:message.id,text:message.text})).then(copied=>{entry.status=copied===false?'Tu borrador se conservó sin reemplazarlo.':'Propuesta llevada a tu borrador. Revisa el fundamento antes de confirmar.';if(isCurrent(entry))render();}).catch(err=>error(entry,err));return;}
   if(button.hasAttribute('data-chat-prompt')){current.composer=button.dataset.chatPrompt;composer.value=current.composer;void submit(current,current.composer,button.dataset.chatIntent);}
   if(button.hasAttribute('data-chat-apply')){const proposal=current.proposals.get(button.dataset.chatApply);if(proposal)void apply(current,proposal,'Aplicar selección');}
   if(button.hasAttribute('data-chat-retry')){const entry=current;if(entry.pendingApply)void applyPending(entry);else if(entry.pendingMessage){entry.sending=true;entry.error='';render();void sendPending(entry).catch(err=>error(entry,err)).finally(()=>{entry.sending=false;if(isCurrent(entry))render();});}else void load(entry);}
@@ -176,5 +183,5 @@ export function createV4Chat({basePath,getContext,onApplied,request,pollInterval
  panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();return;}if(event.key==='Tab'&&matchMedia('(max-width: 720px)').matches){const focusable=[...panel.querySelectorAll('button:not([disabled]),textarea:not([disabled]),input:not([disabled]),summary')].filter(el=>el.getClientRects().length&&!el.closest('[hidden]'));const first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}});
  const resize=()=>{if(open)render();};window.addEventListener('resize',resize);
  update();
- return {update,open:show,close,destroy(){destroyed=true;for(const entry of entries.values())stopEntry(entry);window.removeEventListener('resize',resize);host.remove();document.body.classList.remove('v4-chat-enabled');const shell=document.querySelector('.app-shell');if(shell)shell.inert=false;}};
+ return {update,open:show,openQuestion,close,destroy(){destroyed=true;for(const entry of entries.values())stopEntry(entry);window.removeEventListener('resize',resize);host.remove();document.body.classList.remove('v4-chat-enabled');const shell=document.querySelector('.app-shell');if(shell)shell.inert=false;}};
 }

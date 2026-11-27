@@ -50,12 +50,14 @@ export class HermesProfileClient{
  async generate(payload,{signal,onProgress}={}){
   const health=await this.available();
   if(!health.available)throw error('profile-unavailable','El perfil Hermes dedicado no está disponible.');
-  if(!payload||!['ask','propose','documentary'].includes(payload.intent))throw error('input-schema','Intención Hermes inválida.',400);
+  if(!payload||!['ask','propose','documentary','diagnose'].includes(payload.intent))throw error('input-schema','Intención Hermes inválida.',400);
+  if(payload.intent==='diagnose'&&health.capabilities?.diagnose!==true)throw error('profile-unavailable','El diagnóstico contextual todavía no está disponible en este perfil.');
   await onProgress?.({status:'running',profileId:HERMES_PROFILE_ID});
   const result=await this.#request('/execute',payload,{signal});
   if(!validProfile(result.profile,this.#allowFixture)||result.profile.profileRevision!==health.profileRevision||result.runId!==payload.runId||result.actorId!==payload.actorId||result.caseId!==payload.caseId||result.contextHash!==payload.context?.manifest?.hash)throw error('invalid-output');
-  if(payload.intent==='documentary'){
-   if(!result.documentaryOutput||typeof result.documentaryOutput!=='object'||Array.isArray(result.documentaryOutput))throw error('invalid-output');
+  if(payload.intent==='documentary'||payload.intent==='diagnose'){
+   const output=result[payload.intent==='diagnose'?'diagnosisOutput':'documentaryOutput'];
+   if(!output||typeof output!=='object'||Array.isArray(output))throw error('invalid-output');
   }else if(typeof result.text!=='string'||!result.text.trim()||!Array.isArray(result.operations)||!Array.isArray(result.citations)||payload.intent==='ask'&&result.operations.length)throw error('invalid-output');
   return result;
  }

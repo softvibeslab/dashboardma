@@ -1,0 +1,41 @@
+✔ team directory keeps organizational membership distinct from roles, validates and filters candidates (5.823625ms)
+✔ private directory reads current revisions and rejects symbolic files (4.643625ms)
+✔ area assignment creates a queue without granting access and claim has one eligible owner (2.213208ms)
+✔ human draft is private, does not become an answer and does not change functional binding (0.841917ms)
+✔ only explicit owner confirmation resolves a managed blocker and records provenance (2.182834ms)
+✔ legacy responses retain legacy gate until explicitly managed without inventing a confirmation (0.998709ms)
+✔ managed response and owner cannot be forged through legacy functional or answer endpoints (0.815875ms)
+✔ question changes invalidate confirmation permanently while unrelated fields do not (2.33225ms)
+✔ adoption reuses normalized duplicate IDs and never overwrites answers or assignments (1.057541ms)
+✔ specific field evidence invalidates only affected confirmations and excludes questions aggregate (0.800125ms)
+✔ area-first sorting keeps global blockers visible and does not infer membership from qa role (0.554625ms)
+✔ shared question adoption rejects external refs and tracks suggestion-only local evidence (1.133417ms)
+✔ source content changes invalidate only relevant confirmations and A B A cannot revive them (1.353416ms)
+✖ editor may update unrelated functional content while a managed question waits in an area queue (0.411583ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.192875
+
+✖ failing tests:
+
+test at test/v4-question-domain.test.js:79:1
+✖ editor may update unrelated functional content while a managed question waits in an area queue (0.411583ms)
+  Error: No tienes permiso o asignación para esta acción.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:11:79)
+      at forbidden (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:13:21)
+      at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:77:72
+      at Array.map (<anonymous>)
+      at normalizeFunctional (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:72:44)
+      at applyAction (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:152:47)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-domain.test.js:80:69)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18) {
+    status: 403,
+    code: 'forbidden'
+  }

@@ -81,7 +81,7 @@ def profile_public(profile, real=False, isolation=None):
     return {key: profile[key] for key in ('profileId', 'profileRevision', 'resourceHashes', 'skills')} | {
         'hermesCommit': HERMES_COMMIT, 'model': MODEL,
         'modelMode': 'real-provider' if real else 'deterministic-fixture',
-        'capabilities': {'ask': True, 'propose': True, 'documentary': True, 'tools': list(ALLOWED),
+        'capabilities': {'ask': True, 'propose': True, 'documentary': True, 'diagnose': True, 'tools': list(ALLOWED),
                          'binaryExtraction': False, 'ocr': False},
         'isolation': isolation or {}}
 
@@ -148,6 +148,7 @@ class ContextTools:
             sources = [source for source in self.sources if self.primary or source.get('scope') in ('current-project', 'project', 'case')]
             return self.bounded({'sources': sources, 'coverage': self.context.get('coverage', 'captured-only'),
                                  'section': self.context.get('section'),
+                                 **({'activeQuestion': self.context['activeQuestion']} if self.context.get('audience') == 'case' and self.context.get('activeQuestion') else {}),
                                  'unsavedDraftIncluded': bool(self.context.get('draft'))})
         if name == 'v4_job_status':
             if args['runId'] != self.request['runId']:
@@ -174,6 +175,12 @@ class ContextTools:
         found = [source for score, source in scored if score > 0][:args.get('limit', 5)]
         return self.bounded({'sources': found, 'coverage': 'captured-authorized-excerpts-only',
                              'primarySearchCompleted': self.primary})
+
+
+def source_trace(content):
+    sources = content.get('sources', [])
+    return {'sourceIds': [source['id'] for source in sources],
+            'partialSourceIds': [source['id'] for source in sources if source.get('coverage') == 'partial']}
 
 
 def isolation():
@@ -256,7 +263,7 @@ def main():
                 content = json.loads(result['content'])
                 traces.append({'toolCallId': call.id, 'name': call.function.name,
                                'status': 'failed' if content.get('error') else 'executed',
-                               'sourceIds': [s['id'] for s in content.get('sources', [])]})
+                               **source_trace(content)})
     if payload.get('audit'):
         from types import SimpleNamespace
         sealed = SealedAgent.__new__(SealedAgent)

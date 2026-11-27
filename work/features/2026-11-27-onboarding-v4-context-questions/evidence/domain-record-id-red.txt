@@ -1,0 +1,49 @@
+✔ team directory keeps organizational membership distinct from roles, validates and filters candidates (5.72375ms)
+✔ private directory reads current revisions and rejects symbolic files (4.940833ms)
+✔ area assignment creates a queue without granting access and claim has one eligible owner (2.228125ms)
+✔ human draft is private, does not become an answer and does not change functional binding (0.736792ms)
+✔ only explicit owner confirmation resolves a managed blocker and records provenance (1.430417ms)
+✔ legacy responses retain legacy gate until explicitly managed without inventing a confirmation (0.761667ms)
+✔ first draft activates the managed gate and supersedes prior approval; subsequent drafts preserve its binding (2.046ms)
+✔ managed response and owner cannot be forged through legacy functional or answer endpoints (0.849834ms)
+✔ question changes invalidate confirmation permanently while unrelated fields do not (1.652208ms)
+✔ adoption reuses normalized duplicate IDs and manages inherited answers without overwriting them (1.725958ms)
+✔ adopting a duplicate managed question preserves its confirmed decision and metadata (1.324042ms)
+✔ team directory rejects revision rollback and different contents under the same revision (4.616167ms)
+✔ specific field evidence invalidates only affected confirmations and excludes questions aggregate (1.017125ms)
+✔ area-first sorting keeps global blockers visible and does not infer membership from qa role (0.547708ms)
+✔ shared question adoption rejects external refs and tracks suggestion-only local evidence (1.58875ms)
+✔ source content changes invalidate only relevant confirmations and A B A cannot revive them (1.523209ms)
+✔ editor may update unrelated functional content while a managed question waits in an area queue (0.536917ms)
+✖ valid legacy IDs matching inherited object names remain distinct question records (0.881667ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.072875
+
+✖ failing tests:
+
+test at test/v4-question-domain.test.js:94:1
+✖ valid legacy IDs matching inherited object names remain distinct question records (0.881667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-domain.test.js:95:88)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

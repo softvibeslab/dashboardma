@@ -1,0 +1,42 @@
+▶ V4 contextual chat Chrome interactions and draft preservation
+  ✔ opens accessible popup, preserves composer through main renders and fits mobile (604.43425ms)
+  ✔ asks with saved context by default and never submits an unsaved draft implicitly (309.1885ms)
+  ✔ generates reviewable changes and applies only selected operations while preserving local edits (231.546333ms)
+  ✔ captures an explicitly included draft and keeps later edits out of that snapshot (219.587375ms)
+  ✔ late response remains in originating case and pending chat text survives navigation (1449.454708ms)
+  ✔ stale apply gives an explicit error without losing composer or functional changes (143.820708ms)
+✔ V4 contextual chat Chrome interactions and draft preservation (14527.205709ms)
+✔ V4 actual HTTP chat and documentary flow in Chrome (22107.056084ms)
+✔ chat draft selection excludes assignments, answers and server metadata before hashing (1.647167ms)
+✔ chat draft digest is canonical and measures the submitted snapshot (11.752375ms)
+✔ question workspace orders the current area first without deriving it from roles (4.1255ms)
+✔ suggestion is distinct from human response and does not confirm or autofill it (1.317542ms)
+✔ diagnosis explains incomplete coverage and preserves question proposals for explicit adoption (1.0255ms)
+✔ rendering escapes source/user content and unknown suggestions are honest (0.312375ms)
+✔ manual local rows remain editable and do not expose server actions before being saved (0.845625ms)
+✔ managed questions retain text editing without bypassing assignment or answer actions (107.5565ms)
+✔ unread sources and server analysis permissions remain explicit (0.31175ms)
+✔ legacy answers disclose first adoption and saved drafts are not confirmations (0.269292ms)
+✔ new manual questions offer only previously eligible assignees with display-name fallback (69.68775ms)
+✔ question edit permission overrides generic editor controls without removing assigned response actions (3.412125ms)
+✔ V4 question workspace browser flow with explicit protocol fixtures (16370.576917ms)
+✔ V4 queue renders actionable independent cases and escapes source text (1.809375ms)
+✔ V4 empty queue is honest and offers creation without seeded examples (0.309042ms)
+✔ V4 question owner can answer without editor privilege (0.925208ms)
+✔ V4 review and handoff actions require server permissions (0.661375ms)
+✔ V4 mutation envelope uses reviewed revision and never grants roles (131.356209ms)
+✔ V4 version comparison reports changed human fields, safe URLs reject executable schemes (0.634833ms)
+✔ V4 inference uses execution ID without an extra mutation receipt field (0.139875ms)
+✔ V4 manual case has no inference action even with a configured adapter (1.275125ms)
+✔ V4 criterion discussion stays current after an unrelated functional edit (0.86775ms)
+✔ V4 editor without coordination cannot change a question assignee from the form (0.345542ms)
+✔ V4 failed generation explains safe codes and keeps unknown details private (0.273792ms)
+✔ V4 preview and proposals disclose partial context with escaped source references (0.537375ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23134.12775

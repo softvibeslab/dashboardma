@@ -4,6 +4,8 @@ V4 organiza el análisis por funcionalidad y por responsabilidad. El equipo comp
 
 **Versión publicada:** https://iamobilityappsinc.com/dashboard/onboarding-v4/. «Ingresar con mi cuenta» dirige al acceso Microsoft existente. Los comandos locales siguientes sirven para desarrollo con identidades de prueba.
 
+El diagnóstico de contexto, las preguntas por área, las sugerencias de Hermes y la confirmación humana tienen una [guía de usuario y base de wiki](wiki/README.md). El contrato y el estado de entrega están en [la feature de diagnóstico y preguntas](../../work/features/2026-11-27-onboarding-v4-context-questions/cp5-closure.md).
+
 ## Revisar localmente
 
 Requiere Node.js 20 o superior. Desde la raíz de dashboardma:
@@ -27,7 +29,7 @@ Abrir http://127.0.0.1:4194/dashboard/onboarding-v4/. El comando genera cuatro i
 
 1. Crear un requerimiento en **Equipo**, o importar explícitamente un ticket cuando Azure esté configurado.
 2. Recorrer Contexto → Funcional → Preguntas → Revisión → Entrega. Completar necesidad, alcance, actores, proceso y criterios. Las secciones opcionales admiten «no aplica» con explicación. Los escenarios son planes de prueba, no evidencia de software ejecutado.
-3. Asignar responsable funcional, aprobador independiente y revisores de criterios. Las preguntas bloqueantes necesitan respuesta y fundamento de su responsable.
+3. Asignar responsable funcional, aprobador independiente y revisores de criterios. Las preguntas bloqueantes gestionadas necesitan respuesta y fundamento confirmados por su responsable; las anteriores conservan su compatibilidad hasta incorporarse explícitamente al nuevo seguimiento.
 4. Enviar a revisión. Cada revisor decide sobre su criterio; el aprobador acepta la versión funcional completa cuando se cumplen las condiciones. Una devolución requiere motivo.
 5. Descargar la ficha o preparar un paquete histórico con decisiones, fuentes y huellas de integridad. La entrega conserva el alcance aprobado y deja pendiente la preparación técnica.
 
@@ -53,13 +55,16 @@ Ante un conflicto, **Aplicar combinación al borrador** reúne cambios en campos
 | V4_AZURE_IMPORT_POLICY | ids o project, según la autorización del operador |
 | V4_AZURE_ALLOWED_IDS | IDs autorizados separados por comas para política ids |
 | V4_AZURE_ALLOWED_PROJECT | Proyecto autorizado del adaptador para política project |
-| V4_HERMES_MODEL | Modelo documental configurado |
+| V4_TEAM_DIRECTORY_FILE | Directorio privado de áreas y membresías explícitas; sin inferir áreas de roles |
+| V4_HERMES_PROFILE_ENABLED / V4_HERMES_PROFILE_SOCKET / V4_HERMES_PROFILE_KEY | Perfil nativo dedicado y transporte privado |
+| V4_KNOWLEDGE_CATALOG_FILE | Clientes, proyectos, fuentes y acceso autorizados |
+| V4_HERMES_MODEL | Modelo documental heredado cuando no se activa el perfil dedicado |
 | V4_HERMES_BROKER_SOCKET / V4_HERMES_BROKER_KEY | Socket privado y clave del broker existente |
 | V4_HERMES_AUTHORIZED | true solo para un transporte previamente autorizado |
 
 Los roles admitidos son editor, coordinator, reviewer y qa. La autorización SSO cruza exactamente tid+oid con la configuración del servidor. Los nombres/correos solo se usan para presentación. El adaptador Azure conserva el ámbito fijo ya definido en V3 y no escribe en Azure.
 
-La asistencia IA requiere fuente Azure compatible y transporte documental disponible. **Ver contexto** no genera inferencia. **Generar propuesta** crea una ejecución explícita; la salida no modifica la ficha. La incorporación es selectiva, humana y solo sobre contexto vigente. Se muestra la indisponibilidad real, incluyendo fuentes sin contenido extraído. No se activa el puente nativo Hermes candidato.
+Con el perfil nativo dedicado, la asistencia IA analiza expedientes manuales o importados usando sus fuentes autorizadas. La alternativa heredada requiere fuente Azure compatible y transporte documental disponible. **Ver contexto** no genera inferencia. **Generar propuesta** crea una ejecución explícita; la salida no modifica la ficha. La incorporación es selectiva, humana y solo sobre contexto vigente. Se muestra la indisponibilidad real, incluyendo fuentes sin contenido extraído. El perfil dedicado `onboarding-v4` atiende diagnóstico, chat, resumen y enriquecimiento; [operación y límites](hermes-chat-operations.md).
 
 ## Heredar la V3 publicada
 

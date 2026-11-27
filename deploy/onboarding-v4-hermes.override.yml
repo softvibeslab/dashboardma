@@ -4,9 +4,11 @@ services:
     environment:
       V4_HERMES_PROFILE_ENABLED: 'true'
       V4_HERMES_PROFILE_SOCKET: /run/v4/profile/agent.sock
+      V4_TEAM_DIRECTORY_FILE: /run/v4/team-directory.json
       V4_KNOWLEDGE_CATALOG_FILE: /run/v4/knowledge-catalog.json
     group_add:
       - ${V4_HERMES_GID:?Dedicated mediator group required}
     volumes:
       - ${V4_HERMES_DIRECTORY:?Private mediator socket directory required}:/run/v4/profile:ro
       - ${V4_KNOWLEDGE_CATALOG_FILE:?Private authoritative catalog required}:/run/v4/knowledge-catalog.json:ro
+      - ${V4_TEAM_DIRECTORY_FILE:?Private team directory required}:/run/v4/team-directory.json:ro

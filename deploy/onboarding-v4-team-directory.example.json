@@ -1,0 +1,39 @@
+{
+  "schema": "onboarding.v4.team-directory.v1",
+  "revision": 0,
+  "areas": [
+    {
+      "id": "product",
+      "name": "Producto / BA"
+    },
+    {
+      "id": "backend",
+      "name": "Backend"
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend"
+    },
+    {
+      "id": "mobile",
+      "name": "Móvil"
+    },
+    {
+      "id": "qa",
+      "name": "QA"
+    },
+    {
+      "id": "data",
+      "name": "Datos"
+    },
+    {
+      "id": "devops",
+      "name": "DevOps"
+    },
+    {
+      "id": "security",
+      "name": "Seguridad"
+    }
+  ],
+  "memberships": []
+}

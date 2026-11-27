@@ -116,7 +116,7 @@ export class KnowledgeCatalog{
   this.lastVersion={revision:catalog.revision,hash:digest};return catalog;
  }
  async resolve(state,actor){return resolveFrom(await this.load(),state,actor);}
- async capture(state,actor,{section='functional',draft,query='',includeRelated=true,maxBytes=22000}={}){
+ async capture(state,actor,{section='functional',draft,query='',includeRelated=true,caseOnly=false,maxBytes=22000}={}){
   if(typeof query!=='string'||query.length>6000||!Number.isInteger(maxBytes)||maxBytes<4000||maxBytes>30000)fail(400,'invalid-input','Selección de contexto inválida.');
   const catalog=await this.load(),scope=resolveFrom(catalog,state,actor),capturedDraft=draft===undefined?undefined:validateDraft(draft,state);
   const candidates=caseSources(state).map(source=>({...source,projectId:scope.projectId}));
@@ -124,7 +124,8 @@ export class KnowledgeCatalog{
   const retrievalOrder=[{scope:'project',projectId:scope.projectId,status:scope.projectId?'captured':'project-unmapped',sourceIds:candidates.map(x=>x.id)}];
   const unavailableSourceIds=[];
   if(capturedDraft)for(const [field,value]of Object.entries(capturedDraft.values))candidates.unshift({id:`draft.${state.id}.${field}`,kind:'case-field',scope:'case',projectId:scope.projectId,version:state.functionalVersion,contentHash:hash(value),locator:`draft.${field}`,coverage:'complete',text:typeof value==='string'?value:JSON.stringify(value),draft:true});
-  const selected=catalog.sources.filter(source=>scope.sourceIds.includes(source.id));
+  // Shared question material must be filtered before an external reader is invoked.
+  const selected=caseOnly?[]:catalog.sources.filter(source=>scope.sourceIds.includes(source.id));
   const groups=[['project',selected.filter(x=>x.scope==='project'&&x.projectId===scope.projectId)],...(includeRelated?[['same-client',selected.filter(x=>x.scope==='project'&&x.projectId!==scope.projectId)],['common',selected.filter(x=>x.scope==='common')]]:[])];
   for(const [group,sources]of groups){
    if(!sources.length)continue;
@@ -143,7 +144,7 @@ export class KnowledgeCatalog{
    }
    retrievalOrder.push(trace);
   }
-  const context={scope,manifest:{sources:[],retrievalOrder,hash:'0'.repeat(64)},sources:[],functional:{title:state.functional.title.slice(0,1000),need:state.functional.need.slice(0,1000)},revision:state.revision,functionalVersion:state.functionalVersion,functionalHash:functionalHash(state),section,...(capturedDraft?{draft:capturedDraft}:{}),coverage:{partial:false,unavailableSourceIds,omittedSourceIds:[],partialSourceIds:[]},primarySearchCompleted:Boolean(scope.projectId)};
+  const context={scope,...(caseOnly?{audience:'case'}:{}),manifest:{sources:[],retrievalOrder,hash:'0'.repeat(64)},sources:[],functional:{title:state.functional.title.slice(0,1000),need:state.functional.need.slice(0,1000)},revision:state.revision,functionalVersion:state.functionalVersion,functionalHash:functionalHash(state),section,...(capturedDraft?{draft:capturedDraft}:{}),coverage:{partial:false,unavailableSourceIds,omittedSourceIds:[],partialSourceIds:[]},primarySearchCompleted:Boolean(scope.projectId)};
   const metadata=source=>Object.fromEntries(['id','kind','scope','projectId','version','contentHash','locator','coverage','parentId','name','draft'].filter(key=>source[key]!==undefined).map(key=>[key,source[key]]));
   if(bytes(context)>maxBytes)fail(413,'context-limit','El borrador y la información de contexto superan el límite permitido.');
   for(const source of candidates){

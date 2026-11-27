@@ -1,0 +1,47 @@
+✖ diagnosis durable replay survives a temporarily unavailable profile (58.759584ms)
+✖ identical analysis requests from different authorized actors keep separate audit jobs (20.011875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.059917
+
+✖ failing tests:
+
+test at test/v4-questions-http.test.js:39:1
+✖ diagnosis durable replay survives a temporarily unavailable profile (58.759584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  503 !== 202
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:41:70)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 503,
+    expected: 202,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-questions-http.test.js:43:1
+✖ identical analysis requests from different authorized actors keep separate audit jobs (20.011875ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+
+  'a5ab90e9-a6c3-4239-a71c-68a26ef2fbd4'
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:44:199)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'a5ab90e9-a6c3-4239-a71c-68a26ef2fbd4',
+    expected: 'a5ab90e9-a6c3-4239-a71c-68a26ef2fbd4',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

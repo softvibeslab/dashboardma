@@ -11,8 +11,8 @@ import {users} from '../test-support/v4-fixture.js';
 // Real browser -> HTTP -> chat/domain persistence. Only inference is deterministic.
 test('V4 actual HTTP chat and documentary flow in Chrome',{timeout:120000},async t=>{
  const dir=await mkdtemp(path.join(tmpdir(),'v4-chat-browser-'));
- let profileCalls=0;
- const profile={available:async()=>({available:true,profileId:'onboarding-v4'}),generate:async payload=>{profileCalls++;const ref=payload.context.manifest.sources[0].id;return payload.intent==='documentary'?{documentaryOutput:payload.documentary.purpose==='summary'?{businessNeed:{text:'Resumen integrado sintético',sourceRefs:[ref]},scope:[],criteria:[],ambiguities:[],questions:[],attachments:[],instruction:'Revisar.'}:{context:'Enriquecimiento integrado sintético',constraints:'Validar alcance',criteria:[],questions:[],limitations:[]},profile:{profileId:'onboarding-v4'}}:{text:'Propuesta integrada sintética',operations:payload.intent==='propose'?[{op:'set',field:'need',value:'Consultar solicitudes por estado.',evidenceRefs:[ref],explanation:'Aclaración para revisión humana.'}]:[],citations:[ref],profile:{profileId:'onboarding-v4'}};}};
+ const profileIntents=[];
+ const profile={available:async()=>({available:true,profileId:'onboarding-v4',capabilities:{ask:true,propose:true,documentary:true,diagnose:true}}),generate:async payload=>{profileIntents.push(payload.intent);const ref=payload.context.manifest.sources[0].id;return payload.intent==='diagnose'?{diagnosisOutput:{status:'sufficient',summary:'Contexto sintético revisado.',findings:[{kind:'known',text:'La solicitud describe la consulta.',sourceRefs:[ref]}],questions:[]},toolTrace:[{name:'authorized_context',status:'executed',sourceIds:payload.context.sources.map(s=>s.id)}],profile:{profileId:'onboarding-v4'}}:payload.intent==='documentary'?{documentaryOutput:payload.documentary.purpose==='summary'?{businessNeed:{text:'Resumen integrado sintético',sourceRefs:[ref]},scope:[],criteria:[],ambiguities:[],questions:[],attachments:[],instruction:'Revisar.'}:{context:'Enriquecimiento integrado sintético',constraints:'Validar alcance',criteria:[],questions:[],limitations:[]},profile:{profileId:'onboarding-v4'}}:{text:'Propuesta integrada sintética',operations:payload.intent==='propose'?[{op:'set',field:'need',value:'Consultar solicitudes por estado.',evidenceRefs:[ref],explanation:'Aclaración para revisión humana.'}]:[],citations:[ref],profile:{profileId:'onboarding-v4'}};}};
  const server=createV4Server({chatProfile:profile,authMode:'local-review',dataDir:path.join(dir,'data'),users:users.map(u=>({...u,token:`synthetic-v4-chat-${u.id}-token`}))});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}/dashboard/onboarding-v4`;
  const binary=[process.env.V4_BROWSER_PATH,process.env.CHROME_BIN,'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/chromium','/usr/bin/google-chrome'].find(p=>p&&existsSync(p));assert.ok(binary,'Chrome is required');
@@ -43,12 +43,13 @@ test('V4 actual HTTP chat and documentary flow in Chrome',{timeout:120000},async
   await wait('document.querySelector("[data-chat-proposals]").textContent.includes("Guardada")');
   assert.equal((await api(`/cases/${caseA}`)).data.case.functional.need,'Consultar solicitudes por estado.');
   await click('[data-chat-close]');await ev('window.confirm=()=>true');
+  await click('[data-tab=context]');await wait('document.querySelector(".diagnosis-status strong")?.textContent.includes("Contexto suficiente")');
   for(const purpose of ['summary','enrich']){
    await click('[data-tab=context]');await wait('!!document.querySelector("#ai-purpose")');await fill('#ai-purpose',purpose);await click('[data-action=ai-generate]');
    let done;for(let i=0;i<100;i++){const state=(await api(`/cases/${caseA}`)).data.case;done=state.proposals.find(p=>p.purpose===purpose);if(done)break;await new Promise(r=>setTimeout(r,30));}
-   assert.ok(done,`${purpose} produces a saved reviewable proposal through the same native adapter`);
+   assert.ok(done,`${purpose} produces a saved reviewable proposal through the same native adapter\n${JSON.stringify((await api(`/cases/${caseA}`)).data.case.aiExecutions)}\n${await ev('document.body.innerText')}`);
    await wait(`!!document.querySelector('[data-form="ai-adopt"][data-id="${done.id}"]')`);
   }
-  assert.equal(profileCalls,3);assert.deepEqual(exceptions,[]);
+  assert.deepEqual(profileIntents,['propose','diagnose','documentary','documentary']);assert.deepEqual(exceptions,[]);
  }finally{browser.kill('SIGTERM');await new Promise(r=>{if(browser.exitCode!==null)return r();browser.once('exit',r);});server.closeAllConnections();await new Promise(r=>server.close(r));await rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});}
 });

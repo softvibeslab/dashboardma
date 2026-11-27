@@ -16,6 +16,7 @@ export function resolveV4Runtime(env = {}) {
   };
   return {
     usersFile: select('IDENTITY_ROLES_FILE'),
+    teamDirectoryFile: own('V4_TEAM_DIRECTORY_FILE', ''),
     authMode: own('V4_AUTH_MODE', 'sso'),
     sessionSecret: own('SESSION_SECRET', ''),
     publicOrigin: select('PUBLIC_ORIGIN'),

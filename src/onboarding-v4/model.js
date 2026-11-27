@@ -1,4 +1,5 @@
 import {createHash,randomUUID} from 'node:crypto';
+import {questionDetail,questionIsConfirmed,questionBindingHash,syncQuestionChanges} from './question-state.js';
 
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const ID=/^[A-Za-z0-9][A-Za-z0-9_.@:-]{0,119}$/;
@@ -37,7 +38,7 @@ const sourceIds=s=>new Set((s.sourceSnapshots||[]).flatMap(x=>[x.id,...(x.source
 const sourceBindings=(s,refs)=>(s.sourceSnapshots||[]).filter(x=>refs.includes(x.id)||(x.sourceRefs||[]).some(r=>refs.includes(r))).map(x=>({id:x.id,sourceHash:x.sourceHash,version:x.version}));
 const criterionContent=c=>({id:c.id,text:c.text,expectedOutcome:c.expectedOutcome,sourceRefs:c.sourceRefs,reviewerId:c.reviewerId});
 export function criterionHash(s,id){const c=s.functional.criteria.find(c=>c.id===id);if(!c)fail(404,'criterion-not-found','Criterio no encontrado.');return hash({criterion:criterionContent(c),criterionVersion:c.criterionVersion,authorId:c.authorId,sources:sourceBindings(s,c.sourceRefs)});}
-export const functionalHash=s=>hash({functionalVersion:s.functionalVersion,functionalAuthorId:s.functionalAuthorId,functional:s.functional,sectionDeclarations:s.sectionDeclarations,assignments:s.assignments,sources:sourceReferences(s),sourceReconciliationRequired:Boolean(s.sourceReconciliationRequired)});
+export const functionalHash=s=>{const questionBindings=questionBindingHash(s);return hash({functionalVersion:s.functionalVersion,functionalAuthorId:s.functionalAuthorId,functional:s.functional,sectionDeclarations:s.sectionDeclarations,assignments:s.assignments,sources:sourceReferences(s),sourceReconciliationRequired:Boolean(s.sourceReconciliationRequired),...(questionBindings?{questionBindings}:{})});};
 const emptyFunctional=title=>({title,initiative:'',need:'',...Object.fromEntries(LISTS.map(k=>[k,[]])),criteria:[],scenarios:[],questions:[]});
 
 export function createCase({id,title,actor,clientRequestId,payloadHash,now=new Date().toISOString()}){
@@ -70,8 +71,10 @@ function normalizeFunctional(s,input,actor,users,at){
  });unique(f.scenarios);
  f.questions=rows(f.questions,'Preguntas').map(row=>{
   exact(row,['id','text','ownerId','blocking','answer','rationale','answeredBy','answeredAt']);identifier(row.id);const old=s.functional.questions.find(q=>q.id===row.id);metadata(row,old,['answeredBy','answeredAt']);
-  string(row.text,'Pregunta');if(typeof row.blocking!=='boolean')bad('La condición bloqueante requiere booleano.');assignedUser(row.ownerId,users);
-  if(row.ownerId!==(old?.ownerId||actor.id)&&!has(actor,'coordinator'))forbidden();
+  string(row.text,'Pregunta');if(typeof row.blocking!=='boolean')bad('La condición bloqueante requiere booleano.');
+  const managed=questionDetail(s,row.id);if(old&&managed&&(row.ownerId!==old.ownerId||(row.answer??'')!==old.answer||(row.rationale??'')!==old.rationale))fail(409,'question-workflow-required','Usa la asignación y confirmación de esta pregunta.');
+  if(row.ownerId||!managed)assignedUser(row.ownerId,users);else if(typeof row.ownerId!=='string')bad('Responsable inválido.');
+  if(row.ownerId!==(old?old.ownerId:actor.id)&&!has(actor,'coordinator'))forbidden();
   const answer=row.answer??'',rationale=row.rationale??'';string(answer,'Respuesta');string(rationale,'Fundamento');
   const answered=answer!==(old?.answer||'')||rationale!==(old?.rationale||'');if(answered&&row.ownerId!==actor.id)forbidden();
   return {id:row.id,text:row.text,ownerId:row.ownerId,blocking:row.blocking,answer,rationale,...(answered?{answeredBy:actor.id,answeredAt:at}:old?.answeredBy?{answeredBy:old.answeredBy,answeredAt:old.answeredAt}:{})};
@@ -108,7 +111,7 @@ function completeness(s,users){
  for(const key of DECLARATIONS)if(!f[key].some(x=>x.trim())&&!(s.sectionDeclarations[key]?.status==='not-applicable'&&s.sectionDeclarations[key].rationale.trim()))b.push(`Completa ${key} o declara por qué no aplica.`);
  if(!f.criteria.length)b.push('Añade al menos un criterio verificable.');
  for(const c of f.criteria){if(!c.text.trim()||!c.expectedOutcome.trim())b.push(`Completa el criterio ${c.id} y su resultado esperado.`);if(!exists(c.reviewerId,['reviewer','qa'])||[s.assignments.functionalOwnerId,c.authorId].includes(c.reviewerId))b.push(`Asigna un revisor independiente para ${c.id}.`);}
- for(const q of f.questions)if(!q.text.trim()||!exists(q.ownerId)||q.blocking&&(!q.answer.trim()||!q.rationale.trim()))b.push(`Resuelve la pregunta ${q.id} con responsable, respuesta y fundamento.`);
+ for(const q of f.questions){const managed=Boolean(questionDetail(s,q.id));if(!q.text.trim()||!exists(q.ownerId)&&(!managed||q.blocking||q.ownerId)||q.blocking&&(!q.answer.trim()||!q.rationale.trim()||managed&&!questionIsConfirmed(s,q)))b.push(`Resuelve la pregunta ${q.id} con responsable, respuesta${managed?' confirmada':''} y fundamento.`);}
  if(s.sourceReconciliationRequired)b.push('Revisa y guarda la ficha para reconciliar la nueva versión de fuentes.');
  return b;
 }
@@ -154,7 +157,7 @@ export function applyAction(state,action,actor,users){
   for(const [id,reviewer]of Object.entries(mapping)){if(reviewer)assignedUser(reviewer,users,['reviewer','qa']);const c=s.functional.criteria.find(c=>c.id===id);if(reviewer&&(reviewer===owner||reviewer===c.authorId))bad('El revisor debe ser independiente.');if(c.reviewerId!==reviewer)changedCriteria.push({id,reviewer});}
   if(owner!==s.assignments.functionalOwnerId||approver!==s.assignments.functionalApproverId||changedCriteria.length){newFunctionalVersion(s,actor,at);s.assignments={functionalOwnerId:owner,functionalApproverId:approver};for(const {id,reviewer}of changedCriteria){const c=s.functional.criteria.find(c=>c.id===id);c.reviewerId=reviewer;c.criterionVersion=nextCriterionVersion(s,id,c.criterionVersion||0);}}
  }else if(action.type==='answer'){
-  const q=s.functional.questions.find(q=>q.id===action.questionId);if(!q)fail(404,'question-not-found','Pregunta no encontrada.');if(q.ownerId!==actor.id)forbidden();string(action.answer,'Respuesta');string(action.rationale,'Fundamento');
+  const q=s.functional.questions.find(q=>q.id===action.questionId);if(!q)fail(404,'question-not-found','Pregunta no encontrada.');if(questionDetail(s,q.id))fail(409,'question-workflow-required','Usa el borrador y la confirmación de esta pregunta.');if(q.ownerId!==actor.id)forbidden();string(action.answer,'Respuesta');string(action.rationale,'Fundamento');
   if(q.answer!==action.answer||q.rationale!==action.rationale){newFunctionalVersion(s,actor,at);Object.assign(q,{answer:action.answer,rationale:action.rationale,answeredBy:actor.id,answeredAt:at});}
  }else if(action.type==='submit-review'){
   if(!has(actor,'editor'))forbidden();const pending=completeness(s,users);if(pending.length)fail(409,'review-blocked',pending.join(' '));s.workflowState='in-review';
@@ -197,6 +200,16 @@ export function applyAction(state,action,actor,users){
    }
   }
  }
+ syncQuestionChanges(state,s,at);
  s.revision++;s.updatedAt=at;s.audit.push({type:action.type,actor:actor.id,at,revision:s.revision,functionalVersion:s.functionalVersion,functionalHash:functionalHash(s)});
  s.requestReceipts.push({actor:actor.id,clientRequestId:action.clientRequestId,type:action.type,payloadHash,revision:s.revision,...(resultId?{resultId}:{})});return s;
+}
+
+/** Internal question workflow commit: caller validates assignments and exact action payload. */
+export function touchQuestionWorkflow(before,next,actor,{type,questionId,at=new Date().toISOString(),functionalChanged=false}={}){
+ if(before.id!==next.id||before.revision!==next.revision)fail(409,'stale-revision','La pregunta parte de otra versión.');
+ if(functionalChanged)newFunctionalVersion(next,actor,at,before);
+ next.revision=before.revision+1;next.updatedAt=at;
+ next.audit.push({type,actor:actor.id,at,revision:next.revision,functionalVersion:next.functionalVersion,functionalHash:functionalHash(next),...(questionId?{questionId}:{})});
+ return next;
 }

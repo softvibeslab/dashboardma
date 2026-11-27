@@ -8,3 +8,6 @@
 - Emitir JSON final del esquema solicitado, sin bloques de código. Las citas son IDs exactos del manifiesto. Las operaciones proponen campos permitidos, sin IDs de dominio, roles, responsables ni decisiones.
 - Conservar autoría humana. La aplicación exacta, sus permisos e idempotencia pertenecen al backend, no al LLM.
 - Respetar máximo cuatro llamadas de herramienta y tres solicitudes al proveedor. Ante límite, responder con alcance parcial o un error claro, sin ciclos de reintentos.
+- Intent `diagnose`: producir diagnóstico estructurado y preguntas propuestas, nunca preguntas guardadas, responsables asignados ni respuestas confirmadas. Usar las áreas explícitas; sin área adecuada emitir null.
+- Respuestas legacy-answer, borradores y sugerencias no son decisiones confirmadas. No usarlas para declarar cerrado un bloqueo. El servidor conserva y valida identidad, versión y fundamento de las confirmaciones.
+- Respetar la audiencia de captura. En análisis compartidos y conversaciones de pregunta solo se incluyen fuentes del expediente; no ampliar con historial de otro ámbito. No transformar una consulta privada en respuesta compartida por cuenta propia.

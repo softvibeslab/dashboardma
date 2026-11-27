@@ -17,6 +17,8 @@ import {ChatService,serializeProfile} from './chat-service.js';
 import {KnowledgeCatalog} from './knowledge-catalog.js';
 import {HermesProfileClient} from './hermes-profile-client.js';
 import {profileDocumentaryIntegrations} from './profile-documentary.js';
+import {QuestionService} from './question-service.js';
+import {TeamDirectory} from './team-directory.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -45,7 +47,7 @@ const markdown=state=>{
 };
 
 /** An isolated, single-writer V4 application. Integrations are injected and never auto-run. */
-export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,documentaryAI,chatProfile,knowledgeCatalog,chatDeadlineMs}={}){
+export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs}={}){
  if(!/^\/[a-zA-Z0-9/_-]+$/.test(basePath))throw Error('V4_BASE_PATH inválido.');
  basePath=basePath.replace(/\/$/,'');
  if(!['sso','local-review'].includes(authMode))throw Error('V4_AUTH_MODE inválido.');
@@ -63,13 +65,17 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const get=async id=>{if(!uuid.test(id))fail(404,'not-found','Expediente no encontrado.');const state=await store.read(id);if(!state)fail(404,'not-found','Expediente no encontrado.');return state;};
  const integrationStatus=async()=>{let a;try{a=await services.available();}catch{a={azure:false,ai:false};}return {azure:{enabled:Boolean(a.azure),mode:'read-only'},ai:{enabled:Boolean(a.ai),mode:'documentary-proposals',...(a.profileId?{profileId:a.profileId}:{})}};};
  const view=async(state,actor)=>{
+  // A read may finish just as a job commits and releases its local reservation.
+  if((state.aiExecutions||[]).some(job=>job.status==='in-progress'&&!running.has(job.executionId)))state=await get(state.id);
   const result=caseView(state,actor,users);
   const safe=structuredClone(result.case||state);
+  delete safe.questionDetails;delete safe.contextAnalyses;delete safe.contextJobs;delete safe.questionAdoptions;
   delete safe.chatApplyReceipts;delete safe.documentaryApplyReceipts; // External provenance is exposed only by the authorized chat routes.
   const filtered=[];for(const proposal of safe.proposals||[]){if(proposal.schema==='onboarding.v4.profile-documentary.v1'){if(proposal.actor!==actor.id)continue;try{await catalog.revalidate(state,actor,proposal.context,{allowStaleContent:true});}catch{continue;}const {context,...publicProposal}=proposal;filtered.push(publicProposal);}else filtered.push(proposal);}safe.proposals=filtered;
   safe.aiExecutions=(safe.aiExecutions||[]).map(j=>j.status==='in-progress'&&!running.has(j.executionId)?{...j,status:'interrupted',code:'interrupted-no-retry'}:j);
-  return {...result,case:safe,actor,identities,integrations:await integrationStatus()};
+  return {...result,case:safe,actor,identities,integrations:await integrationStatus(),...await questions.project(state,actor)};
  };
+ const questions=new QuestionService({caseStore:store,catalog,profile,users,teamDirectory,view});
  const chat=new ChatService({caseStore:store,catalog,profile,users,view,deadlineMs:chatDeadlineMs});
  const receipt=(state,type,input,actor)=>{
   requestId(input.clientRequestId);const payloadHash=hash({type,input});
@@ -111,6 +117,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     res.setHeader('set-cookie',`v4_session=${key}; Path=${basePath}; HttpOnly; SameSite=Strict; Max-Age=14400${origin.startsWith('https:')?'; Secure':''}`);return send(res,200,{ok:true});
    }
    if(route.startsWith('/api/')){
+    await questions.ready;
     let actor,key;
     if(authMode==='sso'){
      let claims;try{claims=getSession(req,{enabled:true,sessionSecret});}catch{claims=null;}
@@ -196,7 +203,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
       }
       if(sessionId&&kind==='proposals'&&resourceId){
        if(!action&&req.method==='GET')return send(res,200,await chat.proposal(id,actor,sessionId,resourceId));
-       if(action==='apply'&&req.method==='POST')return send(res,200,await chat.apply(id,actor,sessionId,resourceId,await parseBody(req)));
+       if(action==='apply'&&req.method==='POST'){const result=await chat.apply(id,actor,sessionId,resourceId,await parseBody(req));await questions.schedule(id,actor,'enrichment-applied');return send(res,200,{...result,view:await view(await get(id),actor)});}
       }
       fail(404,'not-found','Acción de conversación no disponible.');
      }
@@ -214,6 +221,10 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      }
      if(req.method!=='POST')fail(404,'not-found','Acción no disponible.');
      const input=await parseBody(req);const common=['expectedRevision','clientRequestId'];
+     if(tail==='/diagnosis'){fields(input,common);const result=await questions.runDiagnostic(id,actor,input);return send(res,202,{...result,view:await view(await get(id),actor)});}
+     const diagnosisAdopt=tail.match(/^\/diagnoses\/([a-f0-9-]+)\/adopt$/i),questionAction=tail.match(/^\/questions\/([^/]+)\/(assign|claim|draft|confirm)$/);
+     if(diagnosisAdopt){fields(input,[...common,'selection']);return send(res,200,await questions.act(id,actor,'adopt',input,{diagnosisId:diagnosisAdopt[1]}));}
+     if(questionAction){const type=questionAction[2];fields(input,[...common,...(type==='assign'?['areaId','ownerId']:['draft','confirm'].includes(type)?['answer','rationale']:[])]);return send(res,200,await questions.act(id,actor,type,input,{questionId:routeId(questionAction[1])}));}
      const actions={
       '/functional':['functional',['functional','sectionDeclarations']],
       '/assignments':['assignments',['functionalOwnerId','functionalApproverId','criterionReviewers']],
@@ -227,7 +238,15 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      if(criterion){mapping=['criterion-review',['criterionVersion','subjectHash','decision','reason']];extra={criterionId:routeId(criterion[1])};}
      if(answer){mapping=['answer',['answer','rationale']];extra={questionId:routeId(answer[1])};}
      if(resolve){mapping=['resolve-comment',['resolution']];extra={commentId:routeId(resolve[1])};}
-     if(mapping){fields(input,[...common,...mapping[1]]);return send(res,200,await mutate(id,mapping[0]+(Object.values(extra)[0]?':'+Object.values(extra)[0]:''),input,actor,state=>applyAction(state,{...input,...extra,type:mapping[0]},actor,users)));}
+     if(mapping){fields(input,[...common,...mapping[1]]);return send(res,200,await mutate(id,mapping[0]+(Object.values(extra)[0]?':'+Object.values(extra)[0]:''),input,actor,async state=>{
+      if(profile&&mapping[0]==='functional'&&input.functional?.questions!==undefined){
+       const proposed=input.functional.questions,editable=rows=>Array.isArray(rows)?rows.map(q=>q&&typeof q==='object'?{id:q.id,text:q.text,ownerId:q.ownerId,blocking:q.blocking,answer:q.answer??'',rationale:q.rationale??''}:q):rows;
+       const eligible=await questions.eligible(state);
+       if(hash(editable(proposed))!==hash(editable(state.functional.questions))&&!eligible.includes(actor.id))fail(403,'forbidden','Necesitas acceso previo al requerimiento para modificar sus preguntas.');
+       for(const q of Array.isArray(proposed)?proposed:[]){const previous=state.functional.questions.find(old=>old.id===q?.id);if(q?.ownerId&&q.ownerId!==previous?.ownerId&&!eligible.includes(q.ownerId))fail(403,'forbidden','El responsable necesita acceso previo al requerimiento.');}
+      }
+      return applyAction(state,{...input,...extra,type:mapping[0]},actor,users);
+     }));}
      if(tail==='/azure-refresh'){
       editor(actor);fields(input,common);if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura Azure no está configurada.');
       return send(res,200,await mutate(id,'azure-refresh',input,actor,async state=>{const source=state.sourceSnapshots.findLast(s=>s.kind==='azure'||s.snapshot?.root);if(!source)fail(409,'source-missing','Este expediente no tiene ticket Azure vinculado.');const snapshot=await services.read(source.snapshot.root.id);const imported=importSnapshot(state,snapshot,actor);return applyAction(state,{...input,type:'source-import',sourceSnapshot:imported.sourceSnapshot,initial:false},actor,users);}));
@@ -239,13 +258,13 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      if(tail==='/ai/review-summary'||tail==='/ai/adopt'){
       editor(actor);fields(input,[...common,'proposalId','outputHash',...(tail.endsWith('/adopt')?['selection']:[])]);
       const type=tail.endsWith('/adopt')?'ai.adopt':'ai.review-summary';
-      return send(res,200,await mutate(id,type,input,actor,async state=>{
+      const result=await mutate(id,type,input,actor,async state=>{
        const proposal=state.proposals?.find(p=>p.id===input.proposalId);if(!proposal||proposal.outputHash!==input.outputHash)fail(409,'proposal','La propuesta cambió o no existe.');await (services.assertCurrent?services.assertCurrent(state,proposal,actor):assertProposalCurrent(state,proposal));
        if(type==='ai.review-summary'){
         if(proposal.purpose!=='summary')fail(400,'purpose','Selecciona una propuesta de resumen.');const next=structuredClone(state);next.summaryReviews||=[];next.summaryReviews.push({proposalId:proposal.id,version:proposal.version||proposal.revision,outputHash:proposal.outputHash,sourceHash:proposal.sourceHash,actor:actor.id,at:timestamp(),revision:state.revision+1});return next;
        }
        const dto=services.adoption?await services.adoption(state,proposal,input.selection,actor):adoption(state,proposal,input.selection,actor);const next=applyAction(state,{expectedRevision:input.expectedRevision,clientRequestId:input.clientRequestId,type:'functional',functional:dto,sectionDeclarations:state.sectionDeclarations},actor,users);return services.attachReceipt?services.attachReceipt(next,proposal,input.selection,input,actor):next;
-      }));
+      });if(type==='ai.adopt')await questions.schedule(id,actor,'enrichment-applied');return send(res,200,type==='ai.adopt'?await view(await get(id),actor):result);
      }
      if(tail==='/ai/generate'){
       editor(actor);fields(input,['expectedRevision','executionId','purpose','includeSummary']);requestId(input.executionId);
@@ -260,11 +279,19 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
        const snapshot=structuredClone(state);const binding=jobBinding(state);const entry={executionId:input.executionId,caseId:id,actor:actor.id,purpose:input.purpose,requestHash:hash(input),status:'in-progress',at:timestamp(),sourceHash:state.sourceSnapshots.at(-1)?.sourceHash,reserveRevision:state.revision+1};
        state.aiExecutions||=[];state.aiExecutions.push(entry);state.revision++;state.updatedAt=timestamp();state.audit.push({type:'ai.started',actor:actor.id,at:state.updatedAt,revision:state.revision});await store.write(state);running.set(input.executionId,id);
        launch=async()=>{
-        let proposal,error;try{proposal=await services.generate(snapshot,actor,input);}catch(e){error=e;}
+        let proposal,error;try{
+         let generationState=snapshot,generationInput=input;
+         if(input.purpose==='enrich'&&profile){
+          await questions.ensureCurrent(id,actor);
+          generationState=await store.serial(async()=>{const current=await get(id);if(jobBinding(current)!==binding)fail(409,'stale-context','El contexto cambió durante el diagnóstico.');entry.reserveRevision=current.revision;current.aiExecutions.find(j=>j.executionId===input.executionId).reserveRevision=current.revision;await store.write(current);return structuredClone(current);});
+          generationInput={...input,expectedRevision:generationState.revision};
+         }
+         proposal=await services.generate(generationState,actor,generationInput);
+        }catch(e){error=e;}
         await store.serial(async()=>{
          const current=await get(id),record=current.aiExecutions.find(j=>j.executionId===input.executionId);
          if(error){record.status='failed';record.code=['timeout','invalid-output','not-configured','input-limit','context-limit'].includes(error.code)?error.code:'generation-failed';}
-         else if(current.revision!==entry.reserveRevision||jobBinding(current)!==binding){record.status='obsolete';record.code='stale-context';}
+         else if((!profile&&current.revision!==entry.reserveRevision)||jobBinding(current)!==binding){record.status='obsolete';record.code='stale-context';}
          else{await (services.assertCurrent?services.assertCurrent(current,proposal,actor):assertProposalCurrent(current,proposal));current.proposals||=[];current.proposals.push({...proposal,id:input.executionId,version:current.revision+1});record.status='completed';record.proposalId=input.executionId;}
          record.finishedAt=timestamp();current.revision++;current.updatedAt=timestamp();current.audit.push({type:'ai.finished',actor:actor.id,at:current.updatedAt,revision:current.revision});await store.write(current);
         });
@@ -278,14 +305,14 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/context.js':'context.js','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/context.js':'context.js','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);
   }catch(e){const status=Number.isInteger(e.status)?e.status:500;send(res,status,{error:{code:e.code||'server-error',message:e.status?e.message:'No se pudo completar la operación. El expediente se conserva.'},...(e.currentRevision!==undefined?{currentRevision:e.currentRevision}:{}),...(status===401&&authMode==='sso'?{loginUrl}:{})});}
  });
  server.requestTimeout=70000;server.headersTimeout=15000;
- server.chat=chat;
+ server.chat=chat;server.questions=questions;
  server.on('close',()=>chat.events.removeAllListeners());
  return server;
 }
@@ -298,7 +325,8 @@ export async function createV4ServerFromEnv(env=process.env){
  const documentaryAI=new DocumentaryAI({model:config.documentary.model,transport:brokerTransport({...config.documentary,expectedModel:config.documentary.model})});
  const chatProfile=config.chat.enabled?new HermesProfileClient({socketPath:config.chat.socketPath,key:config.chat.key}):undefined;
  const knowledgeCatalog=new KnowledgeCatalog(config.chat.catalogFile?{filePath:config.chat.catalogFile}:{});
- return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),documentaryAI,chatProfile,knowledgeCatalog});
+ const teamDirectory=new TeamDirectory(config.teamDirectoryFile?{filePath:config.teamDirectoryFile}:{});await teamDirectory.load();
+ return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),documentaryAI,chatProfile,knowledgeCatalog,teamDirectory});
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

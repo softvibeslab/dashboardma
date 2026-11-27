@@ -1,0 +1,77 @@
+✔ team directory keeps organizational membership distinct from roles, validates and filters candidates (14.791583ms)
+✔ private directory reads current revisions and rejects symbolic files (60.821375ms)
+✔ area assignment creates a queue without granting access and claim has one eligible owner (19.991875ms)
+✔ human draft is private, does not become an answer and does not change functional binding (2.37875ms)
+✔ only explicit owner confirmation resolves a managed blocker and records provenance (20.469125ms)
+✔ legacy responses retain legacy gate until explicitly managed without inventing a confirmation (1.359667ms)
+✔ managed response and owner cannot be forged through legacy functional or answer endpoints (1.707417ms)
+✔ question changes invalidate confirmation permanently while unrelated fields do not (11.51925ms)
+✖ adoption reuses normalized duplicate IDs and manages inherited answers without overwriting them (6.344875ms)
+✔ adopting a duplicate managed question preserves its confirmed decision and metadata (5.625541ms)
+✖ team directory rejects revision rollback and different contents under the same revision (110.453958ms)
+✔ specific field evidence invalidates only affected confirmations and excludes questions aggregate (9.711542ms)
+✔ area-first sorting keeps global blockers visible and does not infer membership from qa role (1.475208ms)
+✔ shared question adoption rejects external refs and tracks suggestion-only local evidence (3.148375ms)
+✔ source content changes invalidate only relevant confirmations and A B A cannot revive them (19.579875ms)
+✖ editor may update unrelated functional content while a managed question waits in an area queue (3.162916ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 13
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 498.089291
+
+✖ failing tests:
+
+test at test/v4-question-domain.test.js:51:1
+✖ adoption reuses normalized duplicate IDs and manages inherited answers without overwriting them (6.344875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  undefined !== 'qa'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-domain.test.js:53:424)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'qa',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-question-domain.test.js:61:1
+✖ team directory rejects revision rollback and different contents under the same revision (110.453958ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-domain.test.js:62:361)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/v4-question-domain.test.js:86:1
+✖ editor may update unrelated functional content while a managed question waits in an area queue (3.162916ms)
+  Error: No tienes permiso o asignación para esta acción.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:11:79)
+      at forbidden (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:13:21)
+      at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:77:72
+      at Array.map (<anonymous>)
+      at normalizeFunctional (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:72:44)
+      at applyAction (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:152:47)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-domain.test.js:87:69)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18) {
+    status: 403,
+    code: 'forbidden'
+  }

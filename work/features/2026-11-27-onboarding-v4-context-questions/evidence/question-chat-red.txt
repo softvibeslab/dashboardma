@@ -1,0 +1,135 @@
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test-support/v4_question_chat_runtime_test.py", line 10, in <module>
+    assert result.get('activeQuestion')==question,'The read tool must expose the server-bound active question'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: The read tool must expose the server-bound active question
+✖ question context is exposed by the authorized read tool with bounded provenance (72.956917ms)
+✖ message contract accepts a question target only for ask without a functional draft (0.926583ms)
+✔ question chat validates the target before inference and rejects mutation intent or unsaved drafts (20.764083ms)
+✖ question chat uses only the same shared question history and never writes an answer (67.267083ms)
+✖ copy availability is recalculated after reassignment or source edits without hiding history (12.76325ms)
+✖ old private or stale question context is excluded even if the questionId matches (11.65825ms)
+✖ question citations require executed reads and invalid traces never create a copyable answer (10.332625ms)
+✖ a late answer is obsolete after its question changes and cannot update the case (12.753209ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 1
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 199.399583
+
+✖ failing tests:
+
+test at test/v4-question-chat-runtime.test.js:4:1
+✖ question context is exposed by the authorized read tool with bounded provenance (72.956917ms)
+  Error: Command failed: python3 test-support/v4_question_chat_runtime_test.py
+  Traceback (most recent call last):
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test-support/v4_question_chat_runtime_test.py", line 10, in <module>
+      assert result.get('activeQuestion')==question,'The read tool must expose the server-bound active question'
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  AssertionError: The read tool must expose the server-bound active question
+
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:925:11)
+      at execFileSync (node:child_process:961:15)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat-runtime.test.js:5:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    status: 1,
+    signal: null,
+    output: [ null, '', `Traceback (most recent call last):\n  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test-support/v4_question_chat_runtime_test.py", line 10, in <module>\n    assert result.get('activeQuestion')==question,'The read tool must expose the server-bound active question'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: The read tool must expose the server-bound active question\n` ],
+    pid: 12811,
+    stdout: '',
+    stderr: `Traceback (most recent call last):\n  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test-support/v4_question_chat_runtime_test.py", line 10, in <module>\n    assert result.get('activeQuestion')==question,'The read tool must expose the server-bound active question'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: The read tool must expose the server-bound active question\n`
+  }
+
+test at test/v4-question-chat.test.js:33:1
+✖ message contract accepts a question target only for ask without a functional draft (0.926583ms)
+  Error: La estructura contiene campos no permitidos.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:11:79)
+      at inputError (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-contract.js:17:27)
+      at exact (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-contract.js:13:102)
+      at validateMessageInput (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-contract.js:42:2)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:34:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    status: 400,
+    code: 'invalid-input'
+  }
+
+test at test/v4-question-chat.test.js:44:1
+✖ question chat uses only the same shared question history and never writes an answer (67.267083ms)
+  Error: La solicitud contiene campos no permitidos.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:12:56)
+      at exact (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:13:132)
+      at ChatService.send (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:44:43)
+      at Object.send (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:26:34)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:47:12)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 400,
+    code: 'invalid-input'
+  }
+
+test at test/v4-question-chat.test.js:55:1
+✖ copy availability is recalculated after reassignment or source edits without hiding history (12.76325ms)
+  Error: La solicitud contiene campos no permitidos.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:12:56)
+      at exact (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:13:132)
+      at ChatService.send (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:44:43)
+      at Object.send (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:26:34)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:56:29)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 400,
+    code: 'invalid-input'
+  }
+
+test at test/v4-question-chat.test.js:62:1
+✖ old private or stale question context is excluded even if the questionId matches (11.65825ms)
+  Error: La solicitud contiene campos no permitidos.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:12:56)
+      at exact (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:13:132)
+      at ChatService.send (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:44:43)
+      at Object.send (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:26:34)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:63:29)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 400,
+    code: 'invalid-input'
+  }
+
+test at test/v4-question-chat.test.js:70:1
+✖ question citations require executed reads and invalid traces never create a copyable answer (10.332625ms)
+  Error: La solicitud contiene campos no permitidos.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:12:56)
+      at exact (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:13:132)
+      at ChatService.send (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:44:43)
+      at Object.send (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:26:34)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:72:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 400,
+    code: 'invalid-input'
+  }
+
+test at test/v4-question-chat.test.js:75:1
+✖ a late answer is obsolete after its question changes and cannot update the case (12.753209ms)
+  Error: La solicitud contiene campos no permitidos.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:12:56)
+      at exact (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:13:132)
+      at ChatService.send (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/chat-service.js:44:43)
+      at Object.send (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:26:34)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-chat.test.js:78:10)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 400,
+    code: 'invalid-input'
+  }

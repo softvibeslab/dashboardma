@@ -1,0 +1,33 @@
+✔ v4 creates independent authenticated drafts and validates strict payloads (59.049625ms)
+✔ v4 requires assigned owners and lets only the exact question owner answer (7.879ms)
+✔ v4 accepts functional scope independently before technical work and enforces assigned reviewers (11.198084ms)
+✔ v4 binds criterion reviews to exact versions and never revives A B A decisions (45.7635ms)
+✔ v4 comments preserve exact subject versions without invalidating acceptance (12.888875ms)
+✔ v4 rejects stale writes and forged server fields with exact idempotent replay (4.802584ms)
+✔ v4 rejects invalid criteria references, fake executed QA and unsafe IDs (4.459917ms)
+✔ v4 source refresh preserves human scope and blocks until explicit reconciliation (4.589ms)
+✔ v4 capabilities derive from configured actor and exact assignments without leaking private identity fields (3.224958ms)
+✔ v4 no-op source imports remain idempotent after later case activity (0.90075ms)
+✔ v4 criterion epochs support valid IDs that coincide with object property names (0.862416ms)
+✔ v4 initial import preserves the exact pre-import history subject (0.714125ms)
+✔ v4 advances only affected criterion versions when their source binding changes (4.156625ms)
+✔ v4 records server answer authorship when an editor saves their own answer in the functional form (0.798709ms)
+✔ team directory keeps organizational membership distinct from roles, validates and filters candidates (41.70175ms)
+✔ private directory reads current revisions and rejects symbolic files (61.43025ms)
+✔ area assignment creates a queue without granting access and claim has one eligible owner (6.164291ms)
+✔ human draft is private, does not become an answer and does not change functional binding (2.18ms)
+✔ only explicit owner confirmation resolves a managed blocker and records provenance (5.345417ms)
+✔ legacy responses retain legacy gate until explicitly managed without inventing a confirmation (2.503833ms)
+✔ managed response and owner cannot be forged through legacy functional or answer endpoints (3.071291ms)
+✔ question changes invalidate confirmation permanently while unrelated fields do not (5.096375ms)
+✔ adoption reuses normalized duplicate IDs and never overwrites answers or assignments (5.674709ms)
+✔ specific field evidence invalidates only affected confirmations and excludes questions aggregate (25.583042ms)
+✔ area-first sorting keeps global blockers visible and does not infer membership from qa role (15.720541ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 795.7295

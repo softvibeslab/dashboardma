@@ -39,13 +39,22 @@ export function validateDraft(draft,state){
 }
 
 export function validateMessageInput(input){
- exact(input,['clientRequestId','expectedRevision','intent','text','section','draft'],inputError);
+ exact(input,['clientRequestId','expectedRevision','intent','text','section','draft','questionId'],inputError);
  if(!uuid.test(input.clientRequestId||''))inputError('Identificador de solicitud inválido.');
  if(!Number.isSafeInteger(input.expectedRevision)||input.expectedRevision<0)inputError('Revisión inválida.');
  if(!['ask','propose'].includes(input.intent))inputError('Intención inválida.');
  text(input.text,6000,inputError);if(!input.text.trim())inputError('Escribe un mensaje.');
  if(input.section!==undefined&&!['functional','context','overview','criteria','scenarios','questions','review','delivery',...CHAT_FIELDS].includes(input.section))inputError('Sección inválida.');
+ validateQuestionTargetInput(input);
  return clone(input);
+}
+
+/** A focused question conversation cannot carry a private functional draft or a mutation. */
+export function validateQuestionTargetInput(input){
+ if(input.questionId===undefined)return undefined;
+ id(input.questionId,inputError);
+ if(input.intent!=='ask'||Object.hasOwn(input,'draft'))inputError('La consulta de una pregunta admite solo conversación, sin borrador funcional.');
+ return input.questionId;
 }
 
 function sourceMap(context){
@@ -53,12 +62,12 @@ function sourceMap(context){
  return map;
 }
 
-export function validateCitations(citations,context){
- const sources=sourceMap(context);
+export function validateCitations(citations,context,{readSourceIds}={}){
+ const sources=sourceMap(context),read=readSourceIds===undefined?null:new Set(readSourceIds);
  return array(citations||[],200).map(citation=>{
   if(typeof citation==='string')citation={sourceId:citation};
   exact(citation,['sourceId','locator']);
-  const source=sources.get(citation.sourceId);if(!source)bad('La cita no pertenece a las fuentes leídas.');
+  const source=sources.get(citation.sourceId);if(!source||read&&!read.has(citation.sourceId))bad('La cita no pertenece a las fuentes leídas.');
   if(citation.locator!==undefined&&citation.locator!==source.locator)bad('La cita usa un localizador que no fue recuperado.');
   return {sourceId:source.id,locator:source.locator,version:source.version,contentHash:source.contentHash};
  });

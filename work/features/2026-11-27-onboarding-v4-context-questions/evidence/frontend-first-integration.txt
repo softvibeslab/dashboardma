@@ -1,0 +1,14 @@
+✔ question workspace orders the current area first without deriving it from roles (1.754667ms)
+✔ suggestion is distinct from human response and does not confirm or autofill it (0.284875ms)
+✔ diagnosis explains incomplete coverage and preserves question proposals for explicit adoption (0.519667ms)
+✔ rendering escapes source/user content and unknown suggestions are honest (0.422458ms)
+✔ manual local rows remain editable and do not expose server actions before being saved (0.224959ms)
+✔ V4 question workspace browser flow with explicit protocol fixtures (1291.004042ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1388.554209

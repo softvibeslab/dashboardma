@@ -1,0 +1,58 @@
+✖ enrichment never bypasses required diagnosis when a configured native profile lacks that capability (57.737375ms)
+✔ diagnosis validates evidence, hypotheses, unknown answers and exact output shape (6.876333ms)
+✔ native diagnosis captures only shareable context, omits answer drafts and never mutates questions (1.731666ms)
+✔ partial coverage and pending human questions cannot be called sufficient (1.921166ms)
+✔ diagnosis IDs are stable, changes invalidate, and another authorized actor can review (3.110417ms)
+✔ diagnosis results are rejected when profile cites a source without executed read evidence (1.142667ms)
+✔ diagnosis binds the snapshot captured before inference even if caller state changes meanwhile (0.873166ms)
+✔ technical distinctions in question text are not collapsed into one candidate ID (0.097709ms)
+✔ a diagnosis without any authorized executed read is invalid even without citations (0.667917ms)
+✔ diagnosis preserves executed read coverage and never counts merely captured sources as read (1.219958ms)
+✖ available but unread context cannot produce a sufficient diagnosis (1.106875ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.771792
+
+✖ failing tests:
+
+test at test/v4-diagnosis-required.test.js:9:1
+✖ enrichment never bypasses required diagnosis when a configured native profile lacks that capability (57.737375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'completed'
+  - 'failed'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-diagnosis-required.test.js:19:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'completed',
+    expected: 'failed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-diagnosis.test.js:69:1
+✖ available but unread context cannot produce a sufficient diagnosis (1.106875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-diagnosis.test.js:72:137)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,25 @@
+✔ profile client refuses unavailable or fixture profiles and never selects a default profile (17.84325ms)
+✔ profile transport binds results to run actor case and context and sends only Unix authenticated requests (4.58625ms)
+✔ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (366.706375ms)
+✔ native transport accepts diagnosis with bound output and rejects chat-shaped output (19.645ms)
+✔ diagnosis broker validates its intent, executed source reads and unchanged budgets (351.334958ms)
+✔ profile explains diagnosis and separates human confirmations from model suggestions (2.445667ms)
+✔ diagnosis validates evidence, hypotheses, unknown answers and exact output shape (8.960333ms)
+✔ native diagnosis captures only shareable context, omits answer drafts and never mutates questions (1.579ms)
+✔ partial coverage and pending human questions cannot be called sufficient (3.441125ms)
+✔ diagnosis IDs are stable, changes invalidate, and another authorized actor can review (2.613291ms)
+✔ diagnosis results are rejected when profile cites a source without executed read evidence (1.119792ms)
+✔ diagnosis binds the snapshot captured before inference even if caller state changes meanwhile (1.395458ms)
+✔ technical distinctions in question text are not collapsed into one candidate ID (0.122209ms)
+✔ dedicated profile loads its own SOUL and eight versioned skills without private memory (13.424333ms)
+✔ documentary buttons call native profile for manual requirement and retain reviewed output shape (7.932834ms)
+✔ profile documentary evidence remains external and selection changes only proposed fields (1.887167ms)
+✔ native documentary proposal becomes stale after human edit and unavailable profile never falls back (2.899584ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 494.14
