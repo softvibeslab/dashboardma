@@ -1,0 +1,15 @@
+**
+!package.json
+!src/
+!src/auth.js
+!src/people/
+!src/people/**
+!public/
+!public/people/
+!public/people/**
+!Dockerfile.people
+
+!src/onboarding-v4/
+!src/onboarding-v4/team-directory.js
+!public/equipo/
+!public/equipo/**

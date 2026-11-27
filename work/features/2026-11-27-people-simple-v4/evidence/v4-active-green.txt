@@ -1,0 +1,17 @@
+✔ directory accepts explicit archive state and rejects non-boolean active values (2.51175ms)
+✔ directory content hash normalizes legacy active values and ordering but binds archive state (0.981958ms)
+✔ same directory instance sees atomic replacements and rejects archive edits without a new revision (17.859209ms)
+✔ archived areas reject new question classifications without removing historical membership (92.438959ms)
+✔ existing archived questions can retain their area, be claimed, drafted and confirmed by eligible members (127.498208ms)
+✔ question selector offers active areas plus the current archived area and preserves its label (6.875875ms)
+✔ diagnosis sends only active areas and rejects model classifications into archived areas (28.590167ms)
+✔ direct diagnosis output validation rejects archived classifications even with the complete directory (0.341917ms)
+✔ team directory status uses exact SSO identity, reveals only revision/hash, and consumes atomic updates (398.813084ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 765.215625

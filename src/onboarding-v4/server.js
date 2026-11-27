@@ -18,7 +18,7 @@ import {KnowledgeCatalog} from './knowledge-catalog.js';
 import {HermesProfileClient} from './hermes-profile-client.js';
 import {profileDocumentaryIntegrations} from './profile-documentary.js';
 import {QuestionService} from './question-service.js';
-import {TeamDirectory} from './team-directory.js';
+import {TeamDirectory,teamDirectoryHash} from './team-directory.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -129,6 +129,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      const saved=sessions.get(key);if(!saved||saved.expires<Date.now()){sessions.delete(key);fail(401,'authentication','Identificación requerida.');}
      const {expires,...identity}=saved;actor=identity;
     }
+    if(route==='/api/team-directory-status'&&req.method==='GET'){const directory=await questions.directory.load();return send(res,200,{revision:directory.revision,contentHash:teamDirectoryHash(directory)});}
     if(route==='/api/access'&&req.method==='GET')return send(res,200,{actor,identities,permissions:{canEdit:actor.roles.includes('editor')},mode:authMode,loginUrl:authMode==='sso'?loginUrl:null});
     if(route==='/api/logout'&&req.method==='POST'){
      if(authMode==='sso')return send(res,200,{logoutUrl:'/dashboard/auth/logout'});

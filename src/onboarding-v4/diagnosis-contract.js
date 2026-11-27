@@ -14,7 +14,7 @@ export function validateDiagnosisOutput(value,{context,areas=[],readSourceIds=[]
  if(!['sufficient','enrichable','needs-answers','partial'].includes(value.status)||Buffer.byteLength(JSON.stringify(value))>32000)fail();
  text(value.summary,800);
  if(!Array.isArray(value.findings)||value.findings.length>6||!Array.isArray(value.questions)||value.questions.length>4)fail();
- const visible=new Set((context?.manifest?.sources||[]).filter(s=>s.coverage!=='not-read').map(s=>s.id)),read=new Set(readSourceIds),areaIds=new Set(areas.map(a=>a.id));
+ const visible=new Set((context?.manifest?.sources||[]).filter(s=>s.coverage!=='not-read').map(s=>s.id)),read=new Set(readSourceIds),areaIds=new Set(areas.filter(a=>a.active!==false).map(a=>a.id));
  if(![...read].some(id=>visible.has(id)))fail();
  const refs=(value,{required=false}={})=>{if(!Array.isArray(value)||value.length>8||required&&!value.length||new Set(value).size!==value.length||value.some(ref=>typeof ref!=='string'||!visible.has(ref)||!read.has(ref)))fail();};
  for(const finding of value.findings){exact(finding,['kind','text','sourceRefs']);if(!['known','gap','contradiction'].includes(finding.kind))fail();text(finding.text);refs(finding.sourceRefs,{required:finding.kind!=='gap'});}

@@ -1,0 +1,29 @@
+✖ Equipo browser: search, multiple areas, principal, legacy preservation, conflict, archive, XSS, mobile and reader (23.928958ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.705334
+
+✖ failing tests:
+
+test at test/people-simple-browser.test.js:14:1
+✖ Equipo browser: search, multiple areas, principal, legacy preservation, conflict, archive, XSS, mobile and reader (23.928958ms)
+  AssertionError [ERR_ASSERTION]: approved alternate Equipo screen is served
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-simple-browser.test.js:27:66)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

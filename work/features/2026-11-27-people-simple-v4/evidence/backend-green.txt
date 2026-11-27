@@ -1,0 +1,32 @@
+✔ area-only save preserves organizational fields and audits the exact primary area (11.405084ms)
+✔ one area becomes primary, no area clears primary, and several require a valid choice (5.460667ms)
+✔ legacy save retains primary and unknown fields; replacing its primary among several requires a choice (5.30425ms)
+✔ archived areas may be retained or removed but cannot become new memberships (5.189375ms)
+✔ area-only input cannot grant roles, invent identities or bypass confirmation and revisions (5.783625ms)
+✔ concurrent area-only saves admit one revision and preserve the other caller from lost updates (2.29525ms)
+✔ publication remains inside the canonical queue and happens after durable state changes (4.020584ms)
+✔ same canonical edits reach the running V4 loader while legacy metadata and identity permissions remain intact (90.278ms)
+✔ Equipo aliases preserve corporate auth and expose exact binding status without private IDs (40.427708ms)
+✔ semantic changes advance projection once; notes and idempotent retries do not invalidate its revision (43.15325ms)
+✔ binding mismatch keeps last good projection and safe pending status; explicit repair recovers (17.085375ms)
+✔ failed publication still saves People; GET retries without duplicating canonical history (22.039333ms)
+✔ published areas cannot be deleted, archiving keeps memberships, and identity roles remain unchanged (24.757958ms)
+✔ duplicate or orphan bindings fail closed without overwriting the published directory (11.734542ms)
+✔ missing canonical state cannot replace a previously published directory with an empty projection (6.981541ms)
+✔ unlinked people remain editable without auto-enrollment or a false per-person V4 link (5.204ms)
+✔ publish retry requires coordinator, exact origin and explicit revision confirmation (6.375541ms)
+✔ coordinator confirms business area and organization responsibilities with audit and optimistic revisions (47.645791ms)
+✔ serves independent Spanish users surface and private APIs fail closed (11.962625ms)
+✔ shows only explicitly linked access roles, never matches an email or grants QA automatically (8.777583ms)
+✔ validation rejects source edits and invented identities; disappeared identities keep history and can only retire (29.962709ms)
+✔ area update/delete and concurrent saves preserve history without lost updates (27.388875ms)
+✔ malformed private source fails closed without leaking contents (3.427458ms)
+✔ directory includes every Azure snapshot identity and preserves freshness without RBAC filtering (3.263958ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 265.236666

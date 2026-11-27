@@ -25,7 +25,9 @@
     "review:v4": "node scripts/onboarding-v4-local-review.js --serve",
     "start:v4:inherit": "node src/onboarding-v4/server.js --inherit-v3",
     "check:v4:connections": "node src/onboarding-v4/server.js --inherit-v3 --check-config",
-    "smoke:v4": "node scripts/v4-deployed-smoke.mjs"
+    "smoke:v4": "node scripts/v4-deployed-smoke.mjs",
+    "test:people": "node --test test/people.test.js test/people-simple*.test.js test/people-v4*.test.js",
+    "check:people": "node --check src/people/store.js && node --check src/people/server.js && node --check src/people/v4-directory.js && node --check public/people/app.js && node --check public/equipo/app.js"
   },
   "engines": {
     "node": ">=20"

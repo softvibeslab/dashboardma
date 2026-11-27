@@ -1,0 +1,38 @@
+
+> mobilityapps-control-tower@0.1.0 test:people
+> node --test test/people.test.js test/people-simple*.test.js test/people-v4*.test.js
+
+✔ Equipo browser: search, multiple areas, principal, legacy preservation, conflict, archive, XSS, mobile and reader (2853.569875ms)
+✔ area-only save preserves organizational fields and audits the exact primary area (12.579667ms)
+✔ one area becomes primary, no area clears primary, and several require a valid choice (6.453709ms)
+✔ legacy save retains primary and unknown fields; replacing its primary among several requires a choice (10.404708ms)
+✔ archived areas may be retained or removed but cannot become new memberships (5.464667ms)
+✔ area-only input cannot grant roles, invent identities or bypass confirmation and revisions (4.394167ms)
+✔ concurrent area-only saves admit one revision and preserve the other caller from lost updates (7.63225ms)
+✔ publication remains inside the canonical queue and happens after durable state changes (9.927125ms)
+✔ same canonical edits reach the running V4 loader while legacy metadata and identity permissions remain intact (177.142292ms)
+✔ Equipo aliases preserve corporate auth and expose exact binding status without private IDs (54.957417ms)
+✔ semantic changes advance projection once; notes and idempotent retries do not invalidate its revision (115.141917ms)
+✔ binding mismatch keeps last good projection and safe pending status; explicit repair recovers (22.277458ms)
+✔ failed publication still saves People; GET retries without duplicating canonical history (21.450834ms)
+✔ published areas cannot be deleted, archiving keeps memberships, and identity roles remain unchanged (23.509958ms)
+✔ duplicate or orphan bindings fail closed without overwriting the published directory (10.642875ms)
+✔ missing canonical state cannot replace a previously published directory with an empty projection (7.083125ms)
+✔ unlinked people remain editable without auto-enrollment or a false per-person V4 link (7.594291ms)
+✔ publish retry requires coordinator, exact origin and explicit revision confirmation (11.325709ms)
+✔ restart recovers a persisted change before projection despite an orphan legacy lock, without duplicate history (21.190041ms)
+✔ coordinator confirms business area and organization responsibilities with audit and optimistic revisions (71.859542ms)
+✔ serves independent Spanish users surface and private APIs fail closed (19.764958ms)
+✔ shows only explicitly linked access roles, never matches an email or grants QA automatically (19.944333ms)
+✔ validation rejects source edits and invented identities; disappeared identities keep history and can only retire (77.294333ms)
+✔ area update/delete and concurrent saves preserve history without lost updates (18.056542ms)
+✔ malformed private source fails closed without leaking contents (6.071166ms)
+✔ directory includes every Azure snapshot identity and preserves freshness without RBAC filtering (6.78325ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2952.476042

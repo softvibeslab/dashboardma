@@ -1,0 +1,38 @@
+✔ Equipo aliases preserve corporate auth and expose exact binding status without private IDs (66.837166ms)
+✔ semantic changes advance projection once; notes and idempotent retries do not invalidate its revision (51.743791ms)
+✔ binding mismatch keeps last good projection and safe pending status; explicit repair recovers (11.322792ms)
+✔ failed publication still saves People; GET retries without duplicating canonical history (20.413959ms)
+✔ published areas cannot be deleted, archiving keeps memberships, and identity roles remain unchanged (21.660625ms)
+✔ duplicate or orphan bindings fail closed without overwriting the published directory (19.288833ms)
+✔ missing canonical state cannot replace a previously published directory with an empty projection (9.734042ms)
+✔ unlinked people remain editable without auto-enrollment or a false per-person V4 link (10.175ms)
+✔ publish retry requires coordinator, exact origin and explicit revision confirmation (13.113125ms)
+✖ restart recovers a persisted change before projection despite an orphan legacy lock, without duplicate history (16.489333ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 403.463791
+
+✖ failing tests:
+
+test at test/people-v4-projection.test.js:64:1
+✖ restart recovers a persisted change before projection despite an orphan legacy lock, without duplicate history (16.489333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  503 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:71:103)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 503,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
