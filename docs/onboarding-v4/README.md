@@ -1,10 +1,14 @@
 # V4 · Espacio del equipo
 
+**Manual de usuario y administración (1 dic 2026):** [PDF](wiki/user-manual.pdf) · [HTML navegable](wiki/user-manual.html) · [Markdown editable](wiki/user-manual.md).
+
 V4 organiza el análisis por funcionalidad y por responsabilidad. El equipo completa la ficha, resuelve preguntas asignadas, revisa cada criterio y acepta una versión funcional antes de preparar su entrega técnica. Es un espacio interno compartido: «Mi trabajo» es un filtro; todos los integrantes autorizados pueden consultar el equipo.
 
 **Versión publicada:** https://iamobilityappsinc.com/dashboard/onboarding-v4/. «Ingresar con mi cuenta» dirige al acceso Microsoft existente. Los comandos locales siguientes sirven para desarrollo con identidades de prueba.
 
 **Publicado el 2026-11-27:** el diagnóstico de contexto, las preguntas por área, las sugerencias de Hermes y la confirmación humana tienen una [guía de usuario y base de wiki](wiki/README.md). El contrato y el estado de entrega están en [la feature de diagnóstico y preguntas](../../work/features/2026-11-27-onboarding-v4-context-questions/cp5-closure.md).
+
+**Wiki del equipo (edición 2026-12-01):** [índice](wiki/README.md) · [informe de todo lo realizado](wiki/informe-2026-11.md) · [onboarding del equipo](wiki/onboarding-equipo.md) · [casos de uso con diagramas](wiki/casos-de-uso.md) · [arquitectura](wiki/arquitectura.md) · [dashboard de presentación (HTML)](wiki/onboarding-v4-dashboard.html) · [wiki navegable (HTML)](wiki/onboarding-v4-wiki.html).
 
 La carga de documentos/URLs, el grafo de evidencia y la revisión de puntos por área se describen en la [guía de contexto y propuestas](context-files-and-proposal-review.md). El estado de validación y publicación está enlazado desde esa guía.
 
@@ -40,6 +44,18 @@ Los comentarios sirven para conversar sobre una sección o un criterio. No acept
 Las respuestas, comentarios y guía pendientes se conservan al recorrer las secciones y guardar otro formulario. Si sigues escribiendo mientras se guarda la ficha, el texto posterior queda pendiente de un nuevo guardado. **Descartar este borrador** pide confirmación y recupera solo el contenido guardado de ese formulario.
 
 Ante un conflicto, **Aplicar combinación al borrador** reúne cambios en campos distintos; si ambos cambiaron el mismo campo, debes elegir qué versión conservar. Después se revisa y guarda la combinación. Los criterios, preguntas y escenarios se comparan como grupos completos. Si tu copia contiene respuestas de otra persona o asignaciones que no puedes cambiar, conserva la versión del equipo y reaplica tu texto. Un comentario cuyo destino cambió conserva su anclaje anterior hasta que revises y confirmes expresamente el nuevo destino.
+
+## Mis áreas
+
+Versión interactiva, con simulador, buscador y la nota técnica: [manual de Mis áreas](wiki/mis-areas-manual.html).
+
+**Primera sesión.** Si al entrar todavía no tienes áreas, V4 muestra **Bienvenido**: marca las áreas en las que trabajas. Con una sola, esa es tu área principal; con varias, elige **Área principal** entre ellas. **Guardar** las publica en Personas y V4 las usa de inmediato para ordenar preguntas y personas elegibles. **Ahora no** pospone la elección: no vuelve a aparecer en esta sesión del navegador y se ofrece de nuevo la próxima vez que entres. Si un coordinador ya te asignó áreas desde Equipo, el aviso no aparece.
+
+Si ves «Tu usuario aún no está vinculado al directorio del equipo», pide a coordinación que te vincule; V4 no crea personas automáticamente.
+
+**Cambiar tus áreas después.** Pulsa tu nombre al pie de la barra lateral. El menú muestra tu nombre y correo, **Mis áreas** (el mismo selector con tu membresía actual) y **Cerrar sesión**. Solo puedes cambiar tus propias áreas; las áreas archivadas no aparecen. Si tenías un área que coordinación archivó después, tampoco aparece en el selector y al guardar se retira de tu membresía. En celular, tu nombre se muestra como un círculo con tus iniciales arriba a la derecha. El menú se recorre con las flechas y se cierra con Escape. Si alguien cambió tus áreas mientras editabas, tu selección se conserva para que la revises y vuelvas a guardar.
+
+**Pedírselo a Hermes.** En el chat de un expediente abierto, con el modo de propuesta, escribe por ejemplo «cámbiame a QA como principal». Hermes propone una tarjeta **Mis áreas** con las áreas y la principal; nada cambia hasta que pulses **Aplicar en mis áreas**. Hermes no puede cambiar áreas de otras personas: para eso usa Equipo o pide apoyo a coordinación. Tras recargar, la tarjeta del historial puede verse «Por revisar» aunque ya la aplicaste; la fuente de verdad es tu membresía en **Mis áreas**.
 
 ## Configuración interna
 

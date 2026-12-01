@@ -27,6 +27,9 @@ export function createPeopleServer({directoryFile,dataFile,users=[],sessionSecre
    if(p.startsWith('/api/')){
     let session;try{session=getSession(req,{enabled:true,sessionSecret});}catch{}
     if(!session?.tid||!session?.oid)return send(res,401,{error:'Inicia sesión corporativa para consultar personas.',loginUrl});
+    // Autoservicio de áreas propias: autorizado por binding de sesión, sin roles de People.
+    if(p==='/api/self'&&req.method==='GET')return send(res,200,await store.selfView(session,await directory()));
+    if(p==='/api/self'&&req.method==='POST')return send(res,200,await store.selfAct(await body(req),session,await directory()));
     const u=users.find(u=>u.tid===session.tid&&u.oid===session.oid);if(!u||!u.roles?.length)return send(res,403,{error:'La cuenta no tiene acceso asignado al dashboard.'});
     const actor={id:u.id,name:session.name||u.name||'Nombre no disponible',email:session.email||u.email||'',roles:u.roles};
     if(p==='/api/state'&&req.method==='GET'){

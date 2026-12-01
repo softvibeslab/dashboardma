@@ -89,7 +89,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  };
  const attachments=new AttachmentService({azureIntake:attachmentConnector,catalog,readCase:get});
  const questions=new QuestionService({caseStore:store,catalog,profile,users,teamDirectory:directory,view});
- const chat=new ChatService({caseStore:store,catalog,profile,users,view,deadlineMs:chatDeadlineMs});
+ const chat=new ChatService({caseStore:store,catalog,profile,users,view,teamDirectory:directory,deadlineMs:chatDeadlineMs});
  const contextFiles=new ContextFileService({store,catalog,users,extractor:contextExtractor,urlCapture:contextUrlCapture||new ContextUrlCapture({deniedHosts:[...(publicOrigin?[new URL(publicOrigin).hostname]:[]),...contextUrlDeniedHosts]}),onChanged:async id=>chat.sourceChanged(id)});
  catalog.setContextReader((state,source)=>contextFiles.readFragments(state,source));
  const contextGraphs=new ContextGraphService({caseStore:store,catalog,questionService:questions,teamDirectory:directory,users,readContextSource:(state,source)=>contextFiles.readFragments(state,source)});
@@ -345,7 +345,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/context.js':'context.js','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/my-areas.js':'my-areas.js','/context.js':'context.js','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);

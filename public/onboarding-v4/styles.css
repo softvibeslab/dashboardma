@@ -88,3 +88,27 @@
  .delivery-document .delivery-pending{color:#494949}
 }
 input[type=radio]{width:17px;height:17px;accent-color:var(--green);flex-shrink:0}.merge-field{margin:20px 0}.merge-field legend{font-size:13px}.merge-field .checkbox-label{margin-top:12px}
+
+/* Mis áreas: menú de identidad y selector de áreas (historia onboarding-v4-mis-areas) */
+#identity{position:relative;padding:0;border:0}
+.identity-toggle{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:1px solid var(--line,#d8d8d2);border-radius:10px;background:transparent;font:inherit;text-align:left;cursor:pointer}
+.identity-toggle:focus-visible{outline:2px solid var(--green,#7a7f3a);outline-offset:2px}
+.identity-toggle small{display:block;color:var(--muted,#6b6c64);font-size:11px}
+.identity-menu{position:absolute;bottom:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--line,#d8d8d2);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:4px;z-index:30}
+.identity-menu-head{padding:10px 12px;border-bottom:1px solid var(--line,#d8d8d2);margin-bottom:4px}
+.identity-menu-head small{display:block;color:var(--muted,#6b6c64);font-size:11px;word-break:break-all}
+.identity-menu button{display:block;width:100%;padding:9px 12px;border:0;background:transparent;font:inherit;text-align:left;border-radius:8px;cursor:pointer}
+.identity-menu button:hover,.identity-menu button:focus-visible{background:var(--green-soft,#f0f1e4)}
+.identity-menu button.quiet{color:var(--muted,#6b6c64)}
+[data-myareas-list]{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.area-option{display:flex;align-items:center;gap:10px;border:1px solid var(--line,#d8d8d2);border-radius:8px;padding:10px 12px;cursor:pointer}
+.area-option.sel{border-color:var(--green,#7a7f3a);background:var(--green-soft,#f0f1e4)}
+[data-myareas-primary]{border-top:1px dashed var(--line,#d8d8d2);padding-top:10px;margin:12px 0}
+[data-myareas-primary] .checkbox-label{display:inline-flex;margin-right:14px}
+@media (max-width:720px){
+ .sidebar{position:relative}
+ .sidebar #identity{display:block;position:absolute;top:12px;right:16px}
+ .identity-toggle{padding:4px;border:0;width:auto}
+ .identity-toggle>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ .identity-menu{position:fixed;top:64px;bottom:auto;left:12px;right:12px}
+}

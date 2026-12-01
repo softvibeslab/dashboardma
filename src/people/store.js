@@ -36,6 +36,53 @@ export class PeopleStore{
    return {state,projection:await this.publish(state,directory)};
   });
  }
+ // Self-service (historia 2026-12-01-onboarding-v4-mis-areas): la persona vinculada por
+ // binding de sesión edita SOLO sus propias áreas; no requiere roles de People.
+ async selfBinding(session,directory){
+  if(!this.projection)fail('Autoservicio no disponible en esta instalación.',503);
+  let bindings;try{bindings=await this.projection.links(directory);}catch{fail('Vínculo del equipo no disponible. Intenta más tarde o avisa al coordinator.',503);}
+  return bindings.find(b=>b.tid===session.tid&&b.oid===session.oid)||null;
+ }
+ selfState(state,binding){
+  const person=binding?state.people.find(p=>p.id===binding.personId)||null:null;
+  return {schema:'people.self.v1',linked:!!binding,revision:state.revision,
+   areas:binding?state.areas.filter(a=>a.active).map(({id,name})=>({id,name})):[],
+   membership:person?.areas?.length?{areas:[...person.areas],primaryAreaId:person.primaryAreaId??null}:null,
+   onboarding:person?.onboarding??null};
+ }
+ selfView(session,directory){return this.serial(async()=>this.selfState(await this.read(),await this.selfBinding(session,directory)));}
+ selfAct(input,session,directory){
+  only(input,['type','revision','confirm','data']);
+  if(input.type!=='person.areas.self')fail('Acción no permitida.');
+  return this.serial(async()=>{
+   await mkdir(path.dirname(this.file),{recursive:true});
+   const s=await this.read();if(input.revision!==s.revision)fail('Conflicto de revisión: recarga antes de guardar.',409);
+   if(input.confirm!==true)fail('Confirma explícitamente los cambios.');
+   const binding=await this.selfBinding(session,directory);
+   if(!binding)fail('Tu usuario no está vinculado al directorio del equipo. Pide acceso al coordinator.',403);
+   const user=directory.users.find(u=>u.id===binding.personId);if(!user)fail('Identidad ausente de la copia Azure actual.');
+   const before=s.people.find(p=>p.id===binding.personId)||null;const d=input.data;
+   const base={id:binding.personId,areas:[],responsibilities:[],enabled:true,notes:'',primaryAreaId:null,...before};
+   let after;
+   if(d&&typeof d==='object'&&!Array.isArray(d)&&Object.hasOwn(d,'defer')){
+    only(d,['defer']);if(d.defer!==true)fail('Posposición inválida.');
+    if(before?.onboarding?.status==='completado')fail('Tus áreas ya están configuradas; edítalas desde Mis áreas.',409);
+    after={...base,onboarding:{status:'pospuesto',at:new Date().toISOString()}};
+   }else{
+    only(d,['areas','primaryAreaId']);
+    const areas=list(d.areas,s.areas.filter(a=>a.active||before?.areas.includes(a.id)).map(a=>a.id));
+    if(!areas.length)fail('Elige al menos un área o usa "Ahora no".');
+    const primaryAreaId=primary(areas,d.primaryAreaId,before?.primaryAreaId);
+    after={...base,areas,primaryAreaId,onboarding:{status:'completado',at:new Date().toISOString()}};
+   }
+   if(before)s.people[s.people.indexOf(before)]=after;else s.people.push(after);
+   s.revision++;s.history.push({id:randomUUID(),type:'person.areas.self',recordId:binding.personId,before,after,actor:{id:binding.actorId,name:session.name||user.name,email:session.email||user.email},at:new Date().toISOString(),revision:s.revision});
+   const temporary=this.file+'.'+randomUUID()+'.pending';
+   try{await writeFile(temporary,JSON.stringify(s,null,2),{mode:0o600,flag:'wx'});await rename(temporary,this.file);}finally{await rm(temporary,{force:true});}
+   const projection=await this.publish(s,directory);
+   return {self:this.selfState(s,binding),projection};
+  });
+ }
  async act(input,actor,directory,{withProjection=false}={}){
   if(!actor.roles.includes('coordinator'))fail('Rol coordinator requerido.',403);
   only(input,['type','revision','confirm','id','data']);

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Manual interactivo de Mis áreas en Onboarding V4: primera sesión, edición desde tu nombre, propuestas de Hermes y nota técnica del autoservicio.">
+<title>Mis áreas · Manual interactivo · Onboarding V4</title>
+<style>
+:root{--ink:#1d352d;--muted:#52675d;--green:#196449;--green-dark:#124a36;--line:#d7e1d5;--paper:#fff;--soft:#f1f5ed;--wash:#fafbf8;--lime:#d6e3be;--warn:#8a5a14;--warn-bg:#fff6e5;--err:#9d4b3e;--err-bg:#fff1ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;color:var(--ink);background:var(--wash);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--green);text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #93631b;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:20px;top:12px;z-index:20;background:#fff;padding:12px}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--green);width:0;z-index:15}
+.rail{position:fixed;inset:0 auto 0 0;width:280px;padding:28px 22px;background:var(--soft);border-right:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.8px}.brand small{display:block;font-size:10px;letter-spacing:2px;font-weight:600;margin-top:2px}
+.edition{font-size:12px;color:var(--muted);margin:0}
+.search label{display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.search input{width:100%;font:inherit;font-size:14px;padding:9px 11px;border:1px solid #b9cbb9;border-radius:8px;background:#fff}
+.search-count{font-size:12px;color:var(--muted);min-height:18px;margin:6px 0 0}
+.audience{display:flex;gap:4px;background:#e4ece0;border-radius:9px;padding:3px}
+.audience button{flex:1;border:0;background:transparent;font:inherit;font-size:12px;font-weight:600;color:var(--muted);padding:7px 4px;border-radius:7px;cursor:pointer}
+.audience button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #1d352d22}
+.rail nav ul{list-style:none;margin:0;padding:0}.rail nav a{display:block;font-size:13px;line-height:1.4;padding:8px 0 8px 10px;text-decoration:none;border-left:2px solid transparent;color:var(--ink)}
+.rail nav a.active{border-left-color:var(--green);color:var(--green);font-weight:650}.rail nav a[hidden]{display:none}
+.rail nav .group{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:14px 0 4px}
+.rail .actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #b2c7b4;border-radius:8px;background:#fff;color:var(--green);font:inherit;font-size:13px;font-weight:600;line-height:1.2;padding:9px 12px;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn.primary:hover{background:var(--green-dark)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.main{margin-left:280px;padding:42px 52px 70px;max-width:1220px}
+.cover{padding:40px;background:var(--ink);color:#fff;border-radius:20px;margin-bottom:46px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--lime)}
+h1{font-size:clamp(34px,4.2vw,58px);line-height:1.06;letter-spacing:-2px;margin:26px 0 14px}
+.subtitle{font-size:21px;line-height:1.35;margin:0 0 18px;max-width:640px;color:#e7efe0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}.chips span{border:1px solid #78937c;padding:5px 11px;border-radius:100px;font-size:12px}
+.cover .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.cover .quick a{display:block;background:#2a4a3e;border:1px solid #3f6455;border-radius:12px;padding:14px;color:#fff;text-decoration:none}
+.cover .quick a strong{display:block;font-size:15px}.cover .quick a span{font-size:13px;color:#cfdccb}
+section{max-width:900px;margin:0 0 20px}
+h2{font-size:28px;letter-spacing:-.8px;line-height:1.22;margin:8px 0 18px}section{padding-top:22px;margin-top:40px;border-top:3px solid var(--green)}
+h3{font-size:19px;line-height:1.3;margin:26px 0 10px}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;border-radius:5px;padding:3px 7px;margin-bottom:6px}
+.tag.equipo{background:#e6f1df;color:#2f6a3c}.tag.tecnico{background:#e7ecf6;color:#33507d}
+ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps>li{counter-increment:s;position:relative;padding:4px 0 14px 46px;margin:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.callout{border-radius:10px;padding:13px 16px;margin:16px 0;font-size:15px;background:var(--soft);border:1px solid var(--line)}
+.callout.warn{background:var(--warn-bg);border-color:#ecd9b0;color:#5f4410}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px}
+.sim .dialog{border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 10px 30px #1d352d14;background:#fff}
+.sim .dialog h4{margin:0 0 4px;font-size:18px}.sim .dialog p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.area-opt{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin:0 0 8px;background:#fff;font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.area-opt[aria-pressed="true"]{border-color:var(--green);background:#eef5e9}
+.area-opt .box{width:18px;height:18px;border:2px solid #8aa68f;border-radius:4px;display:grid;place-items:center;font-size:12px;color:#fff;flex-shrink:0}
+.area-opt[aria-pressed="true"] .box{background:var(--green);border-color:var(--green)}
+.primary-pick{border-top:1px dashed var(--line);padding-top:10px;margin:8px 0}.primary-pick label{display:inline-flex;align-items:center;gap:6px;margin:6px 14px 0 0;font-size:14px}
+.sim .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.sim-error{background:var(--err-bg);color:var(--err);border:1px solid #edcfc5;border-radius:8px;padding:9px 12px;font-size:14px;margin:8px 0 0}
+.sim-ok{background:#e9f3e4;color:#2f5e2a;border:1px solid #d6e5cd;border-radius:8px;padding:9px 12px;font-size:14px;margin:8px 0 0}
+.sim .side h4{margin:0 0 6px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+pre{position:relative;padding:15px 18px;background:var(--ink);color:#edf3e6;border-radius:10px;overflow:auto;line-height:1.55;font-size:13px;margin:10px 0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86em;background:#edf2e9;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}pre code{background:none;padding:0;color:inherit;overflow-wrap:normal}
+.copy{position:absolute;top:8px;right:8px;border:1px solid #4f7064;background:#2a4a3e;color:#e7efe0;font:inherit;font-size:11px;border-radius:6px;padding:4px 8px;cursor:pointer}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:6px}
+.tabs [role="tab"]{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--muted);padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer}
+.tabs [role="tab"][aria-selected="true"]{color:var(--green);border-bottom-color:var(--green)}
+[role="tabpanel"]{padding:14px 0}
+figure{margin:0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}figure img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+figure.phone img{max-width:300px}figcaption{font-size:12px;color:var(--muted);padding:10px 4px 0;line-height:1.5}
+.chat{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.chat .msg{padding:12px 16px;font-size:14px;border-bottom:1px solid #edf1ea}.chat .msg.user{background:#f6f9f3}.chat .msg b{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:block}
+.proposal{margin:12px 16px 16px;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.proposal .status{font-size:12px;font-weight:700;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}details>summary{cursor:pointer;font-weight:650}details[open]>summary{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;margin:14px 0;background:#fff}th{text-align:left;background:var(--soft);font-size:12px;padding:10px 12px;border-bottom:2px solid #bdcfbd}td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+.table-wrap{overflow-x:auto}
+.empty-search{background:var(--warn-bg);border:1px solid #ecd9b0;border-radius:10px;padding:14px 16px;color:#5f4410}
+mark{background:#f6e7a8;color:inherit;border-radius:2px}
+footer{font-size:12px;color:var(--muted);margin-top:46px;border-top:1px solid var(--line);padding-top:18px;max-width:900px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.rail{width:230px;padding:22px 16px}.main{margin-left:230px;padding:30px 28px 60px}.cover .quick{grid-template-columns:1fr}.sim{grid-template-columns:1fr}}
+@media(max-width:720px){html{scroll-behavior:auto}.rail{position:static;width:auto;padding:18px;border-right:0;border-bottom:1px solid var(--line)}.rail nav{display:none}.rail .actions{margin-top:0}.main{margin:0;padding:20px 16px 40px}.cover{padding:26px 20px;border-radius:14px;margin-bottom:30px}h1{font-size:36px;letter-spacing:-1.3px}.subtitle{font-size:18px}h2{font-size:24px}section{margin-top:30px}body{font-size:15px}table{font-size:12.5px}th,td{padding:8px 7px}figure.phone img{max-width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.rail,.progress,.skip,.copy,.sim .row,.audience,.tabs{display:none!important}.main{margin:0;padding:0}.cover{background:#fff;color:var(--ink);border:2px solid var(--ink)}.cover .quick a{background:#fff;color:var(--ink)}.subtitle,.cover .quick a span{color:var(--ink)}[role="tabpanel"][hidden]{display:block!important}section[hidden]{display:block!important}h2{break-before:page}details{break-inside:avoid}details:not([open])>*:not(summary){display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<div class="progress" aria-hidden="true"></div>
+<aside class="rail" aria-label="Navegación del manual">
+ <div class="brand">mobilityapps <small>ONBOARDING V4 · MIS ÁREAS</small></div>
+ <p class="edition">Edición 1.0 · 1 dic 2026 · datos simulados</p>
+ <div class="search"><label for="manual-search">Buscar en el manual</label><input id="manual-search" type="search" placeholder="Ej.: Ahora no, Hermes, binding" autocomplete="off"><p class="search-count" data-search-count aria-live="polite"></p></div>
+ <div class="audience" role="group" aria-label="Mostrar secciones para">
+  <button type="button" data-audience-filter="todo" aria-pressed="true">Todo</button>
+  <button type="button" data-audience-filter="equipo" aria-pressed="false">Equipo</button>
+  <button type="button" data-audience-filter="tecnico" aria-pressed="false">Técnico</button>
+ </div>
+ <nav aria-label="Secciones"><ul data-toc></ul></nav>
+ <div class="actions"><button class="btn" type="button" data-print>Imprimir / PDF</button><a class="btn" href="user-manual.html">Manual general</a></div>
+</aside>
+<main class="main" id="contenido">
+ <header class="cover">
+  <div class="eyebrow">MobilityApps · Espacio del equipo</div>
+  <h1>Mis áreas</h1>
+  <p class="subtitle">Elige en qué áreas trabajas la primera vez que entras, cámbialas cuando quieras desde tu nombre o pídeselo a Hermes. Cambias solo las tuyas y siempre con tu confirmación.</p>
+  <div class="chips"><span>Integrantes del equipo</span><span>Coordinación</span><span>Operación y soporte</span></div>
+  <div class="quick">
+   <a href="#primera-sesion"><strong>Es mi primera vez</strong><span>Qué hacer en «Bienvenido»</span></a>
+   <a href="#cambiar"><strong>Quiero cambiar mis áreas</strong><span>Menú de tu nombre</span></a>
+   <a href="#hermes"><strong>Prefiero pedírselo a Hermes</strong><span>Propuesta que tú aplicas</span></a>
+  </div>
+ </header>
+
+ <div class="empty-search" data-search-empty hidden>No hay secciones que coincidan con tu búsqueda. Prueba con otra palabra, por ejemplo «principal» o «móvil».</div>
+
+ <section id="que-es" data-audience="equipo" data-searchable data-title="Qué es Mis áreas">
+  <span class="tag equipo">Equipo</span>
+  <h2>Qué es Mis áreas</h2>
+  <p>Las áreas (por ejemplo Producto, Backend o QA) dicen en qué partes del trabajo participas. V4 las usa para mostrarte primero las preguntas de tus áreas y para proponerte como responsable en ellas. Tu <strong>área principal</strong> es la que ordena tu trabajo cuando perteneces a varias.</p>
+  <div class="callout">Tener un área <strong>no te da permisos</strong> nuevos ni acceso a otros expedientes. Solo organiza el trabajo. Los permisos los sigue administrando coordinación.</div>
+  <p>Hasta ahora solo coordinación podía asignar áreas desde <a href="https://iamobilityappsinc.com/dashboard/equipo/">Equipo</a>. Con Mis áreas, cada persona puede elegir las suyas de tres formas:</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Forma</th><th>Cuándo</th><th>Quién confirma</th></tr></thead>
+   <tbody>
+    <tr><td>Bienvenido (primera sesión)</td><td>Al entrar a V4 si todavía no tienes áreas</td><td>Tú, con «Guardar»</td></tr>
+    <tr><td>Menú de tu nombre → Mis áreas</td><td>En cualquier momento</td><td>Tú, con «Guardar»</td></tr>
+    <tr><td>Hermes en el chat de un expediente</td><td>Cuando prefieres pedirlo con tus palabras</td><td>Tú, con «Aplicar en mis áreas»</td></tr>
+   </tbody>
+  </table></div>
+ </section>
+
+ <section id="primera-sesion" data-audience="equipo" data-searchable data-title="Primera sesión: Bienvenido">
+  <span class="tag equipo">Equipo</span>
+  <h2>Primera sesión: «Bienvenido»</h2>
+  <p>Si al entrar todavía no tienes áreas, V4 muestra la ventana <strong>Bienvenido</strong>.</p>
+  <ol class="steps">
+   <li><strong>Marca las áreas</strong> en las que trabajas. Solo aparecen las áreas activas; las archivadas no se ofrecen.</li>
+   <li><strong>Con una sola área</strong>, esa queda como tu área principal automáticamente.</li>
+   <li><strong>Con varias</strong>, aparece «Área principal»: elige una de las que marcaste.</li>
+   <li>Pulsa <strong>Guardar</strong>. Tus áreas se publican en Personas y V4 las usa de inmediato.</li>
+  </ol>
+  <p><strong>Ahora no</strong> pospone la elección: no vuelve a aparecer en esta sesión del navegador y se te ofrece de nuevo la próxima vez que entres. Si coordinación ya te asignó áreas desde Equipo, la ventana no aparece.</p>
+  <div class="callout warn">¿Ves «Tu usuario aún no está vinculado al directorio del equipo»? Pide a coordinación que te vincule. V4 no crea personas automáticamente.</div>
+  <div class="tabs" role="tablist" aria-label="Capturas de Bienvenido">
+   <button type="button" role="tab" id="tab-w-desk" aria-controls="panel-w-desk" aria-selected="true">Escritorio</button>
+   <button type="button" role="tab" id="tab-w-mob" aria-controls="panel-w-mob" aria-selected="false" tabindex="-1">Celular</button>
+  </div>
+  <div role="tabpanel" id="panel-w-desk" aria-labelledby="tab-w-desk"><figure><img src="assets/mis-areas/my-areas-wizard-desktop.png" alt="Ventana Bienvenido sobre la pantalla de Equipo con las áreas Producto y QA y los botones Ahora no y Guardar"><figcaption>Bienvenido en escritorio. Datos simulados.</figcaption></figure></div>
+  <div role="tabpanel" id="panel-w-mob" aria-labelledby="tab-w-mob" hidden><figure class="phone"><img src="assets/mis-areas/my-areas-wizard-mobile.png" alt="Ventana Bienvenido en un celular de 390 píxeles de ancho"><figcaption>Bienvenido en celular (390px), sin desplazamiento horizontal.</figcaption></figure></div>
+ </section>
+
+ <section id="simulador" data-audience="equipo" data-searchable data-title="Pruébalo: simulador">
+  <span class="tag equipo">Equipo</span>
+  <h2>Pruébalo sin tocar datos reales</h2>
+  <p>Este simulador aplica las mismas reglas que V4. Nada de lo que hagas aquí se guarda. En el panel «Lo que se enviaría a Personas» ves el mensaje que V4 mandaría.</p>
+  <div class="card sim" data-sim>
+   <div class="dialog" role="group" aria-labelledby="sim-title">
+    <h4 id="sim-title">Bienvenido, Ana</h4>
+    <p>Elige tus áreas para ver primero las preguntas y el trabajo que te tocan.</p>
+    <div data-sim-areas></div>
+    <div class="primary-pick" data-sim-primary hidden><strong>Área principal</strong><div data-sim-primary-options></div></div>
+    <p class="sim-error" data-sim-error role="alert" hidden></p>
+    <p class="sim-ok" data-sim-ok role="status" hidden></p>
+    <div class="row"><button class="btn" type="button" data-sim-reset>Reiniciar</button><button class="btn" type="button" data-sim-defer>Ahora no</button><button class="btn primary" type="button" data-sim-save>Guardar</button></div>
+   </div>
+   <div class="side">
+    <h4>Lo que se enviaría a Personas</h4>
+    <pre><button class="copy" type="button" data-copy="sim">Copiar</button><code data-sim-payload>—</code></pre>
+    <p style="font-size:13px;color:var(--muted)">«Legado» es un área archivada en este ejemplo: por eso no aparece en la lista.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="cambiar" data-audience="equipo" data-searchable data-title="Cambiar tus áreas después">
+  <span class="tag equipo">Equipo</span>
+  <h2>Cambiar tus áreas después</h2>
+  <ol class="steps">
+   <li>Pulsa <strong>tu nombre</strong> al pie de la barra lateral. En celular, tu nombre aparece como un círculo con tus iniciales arriba a la derecha.</li>
+   <li>El menú muestra tu nombre y correo, <strong>Mis áreas</strong> y <strong>Cerrar sesión</strong>.</li>
+   <li>En <strong>Mis áreas</strong> verás el mismo selector con tu membresía actual ya marcada. Ajusta y pulsa <strong>Guardar</strong>.</li>
+  </ol>
+  <p>Solo puedes cambiar tus propias áreas. Si tenías un área que coordinación archivó después, no aparece en el selector y al guardar se retira de tu membresía. Si alguien cambió tus áreas mientras editabas, tu selección se conserva para que la revises y vuelvas a guardar.</p>
+  <div class="callout"><strong>Teclado:</strong> el menú se recorre con las flechas ↑ ↓ y se cierra con Escape, que devuelve el foco a tu nombre.</div>
+  <div class="tabs" role="tablist" aria-label="Capturas del menú">
+   <button type="button" role="tab" id="tab-m-desk" aria-controls="panel-m-desk" aria-selected="true">Escritorio</button>
+   <button type="button" role="tab" id="tab-m-mob" aria-controls="panel-m-mob" aria-selected="false" tabindex="-1">Celular: menú</button>
+   <button type="button" role="tab" id="tab-m-ini" aria-controls="panel-m-ini" aria-selected="false" tabindex="-1">Celular: iniciales</button>
+  </div>
+  <div role="tabpanel" id="panel-m-desk" aria-labelledby="tab-m-desk"><figure><img src="assets/mis-areas/my-areas-menu-desktop.png" alt="Menú abierto sobre el nombre en la barra lateral con correo, Mis áreas y Cerrar sesión"><figcaption>Menú de tu nombre en escritorio.</figcaption></figure></div>
+  <div role="tabpanel" id="panel-m-mob" aria-labelledby="tab-m-mob" hidden><figure class="phone"><img src="assets/mis-areas/my-areas-menu-mobile.png" alt="Menú abierto en celular bajo la barra superior"><figcaption>Menú en celular.</figcaption></figure></div>
+  <div role="tabpanel" id="panel-m-ini" aria-labelledby="tab-m-ini" hidden><figure class="phone"><img src="assets/mis-areas/my-areas-identity-mobile.png" alt="Círculo con las iniciales AP arriba a la derecha en celular"><figcaption>En celular, tus iniciales abren el menú.</figcaption></figure></div>
+ </section>
+
+ <section id="hermes" data-audience="equipo" data-searchable data-title="Pedírselo a Hermes">
+  <span class="tag equipo">Equipo</span>
+  <h2>Pedírselo a Hermes</h2>
+  <ol class="steps">
+   <li>Abre un expediente y su chat con Hermes, en modo <strong>proponer</strong>.</li>
+   <li>Escribe, por ejemplo: «cámbiame a QA como principal».</li>
+   <li>Hermes responde con una tarjeta <strong>Mis áreas</strong>. Nada cambia todavía.</li>
+   <li>Revisa y pulsa <strong>Aplicar en mis áreas</strong>.</li>
+  </ol>
+  <div class="chat" aria-label="Ejemplo de conversación">
+   <div class="msg user"><b>Tú</b>cámbiame a QA como principal</div>
+   <div class="msg"><b>Hermes</b>Te propongo dejarte en Producto y QA, con QA como principal. Revisa la tarjeta y aplícala si estás de acuerdo.</div>
+   <div class="proposal"><div class="status" data-hermes-status>Por revisar</div><p style="margin:6px 0"><strong>Mis áreas</strong> · Producto, QA · Principal: QA</p><p style="font-size:12px;color:var(--muted);margin:0 0 8px">Cambia únicamente tus propias áreas. Se guarda en Personas cuando tú lo apliques.</p><button class="btn primary" type="button" data-hermes-apply>Aplicar en mis áreas</button></div>
+  </div>
+  <div class="callout warn">Hermes no puede cambiar las áreas de otras personas: para eso usa Equipo o pide apoyo a coordinación. Si se lo pides, te lo explicará y no generará propuesta.</div>
+  <p>Después de recargar, la tarjeta del historial puede verse «Por revisar» aunque ya la aplicaste. Lo que cuenta es tu membresía en <strong>Mis áreas</strong>.</p>
+ </section>
+
+ <section id="faq" data-audience="equipo" data-searchable data-title="Preguntas frecuentes">
+  <span class="tag equipo">Equipo</span>
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Puedo quedarme sin áreas?</summary><p>Desde Mis áreas debes elegir al menos una. Si todavía no sabes, usa «Ahora no» en la primera sesión. Coordinación puede dejar a una persona sin áreas desde Equipo.</p></details>
+  <details><summary>¿Elegir un área me da acceso a más información?</summary><p>No. Las áreas organizan el trabajo; los permisos no cambian.</p></details>
+  <details><summary>Pulsé «Ahora no» y ya no veo la ventana</summary><p>No vuelve a aparecer en la misma sesión del navegador. Entra de nuevo más tarde o usa tu nombre → Mis áreas.</p></details>
+  <details><summary>Me sale «no se pudo guardar, la información cambió»</summary><p>Otra persona (o tú en otra pestaña) cambió tus áreas mientras editabas. Tu selección se conserva: revísala y vuelve a guardar.</p></details>
+  <details><summary>«Guardado en Personas; pendiente de publicar en V4»</summary><p>Tu cambio quedó guardado. Falta reflejarlo en V4 y se reintenta automáticamente. Si persiste, avisa a coordinación.</p></details>
+  <details><summary>¿Hermes puede cambiar las áreas de un compañero?</summary><p>No. Solo propone cambios de tus propias áreas y siempre los aplicas tú.</p></details>
+ </section>
+
+ <section id="contrato" data-audience="tecnico" data-searchable data-title="Nota técnica: contrato del autoservicio">
+  <span class="tag tecnico">Técnico</span>
+  <h2>Nota técnica: contrato del autoservicio</h2>
+  <p>Excepción acotada al requisito de coordinador de People, usada por el onboarding de primera sesión, el menú de identidad de V4 y las propuestas de Hermes. Está disponible desde el 2026-12-01 en los prefijos <code>/dashboard/people</code> y <code>/dashboard/equipo</code>.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Operación</th><th>Contrato</th></tr></thead>
+   <tbody>
+    <tr><td><code>GET /api/self</code></td><td>Sesión SSO. Responde <code>{schema:'people.self.v1', linked, revision, areas:[{id,name}], membership:{areas,primaryAreaId}|null, onboarding:{status,at}|null}</code>. <code>areas</code> lista solo las activas y va vacía si no hay binding.</td></tr>
+    <tr><td><code>POST /api/self</code> · <code>person.areas.self</code></td><td><code>{type, revision, confirm:true, data:{areas, primaryAreaId}}</code> o <code>data:{defer:true}</code>. No lleva <code>id</code> de persona.</td></tr>
+   </tbody>
+  </table></div>
+  <h3>Ejemplos</h3>
+  <pre><button class="copy" type="button" data-copy="save">Copiar</button><code data-copy-source="save">POST /dashboard/equipo/api/self
+{"type":"person.areas.self","revision":12,"confirm":true,
+ "data":{"areas":["product","qa"],"primaryAreaId":"qa"}}</code></pre>
+  <pre><button class="copy" type="button" data-copy="defer">Copiar</button><code data-copy-source="defer">POST /dashboard/equipo/api/self
+{"type":"person.areas.self","revision":12,"confirm":true,"data":{"defer":true}}</code></pre>
+  <p>La propuesta de Hermes viaja dentro del chat de V4 como <code>teamAreas:{areas, primaryAreaId, areaNames}</code>. No puede mezclarse con operaciones de la ficha y se aplica desde el navegador con la misma acción <code>person.areas.self</code>.</p>
+ </section>
+
+ <section id="reglas" data-audience="tecnico" data-searchable data-title="Reglas, seguridad y auditoría">
+  <span class="tag tecnico">Técnico</span>
+  <h2>Reglas, seguridad y auditoría</h2>
+  <ul>
+   <li>La persona editada es siempre la vinculada por <strong>binding</strong> (<code>tid</code>+<code>oid</code>) a la sesión. El cuerpo no acepta un identificador de persona y no se requieren roles de People.</li>
+   <li><strong>Sin binding</strong>: <code>POST</code> responde 403, no crea personas y <code>GET</code> no expone el catálogo.</li>
+   <li><strong>Guardar</strong> exige al menos un área y marca <code>onboarding.status:'completado'</code>. <code>defer</code> marca <code>pospuesto</code> sin tocar áreas y responde 409 si el onboarding ya estaba completado.</li>
+   <li><strong>Área principal</strong>: con una área es automática; con varias debe elegirse entre ellas.</li>
+   <li><strong>Áreas archivadas</strong> no se aceptan, salvo que la persona ya las tuviera.</li>
+   <li>Se exigen <strong>revisión vigente</strong>, <code>confirm:true</code>, Origin exacto en los POST y campos permitidos. Un conflicto responde 409 sin éxito falso.</li>
+   <li>La <strong>auditoría</strong> queda en el historial de People: <code>type:'person.areas.self'</code>, actor del binding, antes y después, fecha y revisión. Es el recibo también de las propuestas aplicadas desde Hermes.</li>
+   <li>El camino de coordinador (<code>person.areas</code>, <code>person.save</code>) sigue igual y conserva la marca de onboarding existente.</li>
+   <li>Hermes recibe el catálogo activo y la membresía propia en el campo <code>team</code>, solo lectura. El broker descarta <code>teamAreas</code> en <code>ask</code> y rechaza formas con destinatario.</li>
+  </ul>
+ </section>
+
+ <section id="operacion" data-audience="tecnico" data-searchable data-title="Operación y diagnóstico">
+  <span class="tag tecnico">Técnico</span>
+  <h2>Operación y diagnóstico</h2>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Acción</th></tr></thead>
+   <tbody>
+    <tr><td><code>503</code> en <code>/api/self</code></td><td>Falta configurar la proyección V4 (bindings o identidades), o un vínculo es inválido. Basta un vínculo roto para invalidar el conjunto.</td><td>Revisar el archivo de bindings contra la copia Azure y las identidades V4. Es un riesgo conocido, registrado en el backlog.</td></tr>
+    <tr><td><code>403</code> «no está vinculado»</td><td>El actor no tiene binding persona↔actor.</td><td>Coordinación agrega el vínculo; no se crean personas automáticamente.</td></tr>
+    <tr><td><code>projection.status:'pending'</code></td><td>Se guardó en People pero no se publicó a V4.</td><td>Reintento automático al arrancar o leer; también <code>POST /api/v4/publish</code>.</td></tr>
+    <tr><td>La tarjeta de Hermes sigue «Por revisar» tras recargar</td><td>El estado aplicado de la tarjeta es local a la sesión del chat.</td><td>Confirmar en el historial de People. Es una limitación conocida de v1.</td></tr>
+   </tbody>
+  </table></div>
+  <p>Referencias: <a href="../README.md#mis-áreas">manual en README</a>, <a href="../../people/equipo.md">guía operativa de Equipo</a>, <a href="../../../work/features/2026-12-01-onboarding-v4-mis-areas/cp2-spec.md">especificación CP2</a>.</p>
+ </section>
+
+ <footer>Manual interactivo de Mis áreas · Edición 1.0 · 1 de diciembre de 2026. Capturas y ejemplos con datos simulados (example.invalid). Fuente: <code>docs/onboarding-v4/README.md</code> y <code>docs/people/equipo.md</code>.</footer>
+</main>
+<script>
+(()=>{
+ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+ const sections=$$('section[data-searchable]');
+ // Índice generado desde las secciones
+ const toc=$('[data-toc]');let lastGroup='';
+ for(const s of sections){const group=s.dataset.audience==='tecnico'?'Nota técnica':'Para el equipo';if(group!==lastGroup){const g=document.createElement('li');g.className='group';g.textContent=group;g.dataset.group=s.dataset.audience;toc.append(g);lastGroup=group;}const li=document.createElement('li');const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.title;a.dataset.for=s.id;li.append(a);toc.append(li);}
+ // Filtro por audiencia + buscador
+ let audience='todo',query='';
+ const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const apply=()=>{let shown=0;for(const s of sections){const okAudience=audience==='todo'||s.dataset.audience===audience;const okQuery=!query||norm(s.textContent).includes(norm(query));s.hidden=!(okAudience&&okQuery);if(!s.hidden)shown++;const link=$(`a[data-for="${s.id}"]`);if(link)link.hidden=s.hidden;}
+  $$('[data-toc] .group').forEach(g=>{g.hidden=audience!=='todo'&&g.dataset.group!==audience;});
+  $('[data-search-empty]').hidden=shown>0;$('[data-search-count]').textContent=query?`${shown} ${shown===1?'sección coincide':'secciones coinciden'}`:'';};
+ $$('[data-audience-filter]').forEach(b=>b.addEventListener('click',()=>{audience=b.dataset.audienceFilter;$$('[data-audience-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();}));
+ $('#manual-search').addEventListener('input',e=>{query=e.target.value.trim();apply();});
+ // Sección activa y progreso de lectura
+ const bar=$('.progress');const onScroll=()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';let current=sections[0];for(const s of sections)if(!s.hidden&&s.getBoundingClientRect().top<140)current=s;$$('[data-toc] a').forEach(a=>a.classList.toggle('active',a.dataset.for===current?.id));};
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ // Pestañas accesibles (flechas izquierda/derecha)
+ for(const list of $$('[role="tablist"]')){const tabs=$$('[role="tab"]',list);const select=t=>{for(const x of tabs){const on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;}t.focus();};
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length]);}});});}
+ // Simulador: mismas reglas que public/onboarding-v4/my-areas.js
+ const catalog=[{id:'product',name:'Producto'},{id:'backend',name:'Backend'},{id:'qa',name:'QA'}];// «legacy» (Legado) está archivada: no se ofrece
+ const sim={areas:[],primary:null,revision:7};
+ const validateSelection=(areas,primary)=>{if(!areas.length)return 'Elige al menos un área o usa "Ahora no".';if(areas.length>1&&(!primary||!areas.includes(primary)))return 'Elige tu área principal entre las áreas seleccionadas.';return null;};
+ const show=(sel,text)=>{const el=$(sel);el.textContent=text||'';el.hidden=!text;};
+ const payloadOut=obj=>{$('[data-sim-payload]').textContent=obj?JSON.stringify(obj,null,1):'—';};
+ const renderSim=()=>{$('[data-sim-areas]').innerHTML='';for(const a of catalog){const on=sim.areas.includes(a.id);const b=document.createElement('button');b.type='button';b.className='area-opt';b.dataset.simArea=a.id;b.setAttribute('aria-pressed',String(on));b.innerHTML=`<span class="box" aria-hidden="true">${on?'✓':''}</span>`;b.append(a.name);$('[data-sim-areas]').append(b);}
+  const pick=$('[data-sim-primary]');pick.hidden=sim.areas.length<2;if(sim.primary&&!sim.areas.includes(sim.primary))sim.primary=null;
+  const opts=$('[data-sim-primary-options]');opts.innerHTML='';for(const a of catalog.filter(a=>sim.areas.includes(a.id))){const l=document.createElement('label');const r=document.createElement('input');r.type='radio';r.name='sim-primary';r.value=a.id;r.checked=sim.primary===a.id;r.addEventListener('change',()=>{sim.primary=a.id;show('[data-sim-error]','');});l.append(r,' '+a.name);opts.append(l);}};
+ $('[data-sim-areas]').addEventListener('click',e=>{const b=e.target.closest('[data-sim-area]');if(!b)return;const id=b.dataset.simArea;sim.areas=sim.areas.includes(id)?sim.areas.filter(x=>x!==id):[...sim.areas,id];show('[data-sim-error]','');show('[data-sim-ok]','');renderSim();$(`[data-sim-area="${id}"]`)?.focus();});
+ $('[data-sim-save]').addEventListener('click',()=>{const problem=validateSelection(sim.areas,sim.primary);show('[data-sim-ok]','');if(problem){show('[data-sim-error]',problem);return;}show('[data-sim-error]','');const ordered=catalog.map(a=>a.id).filter(id=>sim.areas.includes(id));payloadOut({type:'person.areas.self',revision:sim.revision,confirm:true,data:{areas:ordered,primaryAreaId:ordered.length===1?ordered[0]:sim.primary}});show('[data-sim-ok]','Simulación: tus áreas se guardarían y V4 las usaría de inmediato.');});
+ $('[data-sim-defer]').addEventListener('click',()=>{show('[data-sim-error]','');payloadOut({type:'person.areas.self',revision:sim.revision,confirm:true,data:{defer:true}});show('[data-sim-ok]','Simulación: se pospone; se te ofrecerá de nuevo en tu próxima sesión.');});
+ $('[data-sim-reset]').addEventListener('click',()=>{sim.areas=[];sim.primary=null;show('[data-sim-error]','');show('[data-sim-ok]','');payloadOut(null);renderSim();});
+ renderSim();
+ // Demostración de la propuesta de Hermes
+ $('[data-hermes-apply]').addEventListener('click',e=>{$('[data-hermes-status]').textContent='Aplicada en tus áreas (simulación)';e.currentTarget.disabled=true;});
+ // Copiar ejemplos
+ $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const src=b.dataset.copy==='sim'?$('[data-sim-payload]'):$(`[data-copy-source="${b.dataset.copy}"]`);try{await navigator.clipboard.writeText(src.textContent);b.textContent='Copiado';}catch{b.textContent='Selecciona y copia';}setTimeout(()=>{b.textContent='Copiar';},1600);}));
+ $('[data-print]').addEventListener('click',()=>print());
+})();
+</script>
+</body>
+</html>

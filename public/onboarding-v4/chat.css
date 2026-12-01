@@ -34,3 +34,6 @@
 .v4-hermes-record-note,.v4-hermes-record small{font-size:9px;color:#66795d;margin:0 0 7px}
 @keyframes hermes-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.v4-chat-launcher[data-hermes-state=running]>span:first-child{animation:none}}
+.v4-chat-team-areas{border:1px solid #d8d8d2;border-radius:8px;padding:10px 12px;margin:8px 0}
+.v4-chat-team-areas-hint{font-size:11px;color:#66795d;margin:6px 0}
+.v4-chat-team-areas button{margin-top:4px}

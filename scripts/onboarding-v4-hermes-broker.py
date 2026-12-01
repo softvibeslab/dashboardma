@@ -52,6 +52,7 @@ questions value is {text,blocking:boolean}. scenarios value is {criterionRef:{cr
 criteria/scenarios/questions append adds one row; set requires targetId of an existing row. Never output domain IDs, reviewer/owner/author metadata, answers, roles, decisions or QA status.
 Max 40 operations. Never say saved/applied: these are proposals reviewed by the human; no tool can apply them.
 Citations/evidenceRefs must be exact IDs from sources actually read. For missing evidence ask a precise question instead of inventing facts.
+Team areas: when the user asks to change THEIR OWN work areas and the prompt includes "team" (active areas and the user's membership), for intent propose you may add "teamAreas":{"areas":["area-id"],"primaryAreaId":"area-id"} using ONLY ids from that catalog, with no case operations in the same proposal. It can never target another person: refuse such requests and point to Equipo/coordinator. The human applies it; never say it was applied.
 Use concise Spanish and respect the four-tool-call and three-provider-request budget.'''
 
 
@@ -140,8 +141,21 @@ def provider(body, timeout):
 
 def validate_request(request):
     required = {'runId', 'actorId', 'caseId', 'scope', 'context', 'history', 'text', 'intent'}
-    if not isinstance(request, dict) or not required <= set(request) or set(request) - required - {'documentary', 'diagnosis'}:
+    if not isinstance(request, dict) or not required <= set(request) or set(request) - required - {'documentary', 'diagnosis', 'team'}:
         raise ValueError('input-schema')
+    if 'team' in request:
+        team = request['team']
+        if not isinstance(team, dict) or set(team) != {'areas', 'membership'}:
+            raise ValueError('input-schema')
+        if not isinstance(team['areas'], list) or len(team['areas']) > 100 or any(
+                not isinstance(area, dict) or set(area) != {'id', 'name'}
+                or not isinstance(area.get('id'), str) or not isinstance(area.get('name'), str)
+                for area in team['areas']):
+            raise ValueError('input-schema')
+        membership = team['membership']
+        if membership is not None and (not isinstance(membership, dict)
+                or set(membership) - {'actorId', 'primaryAreaId', 'areaIds'}):
+            raise ValueError('input-schema')
     for key in ('runId', 'actorId', 'caseId'):
         if not isinstance(request[key], str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.@:-]{0,119}', request[key]):
             raise ValueError('input-schema')
@@ -202,8 +216,17 @@ def parse_output(result, request):
         output_key = 'diagnosisOutput' if request['intent'] == 'diagnose' else 'documentaryOutput'
         return {output_key: output, 'text': '', 'operations': [], 'citations': [],
                 'coverage': request['context'].get('coverage', 'captured-only'), **result}
-    if not isinstance(output, dict) or set(output) - {'text', 'operations', 'citations', 'coverage'} or not isinstance(output.get('text'), str) or not output['text'].strip():
+    if not isinstance(output, dict) or set(output) - {'text', 'operations', 'citations', 'coverage', 'teamAreas'} or not isinstance(output.get('text'), str) or not output['text'].strip():
         raise ValueError('invalid-output')
+    if request['intent'] == 'ask':
+        output.pop('teamAreas', None)
+    elif 'teamAreas' in output:
+        team_areas = output['teamAreas']
+        if (not isinstance(team_areas, dict) or set(team_areas) - {'areas', 'primaryAreaId'}
+                or not isinstance(team_areas.get('areas'), list) or len(team_areas['areas']) > 20
+                or any(not isinstance(area, str) for area in team_areas['areas'])
+                or not (team_areas.get('primaryAreaId') is None or isinstance(team_areas.get('primaryAreaId'), str))):
+            raise ValueError('invalid-output')
     operations = output.get('operations', [])
     citations = output.get('citations', [])
     if not isinstance(operations, list) or len(operations) > 40 or not isinstance(citations, list) or len(citations) > 100:
@@ -258,7 +281,8 @@ def run_native(profile_dir, request=None, real=False, audit=False, fixture_reply
                 prompt = json.dumps({'intent': request['intent'], 'text': request['text'],
                                      'caseId': request['caseId'], 'section': request['context'].get('section'),
                                      'revision': request['context'].get('revision'),
-                                     'coverage': request['context'].get('coverage')}, ensure_ascii=False)
+                                     'coverage': request['context'].get('coverage'),
+                                     **({'team': request['team']} if 'team' in request else {})}, ensure_ascii=False)
         payload = {'audit': audit, 'request': request or {'context': {}}, 'prompt': prompt, 'outputInstructions': instructions}
         with (directory / 'worker.log').open('w+') as error_log:
             process = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=error_log, text=True)

@@ -99,17 +99,36 @@ function outputValue(operation,state){
  exact(value,['text','blocking']);text(value.text);if(typeof value.blocking!=='boolean')bad();return clone(value);
 }
 
+/** Mis áreas (historia 2026-12-01-onboarding-v4-mis-areas): propuesta del agente para las
+ * áreas del PROPIO interlocutor. Sin campo de persona: no puede referir a terceros. La
+ * aplica la persona vía People (person.areas.self); el recibo auditable es el history de
+ * People. Las áreas deben existir y estar activas en el directorio publicado. */
+export function validateTeamAreas(value,{areas=[]}={}){
+ if(!areas.length)bad('El directorio de áreas no está disponible para validar la propuesta.');
+ exact(value,['areas','primaryAreaId']);
+ const active=new Map(areas.filter(a=>a.active!==false).map(a=>[a.id,a.name]));
+ const ids=array(value.areas,20).map(x=>id(x));
+ if(!ids.length)bad('La propuesta de áreas debe incluir al menos un área.');
+ if(new Set(ids).size!==ids.length)bad('La propuesta repite áreas.');
+ for(const areaId of ids)if(!active.has(areaId))bad('La propuesta usa un área inexistente o archivada.');
+ const primary=value.primaryAreaId??null;
+ if(ids.length===1){if(primary!==null&&primary!==ids[0])bad('El área principal debe pertenecer a la selección.');}
+ else if(typeof primary!=='string'||!ids.includes(primary))bad('Elige un área principal entre las áreas propuestas.');
+ return {areas:[...ids],primaryAreaId:ids.length===1?ids[0]:primary,areaNames:Object.fromEntries(ids.map(areaId=>[areaId,active.get(areaId)]))};
+}
+
 function proposalBasis(proposal){
- return Object.fromEntries(['schema','id','actorId','caseId','sessionId','scope','baseRevision','baseFunctionalVersion','baseFunctionalHash','contextHash','contextManifest','operations','citations','summary','createdAt'].map(k=>[k,proposal[k]]));
+ return Object.fromEntries(['schema','id','actorId','caseId','sessionId','scope','baseRevision','baseFunctionalVersion','baseFunctionalHash','contextHash','contextManifest','operations','citations','summary','teamAreas','createdAt'].map(k=>[k,proposal[k]]));
 }
 export const proposalDigest=proposal=>hash(proposalBasis(proposal));
 
 /** Validate model data and reserve durable server-owned IDs. No case mutation. */
-export function validateProposal(output,{state,actor,context,sessionId}){
+export function validateProposal(output,{state,actor,context,sessionId,directory}){
  authenticated(actor);if(!actor.roles?.includes('editor'))fail(403,'forbidden','Se requiere permiso de edición.');
  if(context?.scope?.actorId!==actor.id||context?.scope?.caseId!==state.id)fail(403,'forbidden','El contexto no corresponde a esta persona y expediente.');
  if(!uuid.test(sessionId||''))inputError('Sesión inválida.');
- exact(output,['summary','operations','citations']);text(output.summary,8000);
+ exact(output,['summary','operations','citations','teamAreas']);text(output.summary,8000);
+ const teamAreas=output.teamAreas===undefined?undefined:validateTeamAreas(output.teamAreas,{areas:directory?.areas||[]});
  if(bytes(output)>32000)bad('La propuesta supera el límite de salida.');
  const sources=sourceMap(context),operations=[],keys=new Map(),targets=new Set();
  for(const raw of array(output.operations,40)){
@@ -124,14 +143,15 @@ export function validateProposal(output,{state,actor,context,sessionId}){
   if(targets.has(destination))bad('Varias operaciones modifican el mismo destino.');targets.add(destination);
   if(raw.key!==undefined)keys.set(raw.key,operation.id);operations.push(operation);
  }
- if(!operations.length)bad('La propuesta no contiene cambios.');
+ if(teamAreas&&operations.length)bad('Una propuesta de áreas no puede mezclar cambios de la ficha.');
+ if(!operations.length&&!teamAreas)bad('La propuesta no contiene cambios.');
  for(const field of [...lists,...rowFields]){const ops=operations.filter(op=>op.field===field);const replacements=ops.find(op=>lists.has(field)&&op.op==='set');const count=(replacements?replacements.value.length:state.functional[field].length)+ops.filter(op=>op.op==='append').reduce((sum,op)=>sum+(lists.has(field)?op.value.length:1),0);if(count>200)bad('La colección resultante supera 200 elementos.');}
  for(const operation of operations)if(operation.field==='scenarios'&&operation.value.criterionRef.operationId){
   const ref=keys.get(operation.value.criterionRef.operationId)||operation.value.criterionRef.operationId;
   const criterion=operations.find(x=>x.id===ref&&x.field==='criteria'&&x.op==='append');
   if(!criterion)bad('La dependencia del escenario no corresponde a un criterio nuevo.');operation.value.criterionRef={operationId:criterion.id};
  }
- const proposal={schema:'onboarding.v4.chat-proposal.v1',id:randomUUID(),actorId:actor.id,caseId:state.id,sessionId,scope:clone(context.scope),baseRevision:state.revision,baseFunctionalVersion:state.functionalVersion,baseFunctionalHash:functionalHash(state),contextHash:context.manifest.hash,contextManifest:clone(context.manifest),operations,citations:validateCitations(output.citations,context),summary:output.summary,createdAt:new Date().toISOString(),status:'pending-review'};
+ const proposal={schema:'onboarding.v4.chat-proposal.v1',id:randomUUID(),actorId:actor.id,caseId:state.id,sessionId,scope:clone(context.scope),baseRevision:state.revision,baseFunctionalVersion:state.functionalVersion,baseFunctionalHash:functionalHash(state),contextHash:context.manifest.hash,contextManifest:clone(context.manifest),operations,citations:validateCitations(output.citations,context),summary:output.summary,...(teamAreas?{teamAreas}:{}),createdAt:new Date().toISOString(),status:'pending-review'};
  proposal.proposalHash=proposalDigest(proposal);proposal.hash=proposal.proposalHash;return proposal;
 }
 
