@@ -92,7 +92,10 @@ test('area-dependent assignees stay consistent in questions and proposal review'
   assert.equal(await ev(`document.querySelector('${form} button:not([type=button])').disabled`),true,'empty area with incompatible saved owner requires an explicit choice');
   const beforeInbox=assignments().length;assert.equal(await ev(`!!document.querySelector('${form} [data-assignment-inbox]')`),true,'empty area offers an explicit action to leave the question in its inbox');
   await click(form+' [data-assignment-inbox]');assert.equal(assignments().length,beforeInbox,'choosing the inbox only edits the local draft');assert.equal(await value(owner),'');
-  await ev(`document.querySelector('${form}').requestSubmit()`);await wait(`document.querySelector('#message').textContent.includes('Asignación') && !document.querySelector('${form} button:not([type=button])').disabled`);
+  await ev(`document.querySelector('${form}').requestSubmit()`);
+  // The notice from the previous save is still visible; await this POST before reading it.
+  for(let i=0;i<200&&assignments().length===beforeInbox;i++)await new Promise(r=>setTimeout(r,40));
+  await wait(`document.querySelector('#message').textContent.includes('Asignación') && !document.querySelector('${form} button:not([type=button])').disabled`);
   assert.equal(assignments().length,beforeInbox+1);assert.deepEqual({areaId:assignments().at(-1).body.areaId,ownerId:assignments().at(-1).body.ownerId},{areaId:'data',ownerId:''});
 
   // The popup uses the real proposal module with the same GET/POST protocol and independent local drafts.

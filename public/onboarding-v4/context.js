@@ -89,3 +89,98 @@ export function renderDocumentaryHistory(c){
  const selected=documentaryContext(c),seeds=array(c.seedVersions),summaries=array(c.proposals).filter(p=>p.purpose==='summary');
  return `<details class="context-resource"><summary>Versiones de resúmenes y guía · ${seeds.length+summaries.length}</summary>${summaries.slice().reverse().map(s=>`<article class="source"><strong>Resumen v${e(s.version||s.revision||'—')}</strong><small>${e(date(s.at||s.createdAt))} · ${s.id===selected.summary?.id?'Último de la fuente actual':'Histórico'}</small><p class="read-text">${e(s.output?.businessNeed?.text||'Sin necesidad registrada')}</p></article>`).join('')}${seeds.slice().reverse().map(s=>`<article class="source"><strong>Guía v${e(s.version)}</strong><small>${e(date(s.at))} · ${s.sourceHash===selected.source?.sourceHash?'Fuente actual':'Otra versión de fuente'} · ${e(s.actor||'Autor no informado')}</small><p class="read-text">${e(s.text)}</p></article>`).join('')||'<p class="hint">No hay guías guardadas.</p>'}</details>`;
 }
+
+// Delivery is a read-only projection of the saved functional. Template examples,
+// unincorporated proposals and uncaptured technical fields never become case data.
+const deliveryText=value=>typeof value==='string'?value.trim():'';
+const deliveryPending=text=>`<p class="delivery-pending">${e(text||'Pendiente de definir')}</p>`;
+function deliveryPerson(view,id){
+ if(!id)return 'No registrado';
+ const person=array(view.identities).find(item=>item.id===id);
+ return deliveryText(person?.name)||`Identidad: ${id}`;
+}
+function deliveryLink(value){
+ try{
+  const url=new URL(value);
+  if(['https:','http:'].includes(url.protocol))return `<a href="${e(url.href)}" target="_blank" rel="noopener noreferrer">${e(value)}</a>`;
+ }catch{}
+ return e(value);
+}
+function deliveryList(c,key,{links=false}={}){
+ const values=array(c.functional?.[key]).filter(value=>deliveryText(value));
+ if(values.length)return `<ul>${values.map(value=>`<li class="read-text">${links?deliveryLink(value):e(value)}</li>`).join('')}</ul>`;
+ const declaration=c.sectionDeclarations?.[key];
+ return declaration?.status==='not-applicable'?deliveryPending(`No aplica: ${declaration.rationale||'Sin fundamento registrado'}`):deliveryPending();
+}
+function deliveryTable(label,headers,rows,className=''){
+ return `<div class="delivery-table-wrap" role="region" aria-label="${e(label)}" tabindex="0"><table class="delivery-table ${className}"><thead><tr>${headers.map(header=>`<th scope="col">${e(header)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+const deliveryRow=cells=>`<tr>${cells.map(cell=>`<td>${cell}</td>`).join('')}</tr>`;
+function deliveryAcceptance(view){
+ const c=view.case,decisions=array(c.functionalDecisions),hash=deliveryText(view.functionalHash),approver=c.assignments?.functionalApproverId;
+ const decision=decisions.findLast(item=>hash&&approver&&item.functionalVersion===c.functionalVersion&&item.functionalHash===hash&&item.actor===approver);
+ const accepted=c.workflowState==='accepted'&&decision?.decision==='accept'&&Array.isArray(view.blockers)&&view.blockers.length===0&&Array.isArray(view.reviewBlockers)&&view.reviewBlockers.length===0;
+ return {accepted,decision,previous:decisions.findLast(item=>item.decision==='accept')};
+}
+function deliveryVersions(view){
+ const c=view.case,versions=new Set([c.functionalVersion]),audit=array(c.audit);
+ for(const item of [...array(c.history),...audit])if(Number.isSafeInteger(item.functionalVersion))versions.add(item.functionalVersion);
+ const descriptions={create:'Creación del requerimiento',functional:'Actualización de la ficha funcional',assignments:'Actualización de asignaciones',answer:'Actualización de respuesta',
+  'source-import':'Actualización de fuentes','functional-decision':'Decisión funcional registrada','criterion-decision':'Revisión de criterio registrada'};
+ const rows=[...versions].filter(Number.isSafeInteger).sort((a,b)=>b-a).map(version=>{
+  // A historical snapshot's actor/at archived that version when the next one
+  // was created. Only an event tied to this version supplies its date/actor.
+  const events=audit.filter(item=>item.functionalVersion===version).slice().sort((a,b)=>(a.revision??Infinity)-(b.revision??Infinity));
+  const event=events[0]||(version===0&&c.createdAt?{type:'create',actor:c.createdBy,at:c.createdAt}:null);
+  const description=event?(descriptions[event.type]||`Evento registrado: ${event.type||'Sin tipo'}`):'Versión conservada; cambio sin registro';
+  return deliveryRow([`${e(version)}${version===c.functionalVersion?' · Actual':''}`,e(event?.at?date(event.at):'Sin registro'),e(event?.actor?deliveryPerson(view,event.actor):'Sin registro'),e(description)]);
+ });
+ return deliveryTable('Control de versiones',['Versión','Fecha','Realizado por','Resumen del cambio registrado'],rows,'delivery-version-table');
+}
+function deliveryScenarios(c){
+ const scenarios=array(c.functional?.scenarios);
+ if(!scenarios.length)return deliveryPending('No hay escenarios registrados.');
+ return scenarios.map(scenario=>`<article class="delivery-scenario"><h4>${e(scenario.id)} · Criterio ${e(scenario.criterionId)}</h4><p class="hint">${scenario.status==='planned'?'Planificado · ejecución no registrada':e(scenario.status||'Estado no registrado')}</p><p class="read-text"><strong>Precondiciones:</strong> ${e(scenario.preconditions||'Pendiente de definir')}</p><ol>${array(scenario.steps).map(step=>`<li class="read-text">${e(step)}</li>`).join('')}</ol><p class="read-text"><strong>Resultado esperado:</strong> ${e(scenario.expectedResult||'Pendiente de definir')}</p><p class="read-text"><strong>Datos de prueba:</strong> ${e(scenario.testData||'Pendiente de definir')}</p></article>`).join('');
+}
+function deliveryQuestions(view){
+ const questions=array(view.case.functional?.questions);
+ if(!questions.length)return deliveryPending('No hay preguntas registradas.');
+ return questions.map(question=>`<article class="delivery-question"><h4>${e(question.id)} · ${e(question.text)}</h4><p class="hint">${question.blocking?'Bloqueante':'No bloqueante'} · Responsable: ${e(deliveryPerson(view,question.ownerId))}</p><p class="read-text"><strong>Respuesta guardada:</strong> ${e(question.answer||'Pendiente de responder')}</p><p class="read-text"><strong>Fundamento:</strong> ${e(question.rationale||'Pendiente de definir')}</p></article>`).join('');
+}
+function deliverySources(c){
+ const sources=array(c.sourceSnapshots);
+ if(!sources.length)return deliveryPending('No hay fuentes importadas registradas.');
+ return `<ul>${sources.map(source=>{
+  const snapshot=source.snapshot,root=snapshot?.root,link=snapshot?canonicalSourceUrl(snapshot):'',title=source.title||root?.fields?.['System.Title']||'Fuente guardada';
+  return `<li class="read-text"><strong>${e(source.id)}</strong> · ${e(title)}<br><small>Versión ${e(source.version??'Sin registro')} · ${e(source.status||'Snapshot de origen')}${root?.id?` · Azure #${e(root.id)}`:''}${source.retrievedAt?` · Lectura: ${e(date(source.retrievedAt))}`:''}</small>${link?`<br>${deliveryLink(link)}`:''}</li>`;
+ }).join('')}</ul>`;
+}
+
+export function renderDeliveryDocument(view){
+ const c=view.case,f=c.functional||{},source=documentaryContext(c).source,snapshot=source?.snapshot,root=snapshot?.root;
+ const projectName=deliveryText(root?.fields?.['System.TeamProject']),projectReference=deliveryText(snapshot?.project);
+ const project=projectName?`Proyecto de origen: ${projectName}`:projectReference?`Referencia de proyecto: ${projectReference}`:'Proyecto de origen: No registrado en V4';
+ const acceptance=deliveryAcceptance(view),assignments=c.assignments||{},criteria=array(f.criteria),steps=array(f.processSteps).filter(value=>deliveryText(value));
+ const identity=deliveryTable('Identificación del requerimiento',['ID','Rol (dentro de la aplicación)','Épica / iniciativa','Nombre'],[deliveryRow([
+  `${root?.id?`<strong>Azure #${e(root.id)}</strong><br>`:''}<span>Caso V4: ${e(c.id)}</span>`,deliveryList(c,'actors'),
+  `<span class="read-text">${e(f.initiative||'No registrada')}</span>${deliveryText(f.initiative)?'<small class="hint">Iniciativa registrada; no confirma una épica de Azure.</small>':''}`,e(f.title||'Sin título')
+ ]),`<tr><th colspan="4">Historia</th></tr><tr><td colspan="4" class="read-text">${e(f.need||'Pendiente de definir')}</td></tr>`],'delivery-identity-table');
+ const criterionRows=criteria.map(criterion=>deliveryRow([e(criterion.id),`<p class="read-text">${e(criterion.text||'Pendiente de definir')}</p><p class="read-text"><strong>Resultado esperado:</strong> ${e(criterion.expectedOutcome||'Pendiente de definir')}</p>${array(criterion.sourceRefs).length?`<small>Referencias: ${e(criterion.sourceRefs.join(' · '))}</small>`:''}`]));
+ const decisionEvidence=acceptance.accepted?`Aceptación registrada en V4 · ${date(acceptance.decision.at)}`:'Aceptación vigente pendiente';
+ const raci=deliveryTable('Responsables y evidencia de aceptación',['Nombre','RACI','Fecha y firma'],[
+  deliveryRow([e(deliveryPerson(view,assignments.functionalOwnerId)),'Responsable','Firma no registrada']),
+  deliveryRow([e(deliveryPerson(view,assignments.functionalApproverId)),'Aprobador',`${e(decisionEvidence)}<br>Firma no registrada`]),
+  deliveryRow(['No registrado','Consultado','Firma no registrada']),deliveryRow(['No registrado','Informado','Firma no registrada'])
+ ],'delivery-raci-table');
+ const previous=acceptance.previous&&!acceptance.accepted?`<p class="delivery-pending">Aceptación anterior — no vigente para esta versión. Versión ${e(acceptance.previous.functionalVersion)} · ${e(date(acceptance.previous.at))} · ${e(deliveryPerson(view,acceptance.previous.actor))}.</p>`:'';
+ return `<article class="delivery-document print-document">
+  <header class="delivery-document-header"><p class="eyebrow delivery-status">${acceptance.accepted?'VERSIÓN FUNCIONAL ACEPTADA':'BORRADOR — PENDIENTE DE ACEPTACIÓN'}</p><p class="delivery-meta">Cliente: No registrado en V4<br>${e(project)}</p><h2>${e(f.title||'Documento de requerimientos')}</h2><p class="hint">Documento de requerimientos · Versión funcional ${e(c.functionalVersion)}</p></header>
+  <section class="delivery-section"><h3 class="delivery-section-title">I. Especificación funcional</h3>${identity}<h4>Criterios de aceptación</h4>${criterionRows.length?deliveryTable('Criterios de aceptación',['ID','Criterios de aceptación y resultado esperado'],criterionRows,'delivery-criteria-table'):deliveryPending('No hay criterios registrados.')}
+   <h4>A. Diagrama de proceso de negocio</h4>${steps.length?`<p class="hint">Secuencia registrada del proceso.</p><ol class="delivery-process">${steps.map(step=>`<li class="read-text">${e(step)}</li>`).join('')}</ol>`:deliveryPending()}
+   <h4>B. Dependencias y precondiciones</h4><h5>Dependencias</h5>${deliveryList(c,'dependencies')}<h5>Precondiciones</h5>${deliveryList(c,'preconditions')}
+   <h4>C. Reglas de negocio</h4>${deliveryList(c,'businessRules')}<h4>D. Maquetas y prototipos</h4>${deliveryList(c,'wireframes',{links:true})}</section>
+  <section class="delivery-section"><h3 class="delivery-section-title">II. Especificación técnica</h3><h4>A. Consideraciones de diseño de solución</h4>${deliveryPending('Pendiente de análisis técnico. V4 no captura todavía el diseño de solución.')}<h4>B. Descripción de la estructura de datos</h4>${deliveryTable('Estructura de datos',['Campo','Tipo','Obligatorio','Descripción','Tamaño','Observaciones'],['<tr><td colspan="6"><p class="delivery-pending">Pendiente de análisis técnico. No hay estructura de datos registrada en V4.</p></td></tr>'],'delivery-data-table')}</section>
+  <section class="delivery-section"><h3 class="delivery-section-title">III. Control documental</h3><h4>A. Firmas de aceptación de diseño de requerimiento</h4><p class="hint">La evidencia corresponde a la aceptación funcional registrada en V4; el diseño técnico está pendiente.</p>${raci}${previous}<div class="delivery-history"><h4>B. Control de versiones</h4>${deliveryVersions(view)}</div></section>
+  <section class="delivery-section delivery-annex"><h3 class="delivery-section-title">Anexos del requerimiento</h3><h4>Alcance incluido</h4>${deliveryList(c,'inScope')}<h4>Fuera de alcance</h4>${deliveryList(c,'outOfScope')}<h4>Escenarios de prueba</h4>${deliveryScenarios(c)}<h4>Preguntas y respuestas</h4>${deliveryQuestions(view)}<h4>Referencias guardadas</h4>${deliverySources(c)}</section>
+ </article>`;
+}

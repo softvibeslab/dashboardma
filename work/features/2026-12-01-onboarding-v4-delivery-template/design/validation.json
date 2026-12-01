@@ -1,0 +1,136 @@
+{
+  "generatedAt": "2026-12-01T17:57:30.751Z",
+  "scope": "Offline synthetic design only; no product API calls",
+  "checks": [
+    {
+      "scenario": "accepted",
+      "width": 1280,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "draft",
+      "width": 1280,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "accepted",
+      "width": 390,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "draft",
+      "width": 390,
+      "overflow": false,
+      "missingImages": 0
+    }
+  ],
+  "interactions": [
+    {
+      "name": "1280 accepted three template blocks visible",
+      "passed": true
+    },
+    {
+      "name": "1280 accepted preserved annex content",
+      "passed": true
+    },
+    {
+      "name": "1280 accepted no editable functional fields",
+      "passed": true
+    },
+    {
+      "name": "1280 accepted permission-gated handoff",
+      "passed": true
+    },
+    {
+      "name": "1280 draft three template blocks visible",
+      "passed": true
+    },
+    {
+      "name": "1280 draft preserved annex content",
+      "passed": true
+    },
+    {
+      "name": "1280 draft no editable functional fields",
+      "passed": true
+    },
+    {
+      "name": "1280 draft permission-gated handoff",
+      "passed": true
+    },
+    {
+      "name": "1280 existing markdown export demo",
+      "passed": true
+    },
+    {
+      "name": "1280 existing technical handoff demo",
+      "passed": true
+    },
+    {
+      "name": "1280 draft never claims acceptance",
+      "passed": true
+    },
+    {
+      "name": "390 accepted three template blocks visible",
+      "passed": true
+    },
+    {
+      "name": "390 accepted preserved annex content",
+      "passed": true
+    },
+    {
+      "name": "390 accepted no editable functional fields",
+      "passed": true
+    },
+    {
+      "name": "390 accepted permission-gated handoff",
+      "passed": true
+    },
+    {
+      "name": "390 draft three template blocks visible",
+      "passed": true
+    },
+    {
+      "name": "390 draft preserved annex content",
+      "passed": true
+    },
+    {
+      "name": "390 draft no editable functional fields",
+      "passed": true
+    },
+    {
+      "name": "390 draft permission-gated handoff",
+      "passed": true
+    },
+    {
+      "name": "390 existing markdown export demo",
+      "passed": true
+    },
+    {
+      "name": "390 existing technical handoff demo",
+      "passed": true
+    },
+    {
+      "name": "390 draft never claims acceptance",
+      "passed": true
+    },
+    {
+      "name": "print excludes application controls",
+      "passed": true
+    },
+    {
+      "name": "print retains all template blocks and annex",
+      "passed": true
+    }
+  ],
+  "captures": [
+    "wireframe-desktop.png",
+    "wireframe-draft.png",
+    "wireframe-mobile.png",
+    "flow.png",
+    "wireframe-print.pdf"
+  ],
+  "externalRequests": 0
+}
