@@ -1,6 +1,6 @@
 # FTD: Filtrar personas responsables por área
 
-**Status:** in-progress
+**Status:** done
 **Lane:** FTD
 **Author:** Codex
 **Branch:** feature/onboarding-v4-team
@@ -62,6 +62,8 @@ La clasificación inicial Contrato se acotó tras revisar la API/CP2 existente: 
 | T02-bandeja | GREEN | `node --test test/v4-area-assignees-browser.test.js` | Preguntas y popup permiten elección local explícita de bandeja y guardado posterior; `evidence/browser-inbox-green.txt`. |
 | Regresión inicial | PASS | `npm run check:v4` y `npm run test:v4` | Sintaxis válida, 335 pruebas aprobadas antes de la corrección adicional de bandeja. Validación final de release separada. |
 | Release final | GREEN | `npm run check:v4` y `npm run test:v4` en checkout aislado | Sintaxis PASS; 335 pruebas aprobadas, 0 fallos, 0 omitidas, incluyendo bandeja. Ver `evidence/release-*.txt`. |
+| Gobierno | PASS | `verify-governance.sh` con perfil del producto y `--feature --strict` | Exit 0; estructura FTD, claridad y evidencia válidas; `evidence/governance.txt`. |
+| Publicación | PASS | Prepare/cutover aislado y lectura HTTP pública | Release `e49d9271b0c39efe78526eebc01efb943f6f32d5` healthy; 6 comprobaciones públicas, 3 assets exactos; datos/config/extractor/servicios previos conservados. |
 | Diseño | PASS | `node work/features/2026-12-01-onboarding-v4-area-assignees/design/render.mjs` | 12 comprobaciones de presentación y 26 interacciones aprobadas a 1280/390; sin HTTP externo. Capturas inspeccionadas. |
 
 Excepcion TDD: documentación y wireframes se validan visualmente; el código productivo sigue RED→GREEN.
@@ -88,4 +90,8 @@ Un hallazgo P2 corregido con RED→GREEN: área sin candidatos + responsable inc
 
 ## Siguiente
 
-Validar el checkout aislado, registrar commit y publicar solo esta corrección de selectores. Conservar separado el trabajo SharePoint/CRUD que sigue en revisión.
+Publicado y verificado. Recargar V4 para usar el selector filtrado. Sin trabajo pendiente de esta corrección; el paquete SharePoint/CRUD permanece separado en revisión.
+
+## Publicación
+
+Publicado 2026-12-01 12:50 (America/Cancun), commit `e49d9271b0c39efe78526eebc01efb943f6f32d5`, rama aislada `fix/v4-area-assignees-20261201`. Ver [recibo](evidence/deployment.json), [verificación pública](evidence/public-smoke.json) y [detalle](publication.md). No se modificaron expedientes reales durante las pruebas.
