@@ -10,6 +10,30 @@ const areaName=(view,id)=>array(view.team?.areas).find(a=>a.id===id)?.name||'Sin
 const shortDate=value=>value&&!Number.isNaN(Date.parse(value))?new Intl.DateTimeFormat('es-MX',{dateStyle:'short',timeStyle:'short'}).format(new Date(value)):'';
 export const questionWorkflowEnabled=view=>view?.questionWorkspace?.enabled===true;
 
+/** Area membership filters the server's eligible list; it never grants access. */
+export function questionAssignees(view,areaId=''){
+ return array(view.team?.eligibleActors).filter(person=>!areaId||array(person.areaIds).includes(areaId));
+}
+export function questionAssignmentState(view,{areaId='',ownerId=''}={}){
+ const people=questionAssignees(view,areaId),unavailable=Boolean(ownerId&&!people.some(p=>p.id===ownerId));
+ const hint=unavailable?`Responsable guardado: ${personName(view,ownerId)}. No está disponible para esta selección. Elige una persona o la bandeja antes de guardar.`:areaId&&!people.length?'No hay personas disponibles para esta área. Puedes dejar la pregunta en la bandeja del área.':!areaId?'Asignación individual entre personas con acceso al requerimiento.':`${people.length} ${people.length===1?'persona disponible':'personas disponibles'} en esta área.`;
+ return {people,unavailable,canSave:!unavailable&&Boolean(areaId||ownerId),hint,options:`<option value="">${areaId?'Bandeja del área · sin persona':'Sin persona asignada'}</option>`+people.map(p=>`<option value="${escape(p.id)}" ${p.id===ownerId?'selected':''}>${escape(personName(view,p.id))}</option>`).join('')};
+}
+const assignmentHint=(selection,areaId)=>escape(selection.hint)+(selection.unavailable&&areaId?'<button type="button" class="button quiet small" data-assignment-inbox>Dejar en la bandeja del área</button>':'');
+export function renderQuestionOwnerField(view,values,{focusKey=''}={}){
+ const selection=questionAssignmentState(view,values);
+ return `<label class="field">Persona responsable<select name="ownerId" ${focusKey?`data-focus-key="${escape(focusKey)}"`:''} ${selection.unavailable?'data-assignment-unavailable="true"':''}>${selection.options}</select><span class="hint" data-assignment-hint role="status">${assignmentHint(selection,values.areaId)}</span></label>`;
+}
+export function updateQuestionAssignees(form,view,selected=form.elements.ownerId.value,{areaChanged=false}={}){
+ const areaId=form.elements.areaId.value;
+ if(areaChanged&&!questionAssignees(view,areaId).some(p=>p.id===selected))selected='';
+ const selection=questionAssignmentState(view,{areaId,ownerId:selected}),owner=form.elements.ownerId;
+ owner.innerHTML=selection.options;owner.toggleAttribute('data-assignment-unavailable',selection.unavailable);
+ const hint=form.querySelector('[data-assignment-hint]');if(hint)hint.innerHTML=assignmentHint(selection,areaId);
+ const save=form.querySelector('button:not([type="button"])');if(save)save.disabled=!selection.canSave;
+ return selection;
+}
+
 export function questionAreas(view){
  const primary=view.team?.currentAreaId,own=array(view.team?.actorAreaIds);
  const rank=id=>id===primary?0:own.includes(id)?1:2;
@@ -33,8 +57,8 @@ function suggestionMarkup(suggestion,{questionId='',canUse=false}={}){
 function assignmentMarkup(view,q){
  if(!q.persisted)return '';
  if(!q.permissions.canAssign)return `<div class="question-assigned"><span>Área: <strong>${escape(areaName(view,q.areaId))}</strong></span><span>Responsable: <strong>${escape(personName(view,q.ownerId))}</strong></span>${q.permissions.canClaim?`<button type="button" class="button small" data-action="question-claim" data-question-id="${escape(q.id)}">Tomar pregunta</button>`:''}</div>`;
- const candidates=array(view.team?.eligibleActors).filter(p=>!q.areaId||!array(p.areaIds).length||array(p.areaIds).includes(q.areaId)||p.id===q.ownerId);
- return `<form data-form="question-assign" data-id="${escape(q.id)}" class="question-assignment"><label class="field">Área responsable<select name="areaId" data-question-area="${escape(q.id)}"><option value="">Sin área</option>${questionAreas(view).filter(a=>a.active!==false||a.id===q.areaId).map(a=>`<option value="${escape(a.id)}" ${a.id===q.areaId?'selected':''}>${escape(a.name)}${a.active===false?' · Archivada':''}</option>`).join('')}</select></label><label class="field">Persona responsable<select name="ownerId"><option value="">Bandeja del área · sin persona</option>${candidates.map(p=>`<option value="${escape(p.id)}" ${p.id===q.ownerId?'selected':''}>${escape(p.displayName||p.id)}</option>`).join('')}</select></label><button class="button small">Guardar asignación</button></form>`;
+ const selection=questionAssignmentState(view,q);
+ return `<form data-form="question-assign" data-id="${escape(q.id)}" class="question-assignment"><label class="field">Área responsable<select name="areaId" data-question-area="${escape(q.id)}"><option value="">Sin área</option>${questionAreas(view).filter(a=>a.active!==false||a.id===q.areaId).map(a=>`<option value="${escape(a.id)}" ${a.id===q.areaId?'selected':''}>${escape(a.name)}${a.active===false?' · Archivada':''}</option>`).join('')}</select></label>${renderQuestionOwnerField(view,q)}<button class="button small" ${selection.canSave?'':'disabled'}>Guardar asignación</button></form>`;
 }
 function questionMarkup(view,q){
  const canEdit=view.questionWorkspace?.canEditQuestions??view.permissions?.canEdit,p=q.permissions||{},status=q.persisted?questionStatusLabel(q.status):'Borrador sin guardar';

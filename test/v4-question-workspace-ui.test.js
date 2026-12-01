@@ -58,3 +58,39 @@ test('question edit permission overrides generic editor controls without removin
  assert.match(html,/data-form="question-response"/);assert.match(html,/data-action="question-ask"/);
  const compatible=structuredClone(current);delete compatible.questionWorkspace.canEditQuestions;assert.match(ui.renderQuestionWorkspace(compatible),/data-action="add-question"/);
 });
+
+function assignmentFixture(areaId='qa',ownerId='qa-user'){
+ const current=structuredClone(view);
+ current.team.areas.push({id:'empty',name:'Área sin integrantes'});
+ current.team.eligibleActors.push({id:'unassigned-user',displayName:'Persona sin área',areaIds:[]},{id:'multi-user',displayName:'Persona multiárea',areaIds:['qa','backend']});
+ current.case.functional.questions[1].ownerId=ownerId;
+ Object.assign(current.questionWorkspace.questions[1],{areaId,ownerId});
+ return current;
+}
+function assignmentForm(current){return ui.renderQuestionWorkspace(current,{filter:{area:'all'}}).match(/<form data-form="question-assign" data-id="Q-Q"[\s\S]*?<\/form>/)?.[0];}
+function assignmentOwnerIds(form){const options=form.match(/<select name="ownerId"[^>]*>([\s\S]*?)<\/select>/)?.[1];assert.ok(options,'Assignment exposes a person selector');return [...options.matchAll(/<option value="([^"]*)"/g)].map(m=>m[1]);}
+
+test('area assignees include only eligible members including secondary memberships',()=>{
+ assert.deepEqual(assignmentOwnerIds(assignmentForm(assignmentFixture())),['','qa-user','multi-user']);
+ assert.deepEqual(assignmentOwnerIds(assignmentForm(assignmentFixture('backend','multi-user'))),['','multi-user']);
+});
+test('individual assignment without an area preserves every eligible actor',()=>{
+ const form=assignmentForm(assignmentFixture('','unassigned-user'));
+ assert.deepEqual(assignmentOwnerIds(form),['','qa-user','product-user','unassigned-user','multi-user']);
+ assert.match(form,/Sin persona asignada/);
+ assert.match(form,/<option value="unassigned-user" selected/);
+});
+test('area without eligible members offers the area inbox and explains the empty selector',()=>{
+ const form=assignmentForm(assignmentFixture('empty',''));
+ assert.deepEqual(assignmentOwnerIds(form),['']);
+ assert.match(form,/Bandeja del área · sin persona/);
+ assert.match(form,/No hay personas disponibles para esta área/);
+ assert.doesNotMatch(form,/<button[^>]*disabled[^>]*>Guardar asignación/);
+});
+test('saved incompatible owner is disclosed outside candidates and cannot be silently removed on load',()=>{
+ const current=assignmentFixture('qa','product-user'),before=structuredClone(current),form=assignmentForm(current);
+ assert.deepEqual(assignmentOwnerIds(form),['','qa-user','multi-user']);
+ assert.match(form,/Responsable guardado: Persona Producto/);
+ assert.match(form,/<button[^>]*disabled[^>]*>Guardar asignación/);
+ assert.deepEqual(current,before,'Rendering must not change the stored assignment');
+});
