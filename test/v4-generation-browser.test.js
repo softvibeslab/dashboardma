@@ -61,6 +61,8 @@ test('V4 Chrome generates bounded summary and enrichment only after confirmation
     assert.equal((await read()).aiExecutions.length,0,'Cancelling does not reserve an execution');
     await evaluate('window.confirm=()=>true');await click('[data-action="ai-generate"]');await wait('document.querySelectorAll("[data-form=ai-adopt]").length===1');
     if(await evaluate('document.querySelector(".proposal-review-dialog")?.open'))await click('[data-review-close]');
+    await wait('document.querySelector("[data-chat-launcher]").dataset.hermesState==="completed"');
+    assert.match(await evaluate('document.querySelector("[data-hermes-activity]").textContent'),/resumen para revisar/i,'Real async generation is reported without claiming adoption');
     assert.equal(requests.length,1);
     assert.equal(requests[0].purpose,'summary');
     assert.ok(Buffer.byteLength(JSON.stringify(requests[0]))<=40000);

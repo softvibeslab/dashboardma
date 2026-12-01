@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "identity": "synthetic",
+  "productionCaseWrites": 0,
+  "profileId": "onboarding-v4",
+  "modelMode": "real-provider",
+  "results": [
+    {
+      "intent": "diagnose",
+      "status": "completed",
+      "readSources": 14,
+      "questions": 1
+    },
+    {
+      "intent": "context-analyze-and-graph",
+      "status": "completed",
+      "nodes": 22,
+      "current": true
+    }
+  ]
+}

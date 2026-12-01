@@ -71,6 +71,10 @@ test('V4 question workspace browser flow with explicit protocol fixtures',{timeo
   assert.equal(await ev('document.querySelector("[data-form=diagnosis-adopt] [name=selection]").checked'),false,'analysis candidates are not adopted by default');
   await click('[data-form=diagnosis-adopt] [name=selection]');await ev('document.querySelector("[data-form=diagnosis-adopt]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Preguntas incorporadas")');
   assert.deepEqual(await ev('window.questionFixture.requests.find(r=>r.route.endsWith("/adopt")).body.selection'),['DQ-NEW']);
+  await wait('!document.querySelector("[data-chat-panel]").hidden');
+  assert.match(await ev('document.querySelector("[data-hermes-activity]").textContent'),/1 pregunta/,'Real application API reports the adopted question');
+  await click('[data-chat-close]');
+
   await click('[data-action=question-workspace-tab][data-value=questions]');assert.equal(await ev('!!document.querySelector("[data-question-card=Q-ADOPTED]")'),false,'the active blocking filter is preserved');
   await click('[data-question-filter=blocking]');assert.equal(await ev('!!document.querySelector("[data-question-card=Q-ADOPTED]")'),true,'adopted question uses the same workspace');
   await click('[data-action=question-workspace-tab][data-value=enrichment]');await fill('#ai-purpose','enrich');

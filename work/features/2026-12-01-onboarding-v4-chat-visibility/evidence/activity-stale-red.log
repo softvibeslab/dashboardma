@@ -1,0 +1,41 @@
+✔ Hermes activity tracks accepted async work until its persisted terminal state (1.686583ms)
+✔ Hermes activity explains only persisted changed fields and newly added questions (0.311375ms)
+✔ Hermes activity isolates cases, ignores old results, and resets on identity changes (0.108625ms)
+✔ Hermes activity distinguishes unknown network outcome, failure, cancelled and recovery (0.213208ms)
+✔ one diagnostic graph job is not duplicated by the two projections (0.119084ms)
+✔ a polling failure reports uncertainty and an observed result resolves it (0.089542ms)
+✔ late responses from a previous identity cannot repopulate activity (0.079833ms)
+✖ an older in-flight read cannot turn a finished task back into running (0.527959ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.805125
+
+✖ failing tests:
+
+test at test/v4-hermes-activity.test.js:37:1
+✖ an older in-flight read cannot turn a finished task back into running (0.527959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'running'
+  - 'completed'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-hermes-activity.test.js:38:250)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'running',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

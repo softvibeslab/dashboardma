@@ -121,7 +121,14 @@ function journeyFooter(tab){const steps=tabs.filter(([id])=>id!=='history'),inde
 export function renderCase(view, tab='context', draft=view.case.functional||{}, declarations=view.case.sectionDeclarations||{}) {const c=view.case;return `<button class="back-link" data-action="back">← Volver al equipo</button><div class="detail-heading"><p class="eyebrow space-9">EXPEDIENTE FUNCIONAL</p><h1>${e(c.functional?.title||'Nuevo requerimiento')}</h1><div class="detail-meta">${badge(c.workflowState)}<span>Funcional v${e(c.functionalVersion||1)}</span><span>${e(c.id?.slice(0,8))}</span><span>${e(personName(c.assignments?.functionalOwnerId,view.identities))}</span></div></div>${journey(tab)}${tab==='context'?renderContext(view):tab==='questions'?renderQuestions(view,draft):tab==='review'?renderReview(view):tab==='delivery'?renderDelivery(view):tab==='history'?renderHistory(view):renderFunctional(view,draft,declarations)}${journeyFooter(tab)}`; }
 
 function notice(message,error=false) {const box=$('#message');box.textContent=message;box.className=`message${error?' error':''}`;box.hidden=!message;box.setAttribute('role',error?'alert':'status');}
-async function api(path,{method='GET',body}={}) {const response=await fetch(`${state.base}/api${path}`,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});let data;try{data=await response.json();}catch{data={};}if(!response.ok){const err=new Error(data.error?.message||data.message||`No se pudo completar la operación (${response.status}).`);err.status=response.status;err.data=data;throw err;}return data;}
+async function api(path,{method='GET',body}={}) {
+ const match=path.match(/^\/cases\/([^/?]+)/),id=match?decodeURIComponent(match[1]):null;
+ const activity=path.includes('/chat/')?null:chat?.activity;
+ const requestEpoch=activity?.epoch,token=activity?.begin(path,{method,body},state.view);
+ try{const response=await fetch(`${state.base}/api${path}`,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});let data;try{data=await response.json();}catch{data={};}if(!response.ok){const err=new Error(data.error?.message||data.message||`No se pudo completar la operación (${response.status}).`);err.status=response.status;err.data=data;throw err;}
+  activity?.succeed(token,data);if(id)activity?.observe(id,data,requestEpoch);return data;
+ }catch(error){activity?.fail(token,error);if(id&&!token&&requestEpoch===activity?.epoch)activity?.unconfirmed(id);throw error;}
+}
 const draftSelector='[data-form="answer"], [data-form="comment"], [data-form="ai-seed"], [data-form="question-response"], [data-form="question-assign"]';
 const caseVersion=view=>({functional:editableFunctional(view?.case.functional||{}),sectionDeclarations:clone(view?.case.sectionDeclarations||{})});
 const localVersion=()=>({functional:editableFunctional(state.draft||{}),sectionDeclarations:clone(state.declarations)});

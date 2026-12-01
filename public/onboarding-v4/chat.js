@@ -27,20 +27,118 @@ function scopeLabel(coverage) {
  return 'Ficha guardada y fuentes autorizadas';
 }
 
+const activityActive=new Set(['queued','preparing-context','running','in-progress','loading']);
+const activityState=value=>activityActive.has(value)?'running':['completed','failed','cancelled','obsolete','interrupted'].includes(value)?value:'unknown';
+const activityLabels={chat:'Conversación',diagnosis:'Diagnóstico',summary:'Resumen',enrich:'Enriquecimiento',graph:'Mapa de contexto',extract:'Extracción de archivo',capture:'Lectura de enlace',apply:'Incorporación de cambios'};
+function activityRoute(path,options={}){
+ const match=path.match(/^\/cases\/([^/?]+)(\/[^?]*)?(?:\?.*)?$/);if(!match)return null;
+ const caseId=decodeURIComponent(match[1]),tail=match[2]||'',body=options.body||{};let kind;
+ if(options.method==='POST'){
+  if(tail==='/ai/generate')kind=body.purpose==='summary'?'summary':'enrich';
+  else if(tail==='/diagnosis')kind='diagnosis';
+  else if(tail==='/context/analyze')kind='graph';
+  else if(/^\/chat\/sessions\/[^/]+\/messages$/.test(tail))kind='chat';
+  else if(tail==='/ai/adopt'||tail==='/ai/review-points/adopt'||/^\/diagnoses\/[^/]+\/adopt$/.test(tail)||/^\/chat\/sessions\/[^/]+\/proposals\/[^/]+\/apply$/.test(tail))kind='apply';
+ }
+ return {caseId,tail,body,kind};
+}
+function activityChanges(before,after){
+ if(!before?.case||!after?.case)return 'La operación fue confirmada. Consulta la ficha actualizada para revisar su contenido.';
+ const old=before.case.functional||{},next=after.case.functional||{};
+ const changes=[];
+ for(const [key,label]of Object.entries(labels)){
+  if(JSON.stringify(old[key])===JSON.stringify(next[key]))continue;
+  if(key==='questions'){
+   const previous=new Set(array(old.questions).map(q=>q.id)),added=array(next.questions).filter(q=>!previous.has(q.id));
+   changes.push(added.length?`Se agregaron ${added.length} pregunta${added.length===1?'':'s'}: ${added.slice(0,3).map(q=>String(q.text||q.id).slice(0,160)).join(' · ')}${added.length>3?' · y '+(added.length-3)+' más':''}.`:'Se actualizaron las preguntas.');
+  }else changes.push(`Se actualizó: ${label}.`);
+ }
+ return changes.length?`${changes.join(' ')} Revisión ${after.case.revision}.`:'La operación fue confirmada; no hay campos funcionales nuevos en esta respuesta.';
+}
+/** Activity comes only from existing API results. It never starts an inference. */
+export function createHermesActivity(){
+ const cases=new Map(),unverified=new Set();let sequence=0,epoch=0;
+ const entries=id=>{if(!cases.has(id))cases.set(id,new Map());return cases.get(id);};
+ const api={onChange:null,get epoch(){return epoch;}};
+ const changed=()=>api.onChange?.();
+ function put(id,key,record){
+  const rows=entries(id),old=rows.get(key),next={...old,...record,key,caseId:id};
+  if(old?.status===next.status&&old?.summary===next.summary)return old;
+  next.serial=++sequence;next.opened=false;rows.set(key,next);
+  if(rows.size>50)for(const [k,r]of rows)if(r.status!=='running'&&k!==key){rows.delete(k);break;}
+  changed();return next;
+ }
+ function job(id,kind,value,force=false){
+  const jobId=value.executionId||value.id;if(!jobId)return;
+  const rows=entries(id),existing=[...rows.values()].find(row=>row.key.endsWith(':'+jobId));
+  if(existing)kind=existing.kind;
+  const key=kind+':'+jobId,prior=rows.get(key),status=activityState(value.status);
+  if(prior&&!['running','unknown'].includes(prior.status)&&status==='running')return prior;
+  if(!prior&&!force&&status!=='running')return;
+  const summaries={chat:'Hermes terminó la respuesta. Puedes leerla en la conversación.',diagnosis:'El diagnóstico está disponible; revisa los hallazgos y las preguntas propuestas.',summary:'Se generó un resumen para revisar.',enrich:'Se generó una propuesta para revisar. Todavía no se incorporó a la ficha.',graph:'Se actualizó el mapa de evidencia del contexto.',extract:'Finalizó la extracción del archivo. Revisa su cobertura antes de agregarlo al contexto.',capture:'Finalizó la lectura del enlace. Revisa su cobertura antes de agregarlo al contexto.'};
+  const summary=status==='completed'?summaries[kind]:status==='running'?'La tarea continúa. Puedes seguir trabajando.':status==='unknown'?'No pudimos confirmar el estado. No se repetirá la solicitud automáticamente.':status==='failed'?'La tarea no se completó. Revisa el resultado antes de volver a intentarlo.':status==='obsolete'?'El contexto cambió; el resultado anterior requiere revisión.':status==='cancelled'?'La tarea fue cancelada.':'La tarea se interrumpió; no se repitió automáticamente.';
+  return put(id,key,{kind,label:activityLabels[kind],status,summary,questionId:value.questionId||prior?.questionId,stage:value.stage||value.status});
+ }
+ api.begin=(path,options,before)=>{
+  const route=activityRoute(path,options);if(!route?.kind)return null;
+  const id=route.body.executionId||route.body.clientRequestId||'request-'+(++sequence),key=route.kind+':'+id;
+  const token={...route,key,epoch,before:before?.case?.id===route.caseId?copy(before):null};
+  put(route.caseId,key,{kind:route.kind,label:activityLabels[route.kind],status:'running',summary:'Enviando la solicitud…',questionId:route.body.questionId});return token;
+ };
+ api.observe=(id,value,requestEpoch=epoch)=>{
+  if(!id||!value||requestEpoch!==epoch)return;
+  const view=value.view||value,c=view.case;
+  if(c||value.run||value.jobs)unverified.delete(id);
+  for(const j of array(c?.aiExecutions))job(id,j.purpose==='summary'?'summary':'enrich',j);
+  for(const j of array(view.questionWorkspace?.jobs))job(id,j.cause==='context-analyze'?'graph':'diagnosis',j);
+  for(const j of array(value.jobs))job(id,j.kind==='analyze'?'graph':j.kind==='capture'?'capture':'extract',j);
+  for(const j of array(c?.contextFileJobs))job(id,j.kind==='capture'?'capture':'extract',j);
+  for(const j of array(c?.contextJobs))job(id,'graph',j);
+  if(value.run)job(id,'chat',value.run);
+  changed();
+ };
+ api.succeed=(token,value)=>{
+  if(!token||token.epoch!==epoch)return;
+  const {caseId,kind,key}=token;
+  const j=value.execution||value.run||value.job;
+  if(j&&(j.id||j.executionId)){
+   entries(caseId).delete(key);job(caseId,kind,j,true);
+  }else if(kind==='apply')put(caseId,key,{kind,label:activityLabels[kind],status:'completed',summary:activityChanges(token.before,value.view||value)});
+  else put(caseId,key,{kind,label:activityLabels[kind],status:'unknown',summary:'Solicitud recibida; esperando el estado registrado de la tarea.'});
+  api.observe(caseId,value);
+ };
+ api.fail=(token,error)=>{if(!token||token.epoch!==epoch)return;put(token.caseId,token.key,{status:error.status&&error.status<500?'failed':'unknown',summary:error.status&&error.status<500?'La solicitud no fue aceptada. '+(error.message||'Revisa los datos y permisos.'):'No pudimos confirmar el resultado. Consulta el estado antes de repetir la solicitud.'});};
+ api.snapshot=id=>{
+  const tasks=[...(cases.get(id)?.values()||[])].sort((a,b)=>a.serial-b.serial),active=tasks.filter(t=>t.status==='running'),uncertain=tasks.filter(t=>t.status==='unknown');
+  const selected=active.at(-1)||uncertain.at(-1)||tasks.at(-1);
+  return {tasks,status:unverified.has(id)?'unknown':selected?.status||'idle',label:selected?.label||'',active:active.length,selected};
+ };
+ api.markOpened=(id,key)=>{const item=cases.get(id)?.get(key);if(item)item.opened=true;};
+ api.unconfirmed=id=>{if([...entries(id).values()].some(t=>t.status==='running'||t.status==='unknown')){unverified.add(id);changed();}};
+ api.reset=()=>{epoch++;cases.clear();unverified.clear();changed();};
+ return api;
+}
+
 /** A persistent UI surface, deliberately outside the case renderer. No inference on open. */
 export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,request,pollInterval=850}={}) {
  if(typeof document==='undefined')throw Error('Chat requires a browser document.');
  const base=String(basePath||'').replace(/\/$/,'');
- const api=request||(async(path,options={})=>{
+ const activity=createHermesActivity();
+ const rawApi=request||(async(path,options={})=>{
   const response=await fetch(`${base}/api${path}`,{credentials:'same-origin',...options,headers:{...(options.body?{'content-type':'application/json'}:{}),...options.headers},...(options.body?{body:JSON.stringify(options.body)}:{})});
   const value=await response.json();if(!response.ok)throw Object.assign(Error(value.error?.message||'No se pudo completar la solicitud.'),{status:response.status,code:value.error?.code,...value});return value;
  });
+ const api=async(path,options={})=>{
+  const requestEpoch=activity.epoch,token=activity.begin(path,options,getContext?.().view),route=activityRoute(path,options);
+  try{const result=await rawApi(path,options);activity.succeed(token,result);if(route)activity.observe(route.caseId,result,requestEpoch);return result;}
+  catch(error){activity.fail(token,error);if(route&&!token&&requestEpoch===activity.epoch)activity.unconfirmed(route.caseId);throw error;}
+ };
  const host=document.createElement('div');host.id='v4-chat';host.hidden=true;
- host.innerHTML=`<button type="button" class="v4-chat-launcher" data-chat-launcher aria-controls="v4-chat-panel" aria-expanded="false"><span aria-hidden="true">✦</span><span>Preguntar a Hermes</span></button>
+ host.innerHTML=`<button type="button" class="v4-chat-launcher" data-chat-launcher aria-controls="v4-chat-panel" aria-expanded="false"><span aria-hidden="true">✦</span><span data-chat-launcher-label>Preguntar a Hermes</span></button><span class="screen-reader" data-hermes-live role="status" aria-live="polite"></span>
  <section id="v4-chat-panel" class="v4-chat-panel" data-chat-panel role="dialog" aria-labelledby="v4-chat-title" hidden>
- <header class="v4-chat-header"><div><span class="v4-chat-eyebrow">TU ASISTENTE DE TRABAJO</span><h2 id="v4-chat-title">Hermes</h2></div><button type="button" data-chat-close aria-label="Cerrar conversación">×</button></header>
- <div class="v4-chat-context"><strong data-chat-context>Selecciona un requerimiento</strong><small data-chat-coverage></small><small data-chat-revision></small></div><div class="v4-chat-question-focus" data-chat-question-focus hidden></div>
- <div class="v4-chat-body" data-chat-body><div data-chat-messages class="v4-chat-messages" role="log" aria-label="Conversación con Hermes" aria-relevant="additions"></div><div data-chat-proposals></div></div>
+ <header class="v4-chat-header"><div><span class="v4-chat-eyebrow">TU ASISTENTE DE TRABAJO</span><h2 id="v4-chat-title">Hermes</h2><small data-hermes-connection>Conexión pendiente de comprobar</small></div><button type="button" data-chat-close aria-label="Cerrar conversación">×</button></header>
+ <div class="v4-chat-body" data-chat-body tabindex="0" aria-label="Contexto y conversación con Hermes"><div class="v4-chat-context"><strong data-chat-context>Selecciona un requerimiento</strong><small data-chat-coverage></small><small data-chat-revision></small></div><div class="v4-chat-question-focus" data-chat-question-focus hidden></div>
+ <section data-hermes-activity class="v4-hermes-activity" hidden></section><div data-chat-messages class="v4-chat-messages" role="log" aria-label="Conversación con Hermes" aria-relevant="additions"></div><div data-chat-proposals></div></div>
  <div class="v4-chat-feedback"><p data-chat-status role="status" aria-live="polite"></p><p data-chat-error role="alert" hidden></p><div class="v4-chat-recovery"><button type="button" data-chat-retry hidden>Recuperar conversación</button><button type="button" data-chat-cancel hidden>Cancelar tarea</button><button type="button" data-chat-new hidden>Nueva conversación</button></div></div>
  <form data-chat-form class="v4-chat-form"><div class="v4-chat-suggestions"><button type="button" data-chat-prompt="¿Qué falta en este requerimiento?">¿Qué falta?</button><button type="button" data-chat-prompt="Resume el contexto disponible de este requerimiento.">Resumir contexto</button><button type="button" data-chat-prompt="Completa la sección actual con una propuesta para revisar." data-chat-intent="propose">Completar sección</button><button type="button" data-chat-prompt="Enriquece el funcional con una propuesta para revisar." data-chat-intent="propose">Enriquecer funcional</button><button type="button" data-chat-prompt="¿Qué conexiones relevantes existen dentro del proyecto y el conocimiento autorizado?">Ver conexiones</button></div>
  <label class="v4-chat-draft"><input type="checkbox" data-chat-include-draft> Incluir mis cambios sin guardar</label><label class="v4-chat-input"><span class="screen-reader">Mensaje para Hermes</span><textarea data-chat-composer maxlength="6000" rows="2" placeholder="Pregunta sobre este requerimiento…"></textarea></label><div class="v4-chat-send-row"><small>Las propuestas se guardan cuando tú lo indiques.</small><button type="submit" data-chat-send>Enviar <span aria-hidden="true">↑</span></button></div></form></section>`;
@@ -57,6 +155,41 @@ export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,requ
  function stopEntry(entry){for(const watcher of entry.watchers.values()){clearTimeout(watcher.timer);watcher.stream?.close();}entry.watchers.clear();}
  function registerMessage(entry,message){if(message?.id&&!entry.messages.some(item=>item.id===message.id))entry.messages.push(copy(message));}
  function registerProposal(entry,proposal){if(!proposal?.id)return;const known=entry.proposals.has(proposal.id);entry.proposals.set(proposal.id,copy(proposal));if(!entry.selections.has(proposal.id))entry.selections.set(proposal.id,new Set(array(proposal.operations).map(op=>op.id)));if(!known){const pending=[...entry.proposals.values()].filter(p=>p.status==='pending-review');entry.activeProposal=pending.length===1?pending[0].id:null;}}
+ let activityTimer=null;
+ const activityStatus={running:'Trabajando…',completed:'Terminado · Ver resultado',failed:'No se completó',unknown:'Estado por confirmar',cancelled:'Cancelado',obsolete:'Contexto actualizado',interrupted:'Interrumpido'};
+ function renderActivity(){
+  if(destroyed)return;
+  const snapshot=activity.snapshot(current?.caseId),selected=snapshot.selected;
+  launcher.dataset.hermesState=snapshot.status;
+  const launcherText=snapshot.status==='idle'?(current?.connection==='checking'?'Hermes · Conectando…':current?.connection==='unavailable'?'Hermes · No disponible':current?.connection==='unknown'?'Hermes · Conexión sin confirmar':'Preguntar a Hermes'):`Hermes · ${snapshot.status==='running'?(selected?.kind==='diagnosis'||selected?.kind==='graph'?'Analizando…':'Trabajando…'):activityStatus[snapshot.status]}`;
+  $('[data-chat-launcher-label]').textContent=launcherText;
+  $('[data-hermes-live]').textContent=snapshot.status==='idle'?'':launcherText+(snapshot.active>1?` · ${snapshot.active} tareas`:'');
+  const connection=$('[data-hermes-connection]');connection.textContent=current?.connection==='checking'?'Comprobando conexión…':current?.connection==='available'?'Conexión verificada'+(current.connectionAt?' · '+new Date(current.connectionAt).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):''):current?.connection==='unavailable'?'Hermes no disponible':current?.connection==='unknown'?'Conexión sin confirmar':'Conexión pendiente de comprobar';
+  const region=$('[data-hermes-activity]'),tasks=snapshot.tasks.slice(-5).reverse();
+  region.hidden=!tasks.length;
+  region.innerHTML=tasks.length?`<h3>Actividad de Hermes y contexto</h3><p class="v4-hermes-record-note">Registro de las operaciones de este requerimiento.</p>${tasks.map(task=>`<article class="v4-hermes-record" data-hermes-task="${escape(task.key)}"><strong>${escape(task.label)} · ${escape(activityStatus[task.status]||task.status)}</strong><p>${escape(task.summary)}</p>${task.questionId?`<small>Pregunta: ${escape(task.questionId)}</small>`:''}</article>`).join('')}`:'';
+  clearTimeout(activityTimer);
+  if(!current||host.hidden)return;
+  const result=tasks.find(task=>task.status==='completed'&&!task.opened);
+  if(result)activityTimer=setTimeout(()=>{
+   if(destroyed||current?.caseId!==result.caseId)return;
+   // Wait for the existing result/confirmation dialog rather than covering it.
+   const focused=document.activeElement,editing=focused?.matches('textarea,input:not([type=checkbox]):not([type=radio]),[contenteditable=true]')&&!host.contains(focused);
+   if(document.querySelector('dialog[open]')||editing){activityTimer=setTimeout(renderActivity,700);return;}
+   for(const task of tasks)if(task.status==='completed')activity.markOpened(result.caseId,task.key);open=true;render();
+   const body=$('[data-chat-body]');body.scrollTop=result.kind==='chat'?body.scrollHeight:region.offsetTop-body.offsetTop;
+   if(!current.loaded)void load(current);
+  },180);
+ }
+ activity.onChange=renderActivity;
+ async function probe(entry){
+  if(entry.checkingConnection)return;
+  entry.checkingConnection=true;entry.connection='checking';if(isCurrent(entry))renderActivity();
+  try{const cap=await api(`${casePath(entry)}/capabilities`);entry.available=Boolean(cap.available??cap.enabled);entry.coverage=cap.coverage;entry.connection=entry.available?'available':'unavailable';entry.connectionAt=Date.now();}
+  catch{entry.connection='unknown';}
+  finally{entry.checkingConnection=false;if(isCurrent(entry))render();}
+ }
+
  function operationMarkup(entry,proposal,op){
   const selected=entry.selections.get(proposal.id)?.has(op.id),before=currentView(entry)?.case.functional?.[op.field];
   return `<div class="v4-chat-operation"><label><input type="checkbox" data-chat-operation data-proposal-id="${escape(proposal.id)}" data-operation-id="${escape(op.id)}" data-chat-field="${escape(op.field)}" ${selected?'checked':''} ${proposal.status!=='pending-review'?'disabled':''}><span><strong>${escape(labels[op.field]||op.field)} · ${op.op==='append'?'añadir':'sustituir'}</strong><span>${escape(describeValue(op.value))}</span></span></label>${op.explanation?`<p>${escape(op.explanation)}</p>`:''}<details><summary>Comparar con la ficha guardada</summary><div class="v4-chat-comparison"><small>ACTUAL</small><pre>${escape(describeValue(op.targetId?array(before).find(row=>row.id===op.targetId):before)||'Sin contenido')}</pre><small>PROPUESTA</small><pre>${escape(describeValue(op.value))}</pre></div></details></div>`;
@@ -86,13 +219,14 @@ export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,requ
   $('[data-chat-cancel]').hidden=!run;$('[data-chat-cancel]').disabled=Boolean(entry?.cancelling);
   $('[data-chat-retry]').hidden=!entry?.error||entry?.sending||entry?.applying;$('[data-chat-retry]').textContent=entry?.pendingApply?'Recuperar aplicación':entry?.pendingMessage?'Recuperar envío':'Recuperar conversación';
   $('[data-chat-new]').hidden=!entry?.sessionId||Boolean(run)||entry?.sending||entry?.applying;
+  renderActivity();
  }
  async function load(entry){
   if(entry.loading)return entry.loadPromise;
   entry.loading=true;entry.error='';if(isCurrent(entry))render();
   entry.loadPromise=(async()=>{try{
    const [cap,sessions]=await Promise.all([api(`${casePath(entry)}/capabilities`),api(`${casePath(entry)}/sessions`)]);
-   entry.available=Boolean(cap.available??cap.enabled);entry.coverage=cap.coverage;entry.capabilities=cap.capabilities;
+   entry.available=Boolean(cap.available??cap.enabled);entry.coverage=cap.coverage;entry.capabilities=cap.capabilities;entry.connection=entry.available?'available':'unavailable';entry.connectionAt=Date.now();
    const availableSessions=array(sessions.items);if(entry.sessionId&&!availableSessions.some(item=>item.id===entry.sessionId)){stopEntry(entry);entry.sessionId=null;entry.messages=[];entry.runs.clear();entry.proposals.clear();entry.selections.clear();entry.activeProposal=null;}if(!entry.sessionId)entry.sessionId=availableSessions[0]?.id||null;
    if(entry.sessionId){const history=await api(`${sessionPath(entry)}/messages?limit=200`);entry.messages=[];for(const message of array(history.items))registerMessage(entry,message);for(const proposal of array(history.proposals))registerProposal(entry,proposal);for(const run of array(history.runs)){entry.runs.set(run.id,copy(run));if(activeStates.has(run.status))watch(entry,run);}}
    entry.loaded=true;
@@ -156,15 +290,15 @@ export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,requ
  function show(){if(host.hidden)return;open=true;render();composer.focus();if(current&&!current.loaded)void load(current);}
  function setQuestion(question){if(!current)return;current.composers.set(current.question?.id||'general',current.composer);current.question=question?copy(question):null;current.composer=current.composers.get(question?.id||'general')||'';current.error='';current.status='';render();}
  function openQuestion(question){update();if(!current||!currentView(current)?.case.functional?.questions?.some(q=>q.id===question?.id))return;setQuestion(question);show();}
- function close(){open=false;render();launcher.focus();}
+ function close(){for(const task of activity.snapshot(current?.caseId).tasks)if(task.status==='completed')activity.markOpened(task.caseId,task.key);open=false;render();launcher.focus();}
  function update(){
   if(destroyed)return;const ctx=context(),actor=ctx.actor||ctx.view?.actor,authenticated=ctx.authenticated??Boolean(actor?.id);
   host.hidden=!authenticated;document.body.classList.toggle('v4-chat-enabled',Boolean(authenticated));
   const nextIdentity=authenticated?actor?.id||'authenticated':'';
-  if(identity!==nextIdentity){for(const entry of entries.values())stopEntry(entry);entries.clear();current=null;identity=nextIdentity;}
+  if(identity!==nextIdentity){for(const entry of entries.values())stopEntry(entry);entries.clear();current=null;activity.reset();identity=nextIdentity;}
   if(!authenticated){open=false;render();return;}
   const id=ctx.view?.case?.id,next=id?entries.get(id)||{caseId:id,view:ctx.view,composer:'',composers:new Map(),question:null,includeDraft:false,sessionId:null,messages:[],runs:new Map(),proposals:new Map(),selections:new Map(),watchers:new Map(),loaded:false,loading:false,error:'',status:'',available:undefined,activeProposal:null}:null;
-  if(next){entries.set(id,next);next.view=ctx.view;for(const proposal of next.proposals.values())if(proposal.status==='pending-review'&&proposal.baseFunctionalHash&&proposal.baseFunctionalHash!==ctx.view.functionalHash)proposal.status='obsolete';}const changed=current!==next;current=next;render();if(open&&current&&(changed||!current.loaded))void load(current);
+  if(next){entries.set(id,next);next.view=ctx.view;for(const proposal of next.proposals.values())if(proposal.status==='pending-review'&&proposal.baseFunctionalHash&&proposal.baseFunctionalHash!==ctx.view.functionalHash)proposal.status='obsolete';}const changed=current!==next;current=next;if(current)activity.observe(current.caseId,ctx.view);render();if(open&&current&&(changed||!current.loaded))void load(current);else if(changed&&current)void probe(current);
  }
  launcher.addEventListener('click',()=>open?close():show());$('[data-chat-close]').addEventListener('click',close);
  composer.addEventListener('input',()=>{if(current)current.composer=composer.value;});
@@ -183,5 +317,5 @@ export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,requ
  panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();return;}if(event.key==='Tab'&&matchMedia('(max-width: 720px)').matches){const focusable=[...panel.querySelectorAll('button:not([disabled]),textarea:not([disabled]),input:not([disabled]),summary')].filter(el=>el.getClientRects().length&&!el.closest('[hidden]'));const first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}});
  const resize=()=>{if(open)render();};window.addEventListener('resize',resize);
  update();
- return {update,open:show,openQuestion,close,destroy(){destroyed=true;for(const entry of entries.values())stopEntry(entry);window.removeEventListener('resize',resize);host.remove();document.body.classList.remove('v4-chat-enabled');const shell=document.querySelector('.app-shell');if(shell)shell.inert=false;}};
+ return {activity,update,open:show,openQuestion,close,destroy(){destroyed=true;clearTimeout(activityTimer);for(const entry of entries.values())stopEntry(entry);window.removeEventListener('resize',resize);host.remove();document.body.classList.remove('v4-chat-enabled');const shell=document.querySelector('.app-shell');if(shell)shell.inert=false;}};
 }

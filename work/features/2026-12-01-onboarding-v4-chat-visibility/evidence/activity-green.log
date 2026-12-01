@@ -1,0 +1,16 @@
+✔ Hermes activity tracks accepted async work until its persisted terminal state (1.562625ms)
+✔ Hermes activity explains only persisted changed fields and newly added questions (0.386875ms)
+✔ Hermes activity isolates cases, ignores old results, and resets on identity changes (0.130583ms)
+✔ Hermes activity distinguishes unknown network outcome, failure, cancelled and recovery (0.241792ms)
+✔ one diagnostic graph job is not duplicated by the two projections (0.211791ms)
+✔ a polling failure reports uncertainty and an observed result resolves it (0.1545ms)
+✔ late responses from a previous identity cannot repopulate activity (0.096416ms)
+✔ an older in-flight read cannot turn a finished task back into running (0.072833ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.774042
