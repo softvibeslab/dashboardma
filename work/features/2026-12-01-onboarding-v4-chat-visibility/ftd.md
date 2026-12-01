@@ -1,6 +1,6 @@
 # FTD: Visibilidad del chat Hermes
 
-**Status:** in-progress
+**Status:** done
 **Lane:** FTD
 **Author:** Codex
 **Branch:** fix/v4-chat-visibility-20261201
@@ -57,7 +57,7 @@ Se mantiene FTD frontend porque las rutas actuales ya devuelven jobs, estados, p
 - [x] T02-impl: indicador y explicación basados en resultados reales, sin nuevas inferencias automáticas.
 - [x] T03: verificar conexiones y recorridos Hermes existentes mediante pruebas sintéticas, locales y con proveedor real.
 - [x] Gates: sintaxis, regresión V4, revisión documentada y TRUST 5. La revisión independiente de implementación no concluyó; ver informe.
-- [ ] Publicación aislada y comprobación de recursos públicos contra commit.
+- [x] Publicación aislada y comprobación de recursos públicos contra commit.
 
 ## Evidencia
 
@@ -85,11 +85,11 @@ Excepcion TDD: documentos y wireframe, validados visualmente; comportamiento del
 - [x] Readable: layout y seguimiento de actividad en el componente existente.
 - [x] Unified: conserva controles y patrones de Hermes.
 - [x] Secured: evidencia sintética, sin nuevas inferencias automáticas ni datos reales.
-- [ ] Trackable: evidencia y release registrados en esta feature.
+- [x] Trackable: evidencia y release registrados en esta feature.
 
 ## Siguiente
 
-Cerrar regresión del release, publicar los tres archivos frontend y contrastarlos con los recursos servidos.
+Completado y publicado. [Acta de publicación](publication.md): 355 pruebas, seis comprobaciones HTTP y conexiones posteriores disponibles.
 
 
 ## Revisión
@@ -101,3 +101,7 @@ La prueba del flujo de propuesta se adaptó explícitamente a la nueva apertura 
 ## Sincronización de pruebas
 
 La ejecución paralela de `npm run test:v4` registró una desconexión transitoria de la pestaña CDP de Entrega; su repetición aislada pasó (11 páginas impresas). Un segundo pase paralelo alcanzó un control de criterios antes de finalizar la carga de la ficha. Se conservan ambas salidas y se ejecutó la suite completa con `--test-concurrency=1`: **355/355 PASS**, con las mismas expectativas y sin cambios de producto para acomodar las pruebas.
+
+## Cierre productivo
+
+Publicación y respaldo verificados. Los tres recursos públicos coinciden con el commit del release; Hermes y extractor disponibles después del despliegue. [Evidencia de publicación](publication.md).
