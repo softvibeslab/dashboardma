@@ -1,6 +1,6 @@
 # FTD: Entrega con plantilla de documento de requerimientos
 
-**Status:** in-progress
+**Status:** done
 **Lane:** FTD
 **Author:** Codex
 **Branch:** feat/v4-delivery-template-20261201
@@ -65,7 +65,7 @@ Se acotó la clasificación inicial Contrato a FTD al comprobar que los datos y 
 - [x] T02-test: RED navegador de Entrega/impresión, integración de toolbar/permisos y documento largo sin pérdida de contenido.
 - [x] T02-impl: integrar vista, estilos de pantalla/móvil/impresión y validar PDF generado por navegador.
 - [x] Gates: `npm run check:v4`, `npm run test:v4`, revisión independiente y gobierno estricto.
-- [ ] Publicación aislada y comprobación de archivos publicados.
+- [x] Publicación aislada y comprobación de archivos publicados.
 
 ## Evidencia
 
@@ -94,7 +94,7 @@ Excepcion TDD: wireframe/documentación se validan visualmente. Código producti
 
 ## Siguiente
 
-Cerrar gates del checkout aislado, publicar únicamente los tres archivos de frontend y verificar los recursos servidos contra el commit exacto.
+Trabajo completado. [Publicación y evidencia](publication.md).
 
 
 ## Revisión y decisiones de implementación
@@ -107,3 +107,7 @@ Cerrar gates del checkout aislado, publicar únicamente los tres archivos de fro
 
 - Regresión detectó otra carrera en el test de asignaciones: esperaba un mensaje de éxito ya visible. Se espera ahora la nueva solicitud POST antes de validar el mismo payload; no cambió el producto ni se relajaron expectativas.
 - PDF final con datos simulados: 11 páginas, 240 segmentos y 5 marcadores conservados; 1440/390 px sin desbordamiento. Inspección visual de páginas 1, 2, 9, 10, 11 y ficha móvil.
+
+## Cierre
+
+Publicado el 2026-12-01 13:05 America/Cancun, release `3faa9a7d0bb36814679db40af2b7b3fe77564f48`. Seis comprobaciones públicas aprobadas; tres recursos iguales al commit. Respaldo verificado, datos y servicios preservados. [Recibo](evidence/deployment.json).

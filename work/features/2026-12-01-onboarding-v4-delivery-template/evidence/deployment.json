@@ -1,0 +1,53 @@
+{
+  "published": true,
+  "revision": "3faa9a7d0bb36814679db40af2b7b3fe77564f48",
+  "baseRevision": "e49d9271b0c39efe78526eebc01efb943f6f32d5",
+  "extractorRevision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+  "webOnly": true,
+  "at": "2026-12-01T18:05:38.031823+00:00",
+  "backup": "/root/.config/dashboardma-onboarding-v4/backups/delivery-template-20261201T180434.769154Z",
+  "dataPreserved": true,
+  "backupVerified": true,
+  "fileCount": 13,
+  "dataManifestHash": "3cd5a0fd3622052de8787591651bc526495a1f26290a365b1a21a32e9e112abb",
+  "privateConfigurationPreserved": true,
+  "otherServicesPreserved": true,
+  "extractorPreserved": true,
+  "service": {
+    "id": "263fa9721e5994ba70cd42aaa19c122f82211d7557e2e2ab199ca5a50ce41023",
+    "image": "dashboardma-onboarding-v4:3faa9a7d0bb36814679db40af2b7b3fe77564f48",
+    "imageId": "sha256:24896635971b308a8f7213c1e80d32cbba6972b66aef8b2d991c4503d0f4c58f",
+    "startedAt": "2026-12-01T18:05:06.540809693Z"
+  },
+  "extractor": {
+    "id": "c90c212966f22cc1f1b4de3153bc378682d3d5b43041f59bd61dfc6eb30c5241",
+    "image": "dashboardma-onboarding-v4-extractor:ee15c662a64489203a01bc3b5b0494588570c0d1",
+    "imageId": "sha256:84d717f9cdfed7f58de7f4eb8c928c84d036431336577c6022d9cf8090762a19",
+    "startedAt": "2026-11-27T18:14:44.733226582Z"
+  },
+  "healthy": true,
+  "drain": {
+    "documentary": 0,
+    "context": 0,
+    "chat": 0,
+    "files": 0,
+    "hermes": {
+      "available": true,
+      "activeRuns": 0,
+      "profileId": "onboarding-v4"
+    },
+    "extractor": {
+      "available": true,
+      "identity": {
+        "id": "v4-native-context",
+        "version": "1",
+        "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+      }
+    }
+  },
+  "egress": {
+    "applied": true,
+    "policyHash": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775",
+    "receipt": "/var/lib/dashboardma-v4-egress/cd9d4dc465.json"
+  }
+}
