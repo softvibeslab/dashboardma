@@ -74,7 +74,7 @@ export class ChatService{
    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Object.assign(Error('timeout'),{code:'timeout'}));},this.deadlineMs);timer.unref?.();});
    // Mis áreas: catálogo activo y membresía del propio interlocutor, solo lectura, para
    // que Hermes pueda proponer team.my-areas con identificadores reales (nunca terceros).
-   let team;try{const d=await this.teamDirectory?.load();if(d)team={areas:d.areas.filter(a=>a.active!==false).map(({id,name})=>({id,name})),membership:d.memberships.find(m=>m.actorId===actor.id)||null};}catch{}
+   let team;try{const d=await this.teamDirectory?.load();if(d){const membership=d.memberships.find(m=>m.actorId===actor.id)||null;/* Plan a: solo las áreas que la persona ya tiene; agregar áreas es de coordinación. */team={areas:d.areas.filter(a=>a.active!==false&&membership?.areaIds.includes(a.id)).map(({id,name})=>({id,name})),membership};}}catch{}
    const result=await Promise.race([this.profile.generate({runId:id,actorId:actor.id,caseId:run.caseId,scope:{clientId:run.clientId,projectId:run.projectId},context:run.context,history,text:run.text,intent:run.intent,...(team?{team}:{})},{signal:controller.signal}),timeout]);
    if(typeof result?.text!=='string'||!result.text.trim()||Buffer.byteLength(result.text)>32000||!Array.isArray(result.citations||[]))fail(502,'invalid-output','Respuesta inválida.');
    const readSourceIds=Array.isArray(result.toolTrace)?result.toolTrace.filter(e=>e.status==='executed'&&Array.isArray(e.sourceIds)).flatMap(e=>e.sourceIds):[];

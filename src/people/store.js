@@ -36,8 +36,14 @@ export class PeopleStore{
    return {state,projection:await this.publish(state,directory)};
   });
  }
- // Self-service (historia 2026-12-01-onboarding-v4-mis-areas): la persona vinculada por
- // binding de sesión edita SOLO sus propias áreas; no requiere roles de People.
+ // Self-service (historia 2026-12-01-onboarding-v4-mis-areas, decisión del PO «plan a»): la
+ // persona vinculada por binding de sesión solo puede quitar áreas que coordinación le asignó o
+ // elegir su principal entre ellas. La membresía de área habilita reclamar y confirmar
+ // preguntas en V4, así que agregar un área sigue siendo exclusivo del coordinador.
+ static approvedAreas(state,person){
+  const active=new Set(state.areas.filter(a=>a.active).map(a=>a.id));
+  return (person?.areas||[]).filter(id=>active.has(id));
+ }
  async selfBinding(session,directory){
   if(!this.projection)fail('Autoservicio no disponible en esta instalación.',503);
   let bindings;try{bindings=await this.projection.links(directory);}catch{fail('Vínculo del equipo no disponible. Intenta más tarde o avisa al coordinator.',503);}
@@ -46,7 +52,8 @@ export class PeopleStore{
  selfState(state,binding){
   const person=binding?state.people.find(p=>p.id===binding.personId)||null:null;
   return {schema:'people.self.v1',linked:!!binding,revision:state.revision,
-   areas:binding?state.areas.filter(a=>a.active).map(({id,name})=>({id,name})):[],
+   areas:binding&&person?.enabled!==false?(()=>{const approved=PeopleStore.approvedAreas(state,person);return state.areas.filter(a=>approved.includes(a.id)).map(({id,name})=>({id,name}));})():[],
+   enabled:person?.enabled!==false,
    membership:person?.areas?.length?{areas:[...person.areas],primaryAreaId:person.primaryAreaId??null}:null,
    onboarding:person?.onboarding??null};
  }
@@ -62,15 +69,20 @@ export class PeopleStore{
    if(!binding)fail('Tu usuario no está vinculado al directorio del equipo. Pide acceso al coordinator.',403);
    const user=directory.users.find(u=>u.id===binding.personId);if(!user)fail('Identidad ausente de la copia Azure actual.');
    const before=s.people.find(p=>p.id===binding.personId)||null;const d=input.data;
+   if(before?.enabled===false)fail('Tu participación en el equipo está deshabilitada. Habla con coordinación.',403);
+   const approved=PeopleStore.approvedAreas(s,before);
    const base={id:binding.personId,areas:[],responsibilities:[],enabled:true,notes:'',primaryAreaId:null,...before};
    let after;
    if(d&&typeof d==='object'&&!Array.isArray(d)&&Object.hasOwn(d,'defer')){
     only(d,['defer']);if(d.defer!==true)fail('Posposición inválida.');
+    if(!approved.length)fail('Aún no tienes áreas asignadas. Pide a coordinación que te las asigne.',409);
     if(before?.onboarding?.status==='completado')fail('Tus áreas ya están configuradas; edítalas desde Mis áreas.',409);
     after={...base,onboarding:{status:'pospuesto',at:new Date().toISOString()}};
    }else{
     only(d,['areas','primaryAreaId']);
-    const areas=list(d.areas,s.areas.filter(a=>a.active||before?.areas.includes(a.id)).map(a=>a.id));
+    if(!Array.isArray(d.areas)||d.areas.some(id=>typeof id!=='string'))fail('Selección inválida.');
+    if(d.areas.some(id=>!approved.includes(id)))fail('Solo coordinación puede agregarte áreas nuevas. Puedes quitar áreas o elegir tu principal entre las asignadas.',403);
+    const areas=list(d.areas,approved);
     if(!areas.length)fail('Elige al menos un área o usa "Ahora no".');
     const primaryAreaId=primary(areas,d.primaryAreaId,before?.primaryAreaId);
     after={...base,areas,primaryAreaId,onboarding:{status:'completado',at:new Date().toISOString()}};

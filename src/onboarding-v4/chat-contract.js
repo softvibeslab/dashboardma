@@ -102,15 +102,15 @@ function outputValue(operation,state){
 /** Mis áreas (historia 2026-12-01-onboarding-v4-mis-areas): propuesta del agente para las
  * áreas del PROPIO interlocutor. Sin campo de persona: no puede referir a terceros. La
  * aplica la persona vía People (person.areas.self); el recibo auditable es el history de
- * People. Las áreas deben existir y estar activas en el directorio publicado. */
-export function validateTeamAreas(value,{areas=[]}={}){
+ * People. Las áreas deben existir, estar activas y pertenecer ya a la persona (plan a). */
+export function validateTeamAreas(value,{areas=[],allowed}={}){
  if(!areas.length)bad('El directorio de áreas no está disponible para validar la propuesta.');
  exact(value,['areas','primaryAreaId']);
- const active=new Map(areas.filter(a=>a.active!==false).map(a=>[a.id,a.name]));
+ const active=new Map(areas.filter(a=>a.active!==false&&(!allowed||allowed.includes(a.id))).map(a=>[a.id,a.name]));
  const ids=array(value.areas,20).map(x=>id(x));
  if(!ids.length)bad('La propuesta de áreas debe incluir al menos un área.');
  if(new Set(ids).size!==ids.length)bad('La propuesta repite áreas.');
- for(const areaId of ids)if(!active.has(areaId))bad('La propuesta usa un área inexistente o archivada.');
+ for(const areaId of ids)if(!active.has(areaId))bad('La propuesta usa un área inexistente, archivada o no asignada a la persona.');
  const primary=value.primaryAreaId??null;
  if(ids.length===1){if(primary!==null&&primary!==ids[0])bad('El área principal debe pertenecer a la selección.');}
  else if(typeof primary!=='string'||!ids.includes(primary))bad('Elige un área principal entre las áreas propuestas.');
@@ -128,7 +128,8 @@ export function validateProposal(output,{state,actor,context,sessionId,directory
  if(context?.scope?.actorId!==actor.id||context?.scope?.caseId!==state.id)fail(403,'forbidden','El contexto no corresponde a esta persona y expediente.');
  if(!uuid.test(sessionId||''))inputError('Sesión inválida.');
  exact(output,['summary','operations','citations','teamAreas']);text(output.summary,8000);
- const teamAreas=output.teamAreas===undefined?undefined:validateTeamAreas(output.teamAreas,{areas:directory?.areas||[]});
+ // Plan a: solo áreas que la persona ya tiene en el directorio publicado (quitar o cambiar principal).
+ const teamAreas=output.teamAreas===undefined?undefined:validateTeamAreas(output.teamAreas,{areas:directory?.areas||[],allowed:directory?.memberships?.find(m=>m.actorId===actor.id)?.areaIds||[]});
  if(bytes(output)>32000)bad('La propuesta supera el límite de salida.');
  const sources=sourceMap(context),operations=[],keys=new Map(),targets=new Set();
  for(const raw of array(output.operations,40)){

@@ -6,7 +6,7 @@
 **Product Owner (aprueba):** responsable del producto
 **Enriquecido por:** Agente IA (Claude) — harness Ecosistema 360
 **Fecha:** 2026-12-01
-**Version:** v1
+**Version:** v3
 
 ## 1. Resumen Ejecutivo
 
@@ -176,7 +176,7 @@ recomendado» (conversación, 2026-12-01).
 
 | ID | Origen | Criterio (Dado / Cuando / Entonces) | Tipo | Estado PO | Comentario PO |
 |---|---|---|---|---|---|
-| AC-01 | Propuesto IA | Dado un actor con binding y sin membresía ni marca de onboarding, cuando entra a V4, entonces ve el modal de bienvenida con las áreas activas y puede guardar su selección con principal | positivo | Aceptado | «ok con lo recomendado» 2026-12-01 |
+| AC-01 | Propuesto IA | Dado un actor con binding cuyas áreas asignó coordinación y sin onboarding completado, cuando entra a V4, entonces ve el modal de bienvenida con sus áreas asignadas marcadas y puede confirmarlas, quitar alguna y elegir principal (v3, plan a); sin áreas asignadas ve el aviso de pedirlas a coordinación | positivo | Aceptado | v3: «1.- Si me gusta el plan a» 2026-12-01 |
 | AC-02 | Propuesto IA | Dada la selección, cuando elige una sola área la principal se asigna sola; con varias se le exige elegir principal entre ellas; con cero no puede "Guardar" (solo "Ahora no"); las archivadas no aparecen | borde | Aceptado | «ok con lo recomendado» 2026-12-01 |
 | AC-03 | Propuesto IA | Dado que guarda, cuando People confirma, entonces la membresía queda en People, la proyección se republica y V4 muestra sus áreas (preguntas/selectores) sin tocar roles, grants ni otros campos de la persona | positivo | Aceptado | «ok con lo recomendado» 2026-12-01 |
 | AC-04 | Propuesto IA | Dado que pulsa "Ahora no" (o ya tiene membresía/marca), cuando vuelve a entrar, entonces el modal reaparece solo en el caso pospuesto y nunca para quien ya completó o ya tiene áreas | borde | Aceptado | «ok con lo recomendado» 2026-12-01 |
@@ -187,6 +187,7 @@ recomendado» (conversación, 2026-12-01).
 | AC-09 | Propuesto IA | Dado un conflicto de revisión o un fallo de republicación, cuando ocurre al guardar, entonces no se pierde lo guardado válido, no se anuncia éxito falso y se puede reintentar | negativo | Aceptado | «ok con lo recomendado» 2026-12-01 |
 | AC-10 | Propuesto IA | Dado teclado y móvil (390px), cuando se recorre modal, menú y editor, entonces el flujo es completable con foco visible y sin desbordamiento; documentación de usuario publicada | accesibilidad | Aceptado | «ok con lo recomendado» 2026-12-01 |
 | AC-11 | Propuesto IA | Dado el menú del nombre, cuando la persona elige "Cerrar sesión", entonces la sesión termina usando el endpoint de logout existente y se redirige al login correspondiente al modo (sso / local-review) | positivo | Aceptado | Q-05 aprobada «ok con lo recomendado» 2026-12-01 |
+| AC-12 | Propuesto IA | Dado el autoservicio (UI, API o propuesta de Hermes), cuando una persona intenta agregarse un área que coordinación no le asignó, o está deshabilitada, entonces se rechaza (403) sin cambios; solo puede quitar áreas o elegir su principal entre las asignadas | negativo | Aceptado | Hallazgo M1 de la revisión de seguridad; decisión del PO «1.- Si me gusta el plan a» 2026-12-01 |
 
 ## 12. Escenarios De Prueba (Funcionales Y De Usuario)
 
@@ -201,6 +202,7 @@ recomendado» (conversación, 2026-12-01).
 | ESC-07 | AC-08 | negativo | Igual que ESC-06 | Pedir cambiar áreas de otra persona; forzar operación con área archivada | Validación rechaza; chat explica; sin cambios | DS-02 | integración | Propuesto IA | Aceptado |
 | ESC-08 | AC-09 | negativo | Revisión obsoleta; publicación forzada a fallar | Guardar con revisión vieja; guardar con fallo de republicación → reintentar | Conflicto informado; guardado sin éxito falso; reintento recupera | DS-01 | HTTP | Propuesto IA | Aceptado |
 | ESC-09 | AC-10, AC-01, AC-05 | UAT manual | Ambiente de revisión local (`review:v4`) | Recorrer primera sesión, menú, edición y agente en escritorio y 390px con teclado | Flujo completable y legible; evidencia con capturas | DS-01, DS-02 | UAT | Propuesto IA | Aceptado |
+| ESC-10 | AC-12 | negativo | Persona con Producto y QA asignadas; Backend activa no asignada; persona deshabilitada; persona sin áreas | 1. Enviar `person.areas.self` con Backend 2. Quitar QA y volver a agregarla 3. Guardar/posponer como deshabilitada 4. Posponer sin áreas 5. Pedir a Hermes Backend | 403 al agregar áreas no asignadas o como deshabilitada; 409 sin registro al posponer sin áreas; Hermes nunca ve ni propone Backend | DS-01, DS-02 | HTTP + integración + browser | Propuesto IA | Aceptado |
 
 ## 13. Datos De Prueba
 
@@ -234,6 +236,7 @@ recomendado» (conversación, 2026-12-01).
 | AC-09 | ESC-08 | DS-01 | cubierto |
 | AC-10 | ESC-09 | DS-01, DS-02 | cubierto |
 | AC-11 | ESC-04 | DS-01 | cubierto |
+| AC-12 | ESC-10 | DS-01, DS-02 | cubierto |
 
 ## 15. Requisitos No Funcionales
 
@@ -323,7 +326,7 @@ binding (Q-03), agente solo sobre áreas propias (Q-04), "Cerrar sesión" en el 
 llamada directa a People (Q-06) y propuesta del agente desde el chat de expediente (Q-07).
 Autoriza la implementación de este alcance; no autoriza cambios de roles, permisos ni áreas
 de terceros.
-**Version aprobada:** v2
+**Version aprobada:** v3 (v2 aprobada con «ok con lo recomendado»; el cambio a v3 lo decidió el PO con «1.- Si me gusta el plan a», conversación, 2026-12-01)
 
 ## 23. Revisiones
 
@@ -331,6 +334,7 @@ de terceros.
 |---|---|---|---|
 | v1 | 2026-12-01 | Creacion | Solicitud del responsable del producto en conversación |
 | v2 | 2026-12-01 | Decisiones Q-01..Q-07 aplicadas; AC-11 (logout) agregado por Q-05; diseño con artefactos en design/; aprobación del PO registrada; Readiness LISTA | «ok con lo recomendado» del PO |
+| v3 | 2026-12-01 | Plan a: el autoservicio solo confirma, quita o elige la principal entre áreas asignadas por coordinación; deshabilitados bloqueados; AC-01 ajustado, AC-12 nuevo | Hallazgo de seguridad M1 (la membresía habilita reclamar/confirmar preguntas). Decisión del PO: «1.- Si me gusta el plan a» (conversación, 2026-12-01) |
 
 ## 24. Estimacion Para Cotizacion
 

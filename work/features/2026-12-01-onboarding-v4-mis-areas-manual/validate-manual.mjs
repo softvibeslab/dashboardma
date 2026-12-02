@@ -34,22 +34,29 @@ try{
  check('sin recursos externos',requests.every(u=>u.startsWith('file:')||u.startsWith('data:')||u==='about:blank'),requests.filter(u=>!u.startsWith('file:')&&!u.startsWith('data:')).join(','));
  // Simulador: mismas reglas que public/onboarding-v4/my-areas.js
  const sim=action=>ev(`(()=>{${action}})()`);
+ // Plan a: el selector parte de las áreas asignadas por coordinación; no se pueden agregar otras.
+ check('sim: asignadas precargadas',await ev(`document.querySelector('[data-sim-area="product"]').getAttribute('aria-pressed')==='true' && document.querySelector('[data-sim-area="qa"]').getAttribute('aria-pressed')==='true'`));
+ check('sim: varias muestran principal',await ev(`document.querySelector('[data-sim-primary]').hidden===false`));
+ check('sim: área no asignada no seleccionable',await ev(`document.querySelector('[data-sim-area="backend"]')?.disabled===true`));
+ await sim(`document.querySelector('[data-sim-area="backend"]').click()`);
+ check('sim: clic en no asignada no la agrega',await ev(`document.querySelector('[data-sim-area="backend"]').getAttribute('aria-pressed')!=='true'`));
+ await sim(`document.querySelector('[data-sim-area="qa"]').click()`);
+ check('sim: una área oculta principal',await ev(`document.querySelector('[data-sim-primary]').hidden===true`));
+ await sim(`document.querySelector('[data-sim-area="product"]').click()`);
  await sim(`document.querySelector('[data-sim-save]').click()`);
  check('sim: cero áreas exige elegir',await ev(`document.querySelector('[data-sim-error]').textContent.includes('al menos un área')`));
  await sim(`document.querySelector('[data-sim-area="product"]').click()`);
- check('sim: una área oculta principal',await ev(`document.querySelector('[data-sim-primary]').hidden===true`));
  await sim(`document.querySelector('[data-sim-area="qa"]').click()`);
- check('sim: varias muestran principal',await ev(`document.querySelector('[data-sim-primary]').hidden===false`));
- await sim(`document.querySelector('[data-sim-save]').click()`);
- check('sim: varias sin principal exige principal',await ev(`document.querySelector('[data-sim-error]').textContent.toLowerCase().includes('principal')`));
  await sim(`document.querySelector('input[name="sim-primary"][value="qa"]').click()`);
  await sim(`document.querySelector('[data-sim-save]').click()`);
  const payload=JSON.parse(await ev(`document.querySelector('[data-sim-payload]').textContent`));
  check('sim: payload del contrato',payload.type==='person.areas.self'&&payload.confirm===true&&JSON.stringify(payload.data)===JSON.stringify({areas:['product','qa'],primaryAreaId:'qa'}),JSON.stringify(payload));
- check('sim: archivada no seleccionable',await ev(`!document.querySelector('[data-sim-area="legacy"]')`));
+ check('sim: archivada no aparece',await ev(`!document.querySelector('[data-sim-area="legacy"]')`));
  await sim(`document.querySelector('[data-sim-reset]').click()`);
+ check('sim: reiniciar restaura asignadas',await ev(`document.querySelector('[data-sim-area="qa"]').getAttribute('aria-pressed')==='true'`));
  await sim(`document.querySelector('[data-sim-defer]').click()`);
  check('sim: ahora no',JSON.parse(await ev(`document.querySelector('[data-sim-payload]').textContent`)).data.defer===true);
+ check('regla de coordinación explicada',await ev(`document.body.innerText.includes('Solo coordinación puede agregarte áreas nuevas')`));
  // Demostración de Hermes
  await sim(`document.querySelector('[data-hermes-apply]').click()`);
  check('hermes: aplicar es acción humana',await ev(`document.querySelector('[data-hermes-status]').textContent.includes('Aplicada')`));

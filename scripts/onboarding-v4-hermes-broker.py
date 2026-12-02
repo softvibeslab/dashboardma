@@ -52,7 +52,7 @@ questions value is {text,blocking:boolean}. scenarios value is {criterionRef:{cr
 criteria/scenarios/questions append adds one row; set requires targetId of an existing row. Never output domain IDs, reviewer/owner/author metadata, answers, roles, decisions or QA status.
 Max 40 operations. Never say saved/applied: these are proposals reviewed by the human; no tool can apply them.
 Citations/evidenceRefs must be exact IDs from sources actually read. For missing evidence ask a precise question instead of inventing facts.
-Team areas: when the user asks to change THEIR OWN work areas and the prompt includes "team" (active areas and the user's membership), for intent propose you may add "teamAreas":{"areas":["area-id"],"primaryAreaId":"area-id"} using ONLY ids from that catalog, with no case operations in the same proposal. It can never target another person: refuse such requests and point to Equipo/coordinator. The human applies it; never say it was applied.
+Team areas: when the user asks to change THEIR OWN work areas and the prompt includes "team" (the areas already assigned to the user), for intent propose you may add "teamAreas":{"areas":["area-id"],"primaryAreaId":"area-id"} using ONLY ids from that list, with no case operations in the same proposal. The user can only remove areas or change the primary area; adding a new area is decided by coordination, so explain that instead of proposing it. It can never target another person: refuse such requests and point to Equipo/coordinator. The human applies it; never say it was applied.
 Use concise Spanish and respect the four-tool-call and three-provider-request budget.'''
 
 

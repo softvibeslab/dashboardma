@@ -98,14 +98,26 @@ Ambos prefijos, `/dashboard/people` y `/dashboard/equipo`, usan el mismo escrito
 
 Las mutaciones exigen coordinador, Origin exacto, revisión vigente, confirmación explícita y campos permitidos. La identidad SSO se resuelve por tenant y object ID exactos; no por nombre o correo.
 
-**Autoservicio «Mis áreas» (2026-12-01).** Excepción acotada al requisito de coordinador, usada por el onboarding de primera sesión, el menú de identidad de V4 y las propuestas de Hermes:
+**Autoservicio «Mis áreas» (2026-12-01, decisión del PO «plan a»).** Excepción acotada al requisito de coordinador, usada por el onboarding de primera sesión, el menú de identidad de V4 y las propuestas de Hermes. La membresía de área habilita reclamar y confirmar preguntas en V4, así que **agregar áreas sigue siendo exclusivo del coordinador**: el autoservicio solo confirma, quita o elige la principal entre las áreas activas que la persona ya tiene.
 
 | Operación | Contrato |
 | --- | --- |
-| `GET /api/self` | Sesión SSO; `{schema:'people.self.v1',linked,revision,areas:[{id,name}] (solo activas),membership:{areas,primaryAreaId}\|null,onboarding:{status,at}\|null}` |
+| `GET /api/self` | Sesión SSO; `{schema:'people.self.v1',linked,enabled,revision,areas:[{id,name}] (solo áreas activas ya asignadas a la persona),membership:{areas,primaryAreaId}\|null,onboarding:{status,at}\|null}` |
 | `POST /api/self` · `person.areas.self` | `{type,revision,confirm:true,data:{areas,primaryAreaId}}` o `data:{defer:true}`; sin `id` de persona |
 
-La persona editada es siempre la vinculada por binding (`tid`+`oid`) a la sesión; no se acepta un identificador de persona en el cuerpo y no requiere roles de People. Sin binding responde 403 y no crea personas. Guardar áreas exige al menos una y marca `onboarding.status:'completado'`; `defer` marca `pospuesto` sin tocar áreas. Áreas archivadas no se aceptan salvo que la persona ya las tuviera. La historia registra `type:'person.areas.self'` con el actor del binding. El camino de coordinador (`person.areas`, `person.save`) conserva la marca de onboarding existente. Requiere la proyección V4 configurada (bindings e identidades); sin ella responde 503.
+La persona editada es siempre la vinculada por binding (`tid`+`oid`) a la sesión; no se acepta un identificador de persona y no requiere roles de People.
+
+| Situación | Respuesta |
+| --- | --- |
+| Sin binding | 403 al escribir; `GET` sin catálogo; no crea personas |
+| Persona con `enabled:false` | 403 (guardar y posponer); `GET` con `areas:[]` |
+| Área no asignada a la persona (activa o archivada) | 403 «Solo coordinación puede agregarte áreas nuevas» |
+| Selección vacía o principal fuera de la selección | 400 |
+| `defer` sin áreas asignadas | 409 (no crea registro) |
+| `defer` con onboarding completado | 409 |
+| Guardar válido | marca `onboarding.status:'completado'` y republica la proyección |
+
+La historia registra `type:'person.areas.self'` con el actor del binding. El camino de coordinador (`person.areas`, `person.save`) conserva la marca de onboarding existente y es la única forma de agregar áreas. Requiere la proyección V4 configurada (bindings e identidades); sin ella responde 503. Hermes recibe como catálogo solo las áreas que la persona ya tiene, y la validación del chat rechaza cualquier otra.
 
 `projection` contiene `status: published|pending|disabled`, `revision`, `contentHash`, `linkedPersonIds`, `unlinkedCount` y mensaje opcional. Los IDs enlazados pertenecen al snapshot Azure. El DTO no expone tenant, object ID ni el archivo de vínculos. `published` confirma la escritura del derivado; la UI solo anuncia aplicación tras comparar revisión/huella con V4 y, para una edición individual, comprobar el vínculo de esa persona.
 

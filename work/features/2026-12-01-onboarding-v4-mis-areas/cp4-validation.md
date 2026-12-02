@@ -67,7 +67,7 @@ Agente Security Engineer, solo lectura, con reproducción sintética en `/tmp`. 
 
 | Hallazgo | Severidad | Estado |
 |---|---|---|
-| **M1.** La membresía de área funciona como permiso. Para reclamar una pregunta basta pertenecer a su área (`question-workflow.js:43`) y quien la reclama puede confirmarla. Con el autoservicio, una persona puede asignarse cualquier área y decidir preguntas sin dueño de esa área. Una persona con `enabled:false` también puede hacerlo, porque la proyección ignora `enabled`. | Media | **Decisión pendiente del PO. Bloquea la publicación.** |
+| **M1.** La membresía de área funciona como permiso. Para reclamar una pregunta basta pertenecer a su área (`question-workflow.js:43`) y quien la reclama puede confirmarla. Con el autoservicio, una persona puede asignarse cualquier área y decidir preguntas sin dueño de esa área. Una persona con `enabled:false` también puede hacerlo, porque la proyección ignora `enabled`. | Media | **Resuelta (plan a, decisión del PO «1.- Si me gusta el plan a»).** Ver evidencia abajo |
 | B1. Sin límite de frecuencia: el historial crece y las escrituras repetidas provocan 409 al coordinador. | Baja | Backlog |
 | B2. Aplicar desde el chat lee la revisión vigente justo antes del POST (sin control optimista frente a lo que la persona vio), y el estado «aplicada» es solo del cliente. | Baja | Backlog |
 | B3. «Ahora no» crea un registro de persona si no existía. | Baja | Backlog |
@@ -77,6 +77,20 @@ Opciones para M1, a decidir por el PO:
 - (b) que agregar un área nueva quede «pendiente de aprobación del coordinador», mientras quitar o cambiar la principal entre las propias es inmediato;
 - (c) mantener el autoservicio libre, desacoplar `claim`/`confirm` de la membresía autodeclarada y bloquear siempre a deshabilitados;
 - (d) aceptar el riesgo tal cual, por ser un equipo interno de confianza, y bloquear al menos a los deshabilitados.
+
+### Resolución de M1 (plan a): RED → GREEN
+
+| Par | Fase | Comando | Salida observada |
+|---|---|---|---|
+| People: solo áreas asignadas, deshabilitados bloqueados, sin registros fantasma | RED | `node --test test/people-v4-self-areas.test.js` | el catálogo devolvía `['product','qa','backend']` (incluía áreas no asignadas) |
+| People | GREEN | idem y `npm run test:people` | `✔` y `27/27` |
+| UI: confirmar asignadas, aviso sin áreas | RED | `node --test test/v4-my-areas-unit.test.js` | `✖ onboarding decision (plan a)…` |
+| UI | GREEN | idem y `node --test test/v4-my-areas-browser.test.js` | `pass 3`; navegador `✔` (precargadas, Backend nunca ofrecida, área quitada no re-agregable, aviso para Dana sin áreas, sin registro fantasma) |
+| Chat: Hermes solo entre áreas propias | RED | `node --test test/v4-chat-my-areas.test.js` | catálogo con Backend y propuesta `['product','backend']` aceptada |
+| Chat | GREEN | idem | `pass 3, fail 0` |
+| Manual interactivo actualizado | RED → GREEN | `validate-manual.mjs` | `sim: asignadas precargadas` → `PASS, checks 23` |
+
+Hallazgos bajos B1–B3: B3 («Ahora no» sin áreas crea un registro) queda resuelto por el plan a (409 sin registro). B1 y B2 siguen en el backlog.
 
 ## Riesgos aceptados / backlog
 

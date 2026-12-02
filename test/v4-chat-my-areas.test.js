@@ -16,7 +16,7 @@ const users=[{id:'editor-a',name:'Editor sintético A',roles:['editor'],token:'s
 async function fixture(t,{generate}={}){
  const dataDir=await mkdtemp(path.join(os.tmpdir(),'v4-chat-my-areas-'));
  const directoryFile=path.join(dataDir,'team-directory.json');
- await writeFile(directoryFile,JSON.stringify({schema:'onboarding.v4.team-directory.v1',revision:4,areas:[{id:'product',name:'Producto'},{id:'qa',name:'QA'},{id:'legacy',name:'Legado',active:false}],memberships:[{actorId:'editor-a',primaryAreaId:'product',areaIds:['product']}]}));
+ await writeFile(directoryFile,JSON.stringify({schema:'onboarding.v4.team-directory.v1',revision:4,areas:[{id:'backend',name:'Backend'},{id:'product',name:'Producto'},{id:'qa',name:'QA'},{id:'legacy',name:'Legado',active:false}],memberships:[{actorId:'editor-a',primaryAreaId:'product',areaIds:['product','qa']}]}));
  let payloads=[];
  const profile={async available(){return {available:true,profileId:'onboarding-v4',profileRevision:'synthetic-v1',capabilities:['ask','propose']};},async generate(payload){payloads.push(structuredClone(payload));return generate(payload);}};
  const server=createV4Server({dataDir,users,authMode:'local-review',chatProfile:profile,teamDirectory:new TeamDirectory({filePath:directoryFile})});
@@ -47,8 +47,9 @@ test('a valid team.my-areas proposal is validated against the directory and expo
  assert.equal(done.proposal.status,'pending-review');
  // El payload hacia Hermes incluye catálogo activo y la membresía propia (solo lectura).
  const payload=f.payloads.at(-1);
+ // Plan a: Hermes solo ve como catálogo las áreas que la persona ya tiene (no Backend).
  assert.deepEqual(payload.team.areas,[{id:'product',name:'Producto'},{id:'qa',name:'QA'}]);
- assert.deepEqual(payload.team.membership,{actorId:'editor-a',primaryAreaId:'product',areaIds:['product']});
+ assert.deepEqual(payload.team.membership,{actorId:'editor-a',primaryAreaId:'product',areaIds:['product','qa']});
  // TRUST 5 (obs. 1): editar la ficha no vuelve obsoleta una propuesta de áreas (no depende de la ficha).
  const current=(await f.req(`/cases/${s.id}`)).body.case;
  const edit=await f.req(`/cases/${s.id}/functional`,{method:'POST',body:{clientRequestId:randomUUID(),expectedRevision:current.revision,functional:{...current.functional,need:'Necesidad editada después de la propuesta.'},sectionDeclarations:current.sectionDeclarations||{}}});
@@ -61,6 +62,7 @@ test('a valid team.my-areas proposal is validated against the directory and expo
 test('invalid team.my-areas outputs fail closed: archived area, third-party shape, mixed operations, several without primary',async t=>{
  const variants=[
   {teamAreas:{areas:['product','legacy'],primaryAreaId:'product'}},
+  {teamAreas:{areas:['product','backend'],primaryAreaId:'product'}},
   {teamAreas:{areas:['product'],primaryAreaId:'product',personId:'otro-actor'}},
   {teamAreas:{areas:['ghost'],primaryAreaId:'ghost'}},
   {teamAreas:{areas:['product','qa'],primaryAreaId:null}},

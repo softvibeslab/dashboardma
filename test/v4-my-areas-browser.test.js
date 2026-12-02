@@ -19,20 +19,24 @@ function chromePath(){
 }
 
 // Historia: work/stories/2026-12-01-onboarding-v4-mis-areas.md — ESC-01..ESC-05 en navegador real.
-test('my-areas browser flow: first-login wizard, rules, defer, identity menu editing and unlinked notice',{timeout:120000},async()=>{
+test('my-areas browser flow (plan a): confirm assigned areas, remove only, defer, identity menu, unassigned and unlinked notices',{timeout:120000},async()=>{
  const dir=await mkdtemp(path.join(tmpdir(),'v4-my-areas-browser-'));
  const secret='synthetic-my-areas-secret';
  const ana={id:'actor-a',tid:'tenant-a',oid:'oid-a',roles:['editor'],name:'Ana Prueba',email:'ana.prueba@example.invalid'};
  const bruno={id:'actor-b',tid:'tenant-b',oid:'oid-b',roles:['editor'],name:'Bruno Prueba',email:'bruno.prueba@example.invalid'};
  const carla={id:'actor-c',tid:'tenant-c',oid:'oid-c',roles:['editor'],name:'Carla Prueba',email:'carla.prueba@example.invalid'};
- const identities=[ana,bruno,carla];
+ const dana={id:'actor-d',tid:'tenant-d',oid:'oid-d',roles:['editor'],name:'Dana Prueba',email:'dana.prueba@example.invalid'};
+ const identities=[ana,bruno,carla,dana];
  const dataFile=path.join(dir,'people.json'),directoryFile=path.join(dir,'azure.json'),bindingsFile=path.join(dir,'bindings.json'),identitiesFile=path.join(dir,'identities.json'),directoryDir=path.join(dir,'projection');
- await writeFile(directoryFile,JSON.stringify({source:'azure-devops-snapshot',syncedAt:'2026-11-01T00:00:00Z',users:[{id:'azure-a',name:ana.name,email:ana.email,projects:[]},{id:'azure-b',name:bruno.name,email:bruno.email,projects:[]}]}));
- await writeFile(bindingsFile,JSON.stringify({schema:'people.v4-bindings.v1',bindings:[{personId:'azure-a',actorId:ana.id,tid:ana.tid,oid:ana.oid},{personId:'azure-b',actorId:bruno.id,tid:bruno.tid,oid:bruno.oid}]}));
+ await writeFile(directoryFile,JSON.stringify({source:'azure-devops-snapshot',syncedAt:'2026-11-01T00:00:00Z',users:[{id:'azure-a',name:ana.name,email:ana.email,projects:[]},{id:'azure-b',name:bruno.name,email:bruno.email,projects:[]},{id:'azure-d',name:dana.name,email:dana.email,projects:[]}]}));
+ await writeFile(bindingsFile,JSON.stringify({schema:'people.v4-bindings.v1',bindings:[{personId:'azure-a',actorId:ana.id,tid:ana.tid,oid:ana.oid},{personId:'azure-b',actorId:bruno.id,tid:bruno.tid,oid:bruno.oid},{personId:'azure-d',actorId:dana.id,tid:dana.tid,oid:dana.oid}]}));
  await writeFile(identitiesFile,JSON.stringify(identities));
- await writeFile(dataFile,JSON.stringify({revision:1,areas:[{id:'product',name:'Producto',active:true},{id:'qa',name:'QA',active:true},{id:'legacy',name:'Legado',active:false}],people:[],history:[]}));
+ await writeFile(dataFile,JSON.stringify({revision:1,areas:[{id:'product',name:'Producto',active:true},{id:'qa',name:'QA',active:true},{id:'backend',name:'Backend',active:true},{id:'legacy',name:'Legado',active:false}],people:[
+  {id:'azure-a',areas:['product','qa','legacy'],primaryAreaId:'product',responsibilities:[],enabled:true,notes:''},
+  {id:'azure-b',areas:['qa'],primaryAreaId:'qa',responsibilities:[],enabled:true,notes:''}
+ ],history:[]}));
  await mkdir(directoryDir);const projectedFile=path.join(directoryDir,'team-directory.json');
- await writeFile(projectedFile,JSON.stringify({schema:'onboarding.v4.team-directory.v1',revision:1,areas:[{id:'product',name:'Producto'},{id:'qa',name:'QA'}],memberships:[]}));
+ await writeFile(projectedFile,JSON.stringify({schema:'onboarding.v4.team-directory.v1',revision:1,areas:[{id:'backend',name:'Backend'},{id:'legacy',name:'Legado',active:false},{id:'product',name:'Producto'},{id:'qa',name:'QA'}],memberships:[{actorId:'actor-a',primaryAreaId:'product',areaIds:['legacy','product','qa']},{actorId:'actor-b',primaryAreaId:'qa',areaIds:['qa']}]}));
  const people=createPeopleServer({dataFile,directoryFile,users:[],sessionSecret:secret,v4Directory:{directoryDir,bindingsFile,identitiesFile}});
  const v4=createV4Server({dataDir:path.join(dir,'v4-data'),users:identities,sessionSecret:secret,teamDirectory:new TeamDirectory({filePath:projectedFile})});
  const server=http.createServer((req,res)=>(req.url.startsWith('/dashboard/people')||req.url.startsWith('/dashboard/equipo')?people:v4).emit('request',req,res));
@@ -62,26 +66,30 @@ test('my-areas browser flow: first-login wizard, rules, defer, identity menu edi
  };
  const setCookie=(who,sessionId)=>cdp('Network.setCookie',{name:'ma_ct_session',value:cookieValue(who),url:origin,path:'/dashboard'},sessionId);
  try{
-  // --- Ana: primera sesión → wizard (ESC-01, ESC-02 visual) ---
+  // --- Ana: primera sesión → confirma las áreas que coordinación le asignó (plan a) ---
   let tab=await attach();
   await setCookie(ana,tab.sessionId);
   await cdp('Page.navigate',{url:base},tab.sessionId);
   await tab.wait(`document.querySelector('#modal')?.open && document.querySelector('#modal').innerText.includes('Bienvenido')`,'wizard visible');
   assert.equal(await tab.evaluate(`document.querySelector('#modal').innerText.includes('Legado')`),false,'archived area hidden');
+  assert.equal(await tab.evaluate(`document.querySelector('#modal').innerText.includes('Backend')`),false,'unassigned area never offered');
+  assert.equal(await tab.evaluate(`document.querySelector('input[name="areas"][value="product"]').checked && document.querySelector('input[name="areas"][value="qa"]').checked`),true,'assigned areas preloaded');
   // Teclado (AC-10): el foco entra al diálogo y Tab recorre sus controles sin salir de él.
   await tab.wait(`document.querySelector('#modal').contains(document.activeElement)`,'focus inside wizard');
   // TRUST 5 (obs. 4): el foco inicial cae en la primera área, no en "×".
   await tab.wait(`document.activeElement?.matches('input[name="areas"]')`,'initial focus on first area');
   for(let i=0;i<6;i++){await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9},tab.sessionId);await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9},tab.sessionId);{const where=await tab.evaluate(`(()=>{const a=document.activeElement;return a===document.body||!a?"body":document.querySelector("#modal").contains(a)?"modal":a.tagName+"#"+a.id+"."+a.className})()`);assert.ok(["modal","body"].includes(where),`tab ${i} reached background: ${where}`);}}
   await capture(tab,'my-areas-wizard-desktop.png',1440,1000);
-  // Una sola área: el bloque de principal permanece oculto.
-  await tab.click('input[name="areas"][value="product"]');
-  assert.equal(await tab.evaluate(`document.querySelector('[data-myareas-primary]').hidden`),true);
-  // Dos áreas: exige principal.
+  // Dos áreas: se muestra la principal; quitar una la oculta; volver a marcarla la muestra.
+  await tab.wait(`document.querySelector('[data-myareas-primary]').hidden===false`,'primary selector with two areas');
   await tab.click('input[name="areas"][value="qa"]');
-  await tab.wait(`document.querySelector('[data-myareas-primary]').hidden===false`,'primary selector appears');
+  await tab.wait(`document.querySelector('[data-myareas-primary]').hidden===true`,'single area hides primary');
+  // Ninguna área: error, no se guarda.
+  await tab.click('input[name="areas"][value="product"]');
   await tab.evaluate(`document.querySelector('[data-myareas-form]').requestSubmit()`);
-  await tab.wait(`!document.querySelector('[data-myareas-error]').hidden`,'primary required error');
+  await tab.wait(`!document.querySelector('[data-myareas-error]').hidden`,'empty selection error');
+  await tab.click('input[name="areas"][value="product"]');await tab.click('input[name="areas"][value="qa"]');
+  await tab.wait(`document.querySelector('[data-myareas-primary]').hidden===false`,'primary selector appears');
   await tab.click('input[name="primary"][value="qa"]');
   await tab.evaluate(`document.querySelector('[data-myareas-form]').requestSubmit()`);
   await tab.wait(`!document.querySelector('#modal').open`,'wizard saved and closed');
@@ -89,7 +97,7 @@ test('my-areas browser flow: first-login wizard, rules, defer, identity menu edi
   let person=state.people.find(p=>p.id==='azure-a');
   assert.deepEqual(person.areas,['product','qa']);assert.equal(person.primaryAreaId,'qa');assert.equal(person.onboarding.status,'completado');
   const projected=JSON.parse(await readFile(projectedFile,'utf8'));
-  assert.deepEqual(projected.memberships,[{actorId:ana.id,primaryAreaId:'qa',areaIds:['product','qa']}]);
+  assert.deepEqual(projected.memberships.find(m=>m.actorId===ana.id),{actorId:ana.id,primaryAreaId:'qa',areaIds:['product','qa']});
   // --- Menú de identidad: Mis áreas precargado + Cerrar sesión (ESC-04, AC-11) ---
   await tab.wait(`!!document.querySelector('.identity-toggle')`,'identity menu button');
   await tab.click('.identity-toggle');
@@ -125,6 +133,13 @@ test('my-areas browser flow: first-login wizard, rules, defer, identity menu edi
   await tab.wait(`!document.querySelector('#modal').open`,'editor saved');
   person=(await peopleState()).people.find(p=>p.id==='azure-a');
   assert.deepEqual(person.areas,['product']);assert.equal(person.primaryAreaId,'product');
+  // Quitar es definitivo para el autoservicio: el editor ya no ofrece QA (volver a agregarla es de coordinación).
+  await tab.click('.identity-toggle');await tab.wait(`document.querySelector('[data-myareas-menu]').hidden===false`,'menu for re-add check');
+  await tab.click('[data-myareas="edit"]');
+  await tab.wait(`document.querySelector('#modal')?.open && document.querySelector('#modal').innerText.includes('Mis áreas')`,'editor reopens');
+  assert.equal(await tab.evaluate(`!!document.querySelector('input[name="areas"][value="qa"]')`),false,'removed area not re-addable');
+  assert.ok(await tab.evaluate(`document.querySelector('#modal').innerText.includes('pide a coordinación')`),'explains how to add');
+  await tab.click('[data-myareas="close"]');
   // Logout devuelve la URL corporativa en modo sso.
   const logout=await tab.evaluate(`fetch(${JSON.stringify(base+'/api/logout')},{method:'POST',credentials:'same-origin'}).then(r=>r.json())`);
   assert.equal(logout.logoutUrl,'/dashboard/auth/logout');
@@ -157,6 +172,14 @@ test('my-areas browser flow: first-login wizard, rules, defer, identity menu edi
   await cdp('Page.navigate',{url:base},carlaTab.sessionId);
   await carlaTab.wait(`document.querySelector('#modal')?.open && document.querySelector('#modal').innerText.includes('no está vinculado')`,'unlinked notice');
   await carlaTab.click('[data-myareas="close"]');
+  // --- Dana: vinculada pero sin áreas asignadas → aviso, sin selector ---
+  const danaTab=await attach();
+  await setCookie(dana,danaTab.sessionId);
+  await cdp('Page.navigate',{url:base},danaTab.sessionId);
+  await danaTab.wait(`document.querySelector('#modal')?.open && document.querySelector('#modal').innerText.includes('no tienes áreas asignadas')`,'unassigned notice');
+  assert.equal(await danaTab.evaluate(`!!document.querySelector('#modal input[name="areas"]')`),false,'no selector without assigned areas');
+  await danaTab.click('[data-myareas="close"]');
+  assert.equal((await peopleState()).people.find(p=>p.id==='azure-d'),undefined,'no phantom record');
   assert.deepEqual(exceptions.map(x=>x.text),[]);
  }finally{
   browser.kill('SIGTERM');await new Promise(r=>browser.exitCode!==null?r():browser.once('exit',r));

@@ -1,6 +1,7 @@
 // Mis áreas: onboarding de primera sesión, edición desde el menú de identidad y cierre de
 // sesión. Historia: work/stories/2026-12-01-onboarding-v4-mis-areas.md.
 // Escritor canónico: People (acción person.areas.self, autorizada por binding de sesión).
+// Plan a (decisión del PO): solo se confirman o quitan áreas asignadas por coordinación.
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const SELF_URL='/dashboard/equipo/api/self';
 const DEFER_KEY='v4-my-areas-deferred';
@@ -8,7 +9,8 @@ const DEFER_KEY='v4-my-areas-deferred';
 export function shouldShowOnboarding(self,{deferredThisSession=false}={}){
  if(!self)return 'none';
  if(!self.linked)return 'unlinked';
- if(self.membership)return 'none';
+ if(self.enabled===false)return 'none';
+ if(!self.membership?.areas?.length)return 'unassigned';
  if(self.onboarding?.status==='completado')return 'none';
  if(self.onboarding?.status==='pospuesto'&&deferredThisSession)return 'none';
  return 'wizard';
@@ -34,7 +36,7 @@ export function createMyAreas({base='',selfUrl=SELF_URL,notice=()=>{},getActor=(
   if(!response.ok){const err=new Error(data.error||`No se pudo completar la operación (${response.status}).`);err.status=response.status;throw err;}
   return data;
  };
- const areaRows=(self,selected,primary)=>`<div class="areas" data-myareas-list>${self.areas.map(a=>`<label class="area-option ${selected.includes(a.id)?'sel':''}"><input type="checkbox" name="areas" value="${esc(a.id)}" ${selected.includes(a.id)?'checked':''}> ${esc(a.name)}</label>`).join('')||'<p class="hint">No hay áreas activas configuradas. Avisa al coordinator.</p>'}</div><div class="primary-pick" data-myareas-primary ${selected.length>1?'':'hidden'}><strong>Área principal</strong><div>${self.areas.filter(a=>selected.includes(a.id)).map(a=>`<label class="checkbox-label"><input type="radio" name="primary" value="${esc(a.id)}" ${primary===a.id?'checked':''}> ${esc(a.name)}</label>`).join('')}</div></div><p class="callout error" data-myareas-error hidden role="alert"></p>`;
+ const areaRows=(self,selected,primary)=>`<div class="areas" data-myareas-list>${self.areas.map(a=>`<label class="area-option ${selected.includes(a.id)?'sel':''}"><input type="checkbox" name="areas" value="${esc(a.id)}" ${selected.includes(a.id)?'checked':''}> ${esc(a.name)}</label>`).join('')||'<p class="hint">No tienes áreas asignadas. Pide a coordinación que te las asigne.</p>'}</div><div class="primary-pick" data-myareas-primary ${selected.length>1?'':'hidden'}><strong>Área principal</strong><div>${self.areas.filter(a=>selected.includes(a.id)).map(a=>`<label class="checkbox-label"><input type="radio" name="primary" value="${esc(a.id)}" ${primary===a.id?'checked':''}> ${esc(a.name)}</label>`).join('')}</div></div><p class="callout error" data-myareas-error hidden role="alert"></p>`;
  const open=(title,body)=>{const d=dialog();d.innerHTML=`<button class="modal-close" type="button" data-myareas="close" aria-label="Cerrar">×</button><h2 id="modal-title">${esc(title)}</h2>${body}`;if(!d.open)d.showModal();setTimeout(()=>(d.querySelector('input[name="areas"]')||d.querySelector('button:not(.modal-close)')||d.querySelector('button'))?.focus(),0);};
  const selection=()=>{const d=dialog();return {areas:[...d.querySelectorAll('input[name="areas"]:checked')].map(i=>i.value),primary:d.querySelector('input[name="primary"]:checked')?.value||null};};
  const refreshPrimary=()=>{const d=dialog(),{areas,primary}=selection();const block=d.querySelector('[data-myareas-primary]');if(!block)return;block.hidden=areas.length<2;block.querySelector('div').innerHTML=current.self.areas.filter(a=>areas.includes(a.id)).map(a=>`<label class="checkbox-label"><input type="radio" name="primary" value="${esc(a.id)}" ${primary===a.id?'checked':''}> ${esc(a.name)}</label>`).join('');d.querySelectorAll('.area-option').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));};
@@ -44,8 +46,10 @@ export function createMyAreas({base='',selfUrl=SELF_URL,notice=()=>{},getActor=(
   const selected=self.membership?.areas||[],primary=self.membership?.primaryAreaId||null;
   const name=getActor().displayName||getActor().name||'';
   open(editor?'Mis áreas':`Bienvenido${name?', '+name.split(' ')[0]:''}`,
-   `<p class="hint">${editor?'Actualiza tus áreas; tu área principal ordena tu trabajo en V4.':'Elige tus áreas para ver primero las preguntas y el trabajo que te tocan.'}</p><form data-myareas-form>${areaRows(self,selected,primary)}<div class="button-row">${editor?'<button type="button" class="button" data-myareas="close">Cerrar</button>':'<button type="button" class="button" data-myareas="defer">Ahora no</button>'}<button class="button primary" data-myareas-save>Guardar</button></div></form>`);
+   `<p class="hint">${editor?'Estas son las áreas que coordinación te asignó. Puedes quitar las que no correspondan y elegir tu principal; para agregar un área nueva, pide a coordinación.':'Coordinación te asignó estas áreas. Confírmalas, quita las que no correspondan y elige tu principal para ver primero las preguntas y el trabajo que te tocan.'}</p><form data-myareas-form>${areaRows(self,selected,primary)}<div class="button-row">${editor?'<button type="button" class="button" data-myareas="close">Cerrar</button>':'<button type="button" class="button" data-myareas="defer">Ahora no</button>'}<button class="button primary" data-myareas-save>Guardar</button></div></form>`);
  };
+ const openUnassigned=()=>open('Bienvenido al equipo','<p class="callout warning">Aún no tienes áreas asignadas. Pide a coordinación que te asigne las áreas en las que trabajas; después podrás confirmarlas y elegir tu principal desde tu nombre → Mis áreas.</p><div class="button-row"><button class="button primary" data-myareas="close">Entendido</button></div>');
+ const openDisabled=()=>open('Mis áreas','<p class="callout warning">Tu participación en el equipo está deshabilitada. Habla con coordinación.</p><div class="button-row"><button class="button primary" data-myareas="close">Entendido</button></div>');
  const openUnlinked=()=>open('Bienvenido al equipo','<p class="callout warning">Tu usuario aún no está vinculado al directorio del equipo. Pide acceso al coordinator para elegir tus áreas.</p><div class="button-row"><button class="button primary" data-myareas="close">Entendido</button></div>');
  const save=async()=>{
   const {areas,primary}=selection();
@@ -83,12 +87,14 @@ export function createMyAreas({base='',selfUrl=SELF_URL,notice=()=>{},getActor=(
   let deferred=false;try{deferred=sessionStorage.getItem(DEFER_KEY)==='1';}catch{}
   const mode=shouldShowOnboarding(self,{deferredThisSession:deferred});
   if(mode==='wizard')openWizard(self);
-  else if(mode==='unlinked'){let seen=false;try{seen=sessionStorage.getItem('v4-my-areas-unlinked')==='1';sessionStorage.setItem('v4-my-areas-unlinked','1');}catch{}if(!seen)openUnlinked();}
+  else if(mode==='unlinked'||mode==='unassigned'){const key='v4-my-areas-'+mode;let seen=false;try{seen=sessionStorage.getItem(key)==='1';sessionStorage.setItem(key,'1');}catch{}if(!seen)(mode==='unlinked'?openUnlinked:openUnassigned)();}
  };
  const openEditor=async()=>{
   toggleMenu(false);
   let self;try{self=await request();}catch(err){notice(err.message,true);return;}
   if(!self.linked)return openUnlinked();
+  if(self.enabled===false)return openDisabled();
+  if(!self.areas.length)return openUnassigned();
   openWizard(self,{editor:true});
  };
  if(typeof document!=='undefined'){
