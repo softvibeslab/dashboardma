@@ -73,6 +73,31 @@ Referencia técnica:
 - `POST /api/guide/azure/lookup {input}` devuelve `{kind:'id'|'link'|'title', items:[{id,title,project,importAllowed,existingCaseId}]}`. Errores: 400 si la entrada es inválida, 403 sin rol `editor`, 422 si el link es ajeno, 429 si se supera el límite y 503 si Azure no está disponible.
 - La importación usa `POST /api/cases/import-azure`, que ya existía y es idempotente.
 
+## Editar y eliminar
+
+**Archivos y enlaces del requerimiento** (solo con permiso de edición). En **Preparar contexto → Archivos del requerimiento**, cada fila tiene un botón **⋯** con:
+
+- **Renombrar**: cambia solo el nombre visible. La versión, la huella y si está en el contexto no cambian.
+- **Reemplazar** (archivo): sube una versión nueva del mismo archivo, como antes.
+- **Cambiar enlace** (enlace): crea un enlace nuevo con su propia lectura y retira el anterior. Si el anterior estaba en el contexto, el nuevo entra en su lugar.
+- **Eliminar de V4**: pide confirmación. La fuente sale de la lista y del contexto, y si se estaba leyendo, la lectura se cancela. **No se borra el archivo original** (por ejemplo, en Azure o SharePoint). Los análisis y propuestas anteriores la siguen citando con la marca «fuente eliminada».
+
+Si ves «La versión cambió; actualiza el contexto antes de guardar», es porque una lectura terminó justo en ese momento: la pantalla ya se actualizó, vuelve a pulsar la acción.
+
+**Funcionalidades (requerimientos).** En la lista, el botón **⋯** de cada fila ofrece:
+
+- **Editar título e iniciativa**, para quien puede editar el expediente.
+- **Eliminar**, solo para **quien creó el requerimiento**. Hay que confirmar. El requerimiento desaparece de Mi trabajo, Equipo, la búsqueda y la guía. Quien abra un link guardado verá «Este requerimiento fue eliminado». Si venía de Azure, se puede volver a importar y se crea uno nuevo.
+
+Las demás personas ven la pista «Solo quien creó el requerimiento puede eliminarlo». La eliminación es lógica: el expediente se conserva fuera del almacén activo (`cases-deleted/`) y operación puede recuperarlo.
+
+Referencia técnica:
+
+- `POST /api/cases/:id/context/(files|urls)/:entityId/rename {expectedRevision, clientRequestId, name}` → 200 (`displayName`).
+- `POST /api/cases/:id/context/(files|urls)/:entityId/delete {expectedRevision, clientRequestId}` → 200 `{cancelledJobs}`. 404 si ya está retirada.
+- `POST /api/cases/:id/context/urls/:urlId/replace {expectedRevision, clientRequestId, url}` → 202 con el enlace nuevo.
+- `POST /api/cases/:id/delete {expectedRevision, clientRequestId, confirmTitle}` → 200. 403 si no lo creaste, 400 si el título de confirmación no coincide, 409 si la revisión es obsoleta, 410 si ya estaba eliminado. Las filas de `GET /api/cases` incluyen `canDelete`.
+
 ## Configuración interna
 
 `npm run start:v4` utiliza SSO por defecto y falla si falta `SESSION_SECRET`. Reutiliza la cookie firmada `ma_ct_session` y el ingreso corporativo `/dashboard/auth/login`. El servicio de autenticación/proxy existente debe estar disponible en ese origen; el servidor V4 no implementa otro proveedor de identidad.

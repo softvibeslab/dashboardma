@@ -178,7 +178,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      const all=await store.list();
      const mine=c=>c.assignments.functionalOwnerId===actor.id||c.assignments.functionalApproverId===actor.id||c.functional.criteria.some(x=>x.reviewerId===actor.id)||c.functional.questions.some(x=>x.ownerId===actor.id);
      const matches=all.filter(c=>(scope!=='mine'||mine(c))&&(!stateFilter||c.workflowState===stateFilter)&&(!owner||c.assignments.functionalOwnerId===owner)&&normalize([c.id,c.functional.title,c.functional.initiative,identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name].join(' ')).includes(normalize(query))).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)||a.id.localeCompare(b.id));
-     const summaries=matches.map(c=>{const v=caseView(c,actor,users);return {id:c.id,title:c.functional.title,initiative:c.functional.initiative,revision:c.revision,functionalVersion:c.functionalVersion,workflowState:c.workflowState,status:c.workflowState,assignments:c.assignments,ownerId:c.assignments.functionalOwnerId,ownerName:identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name||'Por asignar',updatedAt:c.updatedAt,blockers:v.blockers,nextActions:v.nextActions,nextAction:v.nextActions?.[0]||'Revisar expediente',mine:mine(c)};});
+     const summaries=matches.map(c=>{const v=caseView(c,actor,users);return {id:c.id,title:c.functional.title,initiative:c.functional.initiative,revision:c.revision,functionalVersion:c.functionalVersion,workflowState:c.workflowState,status:c.workflowState,assignments:c.assignments,ownerId:c.assignments.functionalOwnerId,ownerName:identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name||'Por asignar',updatedAt:c.updatedAt,blockers:v.blockers,nextActions:v.nextActions,nextAction:v.nextActions?.[0]||'Revisar expediente',mine:mine(c),canDelete:(c.createdBy||c.creationRequest?.actor)===actor.id};});
      return send(res,200,{items:summaries.slice(offset,offset+limit),total:summaries.length,hasMore:offset+limit<summaries.length,counts:{total:summaries.length,blocked:summaries.filter(c=>c.blockers.length).length,inReview:summaries.filter(c=>c.workflowState==='in-review').length,accepted:summaries.filter(c=>c.workflowState==='accepted').length,mine:summaries.filter(c=>c.mine).length},actor,identities,integrations:await integrationStatus()});
     }
     if(route==='/api/cases'&&req.method==='POST'){
@@ -236,6 +236,21 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     const matched=route.match(/^\/api\/cases\/([a-fA-F0-9-]+)(.*)$/);
     if(matched){
      const [,id,tail]=matched;
+     // Requerimiento eliminado (borrado lógico): 410 en el detalle y en todas sus subrutas.
+     if(!(await store.read(id))&&await store.isDeleted(id))fail(410,'case-deleted','Este requerimiento fue eliminado.');
+     if(tail==='/delete'&&req.method==='POST'){
+      const input=await parseBody(req);fields(input,['expectedRevision','clientRequestId','confirmTitle']);requestId(input.clientRequestId);
+      const result=await store.serial(async()=>{
+       const state=await store.read(id);if(!state)fail(404,'not-found','Requerimiento no encontrado.');
+       if((state.createdBy||state.creationRequest?.actor)!==actor.id)fail(403,'forbidden','Solo quien creó el requerimiento puede eliminarlo.');
+       if(!Number.isSafeInteger(input.expectedRevision)||input.expectedRevision!==state.revision)fail(409,'stale-revision','El requerimiento cambió; recarga antes de eliminar.',state.revision);
+       if(typeof input.confirmTitle!=='string'||input.confirmTitle!==state.functional.title)fail(400,'confirm','Confirma el título del requerimiento a eliminar.');
+       const at=new Date().toISOString();
+       const next={...state,revision:state.revision+1,updatedAt:at,deletedAt:at,deletedBy:actor.id,audit:[...(state.audit||[]),{type:'case.delete',actor:actor.id,at,revision:state.revision+1,clientRequestId:input.clientRequestId}]};
+       await store.remove(next);return {deleted:true,id};
+      });
+      return send(res,200,result);
+     }
      if(tail==='/ecosystem/checkpoints'&&req.method==='POST'){
       const input=await parseBody(req);const next=await store.serial(async()=>{const state=await get(id);await catalog.resolve(state,actor);const next=applyCheckpointAction(state,input,actor,users);if(next.revision!==state.revision)await store.write(next);return next;});return send(res,200,await view(next,actor));
      }

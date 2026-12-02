@@ -1,3 +1,4 @@
+import {refLabel} from './context-ui-utils.js';
 /** Read-only rendering of the shared question workflow. Permissions come from V4. */
 const array=value=>Array.isArray(value)?value:[];
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -49,7 +50,7 @@ export function questionRows(view,{area='all',mine=false,blocking=false,function
   .filter(q=>(area==='all'||(area==='unassigned'?!q.areaId:q.areaId===area)||!q.persisted)&&(!mine||q.ownerId===actorId)&&(!blocking||q.blocking))
   .sort((a,b)=>areaRank(a.areaId)-areaRank(b.areaId)||Number(b.ownerId===actorId)-Number(a.ownerId===actorId)||Number(b.blocking)-Number(a.blocking)||a.index-b.index);
 }
-function sourcesMarkup(refs){return array(refs).length?`<details class="question-sources"><summary>Fuentes de la sugerencia · ${refs.length}</summary><ul>${refs.map(ref=>`<li>${escape(typeof ref==='string'?ref:ref.label||ref.id||ref.sourceId)}</li>`).join('')}</ul></details>`:'';}
+function sourcesMarkup(refs){return array(refs).length?`<details class="question-sources"><summary>Fuentes de la sugerencia · ${refs.length}</summary><ul>${refs.map(ref=>`<li>${escape(typeof ref==='string'?refLabel(ref):ref.label||refLabel(ref.id||ref.sourceId))}</li>`).join('')}</ul></details>`:'';}
 function suggestionMarkup(suggestion,{questionId='',canUse=false}={}){
  const known=suggestion&&suggestion.basis!=='unknown'&&suggestion.text?.trim();
  return `<section class="question-suggestion"><div class="question-suggestion-title"><strong>✦ Respuesta sugerida por Hermes</strong><span class="badge">Propuesta IA · sin confirmar</span></div><p class="read-text">${escape(known?suggestion.text:'Necesita definición del equipo.')}</p>${suggestion?.basis==='hypothesis'?'<p class="question-hypothesis">La fuente no define esta regla; el equipo debe validarla.</p>':suggestion?.basis==='supported'?'<p class="hint">Revisa las fuentes antes de confirmar esta respuesta.</p>':'<p class="hint">No hay evidencia suficiente para sugerir una respuesta.</p>'}${sourcesMarkup(suggestion?.sourceRefs)}${questionId?`<div class="button-row"><button type="button" class="button primary small" data-action="question-copy-suggestion" data-question-id="${escape(questionId)}" ${!known||!canUse?'disabled':''}>Usar como borrador</button><button type="button" class="button small" data-action="question-ask" data-question-id="${escape(questionId)}">Consultar a Hermes</button></div>`:''}</section>`;

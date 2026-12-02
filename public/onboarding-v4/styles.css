@@ -132,3 +132,12 @@ input[type=radio]{width:17px;height:17px;accent-color:var(--green);flex-shrink:0
 .guide-ticket{border:1px solid var(--line,#d7e1d5);border-radius:10px;padding:9px 11px;margin:6px 0}.guide-ticket b{display:block}.guide-ticket small{color:var(--muted,#5f6f66)}
 .guide-form{display:flex;gap:6px;margin-top:8px}.guide-form input{flex:1;min-width:0}
 @media (max-width:720px){.guide-panel{top:auto;bottom:0;right:0;left:0;width:auto;max-height:70vh;border-radius:14px 14px 0 0}.guide-button{font-size:11px;padding:5px 8px}.topbar .internal-label{display:none}}
+/* Editar y eliminar (historia onboarding-v4-editar-eliminar) */
+.row-menu{background:#f2f6ee;border-radius:50%;width:28px;height:28px;color:#4f7857;flex-shrink:0}
+.case-actions{flex-direction:column;align-items:stretch}
+.button.danger{color:#9d4b3e;border-color:#e2bdb3}
+.button.danger-solid,.danger-solid{background:#9d4b3e;color:#fff;border-color:#9d4b3e}
+.context-row-menu{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line,#d7e1d5);border-radius:10px;padding:4px;margin:6px 0 4px auto;max-width:260px;background:#fff;box-shadow:0 8px 22px #1d352d1a}
+.context-row-menu button{background:none;border:0;text-align:left;padding:8px 10px;border-radius:7px;font:inherit;font-size:13px;cursor:pointer}
+.context-row-menu button:hover,.context-row-menu button:focus-visible{background:#f1f5ed}.context-row-menu .danger{color:#9d4b3e}
+.context-edit{border:1px solid var(--line,#d7e1d5);border-radius:10px;padding:10px 12px;margin:6px 0}.context-edit-danger{border-color:#e2bdb3;background:#fff8f5}.context-edit p{margin:0 0 8px;font-size:13px}
