@@ -2,10 +2,13 @@
 
 Receta preparada para revisión. Este documento y las pruebas offline no acreditan una publicación ni una inferencia real.
 
+La versión inicial publicó dos scripts en `3cd3a11`. Esta revisión separa la base nativa de la imagen Web para preparar el ajuste posterior de instrucciones: solo cambia el broker; el worker publicado se conserva. Los recibos de la primera publicación permanecen como evidencia histórica y no acreditan este segundo corte.
+
 ## Alcance e invariantes
 
 - Publicar únicamente los archivos revisados `onboarding-v4-hermes-broker.py` y `onboarding-v4-hermes-worker.py` que difieran de la base. Se respaldan ambos; solo se reemplazan los modificados.
 - Conservar la imagen Web `a7869eb97304f82c08c32c61886e96d1221a5d82`, su configuración Compose privada y el extractor `ee15c662a64489203a01bc3b5b0494588570c0d1`. No se construye una imagen ni se actualiza el Web a la revisión de este parche Python.
+- Verificar los scripts actualmente instalados contra la base nativa `3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd`, independientemente de la base Web. Los recibos de prepare/publicación incluyen `nativeBaseRevision`; un recibo con otra base se rechaza antes de detener servicios.
 - Mantener el perfil, SOUL, modelo, bundle y commit de Hermes `ae2a81ccc00e9b7c06301523e5bb09608397149c`. La huella del perfil excluye únicamente los dos marcadores de vida cron ya exceptuados por la receta anterior.
 - Preservar archivos del volumen, semántica de todas las filas de SQLite, configuración privada, egress y servicios People/V2/V3/extractor. Nunca restaurar automáticamente el volumen ni la base de jobs.
 - Sin llamadas al proveedor en `prepare` o `cutover`. Los sondeos usan `/health` del adaptador Unix; no construyen servicios V4 con recuperación de jobs ni ejecutan `Broker.execute`.
@@ -17,7 +20,8 @@ La receta rechaza diferencias en `src/`, `public/`, `deploy/`, dependencias decl
 1. FTD, evidencia de las pruebas del fix y revisión independiente listas; commit completo e inmutable definido por el coordinador.
 2. Copia íntegra del árbol revisado en `releases/<commit>/source` del host. El helper ejecutado debe proceder de ese mismo árbol. No copiar `.env`, credenciales, datos de casos ni artefactos privados al repositorio.
 3. Release Web base y sus archivos privados disponibles en `releases/a7869eb97304f82c08c32c61886e96d1221a5d82`. Se usan exactamente esos Compose/env/pin al detener y arrancar el Web.
-4. Ningún mantenimiento concurrente. Si existe un gate, un job activo o cambia una huella desde `prepare`, reconciliar el estado antes de proseguir. No retirar gates ajenos ni interrumpir trabajo admitido.
+4. Árbol de la base nativa disponible en `releases/3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd/source`. Debe coincidir con los hashes del broker y worker instalados. No comparar esos scripts contra las copias anteriores contenidas en la imagen Web.
+5. Ningún mantenimiento concurrente. Si existe un gate, un job activo o cambia una huella desde `prepare`, reconciliar el estado antes de proseguir. No retirar gates ajenos ni interrumpir trabajo admitido.
 
 Desde el host autorizado, con `python3 -B`, ejecutar el helper de esta carpeta en dos fases, pasando el **mismo commit completo revisado**:
 
@@ -60,6 +64,9 @@ python3 -B work/features/2026-12-02-v4-hermes-finalization-budget/deploy/test-de
 
 - RED inicial: cuatro fallos esperados de la receta anterior: sin conteo ecosystem, gate propio, rechazo de cambios Web ni comparación semántica SQLite.
 - GREEN: 16 pruebas, todas aprobadas. Incluye secuencia de parada/snapshot, preservación de imagen y datos, copia de un subconjunto, fallo de segunda copia, fallo de salud, rollback incompleto con gate cerrado, cambio lógico de DB preservado para revisión, fila running sin reinicio y fallo de recibo tras reapertura sin rollback.
+- Revisión con base nativa separada: RED reproduce el rechazo al comparar los scripts instalados con la copia antigua del Web; GREEN 19/19 incluye las 16 anteriores, `Native != Web`, actualización solo del broker conservando worker y rechazo de un recibo con base nativa diferente.
 - Solo archivos temporales sintéticos y operaciones Docker/systemd simuladas. Esto valida la receta, no la disponibilidad del host ni el resultado del proveedor real.
 
 Evidencia: [RED](../evidence/deploy-red.txt) y [GREEN](../evidence/deploy-green.txt). La revisión independiente y la ejecución real se documentan por separado en el FTD/recibos; no se deducen de estas pruebas.
+
+Evidencia de la revisión de bases: [RED](../evidence/deploy-native-base-red.txt) y [GREEN](../evidence/deploy-native-base-green.txt). No hubo despliegue ni inferencia en esta validación offline.

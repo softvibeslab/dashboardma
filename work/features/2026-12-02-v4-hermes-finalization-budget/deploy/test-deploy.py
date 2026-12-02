@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import shutil
 import sqlite3
 import tempfile
 import unittest
@@ -83,6 +84,8 @@ class Fixture:
                 (root/'source'/relative).write_text('new' if changed else 'old')
             (root/'private').mkdir();(root/'private/v4.deploy.env').write_text('V4_RELEASE='+m.OLD_WEB_REVISION)
             (root/'private/keep-existing-extractor.override.yml').write_text('same-pin')
+        self.native=self.root/'3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd'
+        shutil.copytree(self.old,self.native)
         for target in self.targets:
             target.parent.mkdir(exist_ok=True);target.write_text('old')
         self.data=self.root/'data';(self.data/'cases').mkdir(parents=True)
@@ -146,7 +149,7 @@ class Fixture:
     @contextlib.contextmanager
     def patched(self):
         real_db=m.broker_database_state;real_copy=m.atomic_copy
-        values={'DATA':self.data,'BROKER_DB':self.db,'BACKUPS':self.backups,'HERMES_FILES':self.targets,'EGRESS_RECEIPT':self.egress,
+        values={'DATA':self.data,'BROKER_DB':self.db,'BACKUPS':self.backups,'HERMES_FILES':self.targets,'EGRESS_RECEIPT':self.egress,'RELEASES':self.root,
             'inspect':self.inspect,'protected_state':lambda:self.protected,'hermes_state':lambda:self.hermes_identity,
             'profile_fingerprint':lambda:{'SOUL.md':'same-profile'},'runtime_fingerprint':lambda:{'commit':m.RUNTIME_COMMIT,'files':{}},
             'compose':lambda *args:['compose'],'command':self.command,'staged_profile':lambda root:self.health['hermes'],
@@ -167,6 +170,17 @@ class Fixture:
 
 
 class SequenceTests(unittest.TestCase):
+    def test_native_base_can_advance_while_web_image_remains_pinned(self):
+        with tempfile.TemporaryDirectory() as directory:
+            f=Fixture(directory)
+            native_revision='3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd'
+            for relative in f.targets.values():(f.old/'source'/relative).write_text('obsolete-web-native')
+            with f.patched(),patch.object(m,'RELEASES',f.root):
+                f.prepare();f.cutover()
+                receipt=json.loads(m.receipt_path(f.new,'deployment').read_text())
+            self.assertEqual(receipt['nativeBaseRevision'],native_revision)
+            self.assertEqual(receipt['webRevision'],m.OLD_WEB_REVISION)
+
     def test_prepare_does_not_restart_build_or_write_data(self):
         with tempfile.TemporaryDirectory() as directory:
             f=Fixture(directory)
@@ -193,6 +207,23 @@ class SequenceTests(unittest.TestCase):
             f=Fixture(directory,only_worker=True)
             with f.patched():f.prepare();f.cutover()
             self.assertIn('copy-worker.py-new',f.events);self.assertNotIn('copy-broker.py-new',f.events)
+
+    def test_broker_only_update_preserves_worker_from_native_base(self):
+        with tempfile.TemporaryDirectory() as directory:
+            f=Fixture(directory)
+            (f.new/'source/scripts/onboarding-v4-hermes-worker.py').write_text('old')
+            with f.patched():f.prepare();f.cutover()
+            self.assertIn('copy-broker.py-new',f.events);self.assertNotIn('copy-worker.py-new',f.events)
+            self.assertEqual(next(t for t in f.targets if t.name=='worker.py').read_text(),'old')
+
+    def test_preflight_for_another_native_base_cannot_stop_services(self):
+        with tempfile.TemporaryDirectory() as directory:
+            f=Fixture(directory)
+            with f.patched():
+                f.prepare();file=m.receipt_path(f.new,'preflight');value=json.loads(file.read_text())
+                value['nativeBaseRevision']='0'*40;file.write_text(json.dumps(value))
+                with self.assertRaisesRegex(RuntimeError,'exact native release'):f.cutover()
+            self.assertEqual(f.events,[])
 
     def test_second_script_failure_restores_prior_scripts_without_restoring_database(self):
         with tempfile.TemporaryDirectory() as directory:

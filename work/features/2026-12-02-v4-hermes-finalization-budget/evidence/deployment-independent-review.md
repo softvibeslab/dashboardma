@@ -34,4 +34,22 @@ La inspección de código confirma los caminos de recuperación que las pruebas 
 | `deploy/README.md` | `60e26898b49caef2fb50ac51bd9d633b2957242f4c8b9da2294e8f4b2ddf842f` |
 | `evidence/deploy-green.txt` | `623c246a5bbcad6aec3e5eefb077fe4772a3aaf9152aea3406eb9e8b77e64036` |
 
+## Segunda revisión — base nativa separada para T05
+
+Fecha: 2026-12-02, posterior a la primera publicación nativa. **Dictamen del delta: PASS, sin bloqueantes observados.** La revisión anterior identifica la primera receta; los hashes de esta sección identifican la receta actualizada para el ajuste posterior de instrucciones. No se ejecutó ningún despliegue ni prueba duplicada desde esta revisión.
+
+- `OLD_NATIVE_REVISION` identifica `3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd`; `OLD_WEB_REVISION` permanece en `a7869eb97304f82c08c32c61886e96d1221a5d82`. Tanto prepare como cutover verifican los scripts originales contra la base nativa y comparan la configuración del perfil entre esa base y el candidato. La imagen, Compose y egress siguen tomando la base Web.
+- `nativeBaseRevision` queda en los recibos y se exige al entrar a cutover antes de crear el gate o detener servicios. No se acepta un recibo preparado contra otra base ni se compara el worker publicado contra la copia obsoleta del Web.
+- La selección de archivos modificados y las copias del rollback conservan los hashes originales nativos. El cambio T05 puede publicar solo el broker, preservando el worker ya publicado. No cambió el orden de drenaje, backups, arranque, comprobación ni recuperación revisado arriba.
+- Se leyó el RED de `deploy-native-base-red.txt`: la fixture con scripts nativos distintos de la copia del Web falla en la comparación anterior, por la razón esperada. El GREEN de `deploy-native-base-green.txt` registra **19/19 OK**: las 16 pruebas previas más separación Native/Web, actualización solo de broker y recibo con otra base rechazado antes de parar servicios.
+- El único detalle editorial encontrado fue una repetición inocua de `-B` en los ejemplos; el autor la corrigió sin modificar código. No quedan observaciones pendientes.
+
+| Archivo actual | SHA-256 |
+| --- | --- |
+| `deploy/hermes-finalization-deploy.py` | `dcb3eb53c4623523596e61c5ab9d26a65614a47cc7360ededa214e8c785a6dac` |
+| `deploy/test-deploy.py` | `fffce6ad77f6badb9866492d31dfcfe838383d83c4622beff91b5733e00c3986` |
+| `deploy/README.md` | `f680533169827f8d1ced389af045cd95d416086782ee6aaf23222eef20a5c654` |
+| `evidence/deploy-native-base-red.txt` | `8abdbf34c7859a8fec15c85f8ca6afa06a0407eadb97415389e67d10a190104a` |
+| `evidence/deploy-native-base-green.txt` | `d8213d672e36d17bdeca3575c6e2fbd5e0beee64a809082e4a9b83fdeff87850` |
+
 Normalización final por el coordinador: se retiró únicamente una línea vacía al final de la receta; AST Python idéntico. SHA-256 del archivo preparado para publicación: `0e9f3ab1045244cdabb2aa5d1d6c579b2e5846cebae2831b8b0d0daa9ca85042`. Sin cambio de comportamiento.

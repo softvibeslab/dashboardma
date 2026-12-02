@@ -1,0 +1,66 @@
+{
+  "schema": "onboarding.v4.native-publication-sanitized.v1",
+  "published": true,
+  "revision": "3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd",
+  "webRevision": "a7869eb97304f82c08c32c61886e96d1221a5d82",
+  "nativeOnly": true,
+  "at": "2026-12-02T16:20:25.441642+00:00",
+  "changedScriptCount": 2,
+  "dataPreserved": true,
+  "backupVerified": true,
+  "fileCount": 19,
+  "dataManifestHash": "08505dec5639e24eab171ec5bea6647af0cfd0e7f821e241d95fb6acb72a7f99",
+  "brokerDatabase": {
+    "rows": 61,
+    "logicalHash": "3f21336cba4f2530473f6a5abcaa898d786d71a70c39776c3fb22ba7b2275ab7",
+    "schemaHash": "03b4b69e072855be7127db0308e60237a366b3a2979f7f4172de8d30c381fb07",
+    "semanticsPreserved": true,
+    "bytesPreserved": true,
+    "metadataChanged": false
+  },
+  "privateConfigurationPreserved": true,
+  "otherServicesPreserved": true,
+  "extractorPreserved": true,
+  "profilePreserved": true,
+  "runtimePreserved": true,
+  "healthy": true,
+  "web": {
+    "image": "dashboardma-onboarding-v4:a7869eb97304f82c08c32c61886e96d1221a5d82",
+    "imageId": "sha256:310b15b1cbffc839e544bd2c6b12c529a8d3063d72fe4c342b7bfc200680f0b8",
+    "health": "healthy"
+  },
+  "nativeScriptHashes": {
+    "onboarding-v4-hermes-broker.py": "25134baee37ccc6351f97399e8c3fca909f59b6edf6950d0d842bab1ce5fd784",
+    "onboarding-v4-hermes-worker.py": "de0b1b61fd57ae3f375ce4b49c15be8d208d63f52bba9640bc694a41a1a1da25"
+  },
+  "health": {
+    "hermes": {
+      "available": true,
+      "activeRuns": 0,
+      "profileId": "onboarding-v4",
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+      "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+      "model": "gpt-6.1-sol"
+    },
+    "extractor": {
+      "available": true,
+      "identity": {
+        "id": "v4-native-context",
+        "version": "1",
+        "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+      }
+    }
+  },
+  "gateRemoved": true,
+  "publicGateVerified": true,
+  "drain": {
+    "documentary": 0,
+    "context": 0,
+    "chat": 0,
+    "files": 0,
+    "ecosystem": 0,
+    "waitedSeconds": 109.141,
+    "settleSeconds": 105,
+    "zeroSamples": 2
+  }
+}

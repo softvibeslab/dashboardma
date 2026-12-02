@@ -1,0 +1,105 @@
+{
+  "schema": "onboarding.v4.rules-batching-controlled-validation.v1",
+  "status": "PASS",
+  "executions": 1,
+  "brokerExecuteCalled": false,
+  "providerRequests": 3,
+  "inferenceRequests": 3,
+  "elapsedSeconds": 31.75,
+  "rounds": [
+    {
+      "ordinal": 1,
+      "toolChoice": "auto",
+      "bodyBytes": 27326,
+      "providerBytes": 27230,
+      "toolDefinitions": 5,
+      "priorToolOutputs": 0,
+      "returnedToolCalls": 1,
+      "returnedTextBytes": 0
+    },
+    {
+      "ordinal": 2,
+      "toolChoice": "auto",
+      "bodyBytes": 30803,
+      "providerBytes": 30665,
+      "toolDefinitions": 5,
+      "priorToolOutputs": 1,
+      "returnedToolCalls": 1,
+      "returnedTextBytes": 0
+    },
+    {
+      "ordinal": 3,
+      "toolChoice": "none",
+      "bodyBytes": 32968,
+      "providerBytes": 32788,
+      "toolDefinitions": 5,
+      "priorToolOutputs": 2,
+      "returnedToolCalls": 0,
+      "returnedTextBytes": 4183
+    }
+  ],
+  "healthBefore": {
+    "available": true,
+    "activeRuns": 0,
+    "profileId": "onboarding-v4",
+    "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+    "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+    "model": "gpt-6.1-sol"
+  },
+  "isolation": {
+    "hostHomeHidden": true,
+    "hostWorkspacesHidden": true,
+    "credentialsHidden": true,
+    "networkDisabled": true,
+    "runtimeReadOnly": true,
+    "profileReadOnly": true,
+    "capabilitiesDropped": true
+  },
+  "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+  "integrity": {
+    "before": {
+      "case": "eb2e69217e1424a3230b906107fc7e4e4afc9ddedb413c48ef545c20748b813f",
+      "brokerDatabase": "fb790a855f340c5603539cbd60d094e1f48ef3f52d49dd4023909c3997571f01",
+      "databaseSidecars": {}
+    },
+    "after": {
+      "case": "eb2e69217e1424a3230b906107fc7e4e4afc9ddedb413c48ef545c20748b813f",
+      "brokerDatabase": "fb790a855f340c5603539cbd60d094e1f48ef3f52d49dd4023909c3997571f01",
+      "databaseSidecars": {}
+    }
+  },
+  "caseUnchanged": true,
+  "brokerDatabaseUnchanged": true,
+  "stageValidation": {
+    "status": "PASS",
+    "stage": "rules",
+    "validator": "validateStageResult",
+    "operations": 2,
+    "batches": [
+      {
+        "field": "businessRules",
+        "op": "append",
+        "items": 4
+      },
+      {
+        "field": "wireframes",
+        "op": "append",
+        "items": 1
+      }
+    ],
+    "citations": 3,
+    "readSources": 4,
+    "partialReadSources": 2,
+    "coveragePartial": true,
+    "exactPayloadMatch": true,
+    "functionalHashMatches": true,
+    "contextDependencyHashMatches": true,
+    "caseObjectUnchanged": true,
+    "completedStagesPreserved": 2,
+    "rulesAttemptsBefore": 1,
+    "writesToCase": 0,
+    "inferences": 0
+  },
+  "productionWrites": 0,
+  "jobAttemptsConsumed": 0
+}

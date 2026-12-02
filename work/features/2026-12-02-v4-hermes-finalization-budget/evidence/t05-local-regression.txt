@@ -1,0 +1,29 @@
+✔ completion produces a proposal without mutating the case, with server IDs and captured evidence (5.922375ms)
+✔ explicit selected apply persists once and replay rejects payload changes (1.781792ms)
+✔ missing explicit instruction, empty selection, foreign actor and stale proposal cannot write (0.5365ms)
+✔ typed operations reject arbitrary paths, protected metadata and unverified references (0.33175ms)
+✔ Azure references must be captured as read evidence and proposed collections must fit final domain limits (0.343834ms)
+✔ scenario dependencies must be selected and server-generated criterion IDs remain stable (0.854209ms)
+✔ editing existing rows preserves assignments and answers and reserves IDs for new questions (1.375084ms)
+✔ partial application consumes selection and external evidence remains outside Azure snapshots (0.865458ms)
+✔ a valid team.my-areas proposal is validated against the directory and exposed to the chat (170.222833ms)
+✔ invalid team.my-areas outputs fail closed: archived area, third-party shape, mixed operations, several without primary (368.135ms)
+✔ ask intent never produces a team areas proposal even if the model returns one (74.327375ms)
+✔ profile client refuses unavailable or fixture profiles and never selects a default profile (17.851292ms)
+✔ profile transport binds results to run actor case and context and sends only Unix authenticated requests (6.038666ms)
+✔ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (119.933208ms)
+✔ native transport accepts diagnosis with bound output and rejects chat-shaped output (18.219167ms)
+✔ diagnosis broker validates its intent, executed source reads and unchanged budgets (109.081125ms)
+✔ profile explains diagnosis and separates human confirmations from model suggestions (1.013958ms)
+✔ Hermes finalization disables further tools on the measured Responses wire (104.611583ms)
+✔ dedicated profile loads its own SOUL and eight versioned skills without private memory (10.438584ms)
+✔ Hermes budgets the actual serialized context across history and tool rounds (179.340375ms)
+✔ question context is exposed by the authorized read tool with bounded provenance (53.964167ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 734.596917

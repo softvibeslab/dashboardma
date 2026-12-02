@@ -1,6 +1,6 @@
 # FTD — Reservar la última llamada de Hermes para finalizar
 
-**Status:** validated — publicación y reanudación real pendientes
+**Status:** followup — adaptador publicado; precisión del contrato de operaciones en validación
 **Carril:** FTD — corrección acotada del adaptador backend, sin cambio de contrato público, perfil, permisos ni límites.
 **Fecha:** 2026-12-02
 **Base:** `a7869eb`.
@@ -104,3 +104,39 @@ Una validación real aislada posterior a las fixtures, autorizada por el coordin
 Una sola ejecución con los scripts revisados, el entorno del daemon y el perfil real: **PASS**, tres solicitudes en 21.11 segundos. Rondas `auto`, `auto`, `none`; dos lecturas y ninguna herramienta solicitada en el cierre. Máximo 31144 bytes de cuerpo y 30964 bytes en el wire del proveedor. Aislamiento verificado y perfil/SOUL conservados.
 
 El validador real `validateStageResult` aprobó la primera etapa: una operación de título, tres citas, cuatro fuentes leídas, dos parciales. La cobertura continúa parcial. No se modificó el caso ni SQLite y no se consumió un intento del trabajo: sus hashes son idénticos antes/después. Evidencia sanitizada en `evidence/real-controlled-validation.json`; los textos y resultados completos permanecen privados fuera de Git. Esto valida la primera etapa y el adaptador; las ocho etapas del trabajo se comprobarán tras publicar.
+
+## Preflight operativo observado
+
+La primera preparación abortó antes de mantenimiento por un bytecode generado del helper de egress en la carpeta fuente de la versión anterior. No había cambios de código ajenos: solo los dos scripts previstos. Se verificó que el bytecode equivalía exactamente a compilar la fuente revisada y que esa fuente era idéntica entre versiones; se trasladó únicamente ese cache a respaldo privado reversible. No se tocaron servicios ni fuentes.
+
+Se ejecutan `prepare` y `cutover` con `python3 -B` para evitar regenerar caches dentro de la fuente archivada. La segunda preparación de `3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd` pasó y conservó Web `a7869eb97304f82c08c32c61886e96d1221a5d82`; la comparación estricta de fuentes permanece activa. Recibo: `evidence/generated-cache-preflight.json`.
+
+## Publicación observada
+
+Adaptador nativo publicado desde `3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd` el 2026-12-02 a las 11:20 America/Cancun. Se reemplazaron únicamente los dos scripts revisados; Web conserva imagen `a7869eb97304f82c08c32c61886e96d1221a5d82`. Perfil, SOUL, runtime/modelo, extractor y otros servicios conservados.
+
+La receta confirmó 19 archivos de datos y 61 filas de SQLite preservados tanto en bytes como en semántica. Drenado 109.141 segundos, dos muestras sin trabajos activos; gate retirado. Auditoría posterior: 13/13 PASS, caso idéntico con dos respuestas confirmadas. El smoke público posterior pasó. Evidencia en `publication-*.json/md` y `public-smoke.json`.
+
+La reanudación del mismo trabajo completó sus primeras dos etapas. Una validación del contenido de la etapa de reglas permanece en revisión; no se interpreta como fallo del adaptador ni se incorpora una respuesta inválida. El cierre funcional del requerimiento sigue sujeto a revisión humana y evidencia.
+
+## T05 — Precisar agrupamiento de operaciones de listas
+
+**Alcance autorizado y entendido antes del código:** la etapa `rules` fue rechazada porque Hermes emitió tres `append` de un elemento para `businessRules`. El contrato vigente permite una sola operación por campo escalar/lista simple y rechaza destinos repetidos; `OUTPUT_INSTRUCTIONS` no expresaba esa restricción. La reproducción exacta está en `evidence/postpublication-rules-stage-replay.json`.
+
+Se modifica únicamente el texto de `OUTPUT_INSTRUCTIONS` en el broker, con dos frases: una operación por campo escalar/lista simple, agrupando todos los elementos propuestos en un único `value` array y sin mezclar `set`/`append`; para `criteria/scenarios/questions`, múltiples `append` de filas y múltiples `set` sobre distintos `targetId` existentes siguen permitidos. No se cambia ni debilita el validador, no se normalizan respuestas ni se aplica contenido; tampoco se modifican perfil/SOUL, límites o permisos.
+
+**Hecho cuando:** una fixture sintética del validador acepta el array agrupado, rechaza varios destinos iguales y mezcla `set`/`append`, conserva múltiples altas y actualizaciones de filas distintas; las pruebas acopladas y la fixture nativa de las cuatro modalidades pasan con el texto revisado. La prueba simulada acredita integración y presupuesto, no demuestra que el proveedor real seguirá la instrucción. Una comprobación real requiere la coordinación posterior a esas pruebas y se registra separada de la validación simulada.
+
+Excepcion TDD: ajuste acotado de configuración de prompt, sin cambio de algoritmo ni contrato. El RED observado es el fallo real reproducido contra el validador, documentado en `postpublication-rules-stage-replay.json`; no se fabrica una prueba de coincidencia de strings como sustituto. Se valida el comportamiento del contrato y el transporte nativo existente.
+
+| Tarea | Fase | Comando | Resultado observado |
+|---|---|---|---|
+| T05 | RED observado | Replay de la respuesta real de `rules` mediante `validateStageResult` | Tres `append` sobre `businessRules` incumplen el destino único; `invalid-output`. `evidence/postpublication-rules-stage-replay.json`. |
+| T05 | GREEN contrato | `node work/features/2026-12-02-v4-hermes-finalization-budget/evidence/batching-contract-check.mjs` | 13 comprobaciones: array agrupado válido, duplicados/mezcla rechazados, múltiples altas y sets de filas distintas admitidos para los tres tipos. Estado intacto, sin inferencias. `evidence/batching-contract-check.json`. |
+| T05 | GREEN regresión | `node --test test/v4-chat-contract.test.js test/v4-hermes-finalization-budget.test.js test/v4-chat-runtime.test.js test/v4-provider-context-budget.test.js test/v4-question-chat-runtime.test.js test/v4-diagnosis-runtime.test.js test/v4-hermes-profile.test.js test/v4-chat-my-areas.test.js` | 21/21 PASS. `evidence/t05-local-regression.txt`. |
+| T05 | GREEN nativo | `python3 test-support/v4_finalization_native_smoke.py` y `python3 test-support/v4_context_budget_native_smoke.py` en staging Linux privado | 7 casos PASS: cuatro modalidades, rechazo de herramientas en cierre y dos casos de cuatro lecturas. Máximo body 39998 / wire 39881 bytes. Cero proveedor real en estas fixtures. `evidence/t05-native-regression.json`. |
+| T05 | GREEN gobierno | Mismo `verify-governance.sh ... --strict` registrado arriba; `ast.parse` del broker; `node --check` de fixture; `git diff --check` | Todos exit 0. `evidence/t05-governance.txt`. |
+
+La revisión independiente aprobó el texto y las pruebas (`evidence/operation-grouping-independent-review.md`). El coordinador autorizó después una única reproducción real de `rules` con el payload exacto del fallo y los scripts revisados, sin `Broker.execute`, sin alterar el caso/SQLite ni consumir otro intento del job.
+
+Esa reproducción fue **PASS**: tres solicitudes en 31.75 segundos, `auto/auto/none`, máximo 32968 bytes body / 32788 wire. `validateStageResult` con el estado/contexto originales aprobó dos operaciones: un `append` de cuatro elementos en `businessRules` y un `append` de un elemento en `wireframes`; tres citas válidas y cuatro fuentes leídas, dos parciales. Los hashes del caso y SQLite permanecieron idénticos; se conservaron dos etapas completadas y el contador de un intento de reglas. No se aplicó la respuesta ni se publicó desde esta prueba. Evidencia sanitizada: `evidence/t05-real-controlled-validation.json`; resultado completo y validado en artefactos privados `0600` fuera de Git. No hubo otra inferencia ni reintento automático.

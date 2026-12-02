@@ -29,6 +29,7 @@ import urllib.request
 import uuid
 
 OLD_WEB_REVISION = 'a7869eb97304f82c08c32c61886e96d1221a5d82'
+OLD_NATIVE_REVISION = '3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd'
 EXISTING_EXTRACTOR_REVISION = 'ee15c662a64489203a01bc3b5b0494588570c0d1'
 RELEASES = Path('/root/.config/dashboardma-onboarding-v4/releases')
 BACKUPS = Path('/root/.config/dashboardma-onboarding-v4/backups')
@@ -502,7 +503,7 @@ def prepare(revision, old_root, new_root):
     require(before_protected[WORKER]['image'] == 'dashboardma-onboarding-v4-extractor:'+EXISTING_EXTRACTOR_REVISION and
             inspect(WORKER)['health'] == 'healthy', 'The preserved extractor changed or is unhealthy.')
     before_hermes = hermes_state()
-    prior_hashes = check_hermes_source(old_root,new_root)
+    prior_hashes = check_hermes_source(RELEASES/OLD_NATIVE_REVISION,new_root)
     profile = profile_fingerprint()
     runtime = runtime_fingerprint()
     check_source(old_root,new_root)
@@ -528,13 +529,13 @@ def prepare(revision, old_root, new_root):
     require(hermes_hashes() == prior_hashes and profile_fingerprint() == profile and runtime_fingerprint() == runtime,
             'Hermes profile/runtime/source changed during prepare.')
     new_root.joinpath('private').mkdir(parents=True,exist_ok=True,mode=0o700)
-    record = {'prepared':True,'revision':revision,'baseRevision':OLD_WEB_REVISION,
+    record = {'prepared':True,'revision':revision,'baseRevision':OLD_WEB_REVISION,'nativeBaseRevision':OLD_NATIVE_REVISION,
         'extractorRevision':EXISTING_EXTRACTOR_REVISION,'web':service_state(CONTAINER),
         'preservedServices':before_protected,'hermesState':before_hermes,'hermesBefore':health['hermes'],
         'hermesStage':stage,'priorHermesHashes':prior_hashes,'newHermesHashes':new_hashes,'changedTargets':changed,
         'profileHashes':profile,'runtime':runtime,'existingEgress':egress,'privateHashes':private_hashes}
     write_json(receipt_path(new_root,'preflight'),record)
-    print(json.dumps({'prepared':True,'revision':revision,'webRevision':OLD_WEB_REVISION,
+    print(json.dumps({'prepared':True,'revision':revision,'webRevision':OLD_WEB_REVISION,'nativeBaseRevision':OLD_NATIVE_REVISION,
         'nativeOnly':True,'changedScriptCount':len(changed),'profilePreserved':True,'noServicesRestarted':True}),flush=True)
 
 
@@ -544,10 +545,11 @@ def cutover(revision, old_root, new_root):
     old_compose = compose(old_root,old_env,old_pin)
     egress_script = old_root/'source/scripts/v4-context-egress.py'
     record = json.loads(receipt_path(new_root,'preflight').read_text())
-    require(record.get('prepared') is True and record['revision'] == revision and record['baseRevision'] == OLD_WEB_REVISION,
+    require(record.get('prepared') is True and record['revision'] == revision and record['baseRevision'] == OLD_WEB_REVISION and
+            record.get('nativeBaseRevision') == OLD_NATIVE_REVISION,
             'Prepare this exact native release first.')
     check_source(old_root,new_root)
-    require(check_hermes_source(old_root,new_root) == record['priorHermesHashes'], 'Production Hermes source changed.')
+    require(check_hermes_source(RELEASES/OLD_NATIVE_REVISION,new_root) == record['priorHermesHashes'], 'Production Hermes source changed.')
     require(all(sha256(new_root/'source'/relative) == record['newHermesHashes'][str(target)]
         for target,relative in HERMES_FILES.items()), 'Prepared native source changed.')
     expected_changed = [str(target) for target in HERMES_FILES if record['newHermesHashes'][str(target)] != record['priorHermesHashes'][str(target)]]
@@ -633,7 +635,7 @@ def cutover(revision, old_root, new_root):
                 hermes_hashes() == record['newHermesHashes'], 'Hermes profile/runtime/source changed unexpectedly.')
         require(all(sha256(Path(file)) == digest for file,digest in record['privateHashes'].items()), 'Private configuration changed.')
         require(existing_egress(egress_script)['policyHash'] == egress_before['policyHash'], 'Egress verification failed.')
-        output = {'published':True,'revision':revision,'webRevision':OLD_WEB_REVISION,'nativeOnly':True,
+        output = {'published':True,'revision':revision,'webRevision':OLD_WEB_REVISION,'nativeBaseRevision':OLD_NATIVE_REVISION,'nativeOnly':True,
             'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'backup':str(backup),'changedScriptCount':len(expected_changed),
             'dataPreserved':True,'backupVerified':True,'fileCount':len(before_files),'dataManifestHash':manifest_hash(before_files),
             'brokerDatabase':database,'privateConfigurationPreserved':True,'otherServicesPreserved':True,

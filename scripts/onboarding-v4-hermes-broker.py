@@ -47,6 +47,8 @@ For intent ask return {"text":"Spanish answer","operations":[],"citations":["exa
 For intent propose use the same object with operations, keeping facts sourced and assumptions explicit.
 Each operation: {"key":"local-key","op":"set|append","field":"allowed field","value":typedValue,"evidenceRefs":["exact-source-id"],"explanation":"why"}; optional targetId ONLY for set on an existing structured row.
 Scalar fields title,initiative,need support set string. List fields inScope,outOfScope,actors,processSteps,preconditions,dependencies,businessRules,wireframes support set/append array of strings.
+Use at most one operation per scalar or simple-list field: group all proposed list items into one set/append value array, and never mix set and append for that field.
+For criteria/scenarios/questions, use one operation per row: multiple appends are allowed, and multiple sets are allowed only for distinct existing targetIds within each field.
 criteria value is {text,expectedOutcome,sourceRefs:[]} where sourceRefs may contain ONLY existing Azure refs, never a case-field/external ID.
 questions value is {text,blocking:boolean}. scenarios value is {criterionRef:{criterionId:existingId} OR {operationId:localKeyOfNewCriterion},preconditions,steps:[strings],expectedResult,testData}.
 criteria/scenarios/questions append adds one row; set requires targetId of an existing row. Never output domain IDs, reviewer/owner/author metadata, answers, roles, decisions or QA status.

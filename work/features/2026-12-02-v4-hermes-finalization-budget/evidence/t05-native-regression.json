@@ -1,0 +1,12 @@
+[
+  {
+    "fixture": "test-support/v4_finalization_native_smoke.py",
+    "exitCode": 0,
+    "output": "{\"result\": \"PASS\", \"nativeRuntime\": \"ae2a81ccc00e9b7c06301523e5bb09608397149c\", \"providerRequests\": 0, \"productionWrites\": 0, \"results\": [{\"intent\": \"ask\", \"violateFinal\": false, \"inferences\": 3, \"providerRequests\": 0, \"maxBodyBytes\": 24322, \"maxProviderBytes\": 24142, \"result\": \"PASS\"}, {\"intent\": \"propose\", \"violateFinal\": false, \"inferences\": 3, \"providerRequests\": 0, \"maxBodyBytes\": 24326, \"maxProviderBytes\": 24146, \"result\": \"PASS\"}, {\"intent\": \"documentary\", \"violateFinal\": false, \"inferences\": 3, \"providerRequests\": 0, \"maxBodyBytes\": 21746, \"maxProviderBytes\": 21566, \"result\": \"PASS\"}, {\"intent\": \"diagnose\", \"violateFinal\": false, \"inferences\": 3, \"providerRequests\": 0, \"maxBodyBytes\": 21945, \"maxProviderBytes\": 21765, \"result\": \"PASS\"}, {\"intent\": \"ask\", \"violateFinal\": true, \"inferences\": 3, \"providerRequests\": 0, \"maxBodyBytes\": 24322, \"maxProviderBytes\": 24142, \"result\": \"PASS\"}]}\n"
+  },
+  {
+    "fixture": "test-support/v4_context_budget_native_smoke.py",
+    "exitCode": 0,
+    "output": "{\"result\": \"PASS\", \"nativeRuntime\": \"ae2a81ccc00e9b7c06301523e5bb09608397149c\", \"productionWrites\": 0, \"providerRequests\": 0, \"results\": [{\"batches\": 1, \"toolCalls\": 4, \"inferences\": 2, \"sizes\": [{\"bodyBytes\": 35811, \"providerBytes\": 35715}, {\"bodyBytes\": 39998, \"providerBytes\": 39881}], \"partialReadCount\": 6}, {\"batches\": 2, \"toolCalls\": 4, \"inferences\": 3, \"sizes\": [{\"bodyBytes\": 35811, \"providerBytes\": 35715}, {\"bodyBytes\": 38654, \"providerBytes\": 38523}, {\"bodyBytes\": 39996, \"providerBytes\": 39830}], \"partialReadCount\": 6}]}\n"
+  }
+]
