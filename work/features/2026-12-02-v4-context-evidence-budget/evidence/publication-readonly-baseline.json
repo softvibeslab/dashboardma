@@ -1,0 +1,52 @@
+{
+  "schema": "onboarding.v4.post-publication-readonly.v1",
+  "image": {
+    "image": "dashboardma-onboarding-v4:a7869eb97304f82c08c32c61886e96d1221a5d82",
+    "imageId": "sha256:310b15b1cbffc839e544bd2c6b12c529a8d3063d72fe4c342b7bfc200680f0b8",
+    "startedAt": "2026-12-02T15:54:11.098658982Z",
+    "health": "healthy"
+  },
+  "gateAbsent": true,
+  "state": {
+    "at": "2026-12-02T15:55:13.044Z",
+    "bytes": 515617,
+    "sha256": "5b6c933d1b44665e79eff47593605a6cec8a95e7576c183773ce05abffae3a83",
+    "revision": 38,
+    "functionalVersion": 6,
+    "hermes": {
+      "available": true,
+      "activeRuns": 0,
+      "profileId": "onboarding-v4",
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+      "capabilities": {
+        "ask": true,
+        "propose": true,
+        "documentary": true,
+        "diagnose": true,
+        "tools": [
+          "authorized_context",
+          "search_project_knowledge",
+          "search_related_knowledge",
+          "read_authorized_source",
+          "v4_job_status"
+        ],
+        "binaryExtraction": false,
+        "ocr": false
+      },
+      "modelMode": "real-provider"
+    },
+    "extractor": {
+      "available": true
+    },
+    "jobs": [
+      {
+        "status": "failed",
+        "stageId": "functional-overview",
+        "attempts": 1
+      }
+    ]
+  },
+  "caseUnchangedFromFailedJob": true,
+  "expectedImage": "dashboardma-onboarding-v4:a7869eb97304f82c08c32c61886e96d1221a5d82",
+  "status": "PASS"
+}

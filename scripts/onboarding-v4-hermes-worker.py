@@ -73,6 +73,8 @@ def build_provider_request(body):
     tools = [{'type': 'function', **tool['function']} for tool in TOOLS]
     result = {'model': MODEL, 'instructions': '\n'.join(instructions), 'input': inputs, 'tools': tools,
               'store': False, 'stream': True, 'reasoning': {'effort': 'low'}, 'max_output_tokens': 2000}
+    if body.get('tool_choice') == 'none':
+        result['tool_choice'] = 'none'
     if len(encode(result)) > 40000:
         raise ValueError('context-limit')
     return result
@@ -432,8 +434,16 @@ def main():
         emit({'type': 'result', 'isolation': audit, 'profile': profile_public(profile),
               'allowedTools': list(ALLOWED), 'agentLoopDenialsVerified': True})
         return
+    inference_requests = 0
     def transport(request):
-        body = budget.prepare(json.loads(request.content))
+        nonlocal inference_requests
+        outgoing = json.loads(request.content)
+        # Reserve the third permitted request for a final answer. Keep all tools
+        # and prior reads, but account for this choice in the actual wire budget.
+        if inference_requests == 2:
+            outgoing['tool_choice'] = 'none'
+        body = budget.prepare(outgoing)
+        inference_requests += 1
         # A tool executed is not necessarily a source the model read. Trace only
         # the final excerpts actually sent, retaining reads from preceding rounds.
         for trace in traces:

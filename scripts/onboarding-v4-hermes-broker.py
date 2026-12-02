@@ -299,6 +299,10 @@ def run_native(profile_dir, request=None, real=False, audit=False, fixture_reply
                         ids = [source['id'] for source in request['context']['manifest'].get('sources', [])][:1]
                         output = fixture_reply or {'text': 'Revisa los criterios con el equipo. Respuesta sintética de prueba.', 'operations': [], 'citations': ids, 'coverage': 'synthetic-fixture'}
                         completion = native.completion(json.dumps(output, ensure_ascii=False))
+                    # Reject a provider that ignores finalization before the SDK
+                    # can retry or the native agent can execute another read.
+                    if event['body'].get('tool_choice') == 'none' and any(choice.get('message', {}).get('tool_calls') for choice in completion.get('choices', [])):
+                        raise ValueError('invalid-output')
                     process.stdin.write(json.dumps(completion) + '\n')
                     process.stdin.flush()
             finally:

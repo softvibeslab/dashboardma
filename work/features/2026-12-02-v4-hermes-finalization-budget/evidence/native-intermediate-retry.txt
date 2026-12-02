@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/tmp/v4-finalization-budget-e2cc83a5c2804d27b15992a8207b9101/test-support/v4_finalization_native_smoke.py", line 61, in run_case
+    result = broker.run_native(profile, request=req, real=False, fixture_reply=replies[intent])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v4-finalization-budget-e2cc83a5c2804d27b15992a8207b9101/scripts/onboarding-v4-hermes-broker.py", line 273, in run_native
+    raise ValueError('timeout')
+ValueError: timeout
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/v4-finalization-budget-e2cc83a5c2804d27b15992a8207b9101/test-support/v4_finalization_native_smoke.py", line 94, in <module>
+    results.append(run_case('ask', violate_final=True))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v4-finalization-budget-e2cc83a5c2804d27b15992a8207b9101/test-support/v4_finalization_native_smoke.py", line 65, in run_case
+    assert str(error) == 'native-worker-failed', str(error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: timeout
+
+Exit code: 1

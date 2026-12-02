@@ -1,0 +1,23 @@
+F.F
+======================================================================
+FAIL: test_earlier_rounds_keep_tools_available_and_final_round_keeps_prior_reads (__main__.FinalizationBudgetTests.test_earlier_rounds_keep_tools_available_and_final_round_keeps_prior_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-evidence-fix/test-support/v4_finalization_budget_test.py", line 39, in test_earlier_rounds_keep_tools_available_and_final_round_keeps_prior_reads
+    self.assertEqual(wire.get('tool_choice'), 'none')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'none'
+
+======================================================================
+FAIL: test_final_round_disables_tools_on_actual_responses_wire_without_removing_tools (__main__.FinalizationBudgetTests.test_final_round_disables_tools_on_actual_responses_wire_without_removing_tools)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-evidence-fix/test-support/v4_finalization_budget_test.py", line 24, in test_final_round_disables_tools_on_actual_responses_wire_without_removing_tools
+    self.assertEqual(wire.get('tool_choice'), 'none')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'none'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (failures=2)

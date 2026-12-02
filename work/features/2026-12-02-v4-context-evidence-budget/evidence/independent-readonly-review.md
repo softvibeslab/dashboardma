@@ -36,6 +36,14 @@ Se conservan gate POST con identidad propia, rechazo de gate ajeno, drenado de 1
 
 Esta revisión no ejecutó prepare, cutover ni regresiones repetidas. Los 15 tests de receta fueron ejecutados por el integrador; esta evidencia acredita revisión del diff y del recorrido operacional, no una segunda ejecución de esos tests.
 
+## Verificación posterior a publicación
+
+Tras el cutover ejecutado por el integrador, la lectura independiente del 2026-12-02T15:55:13Z verificó la imagen exacta `a7869eb97304f82c08c32c61886e96d1221a5d82`, digest `sha256:310b15b1cbffc839e544bd2c6b12c529a8d3063d72fe4c342b7bfc200680f0b8`, estado healthy y ausencia del gate de mantenimiento. Hermes y extractor estaban disponibles; Hermes no tenía inferencias activas y conservaba el mismo perfil.
+
+Antes de reanudar el trabajo desde la interfaz se verificó nuevamente el caso: 515617 bytes, misma huella anterior, revisión 38 y versión funcional 6. El trabajo fallido permanecía con un intento en su primera etapa. La revisión no reanudó ni modificó ese trabajo.
+
+Los recibos sanitizados acreditan 19 archivos preservados, respaldo verificado, configuración/servicios/extractor conservados, drenado de 109.213 segundos con dos muestras sin trabajos y retiro del gate propio. No contienen valores de entorno, contenido de configuración, nombres de personas ni secretos. Esta evidencia de publicación está separada de la generación/incorporación posterior, que requiere su propio resultado.
+
 ## Artefactos sanitizados
 
 - [Capturas de las ocho etapas](real-context-replay.json)
@@ -43,5 +51,8 @@ Esta revisión no ejecutó prepare, cutover ni regresiones repetidas. Los 15 tes
 - [Integridad del estado productivo](real-replay-integrity.json)
 - [Capturas antes de expansión](real-context-replay-before-expansion.json)
 - [Herramienta antes de expansión](real-tool-context-replay-before-expansion.json)
+- [Preflight sanitizado](publication-preflight.json)
+- [Recibo de publicación sanitizado](publication-deployment.json)
+- [Baseline independiente antes de reanudar](publication-readonly-baseline.json)
 
 Los snapshots, payloads y fragmentos completos permanecen en almacenamiento privado 0600 fuera de Git. Esta carpeta contiene únicamente conteos, categorías de campos/fuentes, estados y hashes; no contiene IDs del caso, clientes, personas, texto de fuentes, respuestas ni secretos.
