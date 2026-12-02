@@ -1,6 +1,7 @@
 # SRS (CP1)
 
-**Status:** draft — pendiente de ratificación del PO (la historia aprobada cubre el alcance)
+**Status:** ratificado
+**Ratificación:** Ratificado por el PO el 2026-12-02 en la sesión de Claude Code (respuesta a la pregunta de cierre): «Ratifico y agrega los NFR (Recomendado)».
 **Feature:** onboarding-v4-editar-eliminar
 **Date:** 2026-12-02
 
