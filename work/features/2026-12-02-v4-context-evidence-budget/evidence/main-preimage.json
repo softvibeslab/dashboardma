@@ -1,0 +1,12 @@
+{
+  "src/onboarding-v4/context-graph.js": {
+    "mainMatchesBase": false,
+    "mainSha256": "00913f622df3e5638c7e5c1b3ca4d42f22681c5b847854ec82877bd0cab3eb9d",
+    "baseSha256": "e5158da792dacc44d8f276cb256a0de5cfef190b41b9baf0879b9e270147c049"
+  },
+  "src/onboarding-v4/knowledge-catalog.js": {
+    "mainMatchesBase": true,
+    "mainSha256": "94afa5902e9fc59f0e7d638475dd6f9dfd23cb874d9e6b36b868641c0dec20c9",
+    "baseSha256": "94afa5902e9fc59f0e7d638475dd6f9dfd23cb874d9e6b36b868641c0dec20c9"
+  }
+}

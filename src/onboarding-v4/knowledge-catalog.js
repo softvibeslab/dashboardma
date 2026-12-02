@@ -155,41 +155,78 @@ export class KnowledgeCatalog{
    retrievalOrder.push(trace);
   }
   const seenDocuments=new Set(),priority=new Map();
-  for(const source of candidates){let rank=source.kind==='case-field'?(['title','need'].includes(source.field)?100:60):70;if(source.decisionState==='incorporated-not-approved'&&terms.some(term=>source.name.toLocaleLowerCase().includes(term)||source.id.endsWith('.'+term)))rank=85;if(source.fragmentId){rank=seenDocuments.has(source.sourceId)?10:80;seenDocuments.add(source.sourceId);}priority.set(source.id,rank);}
+  for(const source of candidates){let rank=source.kind==='case-field'?(['title','need'].includes(source.field)?100:60):source.kind==='azure'&&source.name==='description'?75:70;if(source.decisionState==='incorporated-not-approved'&&terms.some(term=>source.name.toLocaleLowerCase().includes(term)||source.id.endsWith('.'+term)))rank=85;if(source.fragmentId){rank=seenDocuments.has(source.sourceId)?10:80;seenDocuments.add(source.sourceId);}priority.set(source.id,rank);}
   candidates.sort((a,b)=>priority.get(b.id)-priority.get(a.id));
-  const binding={selectionRevision:selection.revision,functionalHash:functionalHash(state),catalogHash:scope.catalogHash,scopeHash:scope.scopeHash,sources:contextSourceRecords(state).filter(s=>selectedIds.has(s.id)).map(s=>({id:s.id,version:s.version,contentHash:s.contentHash,originalHash:s.originalHash||null,extractedHash:s.extractedHash||null})),manifestHash:'0'.repeat(64),fragmentIds:[],retrievalVersion:'text-graph-round-robin.v1',graphId:graph?.id||null,graphHash:graph?.graphHash||null};
-  const context={scope,binding,contextDependencyHash:dependencyHash,...(caseOnly?{audience:'case'}:{}),manifest:{sources:[],retrievalOrder,hash:'0'.repeat(64)},sources:[],functional:{title:state.functional.title.slice(0,1000),need:state.functional.need.slice(0,1000)},revision:state.revision,functionalVersion:state.functionalVersion,functionalHash:functionalHash(state),section,...(capturedDraft?{draft:capturedDraft}:{}),coverage:{partial:false,unavailableSourceIds,omittedSourceIds:[],partialSourceIds:[]},primarySearchCompleted:Boolean(scope.projectId)};
+  // The dependency hash binds every selected source; omit only redundant nulls here.
+  // ContextGraphService restores the nullable fields for its public binding contract.
+  const binding={selectionRevision:selection.revision,functionalHash:functionalHash(state),catalogHash:scope.catalogHash,scopeHash:scope.scopeHash,sources:contextSourceRecords(state).filter(s=>selectedIds.has(s.id)).map(s=>({id:s.id,version:s.version,contentHash:s.contentHash,...(s.originalHash?{originalHash:s.originalHash}:{}),...(s.extractedHash?{extractedHash:s.extractedHash}:{})})),manifestHash:'0'.repeat(64),fragmentIds:[],retrievalVersion:'text-graph-round-robin.v1',graphId:graph?.id||null,graphHash:graph?.graphHash||null};
+  // Retrieval traces are an inventory, not evidence. Bound them before packing text,
+  // preserving counts already accumulated by an earlier truncation.
+  for(const trace of retrievalOrder)if(trace.sourceIds.length>8){trace.omittedCount=(trace.omittedCount||0)+trace.sourceIds.length-8;trace.sourceIds=trace.sourceIds.slice(0,8);}
+  // This uncitable preview duplicates case-field evidence; retrieval above still
+  // searches the full need, and source hashes continue to bind its full content.
+  const context={scope,binding,contextDependencyHash:dependencyHash,...(caseOnly?{audience:'case'}:{}),manifest:{sources:[],retrievalOrder,hash:'0'.repeat(64)},sources:[],functional:{title:state.functional.title.slice(0,200),need:state.functional.need.slice(0,200)},revision:state.revision,functionalVersion:state.functionalVersion,functionalHash:functionalHash(state),section,...(capturedDraft?{draft:capturedDraft}:{}),coverage:{partial:false,unavailableSourceIds,omittedSourceIds:[],partialSourceIds:[]},primarySearchCompleted:Boolean(scope.projectId)};
   const metadata=source=>Object.fromEntries(['id','kind','scope','projectId','version','contentHash','locator','coverage','parentId','name','draft','sourceId','fragmentId','originalHash','extractedHash','fragmentLocator','retrievalReason','basis','decisionState'].filter(key=>source[key]!==undefined).map(key=>[key,source[key]]));
-  if(bytes(context)>maxBytes)fail(413,'context-limit','El borrador y la información de contexto superan el límite permitido.');
+  // Size the exact final metadata, including all not-yet-packed candidates as omitted.
+  // This reserves actual coverage/fragment bookkeeping instead of a fixed 2500 bytes.
+  const finalized=()=>{
+   const captured=new Set(context.manifest.sources.map(source=>source.id));
+   const omittedSourceIds=candidates.filter(source=>!captured.has(source.id)).map(source=>source.id);
+   const partialSourceIds=context.sources.filter(source=>source.coverage==='partial').map(source=>source.id);
+   const fragmentIds=context.sources.filter(source=>source.fragmentId).map(source=>source.id);
+   const omittedFragmentCount=Math.max(0,totalFragments-fragmentIds.length);
+   const coverage={partial:Boolean(unavailableSourceIds.length||omittedSourceIds.length||partialSourceIds.length||omittedFragmentCount||context.manifest.sources.some(source=>source.coverage==='not-read'))};
+   for(const [key,values]of Object.entries({unavailableSourceIds,omittedSourceIds,partialSourceIds})){coverage[key]=values.slice(0,8);if(values.length>8)coverage[key+'Count']=values.length;}
+   coverage.omittedFragmentCount=omittedFragmentCount;
+   return {...context,binding:{...binding,fragmentIds},coverage};
+  };
+  const metadataBytes=bytes(finalized());
+  if(metadataBytes>maxBytes)fail(413,'context-limit','El borrador y la información de contexto superan el límite permitido.');
+  // Share the remaining text allowance across candidates, so one long fragment
+  // cannot consume the space needed for the original request and Azure evidence.
+  const fragmentTextLimit=Math.min(2000,Math.max(200,Math.floor((maxBytes-metadataBytes)/Math.min(candidates.length||1,20))));
   for(const source of candidates){
    const meta=metadata(source);
    if(source.coverage==='not-read'){
-    context.manifest.sources.push(meta);if(bytes(context)>maxBytes){context.manifest.sources.pop();context.coverage.omittedSourceIds.push(source.id);}context.coverage.partial=true;continue;
+    context.manifest.sources.push(meta);if(bytes(finalized())>maxBytes)context.manifest.sources.pop();continue;
    }
-   let low=0,high=Math.min(source.text.length,source.fragmentId?2000:Math.max(200,Math.floor((maxBytes-4000)/(Math.min(candidates.length,30)*2)))),best=null;
+   let low=Math.min(source.text.length,100),high=Math.min(source.text.length,source.fragmentId?fragmentTextLimit:Math.max(200,Math.floor((maxBytes-4000)/(Math.min(candidates.length,30)*2)))),best=null;
    while(low<=high){
     const size=Math.floor((low+high)/2),part=excerpt(source.text,query,size),partial=part.text.length<source.text.length;
     const entry={...meta,coverage:partial?'partial':meta.coverage,locator:partial?`${meta.locator}#chars=${part.start}-${part.end}`:meta.locator,text:part.text};
     context.sources.push(entry);context.manifest.sources.push(metadata(entry));
-    const fits=bytes(context)+2500<=maxBytes;context.sources.pop();context.manifest.sources.pop();
+    const fits=bytes(finalized())<=maxBytes;context.sources.pop();context.manifest.sources.pop();
     if(fits){best=entry;low=size+1;}else high=size-1;
    }
    if(best&&(best.text.length||!source.text.length)){
     context.sources.push(best);context.manifest.sources.push(metadata(best));
-    if(best.coverage==='partial'){context.coverage.partial=true;context.coverage.partialSourceIds.push(source.id);}
-   }else{context.coverage.partial=true;context.coverage.omittedSourceIds.push(source.id);}
+   }
   }
-  context.coverage.partial||=Boolean(unavailableSourceIds.length||context.coverage.omittedSourceIds.length);
-  // Bound metadata for unusually large captures without claiming omitted sources were read.
-  for(const trace of context.manifest.retrievalOrder)if(trace.sourceIds.length>40){trace.omittedCount=trace.sourceIds.length-40;trace.sourceIds=trace.sourceIds.slice(0,40);}
-  for(const key of ['omittedSourceIds','unavailableSourceIds','partialSourceIds'])if(context.coverage[key].length>8){context.coverage[key+'Count']=context.coverage[key].length;context.coverage[key]=context.coverage[key].slice(0,8);}
-  context.coverage.omittedFragmentCount=Math.max(0,totalFragments-context.sources.filter(s=>s.fragmentId).length);
-  context.coverage.partial||=context.coverage.omittedFragmentCount>0;
-  context.binding.fragmentIds=context.sources.filter(s=>s.fragmentId).map(s=>s.id);
-  context.manifest.hash=hash({...context.manifest,hash:undefined});
-  context.binding.manifestHash=context.manifest.hash;
-  if(bytes(context)>maxBytes)fail(413,'context-limit','El contexto supera el límite permitido; acota la sección.');
-  return context;
+  // Admission shares room across sources; use any remaining room to expand only
+  // admitted evidence, in priority order, without displacing another source.
+  const candidatesById=new Map(candidates.map(source=>[source.id,source]));
+  for(let index=0;index<context.sources.length;index++){
+   const current=context.sources[index],source=candidatesById.get(current.id);
+   if(current.text.length>=source.text.length)continue;
+   const meta=metadata(source),manifestIndex=context.manifest.sources.findIndex(item=>item.id===source.id);
+   const replace=entry=>{context.sources[index]=entry;context.manifest.sources[manifestIndex]=metadata(entry);};
+   // Full text removes partial locators and coverage IDs, so it may fit even
+   // when a slightly shorter partial excerpt does not. Test that case first.
+   const complete={...meta,text:source.text};replace(complete);
+   if(bytes(finalized())<=maxBytes)continue;
+   let low=current.text.length+1,high=source.text.length-1,best=current;
+   while(low<=high){
+    const size=Math.floor((low+high)/2),part=excerpt(source.text,query,size),entry={...meta,coverage:'partial',locator:`${meta.locator}#chars=${part.start}-${part.end}`,text:part.text};
+    replace(entry);
+    if(bytes(finalized())<=maxBytes){best=entry;low=size+1;}else high=size-1;
+   }
+   replace(best);
+  }
+  const result=finalized();
+  result.manifest.hash=hash({...result.manifest,hash:undefined});
+  result.binding.manifestHash=result.manifest.hash;
+  if(bytes(result)>maxBytes)fail(413,'context-limit','El contexto supera el límite permitido; acota la sección.');
+  return result;
  }
  async revalidate(state,actor,context,{allowStaleContent=false}={}){
   const catalog=await this.load(),current=resolveFrom(catalog,state,actor),captured=context?.scope;

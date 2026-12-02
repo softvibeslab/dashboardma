@@ -1,0 +1,3 @@
+Observed 2026-12-02. Command: python3 work/features/2026-12-02-v4-context-evidence-budget/deploy/test-web-deploy.py
+Result: 15 tests run, all OK. No Docker, network or production data accessed by those tests.
+Independent review: recipe differs from prior reviewed release only in expected production revision and artifact prefixes. Prior drain limitation remains documented.
