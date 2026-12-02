@@ -81,3 +81,7 @@ Publicar el release aislado y verificar el recorrido HTTP completo con proveedor
 [Revisión independiente](evidence/review.md) sin bloqueos. [Flujo técnico](design/flow.md). El historial se limita a turnos completos recientes (16 KB y 12 mensajes) antes del transporte; la copia de inferencia declara la ventana parcial, sin cambiar la captura durable. En cada envío al proveedor se mide el cuerpo real y su conversión, incluyendo instrucciones, herramientas y JSON anidado. Se conservan pares de llamadas/resultados; las trazas acumulan únicamente fuentes efectivamente enviadas en alguna ronda. La petición actual y las instrucciones del sistema no se truncan; si ellas solas no caben, se mantiene el error explícito.
 
 No se cambian los límites de 40.000 bytes, cuatro herramientas ni tres solicitudes al proveedor. No hay nueva interfaz ni inferencia para resumir el historial. No se copian expedientes reales a las pruebas.
+
+## Actualización concurrente de base
+
+La primera preparación se detuvo al detectar que otra publicación había cambiado la base de producción a `5e6deb6`. No alcanzó a modificar servicios. Se incorporó esa versión (corrección del botón Ir de la guía y documentación) como padre del release; los tres archivos backend del arreglo no tienen conflictos. El despliegue exige ahora esa base y preserva la guía publicada.

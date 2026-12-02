@@ -4,7 +4,7 @@ Este directorio contiene un **artefacto operativo preparado**. Su creación y la
 
 ## Alcance exacto
 
-- Base web exigida: `3966606405be2fa2348225e29444c330e83aed56`.
+- Base web exigida: `5e6deb6ccc287e18e260f7f89bf90a6af32dab11`.
 - Web nueva: imagen creada desde el commit revisado; actualización solo del servicio `onboarding-v4`.
 - Hermes: dos archivos, `scripts/onboarding-v4-hermes-broker.py` y `scripts/onboarding-v4-hermes-worker.py`, en `/srv/mobilityapps/hermes/onboarding-v4/release`.
 - El perfil existente se compara por hash y conserva su revisión. People, V2, V3 y el extractor se protegen comparando ID, imagen y fecha de arranque. El extractor mantiene `ee15c662a64489203a01bc3b5b0494588570c0d1`.

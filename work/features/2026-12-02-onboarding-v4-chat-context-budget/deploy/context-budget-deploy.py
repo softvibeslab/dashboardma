@@ -23,7 +23,7 @@ import subprocess
 import time
 import tempfile
 
-OLD_WEB_REVISION = '3966606405be2fa2348225e29444c330e83aed56'
+OLD_WEB_REVISION = '5e6deb6ccc287e18e260f7f89bf90a6af32dab11'
 EXISTING_EXTRACTOR_REVISION = 'ee15c662a64489203a01bc3b5b0494588570c0d1'
 RELEASES = Path('/root/.config/dashboardma-onboarding-v4/releases')
 BACKUPS = Path('/root/.config/dashboardma-onboarding-v4/backups')
