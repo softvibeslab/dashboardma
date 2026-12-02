@@ -149,6 +149,30 @@ Después de incorporar puntos, genera una propuesta nueva si necesitas añadir o
 
 Revisa las preguntas antes y después del enriquecimiento. Una mejor redacción no sustituye las respuestas pendientes, la revisión de criterios ni la aceptación funcional independiente.
 
+## 8. Analizar antes de Azure (Descubrimiento)
+
+Úsalo cuando el requerimiento llega como documentos y todavía no existe en Azure.
+
+1. Crea el expediente con **＋ Nuevo requerimiento**. Aparece con la etiqueta
+   **«Descubrimiento · sin Azure»**; el filtro **Sin Azure** de la bandeja los reúne.
+2. Sube los documentos (PDF, DOCX, XLSX) en **Contexto** y enriquece como siempre.
+3. Abre **Reporte ↗** para validar: estado, aprobación, preguntas bloqueantes, criterios,
+   escenarios y fuentes. Con **⤓ PDF** eliges la audiencia (Ejecutivos, Comercial, Técnico o
+   Completo) y guardas desde la impresión del navegador.
+4. Envía a revisión. Quien aprueba escribe la **cita de aprobación** (obligatoria en
+   Descubrimiento); queda registrada con su nombre y fecha.
+5. Ya aceptado, aparece **Pasar a Azure**:
+   - **Crear en Azure ↗** abre el formulario de Azure DevOps con título, necesidad y enlace al
+     expediente. V4 no crea nada: tú guardas el ticket en Azure.
+   - Escribe el **ID o el link** del ticket en **Vincular ID**, revisa la tarjeta y pulsa
+     **Vincular a este expediente**. Es el mismo expediente: conserva historial, documentos y
+     la aprobación. No se crea otro.
+6. Desde ahí sigues el flujo normal; **Traer de Azure** con ese ID abre este mismo
+   expediente.
+
+Si el ticket ya está en otro requerimiento o es de otro proyecto, V4 lo indica y no cambia
+nada.
+
 ## Estados de una pregunta
 
 | Etiqueta | Significado |

@@ -17,7 +17,7 @@ const reviewed=()=>{
  for(const criterion of s.functional.criteria)s=act(s,'criterion-review',{criterionId:criterion.id,criterionVersion:criterion.criterionVersion,subjectHash:api().criterionHash(s,criterion.id),decision:'accept'},criterion.reviewerId);
  return s;
 };
-const accepted=()=>{const s=reviewed();return act(s,'functional-decision',{functionalVersion:s.functionalVersion,functionalHash:api().functionalHash(s),decision:'accept'},'reviewer');};
+const accepted=()=>{const s=reviewed();return act(s,'functional-decision',{functionalVersion:s.functionalVersion,functionalHash:api().functionalHash(s),decision:'accept',reason:'Cita sintética de aprobación.'},'reviewer');};
 
 test('v4 creates independent authenticated drafts and validates strict payloads',()=>{
  const s=create();assert.equal(s.schema,'mobilityapps.onboarding.v4.case');assert.equal(s.workflowState,'draft');assert.equal(s.revision,0);assert.equal(s.assignments.functionalOwnerId,'ba');
@@ -44,15 +44,15 @@ test('v4 requires assigned owners and lets only the exact question owner answer'
 
 test('v4 accepts functional scope independently before technical work and enforces assigned reviewers',()=>{
  let s=act(ready(),'submit-review');
- const decision={functionalVersion:s.functionalVersion,functionalHash:api().functionalHash(s),decision:'accept'};
+ const decision={functionalVersion:s.functionalVersion,functionalHash:api().functionalHash(s),decision:'accept',reason:'Cita sintética de aprobación.'};
  rejects(()=>act(s,'functional-decision',decision,'reviewer'),409);
  const c=s.functional.criteria[0];
  rejects(()=>act(s,'criterion-review',{criterionId:c.id,criterionVersion:c.criterionVersion,subjectHash:api().criterionHash(s,c.id),decision:'accept'},'peer'),403);
  s=reviewed();rejects(()=>act(s,'functional-decision',{...decision,functionalHash:'wrong'},'reviewer'),409);
- s=act(s,'functional-decision',{functionalVersion:s.functionalVersion,functionalHash:api().functionalHash(s),decision:'accept'},'reviewer');
+ s=act(s,'functional-decision',{functionalVersion:s.functionalVersion,functionalHash:api().functionalHash(s),decision:'accept',reason:'Cita sintética de aprobación.'},'reviewer');
  assert.equal(s.workflowState,'accepted');assert.equal(s.functionalDecisions.at(-1).actor,'reviewer');assert.equal(s.functionalDecisions.at(-1).mode,'local-review');assert.equal(s.phases,undefined);
  const spoof={...actor('ba'),roles:['reviewer','editor']};
- rejects(()=>api().applyAction(s,{type:'functional-decision',expectedRevision:s.revision,clientRequestId:randomUUID(),functionalVersion:s.functionalVersion,functionalHash:api().functionalHash(s),decision:'accept'},spoof,users),403);
+ rejects(()=>api().applyAction(s,{type:'functional-decision',expectedRevision:s.revision,clientRequestId:randomUUID(),functionalVersion:s.functionalVersion,functionalHash:api().functionalHash(s),decision:'accept',reason:'Cita sintética de aprobación.'},spoof,users),403);
 });
 
 test('v4 binds criterion reviews to exact versions and never revives A B A decisions',()=>{

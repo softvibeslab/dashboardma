@@ -111,7 +111,9 @@ export function importSnapshot(state, snapshot, actor) {
   if (state.sourceSnapshots?.some(source => source.kind === 'azure')) {
     const current = sourceOf(state);
     if (capturedContentHash(current.snapshot) === capturedContentHash(snapshot)) {
-      return {sourceSnapshot: copy(current), functional: copy(state.functional)};
+      // ADR-010: the discovery-link marker belongs to the stored source, not to a re-import.
+      const {origin: _origin, ...unchanged} = copy(current);
+      return {sourceSnapshot: unchanged, functional: copy(state.functional)};
     }
   }
   const sourceHash = hash(snapshot);
