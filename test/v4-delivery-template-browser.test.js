@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {waitFor} from '../test-support/cdp-wait.js';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import {spawn,spawnSync} from 'node:child_process';
@@ -55,7 +56,7 @@ test('delivery template renders saved history for readers and prints complete mu
  try{
   const {targetId}=await cdp('Target.createTarget',{url:'about:blank'}),{sessionId}=await cdp('Target.attachToTarget',{targetId,flatten:true});
   const ev=async expression=>{const r=await cdp('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},sessionId);if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result?.value;};
-  const wait=async expression=>{for(let i=0;i<200;i++){if(await ev(expression))return;await new Promise(r=>setTimeout(r,40));}throw Error('Browser wait: '+expression+'\n'+await ev('document.body.innerText'));};
+  const wait=expression=>waitFor(ev,expression);
   const click=selector=>ev(`document.querySelector(${JSON.stringify(selector)}).click()`);
   const reload=async()=>{await ev('window.deliveryPreviousPage=true');await cdp('Page.reload',{},sessionId);await wait('!window.deliveryPreviousPage && !!document.querySelector("[data-action=print]")');};
   const shot=async name=>writeFile(path.join(artifactDir,name),Buffer.from((await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false},sessionId)).data,'base64'));
