@@ -1,0 +1,80 @@
+{
+  "synthetic": true,
+  "observations": [
+    {
+      "label": "context-order-desktop",
+      "headings": [
+        "Qué recibimos de Azure",
+        "Archivos del requerimiento",
+        "Mapa de evidencia",
+        "Recursos y límites de lectura",
+        "Preguntas del equipo"
+      ],
+      "source": {
+        "top": 433,
+        "bottom": 858
+      },
+      "files": {
+        "top": 876,
+        "bottom": 1435
+      },
+      "resources": {
+        "top": 1457,
+        "bottom": 1715
+      },
+      "workspaceCount": 1,
+      "azureAttachmentCount": 14,
+      "horizontalOverflow": false
+    },
+    {
+      "label": "context-order-mobile",
+      "headings": [
+        "Qué recibimos de Azure",
+        "Archivos del requerimiento",
+        "Mapa de evidencia",
+        "Recursos y límites de lectura",
+        "Preguntas del equipo"
+      ],
+      "source": {
+        "top": 544,
+        "bottom": 1029
+      },
+      "files": {
+        "top": 1047,
+        "bottom": 1611
+      },
+      "resources": {
+        "top": 1633,
+        "bottom": 1895
+      },
+      "workspaceCount": 1,
+      "azureAttachmentCount": 14,
+      "horizontalOverflow": false
+    },
+    {
+      "label": "context-order-manual-mobile",
+      "headings": [
+        "Una idea que el equipo puede definir",
+        "Archivos del requerimiento",
+        "Mapa de evidencia",
+        "Preguntas del equipo"
+      ],
+      "source": {
+        "top": 544,
+        "bottom": 856
+      },
+      "files": {
+        "top": 874,
+        "bottom": 1241
+      },
+      "resources": null,
+      "workspaceCount": 1,
+      "azureAttachmentCount": 0,
+      "horizontalOverflow": false
+    }
+  ],
+  "orderAfterReload": true,
+  "attachmentOpened": true,
+  "graphToggle": true,
+  "browserErrors": []
+}
