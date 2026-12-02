@@ -1,0 +1,86 @@
+{
+  "revision": "3966606405be2fa2348225e29444c330e83aed56",
+  "backup": "/root/.config/dashboardma-onboarding-v4/backups/guide-20261202T090441.249349Z",
+  "drain": {
+    "documentary": 0,
+    "context": 0,
+    "chat": 0,
+    "files": 0,
+    "hermes": {
+      "available": true,
+      "activeRuns": 0,
+      "profileId": "onboarding-v4",
+      "profileRevision": "8f322ca2afde7a7deb98c6d9f22fb7892609a6fcab5f7c6784ca357e9893f01c"
+    },
+    "extractor": {
+      "available": true,
+      "identity": {
+        "id": "v4-native-context",
+        "version": "1",
+        "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+      }
+    }
+  },
+  "steps": {
+    "people": {
+      "published": true,
+      "service": {
+        "id": "0d1be9e851412190b085015a371b80c7aafbbc8a2f0149022ca84a2e34802f7f",
+        "image": "dashboardma-people:3966606405be2fa2348225e29444c330e83aed56",
+        "imageId": "sha256:00528a182f1fd21292124c519de67af01f8b50ee331ee451a1c2bfb1640dc572",
+        "startedAt": "2026-12-02T09:05:12.615384635Z"
+      },
+      "fileCount": 1,
+      "dataManifestHash": "0c9a5903b43fdaab28ddc6c2753c142fb6a1d66b9dabe28654e23d61143ce191",
+      "directoryManifestHash": "2ce526ad07b0e146dc650a16d887073abb59a4d2a2778a4619bfa9f27308b891"
+    },
+    "hermes": {
+      "published": true,
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+      "previousProfileRevision": "8f322ca2afde7a7deb98c6d9f22fb7892609a6fcab5f7c6784ca357e9893f01c"
+    },
+    "web": {
+      "published": true,
+      "service": {
+        "id": "6316f23d7b2f9f56d35a6db577533505169aa467a3aebbf2573af44801afda23",
+        "image": "dashboardma-onboarding-v4:3966606405be2fa2348225e29444c330e83aed56",
+        "imageId": "sha256:d18aaf916fe7fc4c267dd21ef402ab2bc74e6ed60ddfc65f5239dffb2d6c07db",
+        "startedAt": "2026-12-02T09:05:54.710183058Z"
+      },
+      "fileCount": 15,
+      "dataManifestHash": "5e4b9190078d9e1fd30c93628b39b7e70d553ffb2567554b6f30e3b7336c3bef",
+      "egress": {
+        "applied": true,
+        "policyHash": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775",
+        "receipt": "/var/lib/dashboardma-v4-egress/cd9d4dc465.json"
+      },
+      "adapters": {
+        "hermes": {
+          "available": true,
+          "activeRuns": 0,
+          "profileId": "onboarding-v4",
+          "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60"
+        },
+        "extractor": {
+          "available": true,
+          "identity": {
+            "id": "v4-native-context",
+            "version": "1",
+            "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+          }
+        }
+      }
+    }
+  },
+  "published": true,
+  "at": "2026-12-02T09:06:26.272568+00:00",
+  "backupVerified": true,
+  "privateConfigurationPreserved": true,
+  "otherServicesPreserved": true,
+  "extractor": {
+    "id": "c90c212966f22cc1f1b4de3153bc378682d3d5b43041f59bd61dfc6eb30c5241",
+    "image": "dashboardma-onboarding-v4-extractor:ee15c662a64489203a01bc3b5b0494588570c0d1",
+    "imageId": "sha256:84d717f9cdfed7f58de7f4eb8c928c84d036431336577c6022d9cf8090762a19",
+    "startedAt": "2026-11-27T18:14:44.733226582Z"
+  }
+}
