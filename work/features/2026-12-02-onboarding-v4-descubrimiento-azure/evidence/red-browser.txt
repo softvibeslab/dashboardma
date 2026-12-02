@@ -1,0 +1,10 @@
+# RED T06-T07 (navegador) 2026-12-02T15:11:13Z
+$ node --test test/v4-discovery-browser.test.js
+✖ discovery browser flow: badge and filter, pass to Azure, link, guide, quote, report, print by audience, permissions (991.133875ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: discovery case shows badge
+
+$ node --test test/v4-browser.test.js  (aceptación sin cita en caso sin Azure, BR-08)
+  Error: Browser wait: document.querySelector(".detail-meta .badge").textContent.includes("Aceptada")

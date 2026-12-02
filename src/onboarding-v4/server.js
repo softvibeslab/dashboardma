@@ -9,7 +9,7 @@ import {AzureIntake,azureIntakeFromEnv} from '../onboarding-v2/azure-intake.js';
 import {DocumentaryAI} from '../onboarding-v3/documentary-ai.js';
 import {brokerTransport} from '../onboarding-v2/hermes-broker.js';
 import {sensitive} from '../onboarding-v2/documentary-contract.js';
-import {createCase,applyAction,caseView,hash,functionalHash} from './model.js';
+import {createCase,applyAction,caseView,hash,functionalHash,isDiscovery,discoveryLinkBlocker} from './model.js';
 import {CaseStore} from './store.js';
 import {createIntegrations,importSnapshot,adoption,assertProposalCurrent} from './integrations.js';
 import {resolveV4Runtime} from './runtime-config.js';
@@ -120,7 +120,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
   if(next.revision===state.revision){next=structuredClone(next);next.revision++;next.updatedAt=timestamp();next.audit||=[];next.audit.push({type,actor:actor.id,at:next.updatedAt,revision:next.revision});}
   next.requestReceipts=(next.requestReceipts||[]).filter(x=>!(x.actor===actor.id&&x.clientRequestId===input.clientRequestId));
   next.requestReceipts.push({actor:actor.id,clientRequestId:input.clientRequestId,type,payloadHash:r.payloadHash,revision:next.revision});
-  await store.write(next);if(type==='azure-refresh')await chat.sourceChanged(id);return view(next,actor);
+  await store.write(next);if(type==='azure-refresh'||type==='azure-link')await chat.sourceChanged(id);return view(next,actor);
  });
  const parseBody=async req=>{
   let size=0;const chunks=[];
@@ -170,15 +170,15 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      sessions.delete(key);res.setHeader('set-cookie',`v4_session=; Path=${basePath}; HttpOnly; SameSite=Strict; Max-Age=0`);return send(res,200,{ok:true});
     }
     if(route==='/api/cases'&&req.method==='GET'){
-     const allowed=['scope','q','state','owner','limit','offset'];if([...url.searchParams.keys()].some(k=>!allowed.includes(k)||url.searchParams.getAll(k).length!==1))fail(400,'query','Filtro inválido.');
-     const scope=url.searchParams.get('scope')||'team',stateFilter=url.searchParams.get('state')||'',owner=url.searchParams.get('owner')||'',query=url.searchParams.get('q')||'';
+     const allowed=['scope','q','state','owner','limit','offset','discovery'];if([...url.searchParams.keys()].some(k=>!allowed.includes(k)||url.searchParams.getAll(k).length!==1))fail(400,'query','Filtro inválido.');
+     const discoveryOnly=url.searchParams.get('discovery')||'';if(!['','1'].includes(discoveryOnly))fail(400,'query','Filtro inválido.');const scope=url.searchParams.get('scope')||'team',stateFilter=url.searchParams.get('state')||'',owner=url.searchParams.get('owner')||'',query=url.searchParams.get('q')||'';
      const limit=Number(url.searchParams.get('limit')||20),offset=Number(url.searchParams.get('offset')||0);
      if(!['mine','team'].includes(scope)||!['','draft','in-review','returned','accepted'].includes(stateFilter)||query.length>120||!Number.isInteger(limit)||limit<1||limit>50||!Number.isInteger(offset)||offset<0)fail(400,'query','Filtro o paginación inválidos.');
      const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
      const all=await store.list();
      const mine=c=>c.assignments.functionalOwnerId===actor.id||c.assignments.functionalApproverId===actor.id||c.functional.criteria.some(x=>x.reviewerId===actor.id)||c.functional.questions.some(x=>x.ownerId===actor.id);
-     const matches=all.filter(c=>(scope!=='mine'||mine(c))&&(!stateFilter||c.workflowState===stateFilter)&&(!owner||c.assignments.functionalOwnerId===owner)&&normalize([c.id,c.functional.title,c.functional.initiative,identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name].join(' ')).includes(normalize(query))).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)||a.id.localeCompare(b.id));
-     const summaries=matches.map(c=>{const v=caseView(c,actor,users);return {id:c.id,title:c.functional.title,initiative:c.functional.initiative,revision:c.revision,functionalVersion:c.functionalVersion,workflowState:c.workflowState,status:c.workflowState,assignments:c.assignments,ownerId:c.assignments.functionalOwnerId,ownerName:identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name||'Por asignar',updatedAt:c.updatedAt,blockers:v.blockers,nextActions:v.nextActions,nextAction:v.nextActions?.[0]||'Revisar expediente',mine:mine(c),canDelete:(c.createdBy||c.creationRequest?.actor)===actor.id};});
+     const matches=all.filter(c=>(scope!=='mine'||mine(c))&&(!discoveryOnly||isDiscovery(c))&&(!stateFilter||c.workflowState===stateFilter)&&(!owner||c.assignments.functionalOwnerId===owner)&&normalize([c.id,c.functional.title,c.functional.initiative,identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name].join(' ')).includes(normalize(query))).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)||a.id.localeCompare(b.id));
+     const summaries=matches.map(c=>{const v=caseView(c,actor,users);return {id:c.id,title:c.functional.title,initiative:c.functional.initiative,revision:c.revision,functionalVersion:c.functionalVersion,workflowState:c.workflowState,status:c.workflowState,assignments:c.assignments,ownerId:c.assignments.functionalOwnerId,ownerName:identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name||'Por asignar',updatedAt:c.updatedAt,blockers:v.blockers,nextActions:v.nextActions,nextAction:v.nextActions?.[0]||'Revisar expediente',mine:mine(c),discovery:isDiscovery(c),canDelete:(c.createdBy||c.creationRequest?.actor)===actor.id};});
      return send(res,200,{items:summaries.slice(offset,offset+limit),total:summaries.length,hasMore:offset+limit<summaries.length,counts:{total:summaries.length,blocked:summaries.filter(c=>c.blockers.length).length,inReview:summaries.filter(c=>c.workflowState==='in-review').length,accepted:summaries.filter(c=>c.workflowState==='accepted').length,mine:summaries.filter(c=>c.mine).length},actor,identities,integrations:await integrationStatus()});
     }
     if(route==='/api/cases'&&req.method==='POST'){
@@ -349,6 +349,28 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
       editor(actor);fields(input,common);if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura Azure no está configurada.');
       return send(res,200,await mutate(id,'azure-refresh',input,actor,async state=>{const source=state.sourceSnapshots.findLast(s=>s.kind==='azure'||s.snapshot?.root);if(!source)fail(409,'source-missing','Este expediente no tiene ticket Azure vinculado.');const snapshot=await services.read(source.snapshot.root.id);const imported=importSnapshot(state,snapshot,actor);return applyAction(state,{...input,type:'source-import',sourceSnapshot:imported.sourceSnapshot,initial:false},actor,users);}));
      }
+     // Historia 2026-12-02-onboarding-v4-descubrimiento-antes-de-azure · CP2 REQ-003 · ADR-010.
+     if(tail==='/azure-link'){
+      editor(actor);fields(input,[...common,'workItemId']);if(!Number.isSafeInteger(input.workItemId)||input.workItemId<=0)fail(400,'work-item','ID Azure inválido.');
+      if(!(await services.available()).azure)fail(503,'azure-disabled','No se puede leer Azure ahora; intenta más tarde.');
+      return send(res,200,await mutate(id,'azure-link',input,actor,async state=>{
+       const blocked=discoveryLinkBlocker(state,users);if(blocked)fail(409,blocked.code,blocked.message);
+       const azureError=e=>{
+        if(e.status===403)fail(400,'work-item-not-allowed','La política de importación del servidor no permite ese ticket.');
+        if(e.status===503)fail(503,'azure-disabled','No se puede leer Azure ahora; intenta más tarde.');
+        if([400,404].includes(e.status))fail(400,'work-item-not-found','No se encontró ese ticket en el proyecto configurado.');throw e;};
+       // Azure search is scoped to the configured project: a foreign ticket is simply not found there.
+       let found;try{found=(await services.search(String(input.workItemId))).items?.find(item=>item.id===input.workItemId);}catch(e){azureError(e);}
+       if(!found)fail(400,'work-item-not-found','No se encontró ese ticket en el proyecto configurado.');
+       if(found.project!==azureScope.project)fail(400,'work-item-foreign','El ticket no pertenece al proyecto configurado.');
+       let snapshot;try{snapshot=await services.read(input.workItemId);}catch(e){azureError(e);}
+       if(snapshot.root?.fields?.['System.TeamProject']!==snapshot.project)fail(400,'work-item-foreign','El ticket no pertenece al proyecto configurado.');
+       const other=(await store.list()).find(c=>c.id!==state.id&&c.sourceSnapshots?.some(x=>x.snapshot?.root?.id===snapshot.root.id&&x.snapshot?.project===snapshot.project&&x.snapshot?.organization===snapshot.organization));
+       if(other)throw Object.assign(new Error(`Ese ticket ya está en «${other.functional.title}».`),{status:409,code:'ticket-linked-elsewhere',details:{caseId:other.id,title:other.functional.title}});
+       const imported=importSnapshot(state,snapshot,actor);
+       return applyAction(state,{...input,type:'source-link-discovery',sourceSnapshot:imported.sourceSnapshot},actor,users);
+      }));
+     }
      if(tail==='/ai/seed'){
       editor(actor);fields(input,[...common,'text']);if(typeof input.text!=='string'||input.text.length>4000||sensitive(input.text))fail(400,'seed','Instrucción inválida o sensible.');
       return send(res,200,await mutate(id,'ai.seed',input,actor,state=>{const next=structuredClone(state);next.seedVersions||=[];next.seedVersions.push({text:input.text,version:state.revision+1,hash:hash(input.text),sourceHash:state.sourceSnapshots.at(-1)?.sourceHash,actor:actor.id,at:timestamp()});return next;}));
@@ -404,11 +426,11 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/report.js':'report.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);
-  }catch(e){const status=Number.isInteger(e.status)?e.status:500;send(res,status,{error:{code:e.code||'server-error',message:e.status?e.message:'No se pudo completar la operación. El expediente se conserva.'},...(e.currentRevision!==undefined?{currentRevision:e.currentRevision}:{}),...(e.code==='context-not-ready'&&Array.isArray(e.sources)?{details:{sources:e.sources}}:{}),...(status===401&&authMode==='sso'?{loginUrl}:{})});}
+  }catch(e){const status=Number.isInteger(e.status)?e.status:500;send(res,status,{error:{code:e.code||'server-error',message:e.status?e.message:'No se pudo completar la operación. El expediente se conserva.'},...(e.currentRevision!==undefined?{currentRevision:e.currentRevision}:{}),...(e.code==='context-not-ready'&&Array.isArray(e.sources)?{details:{sources:e.sources}}:{}),...(e.code==='ticket-linked-elsewhere'&&e.details?{details:e.details}:{}),...(status===401&&authMode==='sso'?{loginUrl}:{})});}
  });
  server.requestTimeout=70000;server.headersTimeout=15000;
  server.chat=chat;server.questions=questions;server.contextFiles=contextFiles;server.contextGraphs=contextGraphs;server.proposalReview=proposalReview;

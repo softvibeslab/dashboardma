@@ -64,7 +64,7 @@ test('V4 real-browser team flow: separate cases, functional editing, questions, 
   await evaluate('document.querySelector(".criterion details:last-child").open=true');
   await fill('[data-form="comment"] textarea','Criterio claro en esta versión.');await evaluate('document.querySelector("[data-form=comment]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Comentario publicado")');
   await click('[data-action="accept-criterion"]');await evaluate('document.querySelector("#modal form").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Decisión registrada")');
-  await click('[data-action="accept-functional"]');await evaluate('document.querySelector("#modal form").requestSubmit()');await wait('document.querySelector(".detail-meta .badge").textContent.includes("Aceptada")');
+  await click('[data-action="accept-functional"]');await evaluate('(()=>{const f=document.querySelector("#modal form");f.elements.reason.value="Cita sintética de aprobación.";f.requestSubmit();})()');await wait('document.querySelector(".detail-meta .badge").textContent.includes("Aceptada")');
   await login('ba');await click('[data-tab="delivery"]');await click('[data-action="handoff"]');await wait('!!document.querySelector("[data-action=download-handoff]")');
   assert.match(await evaluate('document.querySelector("#main").innerText'),/VERSIÓN FUNCIONAL ACEPTADA/);
   await cdp('Page.captureScreenshot',{format:'png'},sessionId).then(r=>writeFile(path.join(dir,'delivery-desktop.png'),Buffer.from(r.data,'base64')));

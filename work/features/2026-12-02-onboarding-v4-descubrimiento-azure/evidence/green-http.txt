@@ -1,0 +1,24 @@
+# GREEN T01-T05 (HTTP) 2026-12-02T15:08:12Z
+$ node --test test/v4-discovery-azure-http.test.js
+✔ case_view_marks_discovery_when_no_azure_source (74.05925ms)
+✔ discovery_accept_requires_approval_quote (23.800958ms)
+✔ azure_link_attaches_ticket_to_same_case_with_audit (31.970458ms)
+✔ azure_link_keeps_acceptance_without_reconciliation (48.7605ms)
+✔ functional_hash_ignores_only_discovery_link_sources (1.068416ms)
+✔ azure_link_is_idempotent_per_request (43.336958ms)
+✔ azure_link_rejected_until_case_accepted (22.076292ms)
+✔ azure_link_rejects_ticket_linked_to_other_case (23.627875ms)
+✔ azure_link_rejects_foreign_missing_or_unavailable (35.814708ms)
+✔ azure_link_forbidden_without_editor_role (21.660417ms)
+✔ azure_link_already_linked_case_is_rejected (23.456834ms)
+✔ azure_link_concurrent_same_ticket_links_exactly_once (36.006875ms)
+✔ import_azure_returns_case_linked_from_discovery (24.021459ms)
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0
+ℹ duration_ms 500.602417
+
+## Ajuste por requisito aprobado (BR-08)
+test/v4-model.test.js (4) y test/v4-question-domain.test.js (1): las aceptaciones funcionales de casos sin Azure ahora incluyen cita; sin ella el modelo responde approval-quote-required, que es el comportamiento aprobado.
+$ node --test test/v4-model.test.js test/v4-question-domain.test.js
+ℹ tests 33 · pass 33 · fail 0

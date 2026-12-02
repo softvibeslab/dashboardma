@@ -1,0 +1,13 @@
+# GREEN T06-T07 (navegador) y suite completa 2026-12-02T15:15:40Z
+$ node --test test/v4-discovery-browser.test.js
+ℹ tests 1 · pass 1 · fail 0
+
+$ npm run test:v4
+ℹ tests 478
+ℹ pass 478
+ℹ fail 0
+
+$ npm run check:v4  → OK
+
+Ajuste por requisito aprobado (BR-08): test/v4-browser.test.js escribe la cita al aceptar un caso sin Azure.
+Capturas: discovery-queue-desktop.png, discovery-pass-to-azure-desktop.png, discovery-report-desktop.png, discovery-pass-to-azure-mobile.png
