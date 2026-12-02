@@ -101,7 +101,7 @@ footer{font-size:12px;color:var(--muted);margin-top:46px;border-top:1px solid va
  <header class="cover">
   <div class="eyebrow">MobilityApps · Espacio del equipo</div>
   <h1>Mis áreas</h1>
-  <p class="subtitle">Confirma las áreas que coordinación te asignó la primera vez que entras, ajústalas desde tu nombre o pídeselo a Hermes. Solo tus propias áreas y siempre con tu confirmación.</p>
+  <p class="subtitle">Elige o confirma tus áreas la primera vez que entras, ajústalas con «Configurar áreas» desde tu nombre o pídeselo a Hermes. Solo tus propias áreas y siempre con tu confirmación.</p>
   <div class="chips"><span>Integrantes del equipo</span><span>Coordinación</span><span>Operación y soporte</span></div>
   <div class="quick">
    <a href="#primera-sesion"><strong>Es mi primera vez</strong><span>Qué hacer en «Bienvenido»</span></a>
@@ -117,7 +117,7 @@ footer{font-size:12px;color:var(--muted);margin-top:46px;border-top:1px solid va
   <h2>Qué es Mis áreas</h2>
   <p>Las áreas (por ejemplo Producto, Backend o QA) dicen en qué partes del trabajo participas. V4 las usa para mostrarte primero las preguntas de tus áreas y para proponerte como responsable en ellas. Tu <strong>área principal</strong> es la que ordena tu trabajo cuando perteneces a varias.</p>
   <div class="callout">Tener un área <strong>no te da permisos</strong> nuevos ni acceso a otros expedientes. Solo organiza el trabajo. Los permisos los sigue administrando coordinación.</div>
-  <p>Las áreas las <strong>asigna coordinación</strong> desde <a href="https://iamobilityappsinc.com/dashboard/equipo/">Equipo</a>, porque pertenecer a un área permite reclamar y confirmar sus preguntas. Con Mis áreas tú <strong>confirmas</strong> las que te asignaron, <strong>quitas</strong> las que no correspondan y eliges tu <strong>principal</strong>. Para agregar un área nueva, pide a coordinación. Puedes hacerlo de tres formas:</p>
+  <p>Cada persona configura <strong>sus propias áreas</strong>: con <strong>Configurar áreas</strong> ves todas las áreas activas, marcas las tuyas, quitas las que no correspondan y eliges tu <strong>principal</strong>. Coordinación también puede asignarlas desde <a href="https://iamobilityappsinc.com/dashboard/equipo/">Equipo</a>. Pertenecer a un área te permite reclamar y confirmar sus preguntas, así que elige solo las áreas en las que realmente trabajas. Puedes hacerlo de tres formas:</p>
   <div class="table-wrap"><table>
    <thead><tr><th>Forma</th><th>Cuándo</th><th>Quién confirma</th></tr></thead>
    <tbody>
@@ -131,31 +131,33 @@ footer{font-size:12px;color:var(--muted);margin-top:46px;border-top:1px solid va
  <section id="primera-sesion" data-audience="equipo" data-searchable data-title="Primera sesión: Bienvenido">
   <span class="tag equipo">Equipo</span>
   <h2>Primera sesión: «Bienvenido»</h2>
-  <p>Si coordinación ya te asignó áreas, la primera vez que entras V4 muestra la ventana <strong>Bienvenido</strong> con ellas marcadas.</p>
+  <p>Si ya tienes áreas, la primera vez que entras V4 muestra la ventana <strong>Bienvenido</strong> con ellas marcadas. Si no tienes ninguna, se abre directamente <strong>Configurar áreas</strong> para que las elijas.</p>
   <ol class="steps">
-   <li><strong>Revisa las áreas marcadas</strong> y desmarca las que no correspondan. Solo aparecen tus áreas asignadas y activas.</li>
+   <li><strong>Revisa tus áreas</strong>, desmarca las que no correspondan o pulsa <strong>⚙ Configurar áreas</strong> para ver todas las áreas activas, buscarlas y marcar otras. <strong>Aplicar</strong> te devuelve a Bienvenido.</li>
    <li><strong>Con una sola área</strong>, esa queda como tu área principal automáticamente.</li>
    <li><strong>Con varias</strong>, aparece «Área principal»: elige una de las que marcaste.</li>
    <li>Pulsa <strong>Guardar</strong>. Tus áreas se confirman en Personas y V4 las usa de inmediato.</li>
   </ol>
   <p><strong>Ahora no</strong> pospone la confirmación: no vuelve a aparecer en esta sesión del navegador y se te ofrece de nuevo la próxima vez que entres.</p>
-  <div class="callout warn">¿Ves «Aún no tienes áreas asignadas»? Pide a coordinación que te las asigne. ¿Ves «Tu usuario aún no está vinculado al directorio del equipo»? Pide que te vinculen; V4 no crea personas automáticamente.</div>
+  <div class="callout warn">Sin áreas, «Ahora no» no guarda nada: la selección se te ofrece de nuevo en tu próxima sesión. ¿Ves «Tu usuario aún no está vinculado al directorio del equipo»? Pide a coordinación que te vincule; V4 no crea personas automáticamente.</div>
   <div class="tabs" role="tablist" aria-label="Capturas de Bienvenido">
    <button type="button" role="tab" id="tab-w-desk" aria-controls="panel-w-desk" aria-selected="true">Escritorio</button>
    <button type="button" role="tab" id="tab-w-mob" aria-controls="panel-w-mob" aria-selected="false" tabindex="-1">Celular</button>
+   <button type="button" role="tab" id="tab-w-cfg" aria-controls="panel-w-cfg" aria-selected="false" tabindex="-1">Configurar áreas</button>
   </div>
   <div role="tabpanel" id="panel-w-desk" aria-labelledby="tab-w-desk"><figure><img src="assets/mis-areas/my-areas-wizard-desktop.png" alt="Ventana Bienvenido sobre la pantalla de Equipo con las áreas Producto y QA y los botones Ahora no y Guardar"><figcaption>Bienvenido en escritorio. Datos simulados.</figcaption></figure></div>
   <div role="tabpanel" id="panel-w-mob" aria-labelledby="tab-w-mob" hidden><figure class="phone"><img src="assets/mis-areas/my-areas-wizard-mobile.png" alt="Ventana Bienvenido en un celular de 390 píxeles de ancho"><figcaption>Bienvenido en celular (390px), sin desplazamiento horizontal.</figcaption></figure></div>
+  <div role="tabpanel" id="panel-w-cfg" aria-labelledby="tab-w-cfg" hidden><figure><img src="assets/mis-areas/my-areas-config-desktop.png" alt="Ventana Configurar áreas con buscador y la lista de todas las áreas activas con casillas"><figcaption>Configurar áreas: todas las áreas activas, buscador, Cancelar y Aplicar.</figcaption></figure></div>
  </section>
 
  <section id="simulador" data-audience="equipo" data-searchable data-title="Pruébalo: simulador">
   <span class="tag equipo">Equipo</span>
   <h2>Pruébalo sin tocar datos reales</h2>
-  <p>Este simulador aplica las mismas reglas que V4. Coordinación le asignó a Ana Producto y QA; Backend existe pero no es suya. Nada de lo que hagas aquí se guarda. En el panel «Lo que se enviaría a Personas» ves el mensaje que V4 mandaría.</p>
+  <p>Este simulador aplica las mismas reglas que V4. Ana tiene Producto y QA; con Configurar áreas puede agregar Backend o quitar cualquiera. Nada de lo que hagas aquí se guarda. En el panel «Lo que se enviaría a Personas» ves el mensaje que V4 mandaría.</p>
   <div class="card sim" data-sim>
    <div class="dialog" role="group" aria-labelledby="sim-title">
     <h4 id="sim-title">Bienvenido, Ana</h4>
-    <p>Coordinación te asignó estas áreas. Confírmalas, quita las que no correspondan y elige tu principal.</p>
+    <p>Confirma tus áreas, quita las que no correspondan o agrega otras, y elige tu principal.</p>
     <div data-sim-areas></div>
     <div class="primary-pick" data-sim-primary hidden><strong>Área principal</strong><div data-sim-primary-options></div></div>
     <p class="sim-error" data-sim-error role="alert" hidden></p>
@@ -165,7 +167,7 @@ footer{font-size:12px;color:var(--muted);margin-top:46px;border-top:1px solid va
    <div class="side">
     <h4>Lo que se enviaría a Personas</h4>
     <pre><button class="copy" type="button" data-copy="sim">Copiar</button><code data-sim-payload>—</code></pre>
-    <p style="font-size:13px;color:var(--muted)">«Backend» no está asignada a Ana: aparece bloqueada. Solo coordinación puede agregarte áreas nuevas. «Legado» está archivada: no aparece.</p>
+    <p style="font-size:13px;color:var(--muted)">En V4 la lista completa se abre con «⚙ Configurar áreas». «Legado» está archivada: no aparece.</p>
    </div>
   </div>
  </section>
@@ -178,7 +180,7 @@ footer{font-size:12px;color:var(--muted);margin-top:46px;border-top:1px solid va
    <li>El menú muestra tu nombre y correo, <strong>Mis áreas</strong> y <strong>Cerrar sesión</strong>.</li>
    <li>En <strong>Mis áreas</strong> verás el mismo selector con tu membresía actual ya marcada. Ajusta y pulsa <strong>Guardar</strong>.</li>
   </ol>
-  <p>Solo puedes quitar áreas o elegir tu principal entre las que te asignaron. Si quitas un área, para recuperarla pide a coordinación. Si tenías un área que coordinación archivó después, no aparece en el selector y al guardar se retira de tu membresía. Si alguien cambió tus áreas mientras editabas, tu selección se conserva para que la revises y vuelvas a guardar.</p>
+  <p>Pulsa <strong>⚙ Configurar áreas</strong> para agregar o quitar áreas; solo cambias las tuyas. Si tenías un área que coordinación archivó después, no aparece en el selector y al guardar se retira de tu membresía. Si alguien cambió tus áreas mientras editabas, tu selección se conserva para que la revises y vuelvas a guardar.</p>
   <div class="callout"><strong>Teclado:</strong> el menú se recorre con las flechas ↑ ↓ y se cierra con Escape, que devuelve el foco a tu nombre.</div>
   <div class="tabs" role="tablist" aria-label="Capturas del menú">
    <button type="button" role="tab" id="tab-m-desk" aria-controls="panel-m-desk" aria-selected="true">Escritorio</button>
@@ -204,14 +206,14 @@ footer{font-size:12px;color:var(--muted);margin-top:46px;border-top:1px solid va
    <div class="msg"><b>Hermes</b>Te propongo dejarte en Producto y QA, con QA como principal. Revisa la tarjeta y aplícala si estás de acuerdo.</div>
    <div class="proposal"><div class="status" data-hermes-status>Por revisar</div><p style="margin:6px 0"><strong>Mis áreas</strong> · Producto, QA · Principal: QA</p><p style="font-size:12px;color:var(--muted);margin:0 0 8px">Cambia únicamente tus propias áreas. Se guarda en Personas cuando tú lo apliques.</p><button class="btn primary" type="button" data-hermes-apply>Aplicar en mis áreas</button></div>
   </div>
-  <div class="callout warn">Hermes solo propone entre las áreas que ya tienes (quitar o cambiar la principal). No agrega áreas nuevas ni cambia las de otras personas: para eso usa Equipo o pide apoyo a coordinación.</div>
+  <div class="callout warn">Hermes solo propone entre las áreas que ya tienes (quitar o cambiar la principal). Para agregar un área usa Mis áreas → Configurar áreas. Hermes nunca cambia las áreas de otras personas.</div>
   <p>Después de recargar, la tarjeta del historial puede verse «Por revisar» aunque ya la aplicaste. Lo que cuenta es tu membresía en <strong>Mis áreas</strong>.</p>
  </section>
 
  <section id="faq" data-audience="equipo" data-searchable data-title="Preguntas frecuentes">
   <span class="tag equipo">Equipo</span>
   <h2>Preguntas frecuentes</h2>
-  <details><summary>¿Por qué no puedo agregarme un área?</summary><p>Pertenecer a un área permite reclamar y confirmar sus preguntas, así que agregar áreas lo decide coordinación. Tú puedes quitar áreas y elegir tu principal.</p></details>
+  <details><summary>¿Cómo me agrego a un área?</summary><p>Tu nombre → Mis áreas → ⚙ Configurar áreas, marca el área y pulsa Aplicar y luego Guardar. Elige solo áreas donde realmente trabajas: pertenecer a un área te permite reclamar y confirmar sus preguntas.</p></details>
   <details><summary>¿Puedo quedarme sin áreas?</summary><p>Desde Mis áreas debes elegir al menos una. Si todavía no sabes, usa «Ahora no» en la primera sesión. Coordinación puede dejar a una persona sin áreas desde Equipo.</p></details>
   <details><summary>¿Elegir un área me da acceso a más información?</summary><p>No. Las áreas organizan el trabajo; los permisos no cambian.</p></details>
   <details><summary>Pulsé «Ahora no» y ya no veo la ventana</summary><p>No vuelve a aparecer en la misma sesión del navegador. Entra de nuevo más tarde o usa tu nombre → Mis áreas.</p></details>
@@ -223,11 +225,11 @@ footer{font-size:12px;color:var(--muted);margin-top:46px;border-top:1px solid va
  <section id="contrato" data-audience="tecnico" data-searchable data-title="Nota técnica: contrato del autoservicio">
   <span class="tag tecnico">Técnico</span>
   <h2>Nota técnica: contrato del autoservicio</h2>
-  <p>Excepción acotada al requisito de coordinador de People, usada por el onboarding de primera sesión, el menú de identidad de V4 y las propuestas de Hermes. Está disponible desde el 2026-12-01 en los prefijos <code>/dashboard/people</code> y <code>/dashboard/equipo</code>. Por decisión del PO («plan a»), el autoservicio solo confirma, quita o elige la principal entre las áreas activas ya asignadas a la persona; agregar áreas es exclusivo del coordinador.</p>
+  <p>Excepción acotada al requisito de coordinador de People, usada por el onboarding de primera sesión, el menú de identidad de V4 y las propuestas de Hermes. Está disponible desde el 2026-12-01 en los prefijos <code>/dashboard/people</code> y <code>/dashboard/equipo</code>. Por decisión del PO (v4), cada persona configura sus propias áreas entre todas las áreas activas; nunca las de otra persona. Riesgo aceptado por el PO: la membresía habilita reclamar y confirmar preguntas del área.</p>
   <div class="table-wrap"><table>
    <thead><tr><th>Operación</th><th>Contrato</th></tr></thead>
    <tbody>
-    <tr><td><code>GET /api/self</code></td><td>Sesión SSO. Responde <code>{schema:'people.self.v1', linked, enabled, revision, areas:[{id,name}], membership:{areas,primaryAreaId}|null, onboarding:{status,at}|null}</code>. <code>areas</code> lista solo las áreas activas ya asignadas a la persona; va vacía sin binding o si está deshabilitada.</td></tr>
+    <tr><td><code>GET /api/self</code></td><td>Sesión SSO. Responde <code>{schema:'people.self.v1', linked, enabled, revision, areas:[{id,name}], membership:{areas,primaryAreaId}|null, onboarding:{status,at}|null}</code>. <code>areas</code> lista todas las áreas activas (catálogo para Configurar áreas); va vacía sin binding o si está deshabilitada.</td></tr>
     <tr><td><code>POST /api/self</code> · <code>person.areas.self</code></td><td><code>{type, revision, confirm:true, data:{areas, primaryAreaId}}</code> o <code>data:{defer:true}</code>. No lleva <code>id</code> de persona.</td></tr>
    </tbody>
   </table></div>
@@ -246,15 +248,15 @@ footer{font-size:12px;color:var(--muted);margin-top:46px;border-top:1px solid va
   <ul>
    <li>La persona editada es siempre la vinculada por <strong>binding</strong> (<code>tid</code>+<code>oid</code>) a la sesión. El cuerpo no acepta un identificador de persona y no se requieren roles de People.</li>
    <li><strong>Sin binding</strong>: <code>POST</code> responde 403, no crea personas y <code>GET</code> no expone el catálogo.</li>
-   <li><strong>Agregar un área no asignada</strong> (activa o archivada): 403 «Solo coordinación puede agregarte áreas nuevas».</li>
+   <li><strong>Áreas seleccionables</strong>: cualquier área activa, más las archivadas que la persona ya tenía; otra archivada o inexistente: 400.</li>
    <li><strong>Persona deshabilitada</strong> (<code>enabled:false</code>): 403 al guardar y al posponer.</li>
-   <li><strong>Guardar</strong> exige al menos un área y marca <code>onboarding.status:'completado'</code>. <code>defer</code> marca <code>pospuesto</code> sin tocar áreas; responde 409 si no hay áreas asignadas (no crea registros) o si el onboarding ya estaba completado.</li>
+   <li><strong>Guardar</strong> exige al menos un área y marca <code>onboarding.status:'completado'</code>. <code>defer</code> marca <code>pospuesto</code> sin tocar áreas; responde 409 si la persona aún no tiene registro (sin áreas, «Ahora no» se recuerda solo en la sesión del navegador) o si el onboarding ya estaba completado.</li>
    <li><strong>Área principal</strong>: con una área es automática; con varias debe elegirse entre ellas.</li>
    <li><strong>Áreas archivadas</strong> no se ofrecen; si la persona tenía una, al guardar se retira.</li>
    <li>Se exigen <strong>revisión vigente</strong>, <code>confirm:true</code>, Origin exacto en los POST y campos permitidos. Un conflicto responde 409 sin éxito falso.</li>
    <li>La <strong>auditoría</strong> queda en el historial de People: <code>type:'person.areas.self'</code>, actor del binding, antes y después, fecha y revisión. Es el recibo también de las propuestas aplicadas desde Hermes.</li>
    <li>El camino de coordinador (<code>person.areas</code>, <code>person.save</code>) sigue igual y conserva la marca de onboarding existente.</li>
-   <li>Hermes recibe en <code>team</code> solo las áreas que la persona ya tiene y su membresía, solo lectura. La validación del chat rechaza áreas no asignadas; el broker descarta <code>teamAreas</code> en <code>ask</code> y rechaza formas con destinatario.</li>
+   <li>Hermes recibe en <code>team</code> solo las áreas que la persona ya tiene y su membresía, solo lectura. La validación del chat rechaza áreas que la persona no tiene; el broker descarta <code>teamAreas</code> en <code>ask</code> y rechaza formas con destinatario.</li>
   </ul>
  </section>
 
@@ -298,12 +300,12 @@ footer{font-size:12px;color:var(--muted);margin-top:46px;border-top:1px solid va
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length]);}});});}
  // Simulador: mismas reglas que public/onboarding-v4/my-areas.js
  const catalog=[{id:'product',name:'Producto'},{id:'backend',name:'Backend'},{id:'qa',name:'QA'}];// «legacy» (Legado) está archivada: no se ofrece
- const assigned=['product','qa'];// asignadas por coordinación (plan a); Backend no es de Ana
+ const assigned=['product','qa'];// áreas actuales de Ana; con Configurar áreas puede agregar Backend (v4)
  const sim={areas:[...assigned],primary:'product',revision:7};
  const validateSelection=(areas,primary)=>{if(!areas.length)return 'Elige al menos un área o usa "Ahora no".';if(areas.length>1&&(!primary||!areas.includes(primary)))return 'Elige tu área principal entre las áreas seleccionadas.';return null;};
  const show=(sel,text)=>{const el=$(sel);el.textContent=text||'';el.hidden=!text;};
  const payloadOut=obj=>{$('[data-sim-payload]').textContent=obj?JSON.stringify(obj,null,1):'—';};
- const renderSim=()=>{$('[data-sim-areas]').innerHTML='';for(const a of catalog){const on=sim.areas.includes(a.id),mine=assigned.includes(a.id);const b=document.createElement('button');b.type='button';b.className='area-opt';b.dataset.simArea=a.id;b.setAttribute('aria-pressed',String(on));b.disabled=!mine;b.innerHTML=`<span class="box" aria-hidden="true">${on?'✓':''}</span>`;b.append(a.name+(mine?'':' · no asignada: solo coordinación puede agregarla'));$('[data-sim-areas]').append(b);}
+ const renderSim=()=>{$('[data-sim-areas]').innerHTML='';for(const a of catalog){const on=sim.areas.includes(a.id);const b=document.createElement('button');b.type='button';b.className='area-opt';b.dataset.simArea=a.id;b.setAttribute('aria-pressed',String(on));b.innerHTML=`<span class="box" aria-hidden="true">${on?'✓':''}</span>`;b.append(a.name);$('[data-sim-areas]').append(b);}
   const pick=$('[data-sim-primary]');pick.hidden=sim.areas.length<2;if(sim.primary&&!sim.areas.includes(sim.primary))sim.primary=null;
   const opts=$('[data-sim-primary-options]');opts.innerHTML='';for(const a of catalog.filter(a=>sim.areas.includes(a.id))){const l=document.createElement('label');const r=document.createElement('input');r.type='radio';r.name='sim-primary';r.value=a.id;r.checked=sim.primary===a.id;r.addEventListener('change',()=>{sim.primary=a.id;show('[data-sim-error]','');});l.append(r,' '+a.name);opts.append(l);}};
  $('[data-sim-areas]').addEventListener('click',e=>{const b=e.target.closest('[data-sim-area]');if(!b||b.disabled)return;const id=b.dataset.simArea;sim.areas=sim.areas.includes(id)?sim.areas.filter(x=>x!==id):[...sim.areas,id];show('[data-sim-error]','');show('[data-sim-ok]','');renderSim();$(`[data-sim-area="${id}"]`)?.focus();});

@@ -112,3 +112,7 @@ input[type=radio]{width:17px;height:17px;accent-color:var(--green);flex-shrink:0
  .identity-toggle>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
  .identity-menu{position:fixed;top:64px;bottom:auto;left:12px;right:12px}
 }
+/* Configurar áreas (historia onboarding-v4-mis-areas v4) */
+[data-myareas="configure"]{margin:4px 0 8px}
+[data-myareas-config-list]{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:min(50vh,420px);overflow-y:auto;padding:2px}
+.myareas-config .field input[type=search]{margin-top:6px}

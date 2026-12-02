@@ -67,7 +67,7 @@ Agente Security Engineer, solo lectura, con reproducción sintética en `/tmp`. 
 
 | Hallazgo | Severidad | Estado |
 |---|---|---|
-| **M1.** La membresía de área funciona como permiso. Para reclamar una pregunta basta pertenecer a su área (`question-workflow.js:43`) y quien la reclama puede confirmarla. Con el autoservicio, una persona puede asignarse cualquier área y decidir preguntas sin dueño de esa área. Una persona con `enabled:false` también puede hacerlo, porque la proyección ignora `enabled`. | Media | **Resuelta (plan a, decisión del PO «1.- Si me gusta el plan a»).** Ver evidencia abajo |
+| **M1.** La membresía de área funciona como permiso. Para reclamar una pregunta basta pertenecer a su área (`question-workflow.js:43`) y quien la reclama puede confirmarla. Con el autoservicio, una persona puede asignarse cualquier área y decidir preguntas sin dueño de esa área. Una persona con `enabled:false` también puede hacerlo, porque la proyección ignora `enabled`. | Media | Resuelta con el plan a (v3, publicada el 2026-12-02); **reabierta como riesgo aceptado por el PO en v4** («todos pueden configurar sus areas solo la de ellos») |
 | B1. Sin límite de frecuencia: el historial crece y las escrituras repetidas provocan 409 al coordinador. | Baja | Backlog |
 | B2. Aplicar desde el chat lee la revisión vigente justo antes del POST (sin control optimista frente a lo que la persona vio), y el estado «aplicada» es solo del cliente. | Baja | Backlog |
 | B3. «Ahora no» crea un registro de persona si no existía. | Baja | Backlog |
@@ -91,6 +91,18 @@ Opciones para M1, a decidir por el PO:
 | Manual interactivo actualizado | RED → GREEN | `validate-manual.mjs` | `sim: asignadas precargadas` → `PASS, checks 23` |
 
 Hallazgos bajos B1–B3: B3 («Ahora no» sin áreas crea un registro) queda resuelto por el plan a (409 sin registro). B1 y B2 siguen en el backlog.
+
+### v4: «Configurar áreas» para todos (decisión del PO, 2026-12-02): RED → GREEN
+
+| Par | Fase | Comando | Salida observada |
+|---|---|---|---|
+| People: catálogo con todas las áreas activas; agregar cualquier área propia; sin registro al posponer sin áreas | RED | `node --test test/people-v4-self-areas.test.js` | `actual: ['product','qa']` (el catálogo aún era solo el asignado) |
+| People | GREEN | idem y `npm run test:people` | `✔` y `27/27` |
+| UI: `select` sin áreas, `applyConfiguration` | RED | `node --test test/v4-my-areas-unit.test.js` | `does not provide an export named 'applyConfiguration'` |
+| UI | GREEN | idem y `node --test test/v4-my-areas-browser.test.js` | `pass 4`; navegador `✔`: ventana con todas las áreas activas, buscador, Escape cierra solo la ventana, agregar y quitar, re-agregar, Dana sin áreas recibe la ventana al entrar, «Ahora no» sin registro, nueva sesión, guardado |
+| Manual | RED → GREEN | `validate-manual.mjs` | `sim: cualquier área activa seleccionable` → `PASS 23` |
+
+**Riesgo aceptado (M1):** cualquier persona vinculada y habilitada puede agregarse a cualquier área activa y, con ello, reclamar y confirmar preguntas sin dueño de esa área. Mitigaciones vigentes: solo sus propias áreas, binding de sesión, deshabilitados bloqueados, auditoría en el historial de People (`person.areas.self`), y Hermes limitado a las áreas actuales.
 
 ## Riesgos aceptados / backlog
 

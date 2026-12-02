@@ -6,11 +6,10 @@ import os from 'node:os';
 import path from 'node:path';
 import {createPeopleServer} from '../src/people/server.js';
 
-// Historia: work/stories/2026-12-01-onboarding-v4-mis-areas.md (v3, decisión del PO «plan a»).
-// Autoservicio acotado: la persona vinculada por binding solo puede QUITAR áreas que coordinación
-// le asignó o elegir su principal entre ellas; agregar áreas nuevas sigue siendo de coordinación.
-// Las personas deshabilitadas no usan el autoservicio.
-test('self-service areas (plan a): confirm/remove assigned areas only, never add; disabled and unbound fail closed',async()=>{
+// Historia: work/stories/2026-12-01-onboarding-v4-mis-areas.md (v4, decisión del PO: «todos pueden configurar
+// sus areas solo la de ellos»). La persona vinculada configura SUS áreas: agrega o quita cualquier área activa
+// y elige principal. Nunca las de otra persona; deshabilitados y sin binding fallan cerrado.
+test('self-service areas (v4): configure own areas from all active areas; disabled and unbound fail closed',async()=>{
  const dir=await mkdtemp(path.join(os.tmpdir(),'people-self-areas-')),dataFile=path.join(dir,'people.json'),directoryFile=path.join(dir,'azure.json'),bindingsFile=path.join(dir,'bindings.json'),identitiesFile=path.join(dir,'identities.json'),directoryDir=path.join(dir,'projection');
  const secret='synthetic-self-secret';
  const ana={id:'actor-ana',tid:'tenant-a',oid:'oid-a',roles:['editor']};
@@ -37,25 +36,26 @@ test('self-service areas (plan a): confirm/remove assigned areas only, never add
  const stored=async id=>JSON.parse(await readFile(dataFile,'utf8')).people.find(p=>p.id===id);
  try{
   assert.equal((await request(null)).status,401);
-  // Ana: áreas asignadas por coordinación; el catálogo de autoservicio son SOLO esas (no Backend).
+  // Ana: el catálogo de autoservicio son TODAS las áreas activas (Legado archivada no aparece).
   let self=await view(ana);
   assert.equal(self.linked,true);assert.equal(self.onboarding,null);
   assert.deepEqual(self.membership,{areas:['product','qa'],primaryAreaId:'product'});
-  assert.deepEqual(self.areas.map(a=>a.id),['product','qa']);
+  assert.deepEqual(self.areas.map(a=>a.id),['product','qa','backend']);
   // Sin binding: informativo, sin catálogo.
   const unlinked=await view(unbound);assert.equal(unlinked.linked,false);assert.deepEqual(unlinked.areas,[]);
-  // Carla: vinculada pero sin áreas asignadas: no puede agregarse ninguna ni posponer (no crea registros).
-  self=await view(carla);assert.equal(self.linked,true);assert.equal(self.membership,null);assert.deepEqual(self.areas,[]);
-  assert.equal((await save(carla,{areas:['product'],primaryAreaId:'product'})).status,403);
+  // Carla: vinculada y sin áreas: "Ahora no" en el servidor no crea registros (se pospone solo en la sesión);
+  // al elegir sus áreas se crea su registro con ellas.
+  self=await view(carla);assert.equal(self.linked,true);assert.equal(self.membership,null);assert.deepEqual(self.areas.map(a=>a.id),['product','qa','backend']);
   assert.equal((await save(carla,{defer:true})).status,409);
   assert.equal(await stored('azure-c'),undefined,'no phantom person record');
+  let response=await save(carla,{areas:['backend'],primaryAreaId:'backend'});assert.equal(response.status,200);
+  assert.deepEqual((await stored('azure-c')).areas,['backend']);assert.equal((await stored('azure-c')).onboarding.status,'completado');
   // "Ahora no" de Ana persiste la posposición sin tocar sus áreas.
-  let response=await save(ana,{defer:true});assert.equal(response.status,200);
+  response=await save(ana,{defer:true});assert.equal(response.status,200);
   let saved=await response.json();assert.equal(saved.self.onboarding.status,'pospuesto');assert.deepEqual(saved.self.membership,{areas:['product','qa'],primaryAreaId:'product'});
-  // Reglas: vacío 400; agregar área no asignada 403 (activa o archivada); varias sin principal válida 400; campo de persona 400.
+  // Reglas: vacío 400; área archivada no propia 400; varias sin principal válida 400; campo de persona 400.
   assert.equal((await save(ana,{areas:[],primaryAreaId:null})).status,400);
-  assert.equal((await save(ana,{areas:['product','backend'],primaryAreaId:'product'})).status,403);
-  assert.equal((await save(ana,{areas:['legacy'],primaryAreaId:'legacy'})).status,403);
+  assert.equal((await save(ana,{areas:['legacy'],primaryAreaId:'legacy'})).status,400);
   assert.equal((await save(ana,{areas:['product','qa'],primaryAreaId:'backend'})).status,400);
   assert.equal((await request(cookieFor(ana),{type:'person.areas.self',revision:(await view(ana)).revision,confirm:true,id:'azure-b',data:{areas:['qa'],primaryAreaId:'qa'}})).status,400);
   // Confirmar las asignadas eligiendo principal: completa el onboarding y publica.
@@ -66,10 +66,10 @@ test('self-service areas (plan a): confirm/remove assigned areas only, never add
   assert.deepEqual(projected.memberships.find(m=>m.actorId===ana.id),{actorId:ana.id,primaryAreaId:'qa',areaIds:['product','qa']});
   let person=await stored('azure-a');assert.deepEqual(person.responsibilities,['product']);assert.equal(person.notes,'Asignada por coordinación');
   const history=JSON.parse(await readFile(dataFile,'utf8')).history.at(-1);assert.equal(history.type,'person.areas.self');assert.equal(history.actor.id,ana.id);
-  // Quitar un área está permitido; volver a agregarla requiere coordinación.
+  // Configurar: quitar y agregar cualquier área activa (incluida una que nunca tuvo).
   response=await save(ana,{areas:['product'],primaryAreaId:'product'});assert.equal(response.status,200);
-  assert.deepEqual((await view(ana)).areas.map(a=>a.id),['product']);
-  assert.equal((await save(ana,{areas:['product','qa'],primaryAreaId:'qa'})).status,403);
+  response=await save(ana,{areas:['product','qa','backend'],primaryAreaId:'backend'});assert.equal(response.status,200);
+  assert.deepEqual((await stored('azure-a')).areas,['product','qa','backend']);assert.equal((await stored('azure-a')).primaryAreaId,'backend');
   // "Ahora no" no degrada un onboarding completado; revisión obsoleta: 409 sin éxito falso.
   assert.equal((await save(ana,{defer:true})).status,409);
   assert.equal((await save(ana,{areas:['product'],primaryAreaId:'product'},1)).status,409);
@@ -78,7 +78,7 @@ test('self-service areas (plan a): confirm/remove assigned areas only, never add
   assert.equal((await save(bruno,{defer:true})).status,403);
   // Sin binding no se escribe.
   assert.equal((await save(unbound,{areas:['product'],primaryAreaId:'product'},(await view(ana)).revision)).status,403);
-  // El coordinador conserva su camino y puede volver a asignar QA; entonces Ana puede elegirla.
+  // El coordinador conserva su camino (person.areas) y la marca de onboarding se preserva.
   const coordClaims=Buffer.from(JSON.stringify({tid:coordinator.tid,oid:coordinator.oid,exp:Math.floor(Date.now()/1000)+600})).toString('base64url');
   const coordCookie='ma_ct_session='+coordClaims+'.'+createHmac('sha256',secret).update(coordClaims).digest('base64url');
   response=await fetch(origin+'/dashboard/equipo/api/action',{method:'POST',headers:{cookie:coordCookie,origin,'content-type':'application/json'},body:JSON.stringify({type:'person.areas',revision:(await view(ana)).revision,confirm:true,id:'azure-a',data:{areas:['product','qa'],primaryAreaId:'product'}})});

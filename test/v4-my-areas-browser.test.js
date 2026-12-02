@@ -19,7 +19,7 @@ function chromePath(){
 }
 
 // Historia: work/stories/2026-12-01-onboarding-v4-mis-areas.md — ESC-01..ESC-05 en navegador real.
-test('my-areas browser flow (plan a): confirm assigned areas, remove only, defer, identity menu, unassigned and unlinked notices',{timeout:120000},async()=>{
+test('my-areas browser flow (v4): configure own areas popup, select-on-login without areas, defer, identity menu, unlinked notice',{timeout:120000},async()=>{
  const dir=await mkdtemp(path.join(tmpdir(),'v4-my-areas-browser-'));
  const secret='synthetic-my-areas-secret';
  const ana={id:'actor-a',tid:'tenant-a',oid:'oid-a',roles:['editor'],name:'Ana Prueba',email:'ana.prueba@example.invalid'};
@@ -66,89 +66,99 @@ test('my-areas browser flow (plan a): confirm assigned areas, remove only, defer
  };
  const setCookie=(who,sessionId)=>cdp('Network.setCookie',{name:'ma_ct_session',value:cookieValue(who),url:origin,path:'/dashboard'},sessionId);
  try{
-  // --- Ana: primera sesión → confirma las áreas que coordinación le asignó (plan a) ---
+  const visibleIn=(tab,selector)=>tab.evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.right<=innerWidth&&r.bottom<=innerHeight;})()`);
+  const configOpen=`document.querySelector('#myareas-config')?.open===true`;
+  const configIds=tab=>tab.evaluate(`[...document.querySelectorAll('#myareas-config input[name="config-area"]')].map(i=>i.value)`);
+  const mainIds=tab=>tab.evaluate(`[...document.querySelectorAll('#modal input[name="areas"]:checked')].map(i=>i.value)`);
+  const key=async(tab,k,code,vk)=>{await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:k,code,windowsVirtualKeyCode:vk},tab.sessionId);await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,windowsVirtualKeyCode:vk},tab.sessionId);};
+  // --- Ana: primera sesión con áreas → Bienvenido con «Configurar áreas» ---
   let tab=await attach();
   await setCookie(ana,tab.sessionId);
   await cdp('Page.navigate',{url:base},tab.sessionId);
   await tab.wait(`document.querySelector('#modal')?.open && document.querySelector('#modal').innerText.includes('Bienvenido')`,'wizard visible');
+  assert.deepEqual(await mainIds(tab),['product','qa'],'own areas preloaded');
   assert.equal(await tab.evaluate(`document.querySelector('#modal').innerText.includes('Legado')`),false,'archived area hidden');
-  assert.equal(await tab.evaluate(`document.querySelector('#modal').innerText.includes('Backend')`),false,'unassigned area never offered');
-  assert.equal(await tab.evaluate(`document.querySelector('input[name="areas"][value="product"]').checked && document.querySelector('input[name="areas"][value="qa"]').checked`),true,'assigned areas preloaded');
-  // Teclado (AC-10): el foco entra al diálogo y Tab recorre sus controles sin salir de él.
-  await tab.wait(`document.querySelector('#modal').contains(document.activeElement)`,'focus inside wizard');
-  // TRUST 5 (obs. 4): el foco inicial cae en la primera área, no en "×".
+  assert.equal(await tab.evaluate(`!!document.querySelector('#modal [data-myareas="configure"]')`),true,'configure button present');
+  // Teclado: foco inicial en la primera área y Tab nunca llega al fondo.
   await tab.wait(`document.activeElement?.matches('input[name="areas"]')`,'initial focus on first area');
-  for(let i=0;i<6;i++){await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9},tab.sessionId);await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9},tab.sessionId);{const where=await tab.evaluate(`(()=>{const a=document.activeElement;return a===document.body||!a?"body":document.querySelector("#modal").contains(a)?"modal":a.tagName+"#"+a.id+"."+a.className})()`);assert.ok(["modal","body"].includes(where),`tab ${i} reached background: ${where}`);}}
+  for(let i=0;i<7;i++){await key(tab,'Tab','Tab',9);const where=await tab.evaluate(`(()=>{const a=document.activeElement;return a===document.body||!a?"body":document.querySelector("#modal").contains(a)?"modal":a.tagName+"#"+a.id})()`);assert.ok(['modal','body'].includes(where),`tab ${i} reached background: ${where}`);}
   await capture(tab,'my-areas-wizard-desktop.png',1440,1000);
-  // Dos áreas: se muestra la principal; quitar una la oculta; volver a marcarla la muestra.
+  // Configurar áreas: ventana con TODAS las áreas activas (no Legado), buscador y casillas.
+  await tab.click('#modal [data-myareas="configure"]');
+  await tab.wait(configOpen,'config popup opens');
+  assert.deepEqual(await configIds(tab),['product','qa','backend'],'all active areas in popup');
+  assert.equal(await tab.evaluate(`document.querySelector('#myareas-config input[value="product"]').checked && document.querySelector('#myareas-config input[value="qa"]').checked && !document.querySelector('#myareas-config input[value="backend"]').checked`),true,'current selection checked');
+  await tab.wait(`document.querySelector('#myareas-config').contains(document.activeElement)`,'focus inside config popup');
+  await capture(tab,'my-areas-config-desktop.png',1440,1000);
+  await tab.evaluate(`(()=>{const q=document.querySelector('[data-myareas-search]');q.value='back';q.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  assert.equal(await tab.evaluate(`[...document.querySelectorAll('#myareas-config [data-area-name]')].filter(r=>!r.hidden).length`),1,'search filters');
+  await tab.evaluate(`(()=>{const q=document.querySelector('[data-myareas-search]');q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  // Escape cierra solo la ventana de configuración; el modal principal sigue abierto.
+  await key(tab,'Escape','Escape',27);
+  await tab.wait(`!(${configOpen}) && document.querySelector('#modal').open`,'Escape closes only config');
+  // Agregar Backend y quitar QA → Aplicar → el modal muestra la selección y exige principal.
+  await tab.click('#modal [data-myareas="configure"]');await tab.wait(configOpen,'config reopens');
+  await tab.click('#myareas-config input[value="backend"]');await tab.click('#myareas-config input[value="qa"]');
+  await tab.click('#myareas-config [data-myareas="config-apply"]');
+  await tab.wait(`!(${configOpen})`,'config applied');
+  assert.deepEqual(await mainIds(tab),['product','backend'],'applied selection shown in main modal');
   await tab.wait(`document.querySelector('[data-myareas-primary]').hidden===false`,'primary selector with two areas');
-  await tab.click('input[name="areas"][value="qa"]');
-  await tab.wait(`document.querySelector('[data-myareas-primary]').hidden===true`,'single area hides primary');
-  // Ninguna área: error, no se guarda.
-  await tab.click('input[name="areas"][value="product"]');
-  await tab.evaluate(`document.querySelector('[data-myareas-form]').requestSubmit()`);
-  await tab.wait(`!document.querySelector('[data-myareas-error]').hidden`,'empty selection error');
-  await tab.click('input[name="areas"][value="product"]');await tab.click('input[name="areas"][value="qa"]');
-  await tab.wait(`document.querySelector('[data-myareas-primary]').hidden===false`,'primary selector appears');
-  await tab.click('input[name="primary"][value="qa"]');
+  await tab.click('input[name="primary"][value="backend"]');
   await tab.evaluate(`document.querySelector('[data-myareas-form]').requestSubmit()`);
   await tab.wait(`!document.querySelector('#modal').open`,'wizard saved and closed');
-  let state=await peopleState();
-  let person=state.people.find(p=>p.id==='azure-a');
-  assert.deepEqual(person.areas,['product','qa']);assert.equal(person.primaryAreaId,'qa');assert.equal(person.onboarding.status,'completado');
+  let person=(await peopleState()).people.find(p=>p.id==='azure-a');
+  assert.deepEqual([...person.areas].sort(),['backend','product']);assert.equal(person.primaryAreaId,'backend');assert.equal(person.onboarding.status,'completado');
   const projected=JSON.parse(await readFile(projectedFile,'utf8'));
-  assert.deepEqual(projected.memberships.find(m=>m.actorId===ana.id),{actorId:ana.id,primaryAreaId:'qa',areaIds:['product','qa']});
-  // --- Menú de identidad: Mis áreas precargado + Cerrar sesión (ESC-04, AC-11) ---
+  assert.deepEqual(projected.memberships.find(m=>m.actorId===ana.id),{actorId:ana.id,primaryAreaId:'backend',areaIds:['backend','product']});
+  // --- Menú de identidad (teclado, móvil) ---
   await tab.wait(`!!document.querySelector('.identity-toggle')`,'identity menu button');
   await tab.click('.identity-toggle');
   await tab.wait(`document.querySelector('[data-myareas-menu]').hidden===false`,'menu opens');
-  // TRUST 5 (obs. 4): flechas recorren las opciones y Escape cierra devolviendo el foco al botón.
-  const key=async(k,code,vk)=>{await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:k,code,windowsVirtualKeyCode:vk},tab.sessionId);await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:k,code,windowsVirtualKeyCode:vk},tab.sessionId);};
   await tab.wait(`document.activeElement?.dataset.myareas==='edit'`,'menu focuses first item');
-  await key('ArrowDown','ArrowDown',40);
+  await key(tab,'ArrowDown','ArrowDown',40);
   await tab.wait(`document.activeElement?.dataset.myareas==='logout'`,'ArrowDown moves to logout');
-  await key('Escape','Escape',27);
+  await key(tab,'Escape','Escape',27);
   await tab.wait(`document.querySelector('[data-myareas-menu]').hidden===true && document.activeElement?.classList.contains('identity-toggle')`,'Escape closes menu and restores focus');
   await tab.click('.identity-toggle');
-  await tab.wait(`document.querySelector('[data-myareas-menu]').hidden===false`,'menu reopens after Escape');
+  await tab.wait(`document.querySelector('[data-myareas-menu]').hidden===false`,'menu reopens');
   assert.ok(await tab.evaluate(`document.querySelector('[data-myareas-menu]').innerText.includes('ana.prueba@example.invalid')`),'menu shows email');
-  assert.ok(await tab.evaluate(`document.querySelector('[data-myareas="logout"]')!==null`),'logout present');
   await capture(tab,'my-areas-menu-desktop.png',1440,1000);
   await capture(tab,'my-areas-menu-mobile.png',390,844,true);
-  // Bug encontrado en UAT: a 390px el bloque de identidad quedaba oculto y Mis áreas / Cerrar sesión eran inalcanzables.
-  const visible=selector=>tab.evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.right<=innerWidth&&r.bottom<=innerHeight;})()`);
-  assert.equal(await visible('.identity-toggle'),true,'identity toggle reachable at 390px');
-  assert.equal(await visible('[data-myareas="edit"]'),true,'Mis áreas reachable at 390px');
-  assert.equal(await visible('[data-myareas="logout"]'),true,'Cerrar sesión reachable at 390px');
+  assert.equal(await visibleIn(tab,'.identity-toggle'),true,'identity toggle reachable at 390px');
+  assert.equal(await visibleIn(tab,'[data-myareas="edit"]'),true,'Mis áreas reachable at 390px');
+  assert.equal(await visibleIn(tab,'[data-myareas="logout"]'),true,'Cerrar sesión reachable at 390px');
   await tab.click('.identity-toggle');await tab.wait(`document.querySelector('[data-myareas-menu]').hidden===true`,'menu closes');
   await capture(tab,'my-areas-identity-mobile.png',390,844,true);
-  await tab.click('.identity-toggle');await tab.wait(`document.querySelector('[data-myareas-menu]').hidden===false`,'menu reopens');
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false},tab.sessionId);
+  // --- Mis áreas: quitar desde el modal y volver a agregar desde «Configurar áreas» ---
+  await tab.click('.identity-toggle');await tab.wait(`document.querySelector('[data-myareas-menu]').hidden===false`,'menu for edit');
   await tab.click('[data-myareas="edit"]');
   await tab.wait(`document.querySelector('#modal')?.open && document.querySelector('#modal').innerText.includes('Mis áreas')`,'editor opens');
-  assert.equal(await tab.evaluate(`document.querySelector('input[name="areas"][value="product"]').checked`),true,'preloaded product');
-  assert.equal(await tab.evaluate(`document.querySelector('input[name="areas"][value="qa"]').checked`),true,'preloaded qa');
-  await tab.click('input[name="areas"][value="qa"]');
+  assert.deepEqual(await mainIds(tab),['product','backend'],'editor preloaded');
+  await tab.click('#modal input[name="areas"][value="backend"]');
+  await tab.wait(`document.querySelector('[data-myareas-primary]').hidden===true`,'single area hides primary');
   await tab.evaluate(`document.querySelector('[data-myareas-form]').requestSubmit()`);
   await tab.wait(`!document.querySelector('#modal').open`,'editor saved');
   person=(await peopleState()).people.find(p=>p.id==='azure-a');
   assert.deepEqual(person.areas,['product']);assert.equal(person.primaryAreaId,'product');
-  // Quitar es definitivo para el autoservicio: el editor ya no ofrece QA (volver a agregarla es de coordinación).
-  await tab.click('.identity-toggle');await tab.wait(`document.querySelector('[data-myareas-menu]').hidden===false`,'menu for re-add check');
+  await tab.click('.identity-toggle');await tab.wait(`document.querySelector('[data-myareas-menu]').hidden===false`,'menu for re-add');
   await tab.click('[data-myareas="edit"]');
   await tab.wait(`document.querySelector('#modal')?.open && document.querySelector('#modal').innerText.includes('Mis áreas')`,'editor reopens');
-  assert.equal(await tab.evaluate(`!!document.querySelector('input[name="areas"][value="qa"]')`),false,'removed area not re-addable');
-  assert.ok(await tab.evaluate(`document.querySelector('#modal').innerText.includes('pide a coordinación')`),'explains how to add');
-  await tab.click('[data-myareas="close"]');
-  // Logout devuelve la URL corporativa en modo sso.
+  await tab.click('#modal [data-myareas="configure"]');await tab.wait(configOpen,'config from editor');
+  await tab.click('#myareas-config input[value="qa"]');
+  await tab.click('#myareas-config [data-myareas="config-apply"]');await tab.wait(`!(${configOpen})`,'applied');
+  await tab.click('input[name="primary"][value="qa"]');
+  await tab.evaluate(`document.querySelector('[data-myareas-form]').requestSubmit()`);
+  await tab.wait(`!document.querySelector('#modal').open`,'re-add saved');
+  person=(await peopleState()).people.find(p=>p.id==='azure-a');
+  assert.deepEqual([...person.areas].sort(),['product','qa']);assert.equal(person.primaryAreaId,'qa');
   const logout=await tab.evaluate(`fetch(${JSON.stringify(base+'/api/logout')},{method:'POST',credentials:'same-origin'}).then(r=>r.json())`);
   assert.equal(logout.logoutUrl,'/dashboard/auth/logout');
-  // Recarga: completado → sin modal (AC-04).
   await cdp('Page.navigate',{url:base},tab.sessionId);
   await tab.wait(`!!document.querySelector('.identity-toggle')`,'reloaded');
   await tab.evaluate('new Promise(r=>setTimeout(r,500))');
   assert.equal(await tab.evaluate(`document.querySelector('#modal').open===true`),false,'no wizard after completion');
-  // --- Bruno: "Ahora no" persiste y reaparece solo en sesión nueva (ESC-03) ---
+  // --- Bruno: "Ahora no" persiste y reaparece solo en sesión nueva ---
   tab=await attach();
   await setCookie(bruno,tab.sessionId);
   await cdp('Page.navigate',{url:base},tab.sessionId);
@@ -166,20 +176,40 @@ test('my-areas browser flow (plan a): confirm assigned areas, remove only, defer
   await cdp('Page.navigate',{url:base},freshTab.sessionId);
   await freshTab.wait(`document.querySelector('#modal')?.open && document.querySelector('#modal').innerText.includes('Bienvenido')`,'wizard reappears in new session');
   await capture(freshTab,'my-areas-wizard-mobile.png',390,844,true);
-  // --- Carla: sin binding → aviso informativo (FA-02, AC-06 visual) ---
+  // --- Carla: sin binding → aviso informativo ---
   const carlaTab=await attach();
   await setCookie(carla,carlaTab.sessionId);
   await cdp('Page.navigate',{url:base},carlaTab.sessionId);
   await carlaTab.wait(`document.querySelector('#modal')?.open && document.querySelector('#modal').innerText.includes('no está vinculado')`,'unlinked notice');
   await carlaTab.click('[data-myareas="close"]');
-  // --- Dana: vinculada pero sin áreas asignadas → aviso, sin selector ---
-  const danaTab=await attach();
+  // --- Dana: vinculada sin áreas → al iniciar sesión se abre directamente «Configurar áreas» ---
+  let danaTab=await attach();
   await setCookie(dana,danaTab.sessionId);
   await cdp('Page.navigate',{url:base},danaTab.sessionId);
-  await danaTab.wait(`document.querySelector('#modal')?.open && document.querySelector('#modal').innerText.includes('no tienes áreas asignadas')`,'unassigned notice');
-  assert.equal(await danaTab.evaluate(`!!document.querySelector('#modal input[name="areas"]')`),false,'no selector without assigned areas');
-  await danaTab.click('[data-myareas="close"]');
-  assert.equal((await peopleState()).people.find(p=>p.id==='azure-d'),undefined,'no phantom record');
+  await danaTab.wait(configOpen,'config popup opens on login without areas');
+  assert.deepEqual(await configIds(danaTab),['product','qa','backend']);
+  await capture(danaTab,'my-areas-config-mobile.png',390,844,true);
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false},danaTab.sessionId);
+  // "Ahora no" sin áreas: no escribe en Personas y no reaparece en la misma sesión.
+  await danaTab.click('#myareas-config [data-myareas="config-cancel"]');await danaTab.wait(`!(${configOpen})`,'config closed');
+  assert.ok(await danaTab.evaluate(`!!document.querySelector('#modal [data-myareas-empty]')`),'empty hint in main modal');
+  await danaTab.click('[data-myareas="defer"]');await danaTab.wait(`!document.querySelector('#modal').open`,'dana deferred');
+  assert.equal((await peopleState()).people.find(p=>p.id==='azure-d'),undefined,'no phantom record on defer');
+  await cdp('Page.navigate',{url:base},danaTab.sessionId);
+  await danaTab.wait(`!!document.querySelector('.identity-toggle')`,'dana reloaded');
+  await danaTab.evaluate('new Promise(r=>setTimeout(r,500))');
+  assert.equal(await danaTab.evaluate(configOpen),false,'no popup in same session after defer');
+  danaTab=await attach();
+  await setCookie(dana,danaTab.sessionId);
+  await cdp('Page.navigate',{url:base},danaTab.sessionId);
+  await danaTab.wait(configOpen,'popup again in new session');
+  await danaTab.click('#myareas-config input[value="qa"]');
+  await danaTab.click('#myareas-config [data-myareas="config-apply"]');await danaTab.wait(`!(${configOpen})`,'dana applied');
+  assert.deepEqual(await mainIds(danaTab),['qa']);
+  await danaTab.evaluate(`document.querySelector('[data-myareas-form]').requestSubmit()`);
+  await danaTab.wait(`!document.querySelector('#modal').open`,'dana saved');
+  person=(await peopleState()).people.find(p=>p.id==='azure-d');
+  assert.deepEqual(person.areas,['qa']);assert.equal(person.primaryAreaId,'qa');assert.equal(person.onboarding.status,'completado');
   assert.deepEqual(exceptions.map(x=>x.text),[]);
  }finally{
   browser.kill('SIGTERM');await new Promise(r=>browser.exitCode!==null?r():browser.once('exit',r));

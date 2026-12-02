@@ -1,21 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {shouldShowOnboarding,validateSelection,selfPayload,deferPayload} from '../public/onboarding-v4/my-areas.js';
+import {shouldShowOnboarding,validateSelection,selfPayload,deferPayload,applyConfiguration} from '../public/onboarding-v4/my-areas.js';
 
 // Historia: work/stories/2026-12-01-onboarding-v4-mis-areas.md (AC-01, AC-02, AC-04)
-// Plan a (v3): el modal confirma las áreas que coordinación asignó; sin áreas asignadas solo se avisa.
-test('onboarding decision (plan a): confirm assigned areas once, notice when none assigned, unlinked/disabled informative',()=>{
+// v4: cada persona configura sus áreas; sin áreas al iniciar sesión se abre directamente la selección.
+test('onboarding decision (v4): select when no areas, confirm once when has areas, unlinked/disabled informative',()=>{
  const assigned={areas:['product','qa'],primaryAreaId:'product'};
  assert.equal(shouldShowOnboarding(null),'none');
  assert.equal(shouldShowOnboarding({linked:false,membership:null,onboarding:null}),'unlinked');
  assert.equal(shouldShowOnboarding({linked:true,enabled:false,membership:assigned,onboarding:null}),'none');
- assert.equal(shouldShowOnboarding({linked:true,membership:null,onboarding:null}),'unassigned');
+ assert.equal(shouldShowOnboarding({linked:true,membership:null,onboarding:null}),'select');
+ assert.equal(shouldShowOnboarding({linked:true,membership:null,onboarding:null},{deferredThisSession:true}),'none');
+ assert.equal(shouldShowOnboarding({linked:true,membership:null,onboarding:{status:'completado',at:'2026-12-01T00:00:00Z'}}),'select');
  assert.equal(shouldShowOnboarding({linked:true,membership:assigned,onboarding:null}),'wizard');
- // Pospuesto: reaparece en una sesión nueva, no en la misma tras posponer.
  assert.equal(shouldShowOnboarding({linked:true,membership:assigned,onboarding:{status:'pospuesto',at:'2026-12-01T00:00:00Z'}}),'wizard');
  assert.equal(shouldShowOnboarding({linked:true,membership:assigned,onboarding:{status:'pospuesto',at:'2026-12-01T00:00:00Z'}},{deferredThisSession:true}),'none');
- // Completado: nunca.
  assert.equal(shouldShowOnboarding({linked:true,membership:assigned,onboarding:{status:'completado',at:'2026-12-01T00:00:00Z'}}),'none');
+});
+
+test('applyConfiguration keeps catalog order, preserves a still-selected primary, auto-primary with one',()=>{
+ const catalog=[{id:'backend'},{id:'product'},{id:'qa'}];
+ assert.deepEqual(applyConfiguration(catalog,['qa','product'],'qa'),{areas:['product','qa'],primary:'qa'});
+ assert.deepEqual(applyConfiguration(catalog,['qa','backend'],'product'),{areas:['backend','qa'],primary:null});
+ assert.deepEqual(applyConfiguration(catalog,['qa'],'product'),{areas:['qa'],primary:'qa'});
+ assert.deepEqual(applyConfiguration(catalog,[],'qa'),{areas:[],primary:null});
+ assert.deepEqual(applyConfiguration(catalog,['ghost','qa'],null),{areas:['qa'],primary:'qa'});
 });
 
 test('selection rules: at least one area, primary required among several, auto with one',()=>{
