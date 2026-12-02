@@ -85,3 +85,7 @@ No se cambian los límites de 40.000 bytes, cuatro herramientas ni tres solicitu
 ## Actualización concurrente de base
 
 La primera preparación se detuvo al detectar que otra publicación había cambiado la base de producción a `5e6deb6`. No alcanzó a modificar servicios. Se incorporó esa versión (corrección del botón Ir de la guía y documentación) como padre del release; los tres archivos backend del arreglo no tienen conflictos. El despliegue exige ahora esa base y preserva la guía publicada.
+
+## Comprobación operativa del perfil
+
+Antes de detener servicios, el despliegue detectó cambios exclusivamente en dos marcadores periódicos de actividad (`cron/ticker_heartbeat`, `cron/ticker_last_success`), con scripts, proceso y revisión de perfil iguales. Se corrigió la comparación para excluir únicamente esos dos marcadores, sin editarlos; se mantiene la verificación de todos los demás archivos. RED y GREEN en `deploy/ticker-red.txt` y `deploy/offline-tests.txt`; nueve pruebas operativas. No hubo cambios productivos en ese intento.

@@ -31,7 +31,7 @@ La sustitución de dos archivos no es una operación atómica conjunta. Hermes p
 python3 work/features/2026-12-02-onboarding-v4-chat-context-budget/deploy/validate-offline.py
 ```
 
-Siete pruebas con archivos temporales y mocks verifican preparación sin reinicios, publicación normal, reversión por fallo web, fallo al iniciar Hermes, sustitución parcial de scripts, carrera de trabajos y detección de cambios de fuente antes de detener servicios. Se preservan modos de archivo y hashes de datos. [Salida ejecutada](offline-tests.txt).
+Nueve pruebas con archivos temporales y mocks verifican preparación sin reinicios, publicación normal, reversión por fallo web, fallo al iniciar Hermes, sustitución parcial de scripts, carrera de trabajos y detección de cambios de fuente antes de detener servicios. Se preservan modos de archivo y hashes de datos. [Salida ejecutada](offline-tests.txt).
 
 ## Límites operativos
 
@@ -39,3 +39,5 @@ Siete pruebas con archivos temporales y mocks verifican preparación sin reinici
 - La preparación falla si producción dejó de coincidir con la base o si el perfil cambió. Se debe reconciliar esa diferencia, sin saltar las comprobaciones.
 - Estas pruebas no validan conectividad real, capacidad de disco, comportamiento nativo del modelo ni la salud del servicio publicado. Esas comprobaciones corresponden al agente principal antes/después de ejecutar el despliegue.
 - El helper no ejecuta inferencias ni cambia sesiones/casos; el proceso temporal de salud no inicia el servidor V4.
+
+Se excluyen de la comparación de configuración únicamente `cron/ticker_heartbeat` y `cron/ticker_last_success`: son señales periódicas del runtime que cambian sin editar el perfil. No se modifican. El resto de archivos, la revisión efectiva del perfil, scripts y procesos siguen verificados. Una prueba comprueba esta exclusión y otra que cambiar `profile.json` aún bloquea antes de parar servicios.

@@ -140,6 +140,25 @@ class DeployTests(unittest.TestCase):
         self.assertIn(m.EXISTING_EXTRACTOR_REVISION, (self.new/'private/keep-existing-extractor.override.yml').read_text())
         self.assert_preserved()
 
+    def test_live_ticker_progress_is_not_a_profile_configuration_change(self):
+        (self.profile/'cron').mkdir()
+        for name in ('ticker_heartbeat', 'ticker_last_success'):
+            (self.profile/'cron'/name).write_text('initial runtime marker')
+        self.prepare()
+        for name in ('ticker_heartbeat', 'ticker_last_success'):
+            (self.profile/'cron'/name).write_text('new runtime marker')
+        m.cutover(self.revision, self.old, self.new)
+        self.assert_preserved()
+        self.assertEqual((self.profile/'cron/ticker_heartbeat').read_text(), 'new runtime marker')
+
+    def test_profile_configuration_drift_still_blocks_before_stopping_anything(self):
+        self.prepare()
+        self.calls.clear()
+        (self.profile/'profile.json').write_text('{"unexpected":true}')
+        with self.assertRaisesRegex(RuntimeError, 'profile or service changed'):
+            m.cutover(self.revision, self.old, self.new)
+        self.assertFalse(any('stop' in args or args[0] == 'systemctl' for args in self.calls))
+
     def test_success_replaces_only_two_scripts_and_web_with_verified_backup(self):
         self.prepare()
         m.cutover(self.revision, self.old, self.new)

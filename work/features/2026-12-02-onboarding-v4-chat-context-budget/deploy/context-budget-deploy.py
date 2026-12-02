@@ -219,6 +219,13 @@ def hermes_state():
     return value
 
 
+def profile_fingerprint():
+    # These two cron liveness markers advance independently of the sealed V4
+    # profile. All other files and the runtime profile revision remain checked.
+    transient = {'cron/ticker_heartbeat', 'cron/ticker_last_success'}
+    return {name: digest for name, digest in fingerprint(PROFILE).items() if name not in transient}
+
+
 def hermes_hashes():
     for target in HERMES_FILES:
         require(target.is_file() and not target.is_symlink(), 'Hermes target is missing or symbolic.')
@@ -297,7 +304,7 @@ def prepare(revision, old_root, new_root):
     require(inspect(WORKER)['health'] == 'healthy', 'Existing extractor is not healthy.')
     before_hermes = hermes_state()
     prior_hermes_hashes = check_hermes_source(old_root, new_root)
-    profile_hashes = fingerprint(PROFILE)
+    profile_hashes = profile_fingerprint()
     check_source(old_root, new_root)
     old_env = old_root/'private/v4.deploy.env'
     old_pin = old_root/'private/keep-existing-extractor.override.yml'
@@ -323,7 +330,7 @@ def prepare(revision, old_root, new_root):
     egress = existing_egress(old_root/'source/scripts/v4-context-egress.py')
     require(service_state(CONTAINER) == {key: current[key] for key in ('id', 'image', 'imageId', 'startedAt')}, 'Prepare changed production web.')
     require(protected_state() == before_protected and hermes_state() == before_hermes, 'A service changed during prepare.')
-    require(hermes_hashes() == prior_hermes_hashes and fingerprint(PROFILE) == profile_hashes, 'Prepare changed Hermes files/profile.')
+    require(hermes_hashes() == prior_hermes_hashes and profile_fingerprint() == profile_hashes, 'Prepare changed Hermes files/profile.')
     image = json_command(['docker', 'image', 'inspect', '--format', '{{json .Id}}', 'dashboardma-onboarding-v4:'+revision])
     record = {'prepared': True, 'revision': revision, 'baseRevision': OLD_WEB_REVISION, 'extractorRevision': EXISTING_EXTRACTOR_REVISION,
         'webImageId': image, 'preflight': preflight, 'preservedServices': before_protected, 'hermesState': before_hermes,
@@ -347,7 +354,7 @@ def cutover(revision, old_root, new_root):
     check_source(old_root, new_root)
     require(check_hermes_source(old_root, new_root) == record['priorHermesHashes'], 'Prior Hermes source changed.')
     require(all(sha256(new_root/'source'/relative) == record['newHermesHashes'][str(target)] for target, relative in HERMES_FILES.items()), 'Prepared Hermes source changed.')
-    require(fingerprint(PROFILE) == record['profileHashes'] and hermes_state() == record['hermesState'], 'Hermes profile or service changed since prepare.')
+    require(profile_fingerprint() == record['profileHashes'] and hermes_state() == record['hermesState'], 'Hermes profile or service changed since prepare.')
     require(all(record['unchangedRuntimeHashes'][name] == sha256(new_root/'source'/name) for name in UNCHANGED_RUNTIME), 'Prepared unrelated runtime changed.')
     require(json_command(['docker', 'image', 'inspect', '--format', '{{json .Id}}', 'dashboardma-onboarding-v4:'+revision]) == record['webImageId'], 'Prepared web image changed.')
     current = inspect(CONTAINER)
@@ -383,7 +390,7 @@ def cutover(revision, old_root, new_root):
         require(all(count == 0 for count in state_jobs().values()), 'A job raced drain; restore old web and wait.')
         stopped_health = compose_health(old_compose)
         require(stopped_health['hermes'].get('available') and stopped_health['hermes'].get('activeRuns') == 0, 'Hermes still has a task after web stop; restore old web and wait.')
-        require(hermes_hashes() == record['priorHermesHashes'] and fingerprint(PROFILE) == record['profileHashes'], 'Hermes files changed before replacement.')
+        require(hermes_hashes() == record['priorHermesHashes'] and profile_fingerprint() == record['profileHashes'], 'Hermes files changed before replacement.')
         before_files = fingerprint(DATA)
         shutil.copytree(DATA, backup/'data', copy_function=shutil.copy2)
         require(fingerprint(backup/'data') == before_files and fingerprint(DATA) == before_files, 'Data backup verification failed.')
@@ -404,7 +411,7 @@ def cutover(revision, old_root, new_root):
         require(health['hermes'].get('available') and health['hermes'].get('profileRevision') == record['hermesStage']['profileRevision'] and health['extractor'].get('available'), 'Published adapters are not healthy.')
         require(fingerprint(DATA) == before_files, 'Data changed after restart; preserve volume and investigate.')
         require(protected_state() == before_protected, 'An unrelated service changed.')
-        require(fingerprint(PROFILE) == record['profileHashes'] and hermes_hashes() == record['newHermesHashes'], 'Hermes profile or scripts changed unexpectedly.')
+        require(profile_fingerprint() == record['profileHashes'] and hermes_hashes() == record['newHermesHashes'], 'Hermes profile or scripts changed unexpectedly.')
         require(all(sha256(Path(file)) == digest for file, digest in private_hashes.items()), 'Private configuration changed.')
         require(existing_egress(new_egress)['policyHash'] == egress['policyHash'], 'Published egress check failed.')
         output = {'published': True, 'revision': revision, 'baseRevision': OLD_WEB_REVISION, 'extractorRevision': EXISTING_EXTRACTOR_REVISION,
@@ -440,7 +447,7 @@ def cutover(revision, old_root, new_root):
                 errors.append('reapply-egress: '+str(error))
             try:
                 wait_healthy('dashboardma-onboarding-v4:'+OLD_WEB_REVISION)
-                require(protected_state() == before_protected and fingerprint(PROFILE) == record['profileHashes'], 'Protected services/profile changed during rollback.')
+                require(protected_state() == before_protected and profile_fingerprint() == record['profileHashes'], 'Protected services/profile changed during rollback.')
             except Exception as error:
                 errors.append('verify-rollback: '+str(error))
         write_json(backup/'rollback.json', {'attempted': stop_attempted, 'hermesAttempted': hermes_touched, 'dataRestored': False,
