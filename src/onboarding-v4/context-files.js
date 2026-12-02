@@ -56,7 +56,7 @@ export class ContextFileService{
  sameExtractor(reserved,current){if(reserved&&hash(reserved)!==hash(current))fail(409,'extractor-changed','Cambió la versión o configuración del extractor. Carga una nueva versión del archivo para procesarla.');}
  quota(state,{newSource=false,newVersion=false,bytes=0}={}){
   const records=[...state.contextFiles.flatMap(f=>f.versions),...state.contextUrls.flatMap(u=>u.captures)],reserved=records.reduce((sum,r)=>sum+(r.originalHash?r.sizeBytes:['queued','capturing'].includes(r.status)?CONTEXT_MAX_BYTES:0),0);
-  if(newSource&&state.contextFiles.length+state.contextUrls.length>=20||newVersion&&records.length>=60||reserved+bytes>200*1024*1024)fail(409,'context-capacity','Se alcanzó la capacidad del contexto: 20 fuentes, 60 versiones o 200 MiB.');
+  if(newSource&&[...state.contextFiles,...state.contextUrls].filter(e=>!e.deletedAt).length>=20||newVersion&&records.length>=60||reserved+bytes>200*1024*1024)fail(409,'context-capacity','Se alcanzó la capacidad del contexto: 20 fuentes, 60 versiones o 200 MiB.');
   if(newVersion&&this.pending.size>=20)fail(429,'context-busy','La cola de extracción está llena. Intenta más tarde.');
  }
  async directory(caseId,entityId,version,{create=false}={}){
@@ -99,12 +99,52 @@ export class ContextFileService{
   exact(input,['expectedRevision','clientRequestId','name','url']);const name=validName(input.name),url=validateContextUrl(input.url,{deniedHosts:this.urlCapture.deniedHosts||[]}).href;
   const r=await this.mutate(id,actor,input,'context-url-register',null,state=>{this.quota(state,{newSource:true});const entity={id:randomUUID(),caseId:id,name,originalUrl:url,createdBy:actor.id,createdAt:now(),activeVersion:0,captures:[]};state.contextUrls.push(entity);replaceContextSelectionSource(state,null,`URL-${entity.id}-v0`,actor);return {urlId:entity.id};});return this.response(r.state,r.result);
  }
+ startCapture(state,actor,entity){
+  const urlId=entity.id,old=`URL-${entity.id}-v${entity.activeVersion}`,version=entity.captures.length+1,sourceId=`URL-${entity.id}-v${version}`,job=this.makeJob(state,actor,{kind:'capture',urlId,version,inputHash:hash({url:entity.originalUrl,version})});
+  entity.captures.push({version,sourceId,originalUrl:entity.originalUrl,finalUrl:null,redirectChain:[],requestedBy:actor.id,requestedAt:now(),capturedAt:null,captureJobId:job.id,status:'queued',httpStatus:null,mediaType:null,sizeBytes:0,originalHash:null,extractedHash:null,extractor:null,fragmentCount:0,coverage:emptyCoverage(),errorCode:null});entity.activeVersion=version;replaceContextSelectionSource(state,old,sourceId,actor);return {urlId,version,jobId:job.id,sourceId};
+ }
  async captureUrl(id,actor,urlId,input){
   exact(input,['expectedRevision','clientRequestId']);const r=await this.mutate(id,actor,input,'context-url-capture',{urlId},state=>{
-   const entity=state.contextUrls.find(u=>u.id===urlId);if(!entity)fail(404,'context-not-found','Enlace no encontrado en este expediente.');this.quota(state,{newVersion:true,bytes:CONTEXT_MAX_BYTES});
-   const old=`URL-${entity.id}-v${entity.activeVersion}`,version=entity.captures.length+1,sourceId=`URL-${entity.id}-v${version}`,job=this.makeJob(state,actor,{kind:'capture',urlId,version,inputHash:hash({url:entity.originalUrl,version})});
-   entity.captures.push({version,sourceId,originalUrl:entity.originalUrl,finalUrl:null,redirectChain:[],requestedBy:actor.id,requestedAt:now(),capturedAt:null,captureJobId:job.id,status:'queued',httpStatus:null,mediaType:null,sizeBytes:0,originalHash:null,extractedHash:null,extractor:null,fragmentCount:0,coverage:emptyCoverage(),errorCode:null});entity.activeVersion=version;replaceContextSelectionSource(state,old,sourceId,actor);return {urlId,version,jobId:job.id};
+   const entity=state.contextUrls.find(u=>u.id===urlId&&!u.deletedAt);if(!entity)fail(404,'context-not-found','Enlace no encontrado en este expediente.');this.quota(state,{newVersion:true,bytes:CONTEXT_MAX_BYTES});
+   const {sourceId,...result}=this.startCapture(state,actor,entity);return result;
   });if(!r.replayed)this.schedule(r.state,r.result,actor);return this.response(r.state,r.result);
+ }
+ // Editar y eliminar fuentes (historia 2026-12-02-onboarding-v4-editar-eliminar).
+ activeEntity(state,kind,entityId){const entity=(kind==='file'?state.contextFiles:state.contextUrls).find(e=>e.id===entityId&&!e.deletedAt);if(!entity)fail(404,'context-not-found',kind==='file'?'Archivo no encontrado en este expediente.':'Enlace no encontrado en este expediente.');return entity;}
+ /** Retiro lógico: fuera de selección; trabajos en curso cancelados sin publicar; evidencia conservada. */
+ retireEntity(state,actor,kind,entity){
+  const at=now(),prefix=`${kind==='file'?'FILE':'URL'}-${entity.id}-v`,cancelled=[];
+  entity.deletedAt=at;entity.deletedBy=actor.id;
+  for(const job of state.contextFileJobs)if((kind==='file'?job.fileId:job.urlId)===entity.id&&busy(job)){job.status='cancelled';job.finishedAt=at;job.errorCode='source-deleted';cancelled.push(job.id);}
+  for(const record of entity.versions||entity.captures||[])if(['queued','extracting','capturing','running'].includes(record.status))record.status='cancelled';
+  const selection=getContextSelection(state);if(selection.selectedSourceIds.some(id=>id.startsWith(prefix)))applyContextSelection(state,selection.selectedSourceIds.filter(id=>!id.startsWith(prefix)),actor);
+  return cancelled;
+ }
+ abortJobs(ids){for(const id of ids||[])this.pending.get(id)?.abort();}
+ async rename(id,actor,kind,entityId,input){
+  exact(input,['expectedRevision','clientRequestId','name']);const name=validName(input.name);
+  const r=await this.mutate(id,actor,input,'context-source-rename',{kind,entityId},state=>{const entity=this.activeEntity(state,kind,entityId);entity.displayName=name;entity.renamedBy=actor.id;entity.renamedAt=now();return {...(kind==='file'?{fileId:entityId}:{urlId:entityId}),name};});
+  return this.response(r.state,r.result);
+ }
+ async retire(id,actor,kind,entityId,input){
+  exact(input,['expectedRevision','clientRequestId']);
+  const r=await this.mutate(id,actor,input,'context-source-delete',{kind,entityId},state=>{const entity=this.activeEntity(state,kind,entityId);return {...(kind==='file'?{fileId:entityId}:{urlId:entityId}),cancelledJobs:this.retireEntity(state,actor,kind,entity)};});
+  if(!r.replayed)this.abortJobs(r.result.cancelledJobs);return this.response(r.state,r.result);
+ }
+ /** Cambiar enlace: enlace nuevo con su lectura; el anterior se retira (sus capturas conservan su URL y huella). */
+ async replaceUrl(id,actor,urlId,input){
+  exact(input,['expectedRevision','clientRequestId','url']);const url=validateContextUrl(input.url,{deniedHosts:this.urlCapture.deniedHosts||[]}).href;
+  const r=await this.mutate(id,actor,input,'context-url-replace',{urlId},state=>{
+   const old=this.activeEntity(state,'url',urlId),wasSelected=getContextSelection(state).selectedSourceIds.some(s=>s.startsWith(`URL-${old.id}-v`));
+   const cancelledJobs=this.retireEntity(state,actor,'url',old);old.replacedAt=now();
+   this.quota(state,{newSource:true,newVersion:true,bytes:CONTEXT_MAX_BYTES});
+   const entity={id:randomUUID(),caseId:id,name:old.name,...(old.displayName?{displayName:old.displayName}:{}),originalUrl:url,replaces:old.id,createdBy:actor.id,createdAt:now(),activeVersion:0,captures:[]};
+   state.contextUrls.push(entity);old.replacedBy=entity.id;
+   const {sourceId,...result}=this.startCapture(state,actor,entity);
+   if(wasSelected){const selection=getContextSelection(state);applyContextSelection(state,[...selection.selectedSourceIds.filter(s=>s!==sourceId),sourceId],actor);}
+   return {...result,replacedUrlId:old.id,cancelledJobs};
+  });
+  if(!r.replayed){this.abortJobs(r.result.cancelledJobs);this.schedule(r.state,r.result,actor);}return this.response(r.state,r.result);
  }
  async retry(id,actor,fileId,version,input){
   exact(input,['expectedRevision','clientRequestId']);await this.ready;const before=await this.get(id,actor,{edit:true}),replay=(before.contextFileReceipts||[]).some(r=>r.actorId===actor.id&&r.clientRequestId===input.clientRequestId);let identity=null;
@@ -122,7 +162,7 @@ export class ContextFileService{
   const work=this.queue.then(()=>this.run(state.id,jobId,actor,controller.signal)).catch(()=>{}).finally(()=>this.pending.delete(jobId));this.queue=work;
  }
  async updateJob(id,jobId,actor,change,{authorize=true}={}){
-  return this.store.serial(async()=>{const before=authorize?await this.get(id,actor,{edit:true}):await this.store.read(id);if(!before)return null;const state=ensureContextState(clone(before)),job=state.contextFileJobs.find(j=>j.id===jobId);if(!job)return null;const {entity,record}=this.locate(state,job);if(!record)return null;await change(state,job,entity,record);await this.commit(before,state,'context-job',actor);return state;});
+  return this.store.serial(async()=>{const before=authorize?await this.get(id,actor,{edit:true}):await this.store.read(id);if(!before)return null;const state=ensureContextState(clone(before)),job=state.contextFileJobs.find(j=>j.id===jobId);if(!job)return null;const {entity,record}=this.locate(state,job);if(!record||entity?.deletedAt)return null;await change(state,job,entity,record);await this.commit(before,state,'context-job',actor);return state;});
  }
  async run(id,jobId,originalActor,signal){
   const configured=this.users.find(u=>u.id===originalActor.id),actor=configured?{...originalActor,roles:configured.roles}:originalActor;
@@ -202,7 +242,7 @@ export class ContextFileService{
   if(currentRecord?.originalHash!==record.originalHash)fail(409,'context-integrity','La versión cambió durante la lectura.');return {body,contentType,fileName:name,disposition:disposition(name,mode)};
  }
  async project(id,actor){
-  await this.ready;const state=await this.get(id,actor),selection=getContextSelection(state),sources=contextSourceRecords(state).map(s=>({id:s.id,kind:s.kind,name:s.name,version:s.version,contentHash:s.contentHash,status:s.status,selected:selection.selectedSourceIds.includes(s.id),selectable:true,coverage:typeof s.coverage==='string'?{partial:s.coverage!=='complete',limitations:s.coverage==='not-read'?['Fuente sin texto extraído.']:[]}:s.coverage}));
+  await this.ready;const state=await this.get(id,actor),selection=getContextSelection(state),sources=contextSourceRecords(state).map(s=>({id:s.id,kind:s.kind,name:s.name,version:s.version,contentHash:s.contentHash,status:s.status,selected:selection.selectedSourceIds.includes(s.id),selectable:!s.retired,retired:Boolean(s.retired),coverage:typeof s.coverage==='string'?{partial:s.coverage!=='complete',limitations:s.coverage==='not-read'?['Fuente sin texto extraído.']:[]}:s.coverage}));
   const base=CHAT_FIELDS.filter(key=>state.functional[key]!==undefined).map(key=>({id:`case.${id}.${key}`,kind:'case-field',name:key,version:state.functionalVersion,contentHash:hash(state.functional[key]),status:'ready',selected:true,selectable:false,coverage:{partial:false,limitations:[]}}));
   const analysisJobs=(state.contextJobs||[]).map(j=>publicJob({...j,kind:'analyze',fileId:null,urlId:null,version:null,diagnosisJobId:j.id,requestedBy:j.actorId,status:j.status==='in-progress'?'running':j.status,stage:j.status==='queued'?'queued':j.status==='in-progress'?'analyzing':'finished'}));
   const currentGraph=state.contextGraphs?.at(-1);

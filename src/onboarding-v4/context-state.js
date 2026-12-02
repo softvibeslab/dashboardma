@@ -3,7 +3,7 @@ const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof v
 export const contextHash=value=>createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
 const fail=(status,code,message)=>{throw Object.assign(Error(message),{status,code});};
 const coverage=value=>({partial:value?.partial===true,limitations:Array.isArray(value?.limitations)?[...value.limitations]:[]});
-const status=value=>({queued:'pending',extracting:'pending',capturing:'pending',interrupted:'failed'}[value]||value||'registered');
+const status=value=>({queued:'pending',extracting:'pending',capturing:'pending',interrupted:'failed',cancelled:'failed'}[value]||value||'registered');
 export function azureContextSourceRecords(state){
  const result=[];
  for(const snapshot of state.sourceSnapshots||[]){if(!snapshot.snapshot?.root)continue;
@@ -23,7 +23,8 @@ export function contextSourceRecords(state){
   for(const record of (entity[versions]?.length?entity[versions]:[null])){
   const version=record?.version??0,id=record?.sourceId||`${kind==='file'?'FILE':'URL'}-${entity.id}-v${version}`;
   const identity={id,version,originalHash:record?.originalHash||null,extractedHash:record?.extractedHash||null,extractor:record?.extractor||null,fragmentCount:record?.fragmentCount||0,...(kind==='url'?{originalUrl:entity.originalUrl,finalUrl:record?.finalUrl||null,capturedAt:record?.capturedAt||null}:{})};
-  result.push({id,kind,active:version===entity.activeVersion,name:entity.name||entity.originalUrl||'',version,contentHash:contextHash(identity),originalHash:identity.originalHash,extractedHash:identity.extractedHash,status:status(record?.status),coverage:{...coverage(record?.coverage),partial:record?.status==='partial'||Boolean(record?.coverage?.omittedUnits)||Boolean(record?.coverage?.limitations?.length)||record?.coverage?.partial===true},record:record||null,parentId:entity.id,[kind==='file'?'fileId':'urlId']:entity.id});
+  // Retiro lógico (historia 2026-12-02-onboarding-v4-editar-eliminar): la fuente se conserva como evidencia histórica.
+  result.push({id,kind,active:!entity.deletedAt&&version===entity.activeVersion,retired:Boolean(entity.deletedAt),name:entity.name||entity.originalUrl||'',version,contentHash:contextHash(identity),originalHash:identity.originalHash,extractedHash:identity.extractedHash,status:status(record?.status),coverage:{...coverage(record?.coverage),partial:record?.status==='partial'||Boolean(record?.coverage?.omittedUnits)||Boolean(record?.coverage?.limitations?.length)||record?.coverage?.partial===true},record:record||null,parentId:entity.id,[kind==='file'?'fileId':'urlId']:entity.id});
   }
  }
  return result;
@@ -31,7 +32,7 @@ export function contextSourceRecords(state){
 export function getContextSelection(state){return state.contextSelection?structuredClone(state.contextSelection):{revision:0,selectedSourceIds:contextSourceRecords(state).filter(s=>s.active!==false).map(s=>s.id),updatedBy:null,updatedAt:null};}
 export function ensureContextState(state){state.contextFiles||=[];state.contextUrls||=[];state.contextFileJobs||=[];state.contextFileReceipts||=[];state.contextSelection||=getContextSelection(state);return state;}
 export function applyContextSelection(state,ids,actor){
- if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.length>3000||ids.some(id=>typeof id!=='string'||!contextSourceRecords(state).some(s=>s.id===id)))fail(400,'invalid-input','Selecciona fuentes actuales del expediente.');
+ if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.length>3000||ids.some(id=>typeof id!=='string'||!contextSourceRecords(state).some(s=>s.id===id&&!s.retired)))fail(400,'invalid-input','Selecciona fuentes actuales del expediente.');
  const previous=getContextSelection(state);state.contextSelection={revision:previous.revision+1,selectedSourceIds:[...ids],updatedBy:typeof actor==='string'?actor:actor?.id||null,updatedAt:new Date().toISOString()};return state.contextSelection;
 }
 export function replaceContextSelectionSource(state,oldId,newId,actor){const selection=getContextSelection(state);if(!oldId||!selection.selectedSourceIds.includes(oldId))return selection;const ids=[...new Set(selection.selectedSourceIds.map(id=>id===oldId?newId:id))];return applyContextSelection(state,ids,actor);}

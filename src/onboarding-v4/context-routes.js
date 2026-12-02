@@ -42,5 +42,8 @@ export async function handleContextRoutes({req,res,url,id,tail,actor,service,sen
  if((match=tail.match(/^\/context\/urls\/([a-f0-9-]+)\/captures$/))){send(res,202,await service.captureUrl(id,actor,match[1],await parseBody(req)));return true;}
  if((match=tail.match(/^\/context\/files\/([a-f0-9-]+)\/versions\/([1-9]\d*)\/retry$/))){send(res,202,await service.retry(id,actor,match[1],Number(match[2]),await parseBody(req)));return true;}
  if(tail==='/context/selection'){send(res,200,await service.select(id,actor,await parseBody(req)));return true;}
+ if((match=tail.match(/^\/context\/(files|urls)\/([a-f0-9-]+)\/rename$/))){send(res,200,await service.rename(id,actor,match[1]==='files'?'file':'url',match[2],await parseBody(req)));return true;}
+ if((match=tail.match(/^\/context\/(files|urls)\/([a-f0-9-]+)\/delete$/))){send(res,200,await service.retire(id,actor,match[1]==='files'?'file':'url',match[2],await parseBody(req)));return true;}
+ if((match=tail.match(/^\/context\/urls\/([a-f0-9-]+)\/replace$/))){send(res,202,await service.replaceUrl(id,actor,match[1],await parseBody(req)));return true;}
  return false;
 }

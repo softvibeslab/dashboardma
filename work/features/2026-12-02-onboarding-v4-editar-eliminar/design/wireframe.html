@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Editar y eliminar: archivos del requerimiento y funcionalidades (datos sintéticos)</title>
+<style>
+:root{--ink:#1d352d;--muted:#5f6f66;--line:#d7e1d5;--green:#196449;--soft:#f1f5ed;--danger:#9d4b3e}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f3;color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px}
+h1{font-size:18px;margin:0 0 4px}.note{color:var(--muted);font-size:12px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;align-items:start}
+.frame{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.frame>h2{font-size:14px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.state{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:10px 0}.row b{display:block}.row small{color:var(--muted)}.row .grow{flex:1;min-width:0}
+button{font:inherit;font-size:12px;border-radius:8px;padding:6px 10px;border:1px solid #b9cbb9;background:#fff;color:var(--green);font-weight:600}
+.primary{background:var(--green);color:#fff;border-color:var(--green)}.danger{color:var(--danger);border-color:#e2bdb3}.dangerbg{background:var(--danger);color:#fff;border-color:var(--danger)}
+.menu{border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px #1d352d1f;background:#fff;width:220px;margin:6px 0 0 auto;padding:4px}
+.menu div{padding:8px 10px;border-radius:7px}.menu div:hover{background:var(--soft)}.menu .del{color:var(--danger)}
+.dialog{border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 12px 30px #1d352d1f}
+.dialog h3{margin:0 0 6px;font-size:16px}.dialog p{margin:0 0 10px;color:var(--muted);font-size:13px}
+input{font:inherit;width:100%;border:1px solid #b9cbb9;border-radius:8px;padding:8px 10px;margin:4px 0 10px}
+.actions{display:flex;gap:8px;justify-content:flex-end}
+.cite{border:1px dashed #d9c3bb;border-radius:8px;padding:6px 10px;font-size:12px;color:var(--muted)}
+.tag{font-size:10px;background:#fbe9e3;color:var(--danger);border-radius:5px;padding:2px 6px;margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px;border-top:1px solid var(--line);text-align:left}th{color:var(--muted);font-size:10px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<h1>Editar y eliminar · archivos del requerimiento y funcionalidades</h1>
+<p class="note">Wireframe estático con datos sintéticos. Historia: work/stories/2026-12-02-onboarding-v4-editar-eliminar.md.</p>
+<div class="grid">
+
+<section class="frame">
+ <h2>1 · Archivos del requerimiento: menú «⋯»</h2>
+ <div class="row"><span class="grow"><b>requisitos.docx</b><small>Lectura completa · en contexto</small></span><button>Abrir</button><button aria-haspopup="menu">⋯</button></div>
+ <div class="menu" role="menu"><div role="menuitem">Renombrar</div><div role="menuitem">Reemplazar con nueva versión</div><div role="menuitem" class="del">Eliminar de V4</div></div>
+ <div class="row"><span class="grow"><b>Documento de referencia</b><small>https://example.invalid/doc · capturado</small></span><button>Leer enlace</button><button>⋯</button></div>
+ <div class="state">Menú de un enlace</div>
+ <div class="menu"><div>Renombrar</div><div>Cambiar enlace</div><div class="del">Eliminar de V4</div></div>
+</section>
+
+<section class="frame">
+ <h2>2 · Diálogos de archivos</h2>
+ <div class="state">Renombrar</div>
+ <div class="dialog"><h3>Renombrar</h3><p>El nombre cambia; versiones, contenido y selección se conservan.</p><input value="requisitos-v2.docx" aria-label="Nombre"><div class="actions"><button>Cancelar</button><button class="primary">Guardar</button></div></div>
+ <div class="state">Cambiar enlace</div>
+ <div class="dialog"><h3>Cambiar enlace</h3><p>Se leerá el enlace nuevo como una versión nueva; la anterior queda en el historial.</p><input value="https://example.invalid/doc-nuevo" aria-label="URL"><div class="actions"><button>Cancelar</button><button class="primary">Guardar y leer</button></div></div>
+ <div class="state">Eliminar de V4</div>
+ <div class="dialog"><h3>¿Eliminar «anexo.pdf» del requerimiento?</h3><p>Sale de la lista y del contexto. Si se estaba leyendo, se cancela. No se borra el archivo original y los análisis anteriores lo mostrarán como «fuente eliminada».</p><div class="actions"><button>Cancelar</button><button class="dangerbg">Eliminar de V4</button></div></div>
+</section>
+
+<section class="frame">
+ <h2>3 · Cita histórica a una fuente eliminada</h2>
+ <div class="cite">requisitos.docx · v1 <span class="tag">fuente eliminada</span></div>
+</section>
+
+<section class="frame">
+ <h2>4 · Funcionalidades: menú «⋯» por fila</h2>
+ <table><tr><th>FUNCIONALIDAD</th><th>ETAPA</th><th></th></tr>
+ <tr><td><b>Buscador</b><br><small>e497aca0</small></td><td>En preparación</td><td><button>⋯</button></td></tr></table>
+ <div class="state">Quien lo creó</div>
+ <div class="menu"><div>Editar título e iniciativa</div><div class="del">Eliminar</div></div>
+ <div class="state">Otra persona (sin opción Eliminar)</div>
+ <div class="menu"><div>Editar título e iniciativa</div></div>
+</section>
+
+<section class="frame">
+ <h2>5 · Diálogos de funcionalidades</h2>
+ <div class="dialog"><h3>Editar título e iniciativa</h3><input value="Buscador de productos" aria-label="Título"><input value="Piloto ficticio" aria-label="Iniciativa"><div class="actions"><button>Cancelar</button><button class="primary">Guardar</button></div></div>
+ <div class="state">Eliminar (solo quien lo creó)</div>
+ <div class="dialog"><h3>¿Eliminar «Buscador»?</h3><p>Desaparece para todo el equipo: bandejas, búsquedas y guía. No se borra nada en Azure.</p><div class="actions"><button>Cancelar</button><button class="dangerbg">Eliminar requerimiento</button></div></div>
+ <div class="state">Link directo a un requerimiento eliminado</div>
+ <div class="dialog"><h3>Este requerimiento fue eliminado</h3><div class="actions"><button class="primary">Volver a Equipo</button></div></div>
+</section>
+
+</div>
+</body>
+</html>
