@@ -33,3 +33,5 @@ La inspección de código confirma los caminos de recuperación que las pruebas 
 | `deploy/test-deploy.py` | `c9bde983219e5cb25682a4d95409f57e9d36be454833fc6b2987c5a666395adc` |
 | `deploy/README.md` | `60e26898b49caef2fb50ac51bd9d633b2957242f4c8b9da2294e8f4b2ddf842f` |
 | `evidence/deploy-green.txt` | `623c246a5bbcad6aec3e5eefb077fe4772a3aaf9152aea3406eb9e8b77e64036` |
+
+Normalización final por el coordinador: se retiró únicamente una línea vacía al final de la receta; AST Python idéntico. SHA-256 del archivo preparado para publicación: `0e9f3ab1045244cdabb2aa5d1d6c579b2e5846cebae2831b8b0d0daa9ca85042`. Sin cambio de comportamiento.
