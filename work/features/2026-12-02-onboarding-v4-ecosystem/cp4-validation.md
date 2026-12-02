@@ -95,3 +95,7 @@ Los recursos metodológicos canónicos se conservan byte por byte, incluidos sal
 ## Verificación publicada
 
 Imagen saludable, bundle27 verificado, diez controles públicos PASS y reapertura del guardado confirmada. Caso solicitado: proyección de cinco etapas/seis CP/24 apartados sin modificación de bytes persistidos. El respaldo y los 19 archivos productivos coinciden durante el corte. [Acta](publication.md).
+
+## Seguimiento posterior del caso real
+
+[Auditoría nueva y pendientes](evidence/live-run/README.md), con [dashboard QA](evidence/live-run/qa-dashboard.html): 11 comprobaciones de proyección e integridad aprobadas, diez comprobaciones públicas repetidas y disponibilidad de Hermes/extractor verificada. La generación e incorporación en el caso real siguen pendientes de sesión Microsoft. El caso conserva sus dos respuestas confirmadas; falta diagnóstico vigente, clasificación de proyecto y aprobador independiente. Esta auditoría no cierra los CP del requerimiento ni modifica el cierre de la entrega del portal.
