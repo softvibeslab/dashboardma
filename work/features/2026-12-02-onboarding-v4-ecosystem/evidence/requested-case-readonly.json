@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "case": "requested-case",
+  "readOnly": true,
+  "stages": 5,
+  "checkpoints": 6,
+  "storySections": 24,
+  "persistedBytesUnchanged": true,
+  "scope": "domain projection; question analysis not included in this direct check"
+}

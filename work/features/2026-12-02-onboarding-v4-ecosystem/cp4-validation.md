@@ -1,6 +1,6 @@
 # CP4 Validation
 
-**Status:** validated · pendiente verificación de publicación
+**Status:** validated · publicación verificada
 
 ## Evidencia TDD
 
@@ -89,3 +89,9 @@ La validación automática del producto no sustituye las decisiones humanas de l
 ## Preparación operativa
 
 15/15 pruebas offline del despliegue: gate de nuevas escrituras, espera de trabajos, snapshot, rollback y retención del gate ante restauración incompleta. Bundle verificado dentro de imagen durante prepare. [Revisión independiente](evidence/deploy-readonly-review.md), [salida](evidence/deploy-gate-green.txt). El drain observa trabajos persistidos y no promete contar todos los handlers HTTP de Azure todavía en lectura; el límite y seguimiento quedan declarados en esa revisión.
+
+Los recursos metodológicos canónicos se conservan byte por byte, incluidos saltos Markdown y espacios finales del repositorio fuente; no se normalizan porque invalidaría el pin. `git diff HEAD^ HEAD --check -- src public scripts Dockerfile.onboarding-v4 Dockerfile.onboarding-v4.dockerignore package.json test` pasó para código/configuración productivos.
+
+## Verificación publicada
+
+Imagen saludable, bundle27 verificado, diez controles públicos PASS y reapertura del guardado confirmada. Caso solicitado: proyección de cinco etapas/seis CP/24 apartados sin modificación de bytes persistidos. El respaldo y los 19 archivos productivos coinciden durante el corte. [Acta](publication.md).
