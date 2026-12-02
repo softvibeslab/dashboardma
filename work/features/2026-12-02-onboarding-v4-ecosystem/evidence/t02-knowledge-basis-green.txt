@@ -1,0 +1,33 @@
+✔ only incorporated current details become case-shared sources with explicit epistemic labels (17.011042ms)
+✔ detail sources preserve access checks, newest version and source/methodology validity (11.99625ms)
+✔ changing an incorporated detail invalidates captured evidence even without changing a functional field (8.127416ms)
+✔ large detail text stays inside the existing context budget and retains hypothesis labels (15.904625ms)
+✔ confirmed questions depend on incorporated detail versions and become stale when it changes (6.503625ms)
+✔ an incorporated hypothesis cannot become supported just by being cited in new enrichment (6.171917ms)
+✔ real-provider probe itself completes with an injected synthetic transport and mixed context (161.160959ms)
+✔ failed synthetic probe preserves its payload and explicit resume skips completed stages (188.277958ms)
+✔ eight bounded stages produce a complete reviewable proposal without saving functional fields (65.199708ms)
+✔ exact human selection applies fields, details and area questions once and retains scenario dependency (61.331709ms)
+✔ scenario selection requires its criterion and does not partially save on failure (89.19075ms)
+✔ failed stage requires explicit resume and never repeats completed stages (71.024541ms)
+✔ changed human functional or selected source makes old proposal obsolete without overwriting (56.507375ms)
+✔ unread citations and out-of-stage operations fail without admitting fabricated content (17.443166ms)
+✔ shared readers cannot access private jobs or apply another actors proposal (50.154167ms)
+✔ restart interrupts jobs durably and explicit resume retains completed results (3.179541ms)
+✔ profile failure and invalid input do not reserve a job or perform inference (2.24375ms)
+✔ details-only incorporation invalidates existing functional acceptance and discloses hypotheses (45.035041ms)
+✔ private artifact is literal reviewable markdown with versioned methodology and no context bodies (43.21575ms)
+✔ canonical method bundle fits all eight native input budgets (105.546792ms)
+✔ details with an already managed question still invalidate functional approval (157.83625ms)
+✔ three failed attempts stop resuming and keep successful stages (28.462959ms)
+✔ edits during inference reject the captured result and stop remaining stages (11.669833ms)
+✔ stage-local operation keys cannot collide while assembling scenario references (40.095917ms)
+✔ missing diagnosis capability blocks admission before spending earlier stage calls (2.82375ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 923.730083

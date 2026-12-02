@@ -30,12 +30,14 @@ function scopeLabel(coverage) {
 
 const activityActive=new Set(['queued','preparing-context','running','in-progress','loading']);
 const activityState=value=>activityActive.has(value)?'running':['completed','failed','cancelled','obsolete','interrupted'].includes(value)?value:'unknown';
-const activityLabels={chat:'Conversación',diagnosis:'Diagnóstico',summary:'Resumen',enrich:'Enriquecimiento',graph:'Mapa de contexto',extract:'Extracción de archivo',capture:'Lectura de enlace',apply:'Incorporación de cambios'};
+const activityLabels={chat:'Conversación',diagnosis:'Diagnóstico',summary:'Resumen',enrich:'Enriquecimiento',graph:'Mapa de contexto',extract:'Extracción de archivo',capture:'Lectura de enlace',apply:'Incorporación de cambios',ecosystem:'Enriquecimiento completo'};
 function activityRoute(path,options={}){
  const match=path.match(/^\/cases\/([^/?]+)(\/[^?]*)?(?:\?.*)?$/);if(!match)return null;
  const caseId=decodeURIComponent(match[1]),tail=match[2]||'',body=options.body||{};let kind;
  if(options.method==='POST'){
   if(tail==='/ai/generate')kind=body.purpose==='summary'?'summary':'enrich';
+  else if(tail==='/ecosystem/enrich'||/^\/ecosystem\/jobs\/[^/]+\/resume$/.test(tail))kind='ecosystem';
+  else if(/^\/ecosystem\/jobs\/[^/]+\/apply$/.test(tail))kind='apply';
   else if(tail==='/diagnosis')kind='diagnosis';
   else if(tail==='/context/analyze')kind='graph';
   else if(/^\/chat\/sessions\/[^/]+\/messages$/.test(tail))kind='chat';
@@ -43,7 +45,7 @@ function activityRoute(path,options={}){
  }
  return {caseId,tail,body,kind};
 }
-function activityChanges(before,after){
+function activityChanges(before,after,receipt){
  if(!before?.case||!after?.case)return 'La operación fue confirmada. Consulta la ficha actualizada para revisar su contenido.';
  const old=before.case.functional||{},next=after.case.functional||{};
  const changes=[];
@@ -54,6 +56,7 @@ function activityChanges(before,after){
    changes.push(added.length?`Se agregaron ${added.length} pregunta${added.length===1?'':'s'}: ${added.slice(0,3).map(q=>String(q.text||q.id).slice(0,160)).join(' · ')}${added.length>3?' · y '+(added.length-3)+' más':''}.`:'Se actualizaron las preguntas.');
   }else changes.push(`Se actualizó: ${label}.`);
  }
+ if(receipt?.id)for(const id of array(receipt.sections)){const detail=array(after.ecosystem?.details).find(d=>d.id===id);if(detail)changes.push(`Se incorporó el detalle: ${String(detail.title||id).slice(0,160)}.`);}
  return changes.length?`${changes.join(' ')} Revisión ${after.case.revision}.`:'La operación fue confirmada; no hay campos funcionales nuevos en esta respuesta.';
 }
 /** Activity comes only from existing API results. It never starts an inference. */
@@ -71,12 +74,13 @@ export function createHermesActivity(){
  }
  function job(id,kind,value,force=false){
   const jobId=value.executionId||value.id;if(!jobId)return;
-  const rows=entries(id),existing=[...rows.values()].find(row=>row.key.endsWith(':'+jobId));
+  const rows=entries(id);for(const requestId of [value.requestId,...array(value.resumeRequestIds)])if(requestId&&requestId!==jobId){const request=rows.get(kind+':'+requestId);if(request&&['running','unknown'].includes(request.status))force=true;rows.delete(kind+':'+requestId);}
+  const existing=[...rows.values()].find(row=>row.key.endsWith(':'+jobId));
   if(existing)kind=existing.kind;
   const key=kind+':'+jobId,prior=rows.get(key),status=activityState(value.status);
-  if(prior&&!['running','unknown'].includes(prior.status)&&status==='running')return prior;
+  if(prior&&!force&&!['running','unknown'].includes(prior.status)&&status==='running')return prior;
   if(!prior&&!force&&status!=='running')return;
-  const summaries={chat:'Hermes terminó la respuesta. Puedes leerla en la conversación.',diagnosis:'El diagnóstico está disponible; revisa los hallazgos y las preguntas propuestas.',summary:'Se generó un resumen para revisar.',enrich:'Se generó una propuesta para revisar. Todavía no se incorporó a la ficha.',graph:'Se actualizó el mapa de evidencia del contexto.',extract:'Finalizó la extracción del archivo. Revisa su cobertura antes de agregarlo al contexto.',capture:'Finalizó la lectura del enlace. Revisa su cobertura antes de agregarlo al contexto.'};
+  const summaries={ecosystem:'Hermes terminó el enriquecimiento completo. Las secciones, preguntas y checkpoints están disponibles para revisar antes de incorporar.',chat:'Hermes terminó la respuesta. Puedes leerla en la conversación.',diagnosis:'El diagnóstico está disponible; revisa los hallazgos y las preguntas propuestas.',summary:'Se generó un resumen para revisar.',enrich:'Se generó una propuesta para revisar. Todavía no se incorporó a la ficha.',graph:'Se actualizó el mapa de evidencia del contexto.',extract:'Finalizó la extracción del archivo. Revisa su cobertura antes de agregarlo al contexto.',capture:'Finalizó la lectura del enlace. Revisa su cobertura antes de agregarlo al contexto.'};
   const summary=status==='completed'?summaries[kind]:status==='running'?'La tarea continúa. Puedes seguir trabajando.':status==='unknown'?'No pudimos confirmar el estado. No se repetirá la solicitud automáticamente.':status==='failed'?'La tarea no se completó. Revisa el resultado antes de volver a intentarlo.':status==='obsolete'?'El contexto cambió; el resultado anterior requiere revisión.':status==='cancelled'?'La tarea fue cancelada.':'La tarea se interrumpió; no se repitió automáticamente.';
   return put(id,key,{kind,label:activityLabels[kind],status,summary,questionId:value.questionId||prior?.questionId,stage:value.stage||value.status});
  }
@@ -92,7 +96,8 @@ export function createHermesActivity(){
   if(c||value.run||value.jobs)unverified.delete(id);
   for(const j of array(c?.aiExecutions))job(id,j.purpose==='summary'?'summary':'enrich',j);
   for(const j of array(view.questionWorkspace?.jobs))job(id,j.cause==='context-analyze'?'graph':'diagnosis',j);
-  for(const j of array(value.jobs))job(id,j.kind==='analyze'?'graph':j.kind==='capture'?'capture':'extract',j);
+  for(const j of array(value.jobs))job(id,Array.isArray(j.stages)?'ecosystem':j.kind==='analyze'?'graph':j.kind==='capture'?'capture':'extract',j);
+  for(const j of array(view.ecosystem?.jobs))job(id,'ecosystem',j);
   for(const j of array(c?.contextFileJobs))job(id,j.kind==='capture'?'capture':'extract',j);
   for(const j of array(c?.contextJobs))job(id,'graph',j);
   if(value.run)job(id,'chat',value.run);
@@ -104,7 +109,7 @@ export function createHermesActivity(){
   const j=value.execution||value.run||value.job;
   if(j&&(j.id||j.executionId)){
    entries(caseId).delete(key);job(caseId,kind,j,true);
-  }else if(kind==='apply')put(caseId,key,{kind,label:activityLabels[kind],status:'completed',summary:activityChanges(token.before,value.view||value)});
+  }else if(kind==='apply')put(caseId,key,{kind,label:activityLabels[kind],status:'completed',summary:activityChanges(token.before,value.view||value,value.receipt)});
   else put(caseId,key,{kind,label:activityLabels[kind],status:'unknown',summary:'Solicitud recibida; esperando el estado registrado de la tarea.'});
   api.observe(caseId,value);
  };
@@ -121,7 +126,7 @@ export function createHermesActivity(){
 }
 
 /** A persistent UI surface, deliberately outside the case renderer. No inference on open. */
-export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,request,pollInterval=850}={}) {
+export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,onEnrichFull,request,pollInterval=850}={}) {
  if(typeof document==='undefined')throw Error('Chat requires a browser document.');
  const base=String(basePath||'').replace(/\/$/,'');
  const activity=createHermesActivity();
@@ -141,7 +146,7 @@ export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,requ
  <div class="v4-chat-body" data-chat-body tabindex="0" aria-label="Contexto y conversación con Hermes"><div class="v4-chat-context"><strong data-chat-context>Selecciona un requerimiento</strong><small data-chat-coverage></small><small data-chat-revision></small></div><div class="v4-chat-question-focus" data-chat-question-focus hidden></div>
  <section data-hermes-activity class="v4-hermes-activity" hidden></section><div data-chat-messages class="v4-chat-messages" role="log" aria-label="Conversación con Hermes" aria-relevant="additions"></div><div data-chat-proposals></div></div>
  <div class="v4-chat-feedback"><p data-chat-status role="status" aria-live="polite"></p><p data-chat-error role="alert" hidden></p><div class="v4-chat-recovery"><button type="button" data-chat-retry hidden>Recuperar conversación</button><button type="button" data-chat-cancel hidden>Cancelar tarea</button><button type="button" data-chat-new hidden>Nueva conversación</button></div></div>
- <form data-chat-form class="v4-chat-form"><div class="v4-chat-suggestions"><button type="button" data-chat-prompt="¿Qué falta en este requerimiento?">¿Qué falta?</button><button type="button" data-chat-prompt="Resume el contexto disponible de este requerimiento.">Resumir contexto</button><button type="button" data-chat-prompt="Completa la sección actual con una propuesta para revisar." data-chat-intent="propose">Completar sección</button><button type="button" data-chat-prompt="Enriquece el funcional con una propuesta para revisar." data-chat-intent="propose">Enriquecer funcional</button><button type="button" data-chat-prompt="¿Qué conexiones relevantes existen dentro del proyecto y el conocimiento autorizado?">Ver conexiones</button></div>
+ <form data-chat-form class="v4-chat-form"><div class="v4-chat-suggestions"><button type="button" data-chat-prompt="¿Qué falta en este requerimiento?">¿Qué falta?</button><button type="button" data-chat-prompt="Resume el contexto disponible de este requerimiento.">Resumir contexto</button><button type="button" data-chat-prompt="Completa la sección actual con una propuesta para revisar." data-chat-intent="propose">Completar sección</button><button type="button" data-chat-prompt="Enriquece el funcional con una propuesta para revisar." data-chat-intent="propose" data-chat-enrich-full>Enriquecer funcional</button><button type="button" data-chat-prompt="¿Qué conexiones relevantes existen dentro del proyecto y el conocimiento autorizado?">Ver conexiones</button></div>
  <label class="v4-chat-draft"><input type="checkbox" data-chat-include-draft> Incluir mis cambios sin guardar</label><label class="v4-chat-input"><span class="screen-reader">Mensaje para Hermes</span><textarea data-chat-composer maxlength="6000" rows="2" placeholder="Pregunta sobre este requerimiento…"></textarea></label><div class="v4-chat-send-row"><small>Las propuestas se guardan cuando tú lo indiques.</small><button type="submit" data-chat-send>Enviar <span aria-hidden="true">↑</span></button></div></form></section>`;
  document.body.append(host);
  const $=selector=>host.querySelector(selector),panel=$('[data-chat-panel]'),launcher=$('[data-chat-launcher]'),composer=$('[data-chat-composer]');
@@ -310,6 +315,7 @@ export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,requ
  function show(){if(host.hidden)return;open=true;render();composer.focus();if(current&&!current.loaded)void load(current);}
  function setQuestion(question){if(!current)return;current.composers.set(current.question?.id||'general',current.composer);current.question=question?copy(question):null;current.composer=current.composers.get(question?.id||'general')||'';current.error='';current.status='';render();}
  function openQuestion(question){update();if(!current||!currentView(current)?.case.functional?.questions?.some(q=>q.id===question?.id))return;setQuestion(question);show();}
+ function guide({text,questionId}={}){update();if(!current)return;const question=questionId?currentView(current)?.case.functional?.questions?.find(q=>q.id===questionId):null;setQuestion(question?{id:question.id,text:question.text}:null);if(current.composer.trim()){current.status='Tu borrador se conserva. Pendiente sugerido: '+String(text||'');}else{current.composer=String(text||'').slice(0,6000);current.status='Revisa la pregunta sugerida y pulsa Enviar cuando quieras consultar a Hermes.';}show();}
  function close(){for(const task of activity.snapshot(current?.caseId).tasks)if(task.status==='completed')activity.markOpened(task.caseId,task.key);open=false;render();launcher.focus();}
  function update(){
   if(destroyed)return;const ctx=context(),actor=ctx.actor||ctx.view?.actor,authenticated=ctx.authenticated??Boolean(actor?.id);
@@ -328,6 +334,7 @@ export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,requ
  host.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||!current)return;
   if(button.hasAttribute('data-chat-question-back')){setQuestion(null);composer.focus();return;}
   if(button.hasAttribute('data-chat-copy-question')){const entry=current,message=entry.messages.find(m=>m.id===button.dataset.chatCopyQuestion);if(message?.role!=='assistant'||!message.questionId||!message.canCopyToQuestion)return;Promise.resolve().then(()=>onQuestionDraft?.({caseId:entry.caseId,questionId:message.questionId,messageId:message.id,text:message.text})).then(copied=>{entry.status=copied===false?'Tu borrador se conservó sin reemplazarlo.':'Propuesta llevada a tu borrador. Revisa el fundamento antes de confirmar.';if(isCurrent(entry))render();}).catch(err=>error(entry,err));return;}
+  if(button.hasAttribute('data-chat-enrich-full')&&currentView(current)?.ecosystem?.canEnrich&&typeof onEnrichFull==='function'){close();onEnrichFull();return;}
   if(button.hasAttribute('data-chat-prompt')){current.composer=button.dataset.chatPrompt;composer.value=current.composer;void submit(current,current.composer,button.dataset.chatIntent);}
   if(button.hasAttribute('data-chat-apply')){const proposal=current.proposals.get(button.dataset.chatApply);if(proposal)void apply(current,proposal,'Aplicar selección');}
   if(button.hasAttribute('data-chat-team-areas')){const proposal=current.proposals.get(button.dataset.chatTeamAreas);if(proposal)void applyTeamAreas(current,proposal);}
@@ -338,5 +345,5 @@ export function createV4Chat({basePath,getContext,onApplied,onQuestionDraft,requ
  panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();return;}if(event.key==='Tab'&&matchMedia('(max-width: 720px)').matches){const focusable=[...panel.querySelectorAll('button:not([disabled]),textarea:not([disabled]),input:not([disabled]),summary')].filter(el=>el.getClientRects().length&&!el.closest('[hidden]'));const first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}});
  const resize=()=>{if(open)render();};window.addEventListener('resize',resize);
  update();
- return {activity,update,open:show,openQuestion,close,destroy(){destroyed=true;clearTimeout(activityTimer);for(const entry of entries.values())stopEntry(entry);window.removeEventListener('resize',resize);host.remove();document.body.classList.remove('v4-chat-enabled');const shell=document.querySelector('.app-shell');if(shell)shell.inert=false;}};
+ return {activity,update,open:show,openQuestion,guide,close,destroy(){destroyed=true;clearTimeout(activityTimer);for(const entry of entries.values())stopEntry(entry);window.removeEventListener('resize',resize);host.remove();document.body.classList.remove('v4-chat-enabled');const shell=document.querySelector('.app-shell');if(shell)shell.inert=false;}};
 }

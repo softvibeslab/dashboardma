@@ -1,0 +1,231 @@
+✖ Chrome verifies ecosystem progress, guided drafts, durable review, checkpoint forms and mobile dialogs (18999.806541ms)
+✔ ecosystem stage control renders server percentage, requirements and direct next action (1.191958ms)
+✔ ecosystem percentage remains unevaluated when server has no evaluable requirements (0.148625ms)
+✔ ecosystem content escapes source text and checkpoint approval follows server capability (0.312125ms)
+✔ proposal review exposes exact selections, prior values, evidence and pending sources (0.308333ms)
+✔ Hermes activity follows ecosystem stages and explains application only after a receipt (1.873709ms)
+✔ Hermes explains ecosystem-only details from persisted receipt without claiming functional edits (0.362041ms)
+✔ observed ecosystem request resolves an uncertain start without retaining a false unknown status (0.1825ms)
+✖ accepted ecosystem detail distinguishes a stale version from its evidence basis (0.590209ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19069.534959
+
+✖ failing tests:
+
+test at test/v4-ecosystem-browser.test.js:40:1
+✖ Chrome verifies ecosystem progress, guided drafts, durable review, checkpoint forms and mobile dialogs (18999.806541ms)
+  Error: Browser wait failed: document.querySelector(".ecosystem-dialog").innerText.includes("Guarda primero")
+  Saltar al contenido
+  m
+  ·
+  mobilityapps
+  ESPACIO DEL EQUIPO V4
+  
+  TRABAJO COMPARTIDO
+  
+  ◈
+  Mi trabajo
+  ↗
+  ▦
+  Equipo
+  ↗
+  Primero, un alcance claro.
+  
+  Refinamos juntos. Revisamos cada criterio. Entregamos una versión acordada.
+  
+  SE
+  Synthetic Editor
+  Revisión local sintética
+   Onboarding / Requerimiento
+  Espacio interno compartido
+  Mi siguiente paso
+  Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.
+  Hermes terminó el enriquecimiento. Revisa qué incorporar.
+  ← Volver al equipo
+  
+  EXPEDIENTE FUNCIONAL
+  
+  Historia sintética de revisión
+  En preparación
+  Funcional v1
+  11111111
+  Synthetic Editor
+  1
+  Contexto
+  Conocer la fuente
+  75%
+  2
+  Funcional
+  Definir el alcance
+  65%
+  3
+  Preguntas
+  Aclarar con el equipo
+  Pendiente de evaluar
+  4
+  Revisión
+  Revisar y acordar
+  20%
+  5
+  Entrega
+  Preparar el relevo
+  0%
+  Historial ↗
+  
+  Paso 2 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.
+  
+  Funcional · 65%
+  
+  13 de 20 requisitos cumplidos · En curso
+  
+  Checkpoints
+  Bloquea el avance
+  
+  Completar necesidad y resultado esperado
+  
+  Revisa el resultado esperado con el equipo.
+  
+  Sin área · Synthetic Editor
+  
+  Ir al pendiente
+  Tu próximo paso
+  
+  Completar necesidad y resultado esperado
+  
+  Continuar con Hermes
+  Enriquecer historia completa
+  Ver último resultado
+  Qué falta completar · 1
+  Ruta crítica · Cadena de bloqueo
+  Lo que queremos resolver
+  01
+  
+  Formato funcional provisional del equipo. Escribe para quien necesita entender y revisar la funcionalidad.
+  
+  Título de la funcionalidad
+  Iniciativa o contexto
+  Necesidad y resultado esperado¿Qué necesita conseguir la persona y por qué? Anota el objetivo funcional.
+  Alcance y recorrido
+  02
+  IncluyeUn elemento por línea.
+  Fuera de alcance
+  Personas y actores
+  Proceso de negocioUn paso por línea, en el orden del recorrido.
+  Reglas y contexto
+  03
+  Reglas de negocio
+  No aplica a esta funcionalidad
+  Precondiciones
+  No aplica a esta funcionalidad
+  Dependencias
+  No aplica a esta funcionalidad
+  Maquetas y referencias
+  No aplica a esta funcionalidad
+  Criterios de aceptación
+  04
+  
+  Una condición verificable por criterio. El resultado esperado hace posible revisarlo con el equipo.
+  
+  Todavía no hay criterios. Añade al menos uno antes de solicitar revisión.
+  
+  ＋ Añadir criterio
+  Escenarios planificados
+  05
+  
+  Describen lo que se comprobará. No representan pruebas ejecutadas.
+  
+  ＋ Añadir escenario
+  Detalle del ecosistema y trazabilidad
+  
+  Revisa necesidades, riesgos, calidad, seguridad y referencias incorporadas.
+  
+  Ver detalle del ecosistema
+  
+  Tienes cambios sin guardar
+  
+  Actualizar
+  Guardar ficha
+  En este expediente
+  RESPONSABLE FUNCIONAL
+  Synthetic Editor
+  ACEPTACIÓN FUNCIONAL
+  Sin asignar
+  SIGUIENTE ACCIÓN
+  Completar la ficha funcional
+  ÚLTIMA ACTUALIZACIÓN
+  Sin fecha
+  Asignar responsables
+  Un acuerdo antes de construir
+  
+  Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.
+  
+  ← Contexto
+  Continuar a Preguntas →
+  MobilityApps · Equipo
+  Del requerimiento al acuerdo funcional.
+  ✦
+  Hermes · Terminado · Ver resultado
+  Hermes · Terminado · Ver resultado
+  
+  HERMES · ECOSISTEMA 360
+  
+  Checkpoints del requerimiento
+  
+  Historia sintética de revisión · Ecosistema 360
+  
+  Cerrar
+  CP0
+  CP1
+  CP2
+  CP3
+  CP4
+  CP5
+  CP0 · Documento sintético
+  Borrador
+  Descargar expediente y CP
+  Documento vigente
+  # Documento sintético
+  
+  Fuentes y requisitos por revisar. <script>bad()</script>
+  Revisar contexto y límites
+  Revisión realizada y límites aceptados
+  Registrar revisión del contexto
+  Motivo de la decisión
+  Aprobar CP0
+  Devolver con observaciones
+  
+  La aprobación se registra sobre esta versión y sus verificaciones; solo puede realizarla la persona autorizada.
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-browser.test.js:44:530)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-browser.test.js:51:230)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test/v4-ecosystem-ui.test.js:58:1
+✖ accepted ecosystem detail distinguishes a stale version from its evidence basis (0.590209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-ui.test.js:59:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

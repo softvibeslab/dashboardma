@@ -1,0 +1,45 @@
+✔ checkpoint generation never approves and only the independent human can decide (64.920666ms)
+✔ a checkpoint decision binds the exact visible artifact including newly opened questions (28.659959ms)
+✔ CP1 traceability changes invalidate the artifact even when need and scope are identical (35.313666ms)
+✔ checkpoint approval cannot revive when a changed need returns to its previous text (30.544125ms)
+✔ technical plan requires approved CP2, exact revision and real reference-shaped data (59.463041ms)
+✔ CP4 requires actual registered categories and a reviewer independent of evidence registration (85.608875ms)
+✔ future evidence timestamps are rejected even inside the next minute (22.623708ms)
+✔ evidence references cannot preserve embedded credentials (20.509875ms)
+✔ evidence URLs reject authentication query parameters but keep ordinary result identifiers (24.45425ms)
+✔ registered failed evidence blocks CP4 and source-relevant changes stale later checkpoints (32.74ms)
+✔ story export includes all 24 sections and CP0 to CP5 without fabricating approval or test execution (8.165875ms)
+✔ checkpoint receipts are idempotent and reject reused request ids with changed payload (9.739792ms)
+✔ checkpoint receipts share the action namespace in both directions (7.820333ms)
+✔ CP0 through CP5 require their actual gates and preserve the complete human decision chain (46.028584ms)
+✔ export identifies missing traceability instead of treating a criterion without scenarios as covered (6.986416ms)
+✔ export preserves a justified not-applicable declaration instead of showing a false pending field (7.524625ms)
+✔ ecosystem methodology verifies the pinned canonical resources and independent metadata (34.807917ms)
+✔ methodology exposes all 24 canonical sections and eight bounded generation stages (18.246ms)
+✔ a modified source resource fails integrity before it can become instructions (78.347ms)
+✔ editing both a resource and its manifest cannot impersonate the compiled revision (69.499709ms)
+✔ methodology rejects symbolic resources and arbitrary resource paths (43.423042ms)
+✔ CP3 to CP5 resources preserve evidence and approval requirements (7.894375ms)
+✔ five stage percentages come from saved requirements and empty questions are unevaluated (76.43625ms)
+✔ context review is authenticated, bound, idempotent and invalidated when the source changes (74.923459ms)
+✔ checkpoint acceptance needs independent human and exact artifact, never generated evidence (63.681709ms)
+✔ progress excludes justified non-applicable requirements and floors completed applicable checks (32.318791ms)
+✔ a manual context can complete without Azure and its review cannot revive after A-B-A (12.680417ms)
+✔ partial selected sources require a reasoned review and selection A-B-A invalidates it (12.697875ms)
+✔ question progress distinguishes legacy text, confirmed decisions and invalidation (25.72025ms)
+✔ existing confirmed questions do not conceal an outdated diagnosis (10.412125ms)
+✔ existing confirmed questions do not conceal a new blocking proposal (11.148208ms)
+✔ adopted details require current source, methodology and functional bindings just like the shared projection (46.579166ms)
+✔ saved acceptance cannot give review or delivery a complete gate while new functional requirements are missing (9.727167ms)
+✔ a real current handoff increases delivery completion and becomes pending when the functional changes (15.531958ms)
+✔ open criterion observations stay visible and a real resolution clears them (11.294958ms)
+✔ no question inventory or diagnosis reports unevaluated instead of a fabricated 100 percent (6.744208ms)
+✔ critical guidance follows declared dependencies and never invents an order between independent questions (5.907833ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 555.073042

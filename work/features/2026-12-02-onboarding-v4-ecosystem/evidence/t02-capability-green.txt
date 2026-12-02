@@ -1,0 +1,28 @@
+✔ HTTP enrichment projects private jobs, applies once and returns progress and checkpoint views (1205.545792ms)
+✔ HTTP resume records the exact request and does not infer completed stages again (366.645958ms)
+✔ real-provider probe itself completes with an injected synthetic transport and mixed context (379.288834ms)
+✔ eight bounded stages produce a complete reviewable proposal without saving functional fields (122.2355ms)
+✔ exact human selection applies fields, details and area questions once and retains scenario dependency (218.413792ms)
+✔ scenario selection requires its criterion and does not partially save on failure (95.227917ms)
+✔ failed stage requires explicit resume and never repeats completed stages (153.3425ms)
+✔ changed human functional or selected source makes old proposal obsolete without overwriting (515.167583ms)
+✔ unread citations and out-of-stage operations fail without admitting fabricated content (45.617ms)
+✔ shared readers cannot access private jobs or apply another actors proposal (92.216084ms)
+✔ restart interrupts jobs durably and explicit resume retains completed results (7.677791ms)
+✔ profile failure and invalid input do not reserve a job or perform inference (5.291833ms)
+✔ details-only incorporation invalidates existing functional acceptance and discloses hypotheses (86.316208ms)
+✔ private artifact is literal reviewable markdown with versioned methodology and no context bodies (81.78ms)
+✔ canonical method bundle fits all eight native input budgets (138.665625ms)
+✔ details with an already managed question still invalidate functional approval (141.435416ms)
+✔ three failed attempts stop resuming and keep successful stages (29.406166ms)
+✔ edits during inference reject the captured result and stop remaining stages (10.857167ms)
+✔ stage-local operation keys cannot collide while assembling scenario references (44.965292ms)
+✔ missing diagnosis capability blocks admission before spending earlier stage calls (2.298583ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1882.473833

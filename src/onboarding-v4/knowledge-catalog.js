@@ -3,6 +3,7 @@ import {readFile,lstat} from 'node:fs/promises';
 import {hash,functionalHash,fail} from './model.js';
 import {CHAT_FIELDS,validateDraft} from './chat-contract.js';
 import {azureContextSourceRecords,contextSourceRecords,getContextSelection,contextDependencyHash,assertContextReady} from './context-state.js';
+import {ecosystemDetailSources} from './ecosystem-details.js';
 
 const SCHEMA='onboarding.v4.knowledge-catalog.v1';
 const ID=/^[A-Za-z0-9][A-Za-z0-9_.@:-]{0,119}$/;
@@ -75,7 +76,7 @@ function caseSources(state){
   const value=state.functional[field];if(value===undefined)continue;
   result.push({id:`case.${state.id}.${field}`,kind:'case-field',scope:'case',projectId:null,version:state.functionalVersion,contentHash:hash(value),locator:`functional.${field}`,coverage:'complete',text:typeof value==='string'?value:JSON.stringify(value),field});
  }
- result.push(...azureContextSourceRecords(state));
+ result.push(...azureContextSourceRecords(state),...ecosystemDetailSources(state));
  // Later versions of the same source reference supersede duplicate capture metadata.
  return [...new Map(result.map(x=>[x.id,x])).values()];
 }
@@ -109,7 +110,7 @@ export class KnowledgeCatalog{
   if(typeof query!=='string'||query.length>6000||!Number.isInteger(maxBytes)||maxBytes<4000||maxBytes>30000)fail(400,'invalid-input','Selección de contexto inválida.');
   const catalog=await this.load(),scope=resolveFrom(catalog,state,actor),capturedDraft=draft===undefined?undefined:validateDraft(draft,state);
   const selection=assertContextReady(state,{contextSelectionRevision,allowPartial}),selectedIds=new Set(selection.selectedSourceIds),dependencyHash=contextDependencyHash(state);
-  const candidates=caseSources(state).filter(s=>s.kind==='case-field'||selectedIds.has(s.id)).map(source=>({...source,projectId:scope.projectId}));
+  const candidates=caseSources(state).filter(s=>s.scope==='case'||selectedIds.has(s.id)).map(source=>({...source,projectId:scope.projectId}));
   const own=contextSourceRecords(state).filter(s=>['file','url'].includes(s.kind)&&selectedIds.has(s.id));
   const graph=useGraph&&(state.contextGraphs||[]).findLast(g=>g.contextDependencyHash===dependencyHash&&g.binding?.functionalHash===functionalHash(state)&&g.binding.catalogHash===scope.catalogHash);
   const cited=new Set((graph?.edges||[]).filter(e=>e.kind==='cites').map(e=>e.to));
@@ -154,11 +155,11 @@ export class KnowledgeCatalog{
    retrievalOrder.push(trace);
   }
   const seenDocuments=new Set(),priority=new Map();
-  for(const source of candidates){let rank=source.kind==='case-field'?(['title','need'].includes(source.field)?100:60):70;if(source.fragmentId){rank=seenDocuments.has(source.sourceId)?10:80;seenDocuments.add(source.sourceId);}priority.set(source.id,rank);}
+  for(const source of candidates){let rank=source.kind==='case-field'?(['title','need'].includes(source.field)?100:60):70;if(source.decisionState==='incorporated-not-approved'&&terms.some(term=>source.name.toLocaleLowerCase().includes(term)||source.id.endsWith('.'+term)))rank=85;if(source.fragmentId){rank=seenDocuments.has(source.sourceId)?10:80;seenDocuments.add(source.sourceId);}priority.set(source.id,rank);}
   candidates.sort((a,b)=>priority.get(b.id)-priority.get(a.id));
   const binding={selectionRevision:selection.revision,functionalHash:functionalHash(state),catalogHash:scope.catalogHash,scopeHash:scope.scopeHash,sources:contextSourceRecords(state).filter(s=>selectedIds.has(s.id)).map(s=>({id:s.id,version:s.version,contentHash:s.contentHash,originalHash:s.originalHash||null,extractedHash:s.extractedHash||null})),manifestHash:'0'.repeat(64),fragmentIds:[],retrievalVersion:'text-graph-round-robin.v1',graphId:graph?.id||null,graphHash:graph?.graphHash||null};
   const context={scope,binding,contextDependencyHash:dependencyHash,...(caseOnly?{audience:'case'}:{}),manifest:{sources:[],retrievalOrder,hash:'0'.repeat(64)},sources:[],functional:{title:state.functional.title.slice(0,1000),need:state.functional.need.slice(0,1000)},revision:state.revision,functionalVersion:state.functionalVersion,functionalHash:functionalHash(state),section,...(capturedDraft?{draft:capturedDraft}:{}),coverage:{partial:false,unavailableSourceIds,omittedSourceIds:[],partialSourceIds:[]},primarySearchCompleted:Boolean(scope.projectId)};
-  const metadata=source=>Object.fromEntries(['id','kind','scope','projectId','version','contentHash','locator','coverage','parentId','name','draft','sourceId','fragmentId','originalHash','extractedHash','fragmentLocator','retrievalReason'].filter(key=>source[key]!==undefined).map(key=>[key,source[key]]));
+  const metadata=source=>Object.fromEntries(['id','kind','scope','projectId','version','contentHash','locator','coverage','parentId','name','draft','sourceId','fragmentId','originalHash','extractedHash','fragmentLocator','retrievalReason','basis','decisionState'].filter(key=>source[key]!==undefined).map(key=>[key,source[key]]));
   if(bytes(context)>maxBytes)fail(413,'context-limit','El borrador y la información de contexto superan el límite permitido.');
   for(const source of candidates){
    const meta=metadata(source);

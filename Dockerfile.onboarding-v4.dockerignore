@@ -8,6 +8,11 @@
 !src/onboarding-v3/*.js
 !src/onboarding-v4/
 !src/onboarding-v4/*.js
+!integrations/
+!integrations/hermes/
+!integrations/hermes/onboarding-v4/
+!integrations/hermes/onboarding-v4/ecosystem/
+!integrations/hermes/onboarding-v4/ecosystem/**
 !public/
 !public/onboarding-v4/
 !public/onboarding-v4/*.html

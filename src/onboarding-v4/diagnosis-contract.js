@@ -17,15 +17,16 @@ export function validateDiagnosisOutput(value,{context,areas=[],readSourceIds=[]
  text(value.summary,800);
  if(!Array.isArray(value.findings)||value.findings.length>6||!Array.isArray(value.questions)||value.questions.length>4)fail();
  const visible=new Set((context?.manifest?.sources||[]).filter(s=>s.coverage!=='not-read').map(s=>s.id)),read=new Set(readSourceIds),areaIds=new Set(areas.filter(a=>a.active!==false).map(a=>a.id));
+ const uncertain=new Set((context?.manifest?.sources||[]).filter(s=>['hypothesis','pending'].includes(s.basis)).map(s=>s.id));
  if(![...read].some(id=>visible.has(id)))fail();
- const refs=(value,{required=false}={})=>{if(!Array.isArray(value)||value.length>8||required&&!value.length||new Set(value).size!==value.length||value.some(ref=>typeof ref!=='string'||!visible.has(ref)||!read.has(ref)))fail();};
- for(const finding of value.findings){exact(finding,['kind','text','sourceRefs']);if(!['known','gap','contradiction'].includes(finding.kind))fail();text(finding.text);refs(finding.sourceRefs,{required:finding.kind!=='gap'});}
+ const refs=(value,{required=false,confirmed=false}={})=>{if(!Array.isArray(value)||value.length>8||required&&!value.length||new Set(value).size!==value.length||value.some(ref=>typeof ref!=='string'||!visible.has(ref)||!read.has(ref)||confirmed&&uncertain.has(ref)))fail();};
+ for(const finding of value.findings){exact(finding,['kind','text','sourceRefs']);if(!['known','gap','contradiction'].includes(finding.kind))fail();text(finding.text);refs(finding.sourceRefs,{required:finding.kind!=='gap',confirmed:finding.kind==='known'});}
  const seen=new Set();
  for(const question of value.questions){
   exact(question,['text','reason','areaId','blocking','suggestedAnswer','sourceRefs']);text(question.text);text(question.reason);if(question.areaId!==null&&!areaIds.has(question.areaId)||typeof question.blocking!=='boolean')fail();
   const normalized=normalizedQuestionText(question.text);if(!normalized||seen.has(normalized))fail();seen.add(normalized);refs(question.sourceRefs);
   const answer=question.suggestedAnswer;exact(answer,['text','basis','sourceRefs']);if(!['supported','hypothesis','unknown'].includes(answer.basis))fail();
-  text(answer.text,1000,{empty:answer.basis==='unknown'});refs(answer.sourceRefs,{required:answer.basis==='supported'});
+  text(answer.text,1000,{empty:answer.basis==='unknown'});refs(answer.sourceRefs,{required:answer.basis==='supported',confirmed:answer.basis==='supported'});
   if(answer.basis==='unknown'&&(answer.text!==''||answer.sourceRefs.length))fail();
  }
  const output=structuredClone(value);

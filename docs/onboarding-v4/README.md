@@ -1,5 +1,7 @@
 # V4 · Espacio del equipo
 
+Manual del enriquecimiento completo, progreso y CP0–CP5: [Ecosistema 360 — usuario y administración](ecosystem.md).
+
 **Manual de usuario y administración (1 dic 2026):** [PDF](wiki/user-manual.pdf) · [HTML navegable](wiki/user-manual.html) · [Markdown editable](wiki/user-manual.md).
 
 V4 organiza el análisis por funcionalidad y por responsabilidad. El equipo completa la ficha, resuelve preguntas asignadas, revisa cada criterio y acepta una versión funcional antes de preparar su entrega técnica. Es un espacio interno compartido: «Mi trabajo» es un filtro; todos los integrantes autorizados pueden consultar el equipo.

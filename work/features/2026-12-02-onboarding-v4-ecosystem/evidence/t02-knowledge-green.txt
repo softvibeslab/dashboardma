@@ -1,0 +1,13 @@
+✔ only incorporated current details become case-shared sources with explicit epistemic labels (35.765875ms)
+✔ detail sources preserve access checks, newest version and source/methodology validity (17.866417ms)
+✔ changing an incorporated detail invalidates captured evidence even without changing a functional field (19.613791ms)
+✔ large detail text stays inside the existing context budget and retains hypothesis labels (36.011417ms)
+✔ confirmed questions depend on incorporated detail versions and become stale when it changes (13.165875ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.630042

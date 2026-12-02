@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ecosystem360.invalid/schemas/repository-knowledge-manifest.schema.json",
+  "title": "Repository Knowledge Manifest",
+  "description": "Registro verificable del grafo de conocimiento de un repositorio. Lo escribe install/refresh-repository-knowledge.sh y lo valida install/repository-knowledge-health.py. Nunca contiene secretos.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "repository", "generated_at", "tool", "graph", "classification", "retention", "freshness", "provenance"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "local_path", "owner", "provider", "remote", "branch", "commit", "tree_state"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "local_path": { "type": "string", "minLength": 1, "description": "Ruta local; el home del usuario se abrevia como ~." },
+        "owner": { "type": "string", "minLength": 1, "description": "Equipo o rol responsable del conocimiento." },
+        "provider": { "enum": ["azure-devops", "github", "gitlab", "bitbucket", "other", "local"] },
+        "remote": { "type": "string", "description": "URL del remoto sin credenciales ni query string; vacio si no hay remoto." },
+        "branch": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "tree_state": { "enum": ["clean", "dirty"], "description": "Estado del arbol al generar, sin contar .knowledge/ ni la salida del grafo." }
+      }
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "nodes", "edges"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "Ruta del graph.json relativa al repositorio." },
+        "nodes": { "type": "integer", "minimum": 0 },
+        "edges": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "classification": { "enum": ["public", "internal", "confidential", "restricted"] },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["days", "policy"],
+      "properties": {
+        "days": { "type": "integer", "minimum": 1 },
+        "policy": { "type": "string", "minLength": 1 }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_age_days"],
+      "properties": {
+        "max_age_days": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generated_by", "command", "forced"],
+      "properties": {
+        "generated_by": { "type": "string", "minLength": 1 },
+        "command": { "type": "string", "minLength": 1 },
+        "forced": { "type": "boolean" },
+        "previous_commit": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

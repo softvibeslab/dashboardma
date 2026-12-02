@@ -1,0 +1,42 @@
+✔ ecosystem stage control renders server percentage, requirements and direct next action (1.20525ms)
+✔ ecosystem percentage remains unevaluated when server has no evaluable requirements (0.244583ms)
+✔ ecosystem content escapes source text and checkpoint approval follows server capability (0.38025ms)
+✔ proposal review exposes exact selections, prior values, evidence and pending sources (0.309666ms)
+✔ Hermes activity follows ecosystem stages and explains application only after a receipt (1.565625ms)
+✔ Hermes explains ecosystem-only details from persisted receipt without claiming functional edits (0.366167ms)
+✔ observed ecosystem request resolves an uncertain start without retaining a false unknown status (0.1915ms)
+✔ accepted ecosystem detail distinguishes a stale version from its evidence basis (0.245125ms)
+✖ Hermes recognizes a confirmed resume after its POST response was lost (0.997834ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.362667
+
+✖ failing tests:
+
+test at test/v4-ecosystem-ui.test.js:63:1
+✖ Hermes recognizes a confirmed resume after its POST response was lost (0.997834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'failed'
+  - 'running'
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-ui.test.js:69:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'running',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

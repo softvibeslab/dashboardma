@@ -1,0 +1,193 @@
+✖ Chrome verifies ecosystem progress, guided drafts, durable review, checkpoint forms and mobile dialogs (16450.359625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16530.640833
+
+✖ failing tests:
+
+test at test/v4-ecosystem-browser.test.js:40:1
+✖ Chrome verifies ecosystem progress, guided drafts, durable review, checkpoint forms and mobile dialogs (16450.359625ms)
+  Error: Browser wait failed: document.querySelector(".ecosystem-dialog").open
+  Saltar al contenido
+  m
+  ·
+  mobilityapps
+  ESPACIO DEL EQUIPO V4
+  
+  TRABAJO COMPARTIDO
+  
+  ◈
+  Mi trabajo
+  ↗
+  ▦
+  Equipo
+  ↗
+  Primero, un alcance claro.
+  
+  Refinamos juntos. Revisamos cada criterio. Entregamos una versión acordada.
+  
+  SE
+  Synthetic Editor
+  Revisión local sintética
+   Onboarding / Requerimiento
+  Espacio interno compartido
+  Mi siguiente paso
+  Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.
+  ← Volver al equipo
+  
+  EXPEDIENTE FUNCIONAL
+  
+  Historia sintética de revisión
+  En preparación
+  Funcional v1
+  11111111
+  Synthetic Editor
+  1
+  Contexto
+  Conocer la fuente
+  75%
+  2
+  Funcional
+  Definir el alcance
+  65%
+  3
+  Preguntas
+  Aclarar con el equipo
+  Pendiente de evaluar
+  4
+  Revisión
+  Revisar y acordar
+  20%
+  5
+  Entrega
+  Preparar el relevo
+  0%
+  Historial ↗
+  
+  Paso 2 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.
+  
+  Funcional · 65%
+  
+  13 de 20 requisitos cumplidos · En curso
+  
+  Checkpoints
+  Bloquea el avance
+  
+  Completar necesidad y resultado esperado
+  
+  Revisa el resultado esperado con el equipo.
+  
+  Sin área · Synthetic Editor
+  
+  Ir al pendiente
+  Tu próximo paso
+  
+  Completar necesidad y resultado esperado
+  
+  Continuar con Hermes
+  Enriquecer historia completa
+  Qué falta completar · 1
+  Ruta crítica · Cadena de bloqueo
+  Lo que queremos resolver
+  01
+  
+  Formato funcional provisional del equipo. Escribe para quien necesita entender y revisar la funcionalidad.
+  
+  Título de la funcionalidad
+  Iniciativa o contexto
+  Necesidad y resultado esperado¿Qué necesita conseguir la persona y por qué? Anota el objetivo funcional.
+  Alcance y recorrido
+  02
+  IncluyeUn elemento por línea.
+  Fuera de alcance
+  Personas y actores
+  Proceso de negocioUn paso por línea, en el orden del recorrido.
+  Reglas y contexto
+  03
+  Reglas de negocio
+  No aplica a esta funcionalidad
+  Precondiciones
+  No aplica a esta funcionalidad
+  Dependencias
+  No aplica a esta funcionalidad
+  Maquetas y referencias
+  No aplica a esta funcionalidad
+  Criterios de aceptación
+  04
+  
+  Una condición verificable por criterio. El resultado esperado hace posible revisarlo con el equipo.
+  
+  Todavía no hay criterios. Añade al menos uno antes de solicitar revisión.
+  
+  ＋ Añadir criterio
+  Escenarios planificados
+  05
+  
+  Describen lo que se comprobará. No representan pruebas ejecutadas.
+  
+  ＋ Añadir escenario
+  Detalle del ecosistema y trazabilidad
+  
+  Revisa necesidades, riesgos, calidad, seguridad y referencias incorporadas.
+  
+  Ver detalle del ecosistema
+  
+  Cambios guardados
+  
+  Actualizar
+  Guardar ficha
+  En este expediente
+  RESPONSABLE FUNCIONAL
+  Synthetic Editor
+  ACEPTACIÓN FUNCIONAL
+  Sin asignar
+  SIGUIENTE ACCIÓN
+  Completar la ficha funcional
+  ÚLTIMA ACTUALIZACIÓN
+  Sin fecha
+  Asignar responsables
+  Un acuerdo antes de construir
+  
+  Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.
+  
+  ← Contexto
+  Continuar a Preguntas →
+  MobilityApps · Equipo
+  Del requerimiento al acuerdo funcional.
+  ✦
+  Preguntar a Hermes
+  TU ASISTENTE DE TRABAJO
+  Hermes
+  Conexión verificada · 07:41 a.m.
+  ×
+  Historia sintética de revisión
+  Ficha guardada y fuentes autorizadas
+  11111111 · functional · revisión 1
+  ✦
+  Del contexto a una propuesta clara.
+  
+  Pregunta por el requerimiento, identifica lo que falta o pide una propuesta para enriquecerlo.
+  
+  Preparando solicitud…
+  
+  Cannot read properties of undefined (reading 'id')
+  
+  Recuperar conversación
+  ¿Qué falta?
+  Resumir contexto
+  Completar sección
+  Enriquecer funcional
+  Ver conexiones
+  Mensaje para Hermes
+  Las propuestas se guardan cuando tú lo indiques.
+  Enviar ↑
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-browser.test.js:44:530)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-browser.test.js:49:167)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

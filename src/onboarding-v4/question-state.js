@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {contextReferenceDependency} from './context-state.js';
+import {ecosystemDetailDependency} from './ecosystem-details.js';
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().filter(k=>value[k]!==undefined).map(k=>[k,canonical(value[k])])):value;
 export const questionDetail=(state,id)=>state.questionDetails&&Object.hasOwn(state.questionDetails,id)?state.questionDetails[id]:undefined;
 export const questionValueHash=value=>createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
@@ -25,12 +26,14 @@ export function questionDependencies(state,sourceRefs=[]){
  for(const ref of sourceRefs){
   if(typeof ref!=='string')continue;
   if(ref.startsWith(prefix)){const field=ref.slice(prefix.length);if(field==='questions'||!Object.hasOwn(state.functional,field))continue;result.set('field:'+field,{kind:'field',field,contentHash:questionValueHash(state.functional[field])});}
+  else if(ecosystemDetailDependency(state,ref)){const dependency=ecosystemDetailDependency(state,ref);result.set(dependency.sourceId,dependency);}
   else if(contextReferenceDependency(state,ref)){const dependency=contextReferenceDependency(state,ref);result.set(dependency.sourceId,dependency);}
   else{const sourceId=aliases.get(ref)||logicalSource(ref);if(values.has(sourceId))result.set('source:'+sourceId,{kind:'source',sourceId,locator:ref,contentHash:values.get(sourceId)});}
  }
  return [...result.values()];
 }
 function dependencyHash(state,dependency){
+ if(dependency.kind==='ecosystem-detail')return ecosystemDetailDependency(state,dependency.sourceId)?.contentHash||null;
  if(dependency.kind==='context-source')return contextReferenceDependency(state,dependency.locator||dependency.sourceId)?.contentHash||null;
  if(dependency.kind==='field')return Object.hasOwn(state.functional,dependency.field)&&dependency.field!=='questions'?questionValueHash(state.functional[dependency.field]):null;
  return sourceContents(state).values.get(dependency.sourceId)||null;

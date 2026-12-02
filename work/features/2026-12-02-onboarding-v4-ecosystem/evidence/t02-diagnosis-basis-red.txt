@@ -1,0 +1,29 @@
+✔ only incorporated current details become case-shared sources with explicit epistemic labels (16.055833ms)
+✔ detail sources preserve access checks, newest version and source/methodology validity (8.992333ms)
+✔ changing an incorporated detail invalidates captured evidence even without changing a functional field (7.723334ms)
+✔ large detail text stays inside the existing context budget and retains hypothesis labels (18.435709ms)
+✔ confirmed questions depend on incorporated detail versions and become stale when it changes (8.988083ms)
+✖ an incorporated hypothesis cannot become supported just by being cited in new enrichment (6.562292ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.800708
+
+✖ failing tests:
+
+test at test/v4-ecosystem-knowledge.test.js:48:1
+✖ an incorporated hypothesis cannot become supported just by being cited in new enrichment (6.562292ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-knowledge.test.js:55:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
