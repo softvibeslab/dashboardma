@@ -1,6 +1,6 @@
 # Validation (CP4)
 
-**Status:** técnico completo (T01–T07). Pendientes: TRUST 5, publicación autorizada y acta UAT del PO con el piloto SFA (T08 / ESC-17).
+**Status:** técnico completo y publicado (`550891b`, 2026-12-02; ver `publication.md`). Pendiente: acta UAT del PO con el piloto SFA (T08 / ESC-17).
 **Feature:** onboarding-v4-descubrimiento-azure
 **Historia:** `work/stories/2026-12-02-onboarding-v4-descubrimiento-antes-de-azure.md` (LISTA, v2)
 **Date:** 2026-12-02
@@ -68,7 +68,7 @@ Ninguno.
 
 ## 6. Advance Decision
 
-- Decision: pendiente (publicación y UAT requieren al PO).
+- Decision: advance — publicar (PO: «haz commit y publica», 2026-12-02). Cierre CP5 tras la UAT.
 
 ## Gate CP4 -> CP5
 
@@ -76,4 +76,4 @@ Ninguno.
 - [x] Hallazgos clasificados por severidad.
 - [x] Seguridad revisada.
 - [x] TRUST 5 completo o waiver aprobado.
-- [ ] Decision de avance tomada por accountable.
+- [x] Decision de avance tomada por accountable.
