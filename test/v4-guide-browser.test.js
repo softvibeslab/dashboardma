@@ -61,6 +61,13 @@ test('guide browser flow: login panel, priority, go-to, hide, Azure assistant wi
   // «Ir» abre la pestaña correcta (ESC-03).
   await click('[data-guide-suggestion="question"] [data-guide-go]');
   await wait(`location.hash.includes(${JSON.stringify(caseId(11))}) && document.querySelector('.journey-step.active')?.dataset.tab==='questions'`,'opens questions tab');
+  // Bug reportado por el PO: «Ir» desde la bandeja mostraba «Cannot read properties of null (reading 'case')».
+  assert.equal(await ev(`(()=>{const m=document.querySelector('#message');return m&&!m.hidden&&m.classList.contains('error')?m.textContent:''})()`),'','no error notice after «Ir» from the queue');
+  // «Ir» desde dentro de un expediente abre el destino correcto sin error.
+  await click('[data-guide-open]');await wait(`!document.querySelector('#guide-panel').hidden && !!document.querySelector('[data-guide-suggestion="criterion"]')`,'guide over a case');
+  await click('[data-guide-suggestion="criterion"] [data-guide-go]');
+  await wait(`location.hash.includes(${JSON.stringify(caseId(12))}) && document.querySelector('.journey-step.active')?.dataset.tab==='review'`,'opens review tab of another case');
+  assert.equal(await ev(`(()=>{const m=document.querySelector('#message');return m&&!m.hidden&&m.classList.contains('error')?m.textContent:''})()`),'','no error notice after «Ir» from a case');
   // Ocultar por ahora (ESC-05): no reaparece al recargar en la sesión; el botón lo abre.
   await click('[data-guide-open]');await wait(`!document.querySelector('#guide-panel').hidden`,'reopen by button');
   await click('[data-guide="hide"]');await wait(`document.querySelector('#guide-panel').hidden`,'hidden');

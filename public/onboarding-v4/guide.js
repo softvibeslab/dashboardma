@@ -23,7 +23,7 @@ export function createGuide({request,openCase,openAreas,createCase,getActor=()=>
  const setCount=()=>{const el=document.querySelector('[data-guide-count]');if(!el)return;const total=state?.counts?.total||0;el.textContent=String(total);el.hidden=!total;};
  const say=(role,html)=>{log.push({role,html});if(log.length>30)log.shift();};
  const firstName=()=>String(state?.actor?.name||getActor().displayName||getActor().name||'').split(' ')[0];
- const suggestionCard=s=>`<div class="guide-suggestion ${s.type==='question'?'block':''}" data-guide-suggestion="${esc(s.type)}"><span class="guide-icon" aria-hidden="true">${ICONS[s.type]||'•'}</span><span class="guide-text"><b>${esc(s.text)}</b>${s.caseId?`<small>${esc(s.caseTitle)}</small>`:''}</span><button type="button" class="button small ${s.type==='question'?'primary':''}" data-guide-go data-case="${esc(s.caseId||'')}" data-tab="${esc(s.tab||'')}" data-type="${esc(s.type)}">Ir</button></div>`;
+ const suggestionCard=s=>`<div class="guide-suggestion ${s.type==='question'?'block':''}" data-guide-suggestion="${esc(s.type)}"><span class="guide-icon" aria-hidden="true">${ICONS[s.type]||'•'}</span><span class="guide-text"><b>${esc(s.text)}</b>${s.caseId?`<small>${esc(s.caseTitle)}</small>`:''}</span><button type="button" class="button small ${s.type==='question'?'primary':''}" data-guide-go data-case="${esc(s.caseId||'')}" data-guide-tab="${esc(s.tab||'')}" data-type="${esc(s.type)}">Ir</button></div>`;
  const ticketCard=item=>`<div class="guide-ticket" data-guide-ticket="${esc(item.id)}"><b>${esc(item.title)}</b><small>#${esc(item.id)} · ${esc(item.project)}${item.existingCaseId?' · ya está en V4':''}</small><div class="button-row">${item.existingCaseId?`<button type="button" class="button small primary" data-guide-open-case="${esc(item.existingCaseId)}">Ya lo tienes: abrir</button>`:item.importAllowed?`<button type="button" class="button small primary" data-guide-import="${esc(item.id)}">${results.length>1?'Importar este':'Importar este requerimiento'}</button>`:'<span class="hint">Este ticket no está permitido para importar.</span>'}${results.length===1?'<button type="button" class="button small" data-guide="again">Buscar otro</button>':''}</div></div>`;
  const render=()=>{
   const el=panel();if(!state){el.innerHTML='<p class="hint" role="status">Preparando tu siguiente paso…</p>';return;}
@@ -79,7 +79,7 @@ export function createGuide({request,openCase,openAreas,createCase,getActor=()=>
  document.addEventListener('click',event=>{
   const el=event.target.closest('[data-guide-open],[data-guide],[data-guide-go],[data-guide-import],[data-guide-open-case]');if(!el)return;
   if(el.hasAttribute('data-guide-open')){void open();return;}
-  if(el.hasAttribute('data-guide-go')){const type=el.dataset.type;if(type==='areas'){openAreas?.();return;}void openCase(el.dataset.case,el.dataset.tab||'context');return;}
+  if(el.hasAttribute('data-guide-go')){const type=el.dataset.type;if(type==='areas'){openAreas?.();return;}void openCase(el.dataset.case,el.dataset.guideTab||'context');return;}
   if(el.hasAttribute('data-guide-import')){void importTicket(el.dataset.guideImport);return;}
   if(el.hasAttribute('data-guide-open-case')){void openCase(el.dataset.guideOpenCase,'context');return;}
   const action=el.dataset.guide;
