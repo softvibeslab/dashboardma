@@ -1,6 +1,6 @@
 # FTD: Orden de las secciones de contexto
 
-**Status:** in-progress
+**Status:** done
 **Lane:** FTD
 **Author:** Codex
 **Branch:** fix/v4-context-section-order-20261202
@@ -56,7 +56,7 @@ flowchart TD
 
 - [x] T01: mover el punto de montaje después del panel de origen.
 - [x] T02: comprobar orden visual, opciones existentes y regresión.
-- [ ] T03: publicar web y verificar recursos públicos.
+- [x] T03: publicar web y verificar recursos públicos.
 
 ## Evidencia
 
@@ -68,6 +68,7 @@ Excepcion TDD: ajuste puramente visual del orden de paneles existentes. Se valid
 | T02 | GREEN | Chrome headless/CDP, fixture sintético | Escritorio 1440 px y móvil 390 px: Azure → Archivos → Recursos, sin desborde ni errores. Adjunto, grafo y recarga correctos. [Mediciones](evidence/visual-measurements.json). |
 | T02 | GREEN | `npm run check:v4` | Sintaxis aprobada. [Salida](evidence/check-v4.txt). |
 | T02 | GREEN | `node --test --test-concurrency=1 test/v4*.test.js` | 381/381 aprobadas, cero fallos u omitidas. [Salida](evidence/suite-v4.txt). |
+| T03 | GREEN | Publicación web y comprobación HTTP pública | Servicio saludable; cinco comprobaciones aprobadas; app.js y context.js coinciden con el commit. [Evidencia](evidence/public-smoke.json). |
 | Gobierno | GREEN | `verify-governance.sh ... --strict` | Completo. [Salida](evidence/governance.txt). |
 
 ## TRUST 5 (alcance FTD)
@@ -80,4 +81,4 @@ Excepcion TDD: ajuste puramente visual del orden de paneles existentes. Se valid
 
 ## Siguiente
 
-Publicar la revisión validada de web y verificar los archivos públicos contra el commit.
+Completado y publicado. [Acta de publicación](publication.md).
