@@ -1,6 +1,6 @@
 # FTD — Reservar la última llamada de Hermes para finalizar
 
-**Status:** followup-validation — adaptador y T05 publicados; T06 en validación controlada; recorrido E2E del caso en curso
+**Status:** complete — adaptador publicado; generación, incorporación selectiva y diagnóstico real verificados
 **Carril:** FTD — corrección acotada del adaptador backend, sin cambio de contrato público, perfil, permisos ni límites.
 **Fecha:** 2026-12-02
 **Base:** `a7869eb`.
@@ -18,9 +18,9 @@ Evitar que tres rondas de lectura consuman todas las solicitudes permitidas y ob
 
 **Causa confirmada:** el diagnóstico real autorizado terminó con `ValueError: inference-budget` en el límite del broker después de tres solicitudes, sin escritura de caso/DB. Resumen sanitizado: `evidence/production-diagnosis.json`. La fixture nativa reproduce la misma línea y excepción antes de implementar.
 
-- **Hecho cuando:** una fixture con el AIAgent fijado reproduce tres rondas de herramientas y el intento de cuarta antes del cambio; después conserva las dos primeras rondas, finaliza en la tercera sin nuevas herramientas y conserva las citas trazables, los esquemas existentes y la cobertura. Permanecen máximos de tres solicitudes, cuatro llamadas de herramienta, 40000 bytes serializados, 2000 tokens de salida y 60 segundos. No se modifica el caso, job, perfil, SOUL ni recursos de otros perfiles.
+- **Hecho cuando:** una fixture con el AIAgent fijado reproduce tres rondas de herramientas y el intento de cuarta antes del cambio; después conserva las dos primeras rondas, finaliza en la tercera sin nuevas herramientas y conserva las citas trazables, los esquemas existentes y la cobertura. Permanecen máximos de tres solicitudes, cuatro llamadas de herramienta, 40000 bytes serializados, 2000 tokens de salida y 60 segundos. Las pruebas aisladas y el corte preservan caso/job, perfil, SOUL y recursos ajenos; las acciones E2E autorizadas de generación/incorporación se registran por separado.
 
-**Preguntas abiertas:** ninguna para este ajuste. Las comprobaciones del proveedor real están documentadas más abajo; una fixture determinista por sí sola no prueba disponibilidad ni respuesta del proveedor real. El recorrido completo del caso permanece pendiente de su evidencia propia.
+**Preguntas abiertas:** ninguna para este ajuste. Las comprobaciones del proveedor real y el recorrido de generación/incorporación/diagnóstico están documentados más abajo; una fixture determinista por sí sola no los acredita. Las decisiones humanas pendientes del requerimiento se conservan como pendientes.
 
 ## Alcance
 
@@ -54,7 +54,7 @@ Esta corrección implementa el contrato existente dentro del adaptador. No cambi
 - [x] T02-test/impl: cuatro modalidades y rechazo de herramienta final validados en AIAgent fijado, sin proveedor real.
 - [x] Regresión local acoplada y sintaxis.
 - [x] Revisión independiente, suite completa inicial y publicación/validación real a cargo del coordinador; T05 incluye regresiones pertinentes y comprobación real separada.
-- [ ] Recorrido E2E del caso: ocho etapas, revisión e incorporación, diagnóstico posterior y preservación de respuestas. No se cierra con las fixtures ni los recibos de publicación.
+- [x] Recorrido E2E observado: ocho etapas, revisión e incorporación selectiva, diagnóstico vigente y preservación de respuestas. Evidencia real separada de fixtures y recibos de publicación.
 
 ## Evidencia
 
@@ -73,7 +73,7 @@ La ejecución intermedia conservó las cuatro modalidades positivas, pero el neg
 
 ## TRUST 5
 
-- **Tested:** RED → GREEN local y native AIAgent fijado; 13 pruebas acopladas y 483 de regresión completa inicial aprobadas. T05: 21 pruebas pertinentes, siete casos nativos y validación real separada; receta actual 19/19. Revisiones independientes aprobadas. E2E completo del caso todavía pendiente.
+- **Tested:** RED → GREEN local y native AIAgent fijado; 13 pruebas acopladas y 483 de regresión completa inicial aprobadas. T05: 21 pruebas pertinentes; T06: 24, más comprobaciones reales separadas; receta 19/19. Revisiones independientes aprobadas. Recorrido real de generación/incorporación/diagnóstico y auditoría final 14/14 documentados, con aceptación humana pendiente.
 - **Readable:** comentarios explican la reserva de la tercera solicitud y el rechazo fuera de SDK; FTD documenta el intento intermedio y su corrección.
 - **Unified:** dos adaptadores backend existentes; sin dependencias, modelos públicos ni perfil nuevos. Mantiene el contrato de dominio y NFR-01.
 - **Secured:** conserva herramientas, validación de citas, presupuesto y aislamiento; nunca ejecuta la herramienta de una completion que viola `none`. Fixtures sintéticas en staging privado, sin credenciales copiadas, inferencias reales ni modificaciones de producción.
@@ -81,7 +81,7 @@ La ejecución intermedia conservó las cuatro modalidades positivas, pero el neg
 
 ## Siguiente
 
-Completar desde la interfaz el mismo trabajo, revisar e incorporar la propuesta que cumpla el contrato y ejecutar la auditoría final de preguntas, fuentes, bloqueantes y progreso. Conservar las respuestas previas y las etapas ya completadas. Las decisiones humanas y la evidencia de implementación del producto se registran por separado; no se deducen de la publicación del adaptador.
+Entrega operativa de este ajuste completada. Los siguientes pasos del requerimiento son completar fuentes y alcance, disponer de una persona elegible en el área de la pregunta pendiente, responderla y configurar un aprobador independiente. La implementación/CI del producto y su aceptación requieren evidencia propia; no se deducen de la publicación del adaptador.
 
 ## Regresión completa del coordinador
 
@@ -186,3 +186,27 @@ La reproducción real controlada del coordinador fue **PASS**: dos solicitudes e
 | T06 | GREEN gobierno | `bash /Users/rogergv/Documents/SoftvibesLab/px-onboarding-mob-gen/install/verify-governance.sh /Users/rogergv/Documents/SoftvibesLab/px-onboarding-mob-gen --feature /Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-evidence-fix/work/features/2026-12-02-v4-hermes-finalization-budget --strict`; `ast.parse` del broker; `node --check` de fixture; `git diff --check` | Exit 0 en los cuatro controles. `evidence/t06-governance.txt`. |
 
 **TRUST 5 T06 proporcional:** pruebas de contrato y regresión ejecutadas; configuración de prompt legible y aislada al intent; caso/SQLite conservados por hashes; cobertura parcial y límites reportados explícitamente; revisión independiente del contrato y receta sin bloqueantes. La publicación y el diagnóstico persistido posterior los registra el coordinador con evidencia propia.
+
+## Tercera publicación y cierre del recorrido real
+
+El coordinador publicó **`c0ad2fe6ef8423747a838a7259f0c14fc8267d1d`** a las **16:58:14 UTC / 11:58:14 America/Cancun** del 2026-12-02. Solo cambió el broker desde la base nativa `8c4de364`; worker, Web `a7869eb` y su image ID, perfil/SOUL, modelo, runtime, extractor, red y otros servicios se conservaron. El gate se retiró a las 16:58:15 UTC.
+
+El corte preservó 19 archivos y SQLite de 71 filas, tanto en bytes como en semántica, tras 109.314 segundos de drenaje. La lectura posterior a las 16:58:27 UTC pasó **13/13** controles y confirmó el caso idéntico de 835477 bytes, revisión 47 / versión funcional 7, antes del último diagnóstico. Evidencia: [publicación](evidence/diagnosis-publication-deployment.json), [preflight](evidence/diagnosis-publication-preflight.json), [baseline](evidence/diagnosis-publication-readonly-baseline.json) y [revisión](evidence/diagnosis-publication-readonly-review.md).
+
+Desde la sesión corporativa real, el coordinador observó el mismo trabajo con **8/8 etapas completas** y popup final automático. La revisión incorporó selectivamente **0 campos, 5 apartados y 1 pregunta**; no incorporó toda la propuesta. El chat se abrió y explicó los cambios con badge Terminado. El último diagnóstico solicitado por la interfaz terminó y quedó vigente, con cobertura **parcial**, seis fuentes leídas, cinco parciales y ninguna fuente admitida sin leer/procesar; no añadió preguntas nuevas.
+
+La auditoría final del caso real pasó **14/14** controles en revisión **49** / versión funcional **7**, sin inferir ni escribir: las dos respuestas anteriores y sus confirmaciones siguen idénticas y vigentes; se preservaron Azure, archivos, enlaces, selección y decisiones previas. Los 942344 bytes del caso permanecieron iguales antes/después de la auditoría. La estructura exportada contiene 24 apartados; esto no significa que todo su contenido esté completo.
+
+El coordinador verificó mediante CUA la ruta crítica hacia Lectura y límites, el botón Continuar con Hermes con conexión verificada y el chat visible completo tras cerrar la guía. El mensaje preparado no se envió. Estas siete observaciones manuales están atribuidas al coordinador; no son fixtures.
+
+| Etapa | Avance final | Pendiente conservado |
+|---|---:|---|
+| Contexto | 50 % | Cobertura/fuentes y revisión del contexto. |
+| Funcional | 25 % | Alcance, recorrido, reglas, criterios/escenarios y detalles faltantes. |
+| Preguntas | 66 % | Una pregunta del área Product Manager / Product Owner sin persona; cero personas elegibles en esa área. |
+| Revisión | 20 % | Aprobador independiente y revisión funcional. |
+| Entrega | 0 % | Aceptación y relevo. |
+
+**Cierre acotado:** se completa este FTD de funcionamiento de Hermes y su recorrido real. El requerimiento sigue en borrador; no se confirmó una respuesta nueva, no se inventó una asignación, no se aprobó el funcional y no se declaró CP5 del producto. El catálogo sigue sin proyecto mapeado; repositorio/CI y evidencia de implementación requieren su propia conexión y validación.
+
+Evidencia final: [dashboard QA](evidence/live-run/qa-dashboard.html), [auditoría real](evidence/live-run/final-audit.json), [observaciones CUA](evidence/live-run/manual-ui-observations.json) y [guía de evidencia](evidence/live-run/README.md). Se preservan los informes históricos de SSO pendiente, claramente separados de esta validación posterior.

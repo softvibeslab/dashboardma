@@ -1,0 +1,49 @@
+{
+  "schema": "onboarding.v4.manual-cua-observations.v1",
+  "date": "2026-12-02",
+  "source": "Observed by root coordinator through CUA and reported in this session",
+  "mode": "real authenticated browser; not a synthetic fixture",
+  "caseAlias": "real-case-under-review",
+  "checks": [
+    {
+      "id": "UI-01",
+      "status": "PASS",
+      "observation": "El mismo trabajo completó ocho etapas y abrió automáticamente el popup de propuesta."
+    },
+    {
+      "id": "UI-02",
+      "status": "PASS",
+      "observation": "La revisión incorporó selectivamente cero campos, cinco apartados y una pregunta. El chat se abrió y explicó los cinco apartados y la pregunta; badge Terminado."
+    },
+    {
+      "id": "UI-03",
+      "status": "PASS",
+      "observation": "Diagnóstico final vigente y parcial, sin error ni indicación de análisis anterior; seis fuentes leídas y cinco parciales."
+    },
+    {
+      "id": "UI-04",
+      "status": "PASS",
+      "observation": "Preguntas mostró 66%; las dos respuestas anteriores siguieron confirmadas."
+    },
+    {
+      "id": "UI-05",
+      "status": "PASS",
+      "observation": "La ruta crítica abrió Lectura y límites, donde se observaron nueve fuentes."
+    },
+    {
+      "id": "UI-06",
+      "status": "PASS",
+      "observation": "Continuar con Hermes abrió el chat con conexión verificada y el mensaje preparado. El chat quedó completo y visible tras cerrar la guía. No se envió el mensaje ni hubo otra inferencia."
+    },
+    {
+      "id": "UI-07",
+      "status": "PASS",
+      "observation": "El selector de personas del área Product Manager / Product Owner mostró solo la bandeja del área; cero personas elegibles. No se inventó una asignación."
+    }
+  ],
+  "limits": [
+    "No se confirmó una respuesta nueva ni se aprobó el funcional.",
+    "La revisión final de guía/chat fue de lectura; el mensaje preparado no se envió.",
+    "Los porcentajes completos y la preservación de fuentes/decisiones se acreditan por separado en final-audit.json."
+  ]
+}
