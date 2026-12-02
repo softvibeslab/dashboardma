@@ -1,0 +1,490 @@
+{
+  "schema": "onboarding.v4.real-final-readonly-audit.v1",
+  "performedAt": "2026-12-02T16:59:35.014Z",
+  "mode": "offline production projection; no HTTP session created",
+  "caseAlias": "real-case-under-review",
+  "checks": [
+    {
+      "name": "Full projection includes question workspace and diagnosis",
+      "status": "PASS"
+    },
+    {
+      "name": "Five workflow stages projected",
+      "status": "PASS"
+    },
+    {
+      "name": "Six checkpoints projected",
+      "status": "PASS"
+    },
+    {
+      "name": "Export includes all 24 story sections",
+      "status": "PASS"
+    },
+    {
+      "name": "Percentages match saved applicable requirements",
+      "status": "PASS"
+    },
+    {
+      "name": "No complete stage hides a blocker",
+      "status": "PASS"
+    },
+    {
+      "name": "Projection did not mutate the in-memory case",
+      "status": "PASS"
+    },
+    {
+      "name": "Selected source references resolve",
+      "status": "PASS"
+    },
+    {
+      "name": "Selected extracted files retain fragment integrity",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing human question text and answers preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Azure sources and selected added files unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Previous review decisions preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Production case bytes unchanged before/after",
+      "status": "PASS"
+    },
+    {
+      "name": "No generation or persistence attempted",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "snapshot": {
+    "revision": 49,
+    "functionalVersion": 7,
+    "workflowState": "draft",
+    "scope": "project-unmapped",
+    "profileEnabled": true,
+    "contextReviewCurrent": false
+  },
+  "progress": [
+    {
+      "id": "context",
+      "percent": 50,
+      "completed": 2,
+      "total": 4,
+      "status": "in-progress",
+      "blockers": 2,
+      "blockersByCategory": {
+        "context.sources": 1,
+        "context.review": 1
+      },
+      "nextAction": "context.sources"
+    },
+    {
+      "id": "functional",
+      "percent": 25,
+      "completed": 4,
+      "total": 16,
+      "status": "blocked",
+      "blockers": 12,
+      "blockersByCategory": {
+        "functional.initiative": 1,
+        "functional.inScope": 1,
+        "functional.outOfScope": 1,
+        "functional.actors": 1,
+        "functional.processSteps": 1,
+        "functional.businessRules": 1,
+        "functional.preconditions": 1,
+        "functional.dependencies": 1,
+        "functional.wireframes": 1,
+        "functional.criteria": 1,
+        "functional.scenarios": 1,
+        "functional.detail.non-functional": 1
+      },
+      "nextAction": "functional.initiative"
+    },
+    {
+      "id": "questions",
+      "percent": 66,
+      "completed": 2,
+      "total": 3,
+      "status": "in-progress",
+      "blockers": 1,
+      "blockersByCategory": {
+        "question.saved": 1
+      },
+      "nextAction": "question.saved"
+    },
+    {
+      "id": "review",
+      "percent": 20,
+      "completed": 1,
+      "total": 5,
+      "status": "blocked",
+      "blockers": 4,
+      "blockersByCategory": {
+        "review.assignments": 1,
+        "review.submitted": 1,
+        "review.criteria": 1,
+        "review.acceptance": 1
+      },
+      "nextAction": "review.assignments"
+    },
+    {
+      "id": "delivery",
+      "percent": 0,
+      "completed": 0,
+      "total": 3,
+      "status": "blocked",
+      "blockers": 3,
+      "blockersByCategory": {
+        "delivery.accepted": 1,
+        "delivery.handoff": 1,
+        "delivery.relay": 1
+      },
+      "nextAction": "delivery.accepted"
+    }
+  ],
+  "criticalPath": [
+    {
+      "category": "context.sources",
+      "status": "pending",
+      "blocking": true,
+      "targetTab": "context"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp0",
+      "status": "draft",
+      "blockers": 1,
+      "blockersByCategory": {
+        "cp0.context": 1
+      },
+      "canApproveAsOwner": false
+    },
+    {
+      "id": "cp1",
+      "status": "pending",
+      "blockers": 5,
+      "blockersByCategory": {
+        "cp1.previous": 1,
+        "functional.actors": 1,
+        "functional.inScope": 1,
+        "functional.outOfScope": 1,
+        "functional.processSteps": 1
+      },
+      "canApproveAsOwner": false
+    },
+    {
+      "id": "cp2",
+      "status": "pending",
+      "blockers": 16,
+      "blockersByCategory": {
+        "cp2.previous": 1,
+        "functional.initiative": 1,
+        "functional.inScope": 1,
+        "functional.outOfScope": 1,
+        "functional.actors": 1,
+        "functional.processSteps": 1,
+        "functional.businessRules": 1,
+        "functional.preconditions": 1,
+        "functional.dependencies": 1,
+        "functional.wireframes": 1,
+        "functional.criteria": 1,
+        "functional.scenarios": 1,
+        "functional.detail.non-functional": 1,
+        "cp2.data-contracts": 1,
+        "cp2.questions": 1,
+        "cp2.acceptance": 1
+      },
+      "canApproveAsOwner": false
+    },
+    {
+      "id": "cp3",
+      "status": "pending",
+      "blockers": 2,
+      "blockersByCategory": {
+        "cp3.previous": 1,
+        "cp3.technical": 1
+      },
+      "canApproveAsOwner": false
+    },
+    {
+      "id": "cp4",
+      "status": "pending",
+      "blockers": 4,
+      "blockersByCategory": {
+        "cp4.previous": 1,
+        "cp4.test": 1,
+        "cp4.security": 1,
+        "cp4.trust5": 1
+      },
+      "canApproveAsOwner": false
+    },
+    {
+      "id": "cp5",
+      "status": "pending",
+      "blockers": 3,
+      "blockersByCategory": {
+        "cp5.previous": 1,
+        "cp5.closure": 1,
+        "cp5.handoff": 1
+      },
+      "canApproveAsOwner": false
+    }
+  ],
+  "sources": {
+    "selected": 54,
+    "available": 54,
+    "selectedByKind": {
+      "azure": 53,
+      "file": 1
+    },
+    "selectedByStatus": {
+      "ready": 45,
+      "unsupported": 9
+    },
+    "selectedPartial": 0,
+    "selectedNotRead": 9,
+    "retired": 0,
+    "fragments": [
+      {
+        "kind": "file",
+        "status": "verified",
+        "fragmentCount": 4
+      }
+    ],
+    "azureAttachments": 14
+  },
+  "questions": {
+    "total": 3,
+    "byStatus": {
+      "confirmed": 2,
+      "pending-assignment": 1
+    },
+    "blocking": 2,
+    "blockingUnconfirmed": 1,
+    "assignedPerson": 2,
+    "assignedArea": 1,
+    "areaOnly": 1,
+    "unassigned": 1,
+    "answersPresent": 2,
+    "confirmed": 2,
+    "managed": 3,
+    "suggestionBases": {
+      "unknown": 2,
+      "hypothesis": 1
+    },
+    "draftsPreserved": 0,
+    "historyEntries": 1,
+    "statusFunctionAgrees": true
+  },
+  "assignments": {
+    "configuredOwner": true,
+    "independentApproverConfigured": false,
+    "criteriaWithReviewer": 0,
+    "totalCriteria": 0,
+    "questionOwnersEligible": true,
+    "questionOwnersAreaCompatible": true,
+    "eligiblePeopleCount": 1,
+    "pendingAreaOptions": [
+      {
+        "area": "Product Manager / Product Owner",
+        "unassignedQuestions": 1,
+        "eligiblePeople": 0
+      }
+    ]
+  },
+  "diagnosis": {
+    "present": true,
+    "current": true,
+    "status": "partial",
+    "sourceCounts": {
+      "read": 6,
+      "partial": 5,
+      "unread": 0,
+      "unprocessed": 0,
+      "total": 6
+    },
+    "proposedQuestions": 0,
+    "findingsByKind": {
+      "gap": 3
+    },
+    "partial": true
+  },
+  "existingHistory": {
+    "diagnosticJobs": {
+      "completed": 2,
+      "failed": 4
+    },
+    "diagnoses": 2,
+    "ecosystemJobs": {
+      "completed": 1
+    },
+    "visibleEcosystemJobs": 1,
+    "acceptedDetails": 5,
+    "ecosystemApplyReceipts": 1,
+    "functionalDecisions": 0,
+    "criterionReviews": 0,
+    "handoffs": 0
+  },
+  "permissions": {
+    "canEdit": true,
+    "canAssign": true,
+    "canSubmitReview": false,
+    "canDecideFunctional": false,
+    "canHandoff": false
+  },
+  "baselineComparison": {
+    "revisionBefore": 40,
+    "revisionAfter": 49,
+    "functionalVersionBefore": 6,
+    "functionalVersionAfter": 7,
+    "originalQuestionCount": 2,
+    "originalQuestions": [
+      {
+        "alias": "previous-question-1",
+        "present": true,
+        "contentPreserved": true,
+        "answerPreserved": true,
+        "confirmationPreserved": true,
+        "currentlyConfirmed": true
+      },
+      {
+        "alias": "previous-question-2",
+        "present": true,
+        "contentPreserved": true,
+        "answerPreserved": true,
+        "confirmationPreserved": true,
+        "currentlyConfirmed": true
+      }
+    ],
+    "originalAnswersPreserved": true,
+    "originalConfirmationsUnchanged": true,
+    "originalConfirmationsStillCurrent": true,
+    "azureSnapshotsPreserved": true,
+    "contextFilesPreserved": true,
+    "contextUrlsPreserved": true,
+    "contextSelectionPreserved": true,
+    "priorDecisionsPreserved": true,
+    "priorCriterionReviewsPreserved": true
+  },
+  "latestPipeline": {
+    "status": "completed",
+    "stages": [
+      {
+        "id": "functional-overview",
+        "status": "completed",
+        "attempts": 3,
+        "operationCount": 1,
+        "sectionCount": null,
+        "questionCount": null
+      },
+      {
+        "id": "scope",
+        "status": "completed",
+        "attempts": 1,
+        "operationCount": 0,
+        "sectionCount": null,
+        "questionCount": null
+      },
+      {
+        "id": "rules",
+        "status": "completed",
+        "attempts": 2,
+        "operationCount": 2,
+        "sectionCount": null,
+        "questionCount": null
+      },
+      {
+        "id": "acceptance",
+        "status": "completed",
+        "attempts": 1,
+        "operationCount": 0,
+        "sectionCount": null,
+        "questionCount": null
+      },
+      {
+        "id": "business-context",
+        "status": "completed",
+        "attempts": 1,
+        "operationCount": null,
+        "sectionCount": 4,
+        "questionCount": null
+      },
+      {
+        "id": "quality-security",
+        "status": "completed",
+        "attempts": 1,
+        "operationCount": null,
+        "sectionCount": 2,
+        "questionCount": null
+      },
+      {
+        "id": "implementation-handoff",
+        "status": "completed",
+        "attempts": 1,
+        "operationCount": null,
+        "sectionCount": 4,
+        "questionCount": null
+      },
+      {
+        "id": "questions",
+        "status": "completed",
+        "attempts": 1,
+        "operationCount": null,
+        "sectionCount": null,
+        "questionCount": null
+      }
+    ],
+    "appliedReceipts": 1,
+    "selectiveIncorporation": {
+      "fields": 0,
+      "sections": 5,
+      "questions": 1
+    }
+  },
+  "pending": [
+    {
+      "name": "Authenticated generation and incorporation",
+      "status": "PASS",
+      "reason": "Completed generation and saved incorporation receipt observed."
+    },
+    {
+      "name": "Current post-incorporation diagnosis",
+      "status": "PASS",
+      "reason": "Current diagnosis observed; any declared partial coverage remains visible."
+    },
+    {
+      "name": "Owner answers and independent acceptance",
+      "status": "PENDING",
+      "reason": "Preserve existing decisions; require actual assigned actors and supported answers."
+    },
+    {
+      "name": "Product repository and CI validation",
+      "status": "PENDING",
+      "reason": "Portal tests and synthetic Hermes smoke are separate from product implementation evidence."
+    }
+  ],
+  "integrity": {
+    "caseBytesBefore": 942344,
+    "caseBytesAfter": 942344,
+    "sha256Before": "ec80f5d37e236ee8f60c6ebebf7593b172485ffa8cf52b9384951f817e974960",
+    "sha256After": "ec80f5d37e236ee8f60c6ebebf7593b172485ffa8cf52b9384951f817e974960",
+    "unchanged": true
+  },
+  "guardrails": {
+    "serviceConstructorsCalled": false,
+    "serverStarted": false,
+    "generationAttempts": 0,
+    "writeAttempts": 0,
+    "sessionCreated": false,
+    "sourceContentExported": false
+  },
+  "status": "PASS"
+}

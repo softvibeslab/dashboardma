@@ -6,6 +6,7 @@ Este conjunto documenta el diagnóstico de contexto, las preguntas por área y l
 
 | Necesidad | Página |
 | --- | --- |
+| Seguir porcentajes, bloqueantes, ruta crítica, enriquecimiento completo y CP0–CP5 | [Ecosistema 360 — usuario y administración](../ecosystem.md) |
 | Analizar, enriquecer, responder y confirmar | [Guía de usuario](user-guide.md) |
 | Modelo, permisos, API, configuración y operación | [Referencia técnica](technical-reference.md) |
 | Entender V4 y su revisión funcional | [Introducción de V4](../README.md) |

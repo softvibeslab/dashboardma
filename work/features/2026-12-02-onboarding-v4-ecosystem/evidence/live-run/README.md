@@ -1,8 +1,18 @@
 # Validación real posterior a la publicación
 
-**Estado:** auditoría de solo lectura PASS; recorrido interactivo pendiente de sesión Microsoft. No modifica el cierre CP5 ya entregado de la funcionalidad del portal.
+**Estado actualizado — 2026-12-02:** el recorrido autenticado completó las ocho etapas de Hermes, la revisión e incorporación selectiva y un diagnóstico vigente. La [auditoría final](<../../../2026-12-02-v4-hermes-finalization-budget/evidence/live-run/README.md>) registra **14 comprobaciones PASS**. El bloqueo inicial de sesión Microsoft quedó resuelto; la aprobación del requerimiento y sus checkpoints sigue siendo humana.
 
-**Cierre del recorrido live-run:** `blocked` por falta de sesión autenticada para verificar generación/incorporación reales. No hay waiver. No se interpreta como regresión del portal: los pasos de negocio y aprobación del expediente todavía no están completados.
+## Resultado posterior verificado
+
+- Caso en revisión 49 / versión funcional 7: pipeline **8/8** e incorporación de **0 campos, 5 apartados y 1 pregunta**.
+- Las dos respuestas confirmadas anteriores permanecen idénticas y vigentes.
+- Diagnóstico vigente **parcial**: 6 fuentes leídas, 5 parcialmente, 0 sin leer y 0 sin procesar dentro de su captura; sin preguntas nuevas. Esto no acredita lectura completa de todas las fuentes del requerimiento.
+- Avance guardado: **Contexto 50% · Funcional 25% · Preguntas 66% · Revisión 20% · Entrega 0%**. Generar e incorporar no aprueba la historia ni completa sus pendientes.
+- [Dashboard final](<../../../2026-12-02-v4-hermes-finalization-budget/evidence/live-run/qa-dashboard.html>) · [Resultado de las 14 comprobaciones](<../../../2026-12-02-v4-hermes-finalization-budget/evidence/live-run/final-audit.json>) · [Observaciones de la interfaz](<../../../2026-12-02-v4-hermes-finalization-budget/evidence/live-run/manual-ui-observations.json>).
+
+## Auditoría inicial conservada
+
+Las secciones siguientes describen el estado inicial del **2026-12-02T13:30:44.855Z**, revisión 36 / versión funcional 6. Entonces el recorrido estaba `blocked` por falta de sesión Microsoft, sin waiver. Se conservan la fecha, los resultados y el JSON originales como evidencia histórica; no representan el estado actual ni reabren el CP5 ya entregado del portal.
 
 - [Dashboard QA autocontenido](qa-dashboard.html)
 - [Resultado sanitizado](audit-readonly.json)
@@ -10,7 +20,7 @@
 - [Comprobación pública de la versión](public-smoke.json)
 - [Disponibilidad de Hermes y extracción](service-health.json)
 
-## Ejecución observada
+## Ejecución inicial observada
 
 El 2026-12-02 se ejecutó el script por entrada estándar dentro del contenedor productivo de Onboarding V4. El identificador del caso se suministró en `AUDIT_CASE_ID`, fuera del archivo versionado. `resolveV4Runtime(process.env)` resolvió configuración y directorio de datos sin imprimir secretos.
 
@@ -20,7 +30,7 @@ La proyección se calculó para el responsable configurado del caso, en memoria,
 
 Resultado: **11 comprobaciones PASS, 0 FAIL**. El caso permanece en revisión 36, versión funcional 6, estado draft. Sus 508547 bytes y SHA-256 coinciden antes y después. El script tampoco mutó el objeto de caso en memoria.
 
-## Hallazgos operativos
+## Hallazgos operativos iniciales
 
 | Etapa | Completado | Requisitos completos | Bloqueantes pendientes |
 |---|---:|---:|---:|
@@ -36,7 +46,7 @@ Resultado: **11 comprobaciones PASS, 0 FAIL**. El caso permanece en revisión 36
 - El caso no tiene clasificación de proyecto (`project-unmapped`), tiene una sola persona elegible y carece de aprobador independiente configurado. El acceso del equipo y la aceptación son pendientes reales; no deben resolverse fabricando identidades o permisos.
 - CP0 permanece draft y CP1–CP5 pending. Esto describe el requerimiento real, no reabre los checkpoints de construcción del portal.
 
-## Siguiente recorrido
+## Recorrido previsto en la auditoría inicial
 
 ### Conexiones verificadas
 
@@ -44,7 +54,7 @@ Se repitieron diez comprobaciones públicas: página/configuración disponibles,
 
 La consulta de disponibilidad del perfil dedicado `onboarding-v4` respondió disponible, modo `real-provider`, con las capacidades de consulta, propuesta, documentos y diagnóstico. El servicio de extracción independiente también respondió disponible. Esto verifica transporte y capacidades declaradas; no es una nueva inferencia ni una extracción real. OCR/extracción binaria no corresponden al perfil Hermes: se realizan en el extractor separado. La salud del extractor no convierte los nueve adjuntos históricos sin lectura en fuentes leídas.
 
-### Pendientes de acceso y revisión
+### Pendientes de acceso y revisión registrados entonces
 
 Con sesión disponible: revisar cobertura, generar ocho etapas, revisar y elegir operaciones sustentadas, incorporar una selección coherente y verificar recibo. Preservar las respuestas confirmadas; actualizar diagnóstico y asignar únicamente nuevas decisiones según responsables reales. Resolver clasificación/acceso y aprobación independiente antes de revisión/entrega.
 
@@ -60,7 +70,7 @@ Las tres consultas de ejecuciones por definición y rama devolvieron HTTP 200 co
 
 La evidencia contiene conteos, categorías genéricas, estados y hashes de integridad. No contiene identificador del caso, nombres de personas/clientes, texto de fuentes, respuestas ni tokens. No se exportó el expediente generado; solo se comprobó que incluía los 24 apartados. La integridad antes/después acredita este intervalo de lectura; no es un bloqueo transaccional de otros usuarios.
 
-El dashboard presenta el estado de sesión observado durante esta auditoría. Debe actualizarse cuando concluya la interacción autenticada. PASS acredita comprobaciones de lectura; no equivale a aprobación humana ni cierre del requerimiento.
+El dashboard distingue el resultado posterior del registro inicial de sesión. Los once controles y los hashes siguientes pertenecen a esta auditoría histórica; los controles posteriores tienen su recibo enlazado arriba. PASS no equivale a aprobación humana ni cierre del requerimiento.
 
 ## Validación de los artefactos y TRUST 5
 
@@ -68,7 +78,7 @@ El dashboard presenta el estado de sesión observado durante esta auditoría. De
 
 | Pilar | Evidencia observada |
 |---|---|
-| Tested | Once comprobaciones de proyección/integridad, diez públicas y consulta de disponibilidad de dos servicios. Los pasos interactivos permanecen pendientes. |
+| Tested | Once comprobaciones de proyección/integridad, diez públicas y consulta de disponibilidad de dos servicios. Los pasos interactivos estaban pendientes en esta auditoría inicial; su resultado posterior se enlaza arriba. |
 | Readable | Informe y dashboard en español; distinción entre hechos verificados, cobertura incompleta y decisiones pendientes. |
 | Unified | Se usaron las proyecciones de dominio publicadas y el diagnóstico vigente/obsoleto; no se calcularon porcentajes con reglas alternativas. |
 | Secured | Sin sesión creada, generación ni escrituras; hashes idénticos, evidencia anonimizada y referencias reales de repositorios en almacenamiento privado ignorado por Git. |
