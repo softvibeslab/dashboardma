@@ -29,6 +29,10 @@ import {ContextUrlCapture} from './context-url.js';
 import {ContextGraphService} from './context-graph.js';
 import {ProposalReviewService} from './proposal-review.js';
 import {contextDependencyHash,assertContextReady} from './context-state.js';
+import {EcosystemService} from './ecosystem-service.js';
+import {handleEcosystemRoutes} from './ecosystem-routes.js';
+import {buildStageProgress} from './stage-progress.js';
+import {projectCheckpoints,applyCheckpointAction,ecosystemArtifacts} from './checkpoint-domain.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -82,12 +86,17 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
   const result=caseView(state,actor,users);
   const safe=structuredClone(result.case||state);
   delete safe.questionDetails;delete safe.contextAnalyses;delete safe.contextJobs;delete safe.questionAdoptions;
+  delete safe.ecosystem;delete safe.ecosystemCheckpoints;
   delete safe.chatApplyReceipts;delete safe.documentaryApplyReceipts; // External provenance is exposed only by the authorized chat routes.
   for(const key of ['contextFiles','contextUrls','contextFileJobs','contextFileReceipts','contextSelection','contextGraphs','contextGraphReceipts'])delete safe[key];
   const filtered=[];for(const proposal of safe.proposals||[]){if(['onboarding.v4.profile-documentary.v1','onboarding.v4.profile-documentary.v2'].includes(proposal.schema)){if(proposal.actor!==actor.id)continue;try{await catalog.revalidate(state,actor,proposal.context,{allowStaleContent:true});}catch{continue;}const {context,...publicProposal}=proposal;let current=false;try{await services.assertCurrent(state,proposal,actor);current=true;}catch{}filtered.push({...publicProposal,current,canAdopt:current,contextManifest:context?.manifest});}else filtered.push(proposal);}safe.proposals=filtered;
   safe.proposalReviewAdoptions=(state.proposalReviewAdoptions||[]).filter(r=>r.actorId===actor.id&&filtered.some(p=>p.id===r.proposalId));
   safe.aiExecutions=(safe.aiExecutions||[]).map(j=>j.status==='in-progress'&&!running.has(j.executionId)?{...j,status:'interrupted',code:'interrupted-no-retry'}:j);
-  return {...result,case:safe,actor,identities,integrations:await integrationStatus(),...await questions.project(state,actor)};
+  const projected={...result,case:safe,actor,identities,integrations:await integrationStatus(),...await questions.project(state,actor)};
+  projected.stageProgress=buildStageProgress(state,projected);
+  try{projected.ecosystem={...await ecosystem.project(state,actor),checkpoints:projectCheckpoints(state,projected)};}
+  catch(error){if(error.status!==403)throw error;projected.ecosystem={canEnrich:false,jobs:[],details:[],checkpoints:[],caseRevision:state.revision};}
+  return projected;
  };
  const attachments=new AttachmentService({azureIntake:attachmentConnector,catalog,readCase:get});
  const questions=new QuestionService({caseStore:store,catalog,profile,users,teamDirectory:directory,view});
@@ -98,6 +107,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const contextGraphs=new ContextGraphService({caseStore:store,catalog,questionService:questions,teamDirectory:directory,users,readContextSource:(state,source)=>contextFiles.readFragments(state,source)});
  questions.graphs=contextGraphs;
  const proposalReview=new ProposalReviewService({caseStore:store,catalog,documentary:services,questionService:questions,view});
+ const ecosystem=new EcosystemService({caseStore:store,catalog,profile,users,teamDirectory:directory,questionService:questions,view,onApplied:async id=>chat.sourceChanged(id)});
  const receipt=(state,type,input,actor)=>{
   requestId(input.clientRequestId);const payloadHash=hash({type,input});
   const prev=(state.requestReceipts||[]).find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);
@@ -141,7 +151,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     res.setHeader('set-cookie',`v4_session=${key}; Path=${basePath}; HttpOnly; SameSite=Strict; Max-Age=14400${origin.startsWith('https:')?'; Secure':''}`);return send(res,200,{ok:true});
    }
    if(route.startsWith('/api/')){
-    await questions.ready;await contextFiles.ready;
+    await questions.ready;await contextFiles.ready;await ecosystem.ready;
     let actor,key;
     if(authMode==='sso'){
      let claims;try{claims=getSession(req,{enabled:true,sessionSecret});}catch{claims=null;}
@@ -226,6 +236,12 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     const matched=route.match(/^\/api\/cases\/([a-fA-F0-9-]+)(.*)$/);
     if(matched){
      const [,id,tail]=matched;
+     if(tail==='/ecosystem/checkpoints'&&req.method==='POST'){
+      const input=await parseBody(req);const next=await store.serial(async()=>{const state=await get(id);await catalog.resolve(state,actor);const next=applyCheckpointAction(state,input,actor,users);if(next.revision!==state.revision)await store.write(next);return next;});return send(res,200,await view(next,actor));
+     }
+     if(tail==='/ecosystem/artifacts'&&req.method==='GET'){const state=await get(id);await catalog.resolve(state,actor);const current=await view(state,actor);return send(res,200,ecosystemArtifacts(state,current));}
+     if(await handleEcosystemRoutes({req,res,url,id,tail,actor,service:ecosystem,send,parseBody,projectView:async(state,actor)=>{await catalog.resolve(state,actor);const current=await view(state,actor);return {...current.ecosystem,stageProgress:current.stageProgress};}}))return;
+
      if(tail==='/context/analyze'&&req.method==='POST'){const result=await contextGraphs.analyze(id,actor,await parseBody(req));return send(res,result.status||202,result);}
      const graphMatch=tail.match(/^\/context\/graphs\/([a-fA-F0-9-]+)$/),contextJobMatch=tail.match(/^\/context\/jobs\/([a-fA-F0-9-]+)$/);
      if(graphMatch&&req.method==='GET'){if([...url.searchParams.keys()].some(k=>!['sourceId','cursor'].includes(k)||url.searchParams.getAll(k).length!==1))fail(400,'query','Filtro de grafo inválido.');return send(res,200,await contextGraphs.get(id,graphMatch[1],actor,{sourceId:url.searchParams.get('sourceId')||undefined,cursor:url.searchParams.get('cursor')||undefined}));}
@@ -373,7 +389,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);
