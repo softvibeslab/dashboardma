@@ -1,0 +1,20 @@
+✔ chat history keeps at most six recent complete turns without changing saved messages (1.628625ms)
+✔ chat history counts UTF8 and JSON escaping and retains the exact newest turn (0.29975ms)
+✔ chat history respects the exact serialized boundary without cutting a human instruction (0.110125ms)
+✔ an oversized latest turn produces an empty inference window instead of an older or truncated conversation (0.109834ms)
+✔ chat history excludes unanswered failed turns before, between and after complete exchanges (0.1065ms)
+▶ HTTP chat continues after a 32000-byte answer while the complete answer remains readable
+  ✔ HTTP inference discloses its reduced conversation window without modifying the durable context capture (0.653958ms)
+✔ HTTP chat continues after a 32000-byte answer while the complete answer remains readable (182.460084ms)
+✔ profile client refuses unavailable or fixture profiles and never selects a default profile (14.870667ms)
+✔ profile transport binds results to run actor case and context and sends only Unix authenticated requests (5.383875ms)
+✔ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (124.476333ms)
+✔ Hermes budgets the actual serialized context across history and tool rounds (176.812959ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 290.856584

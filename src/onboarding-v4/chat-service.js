@@ -20,6 +20,15 @@ const safeError=error=>{
  const code=Object.hasOwn(messages,error?.code)?error.code:'generation-failed';return {code,message:messages[code]||'No se pudo completar la tarea. Tus cambios se conservan.'};
 };
 const publicRun=run=>({id:run.id,sessionId:run.sessionId,caseId:run.caseId,questionId:run.questionId,status:run.status,intent:run.intent,createdAt:run.createdAt,startedAt:run.startedAt,finishedAt:run.finishedAt,proposalId:run.proposalId,error:run.error,progress:run.progress});
+/** Inference window only; never edit the durable conversation or cut human text. */
+export function boundedChatHistory(history,maxBytes=16000){
+ const turns=[];for(const message of history){if(message.role==='user')turns.push([]);turns.at(-1)?.push(message);}
+ let selected=[];for(const turn of turns.filter(items=>items.some(item=>item.role==='assistant')).toReversed()){
+  const next=[...turn,...selected];if(next.length>12||Buffer.byteLength(JSON.stringify(next))>maxBytes)break;
+  selected=next;
+ }
+ return structuredClone(selected);
+}
 function captureQuestion(state,questionId){
  const q=state.functional.questions.find(q=>q.id===questionId);if(!q)fail(404,'question-not-found','La pregunta no existe en este requerimiento.');
  const detail=questionDetail(state,q.id),questionVersion=detail?.questionVersion||1,decisionVersion=detail?.decisionVersion||0;
@@ -69,13 +78,15 @@ export class ChatService{
   try{
    await this.store.serial(async()=>{run=await this.store.read('runs',id);if(run.status==='cancelled')return;run.status='preparing-context';run.startedAt=now();this.event(run,'context.ready',{coverage:run.context.coverage,sourceCount:run.context.manifest.sources.length});await this.store.write('runs',run);});if(run.status==='cancelled')return;
    const {state,session}=await this.access(run.caseId,actor,run.sessionId);await this.catalog.revalidate(state,actor,run.context);assertQuestionCurrent(state,run);
-   const history=[];for(const m of session.messages.filter(m=>m.runId!==id&&(!run.questionId||m.questionId===run.questionId&&m.audience==='case')).slice(-12)){const prior=await this.store.read('runs',m.runId);if(!prior)continue;if(run.questionId&&(prior.questionId!==run.questionId||prior.context.audience!=='case'||prior.context.draft))continue;try{if(run.questionId)assertQuestionCurrent(state,prior);await this.catalog.revalidate(state,actor,prior.context,{allowStaleContent:!run.questionId});history.push({role:m.role,content:m.text});}catch{}}
+   const history=[],historyCandidates=session.messages.filter(m=>m.runId!==id&&(!run.questionId||m.questionId===run.questionId&&m.audience==='case'));for(const m of historyCandidates.slice(-12)){const prior=await this.store.read('runs',m.runId);if(!prior)continue;if(run.questionId&&(prior.questionId!==run.questionId||prior.context.audience!=='case'||prior.context.draft))continue;try{if(run.questionId)assertQuestionCurrent(state,prior);await this.catalog.revalidate(state,actor,prior.context,{allowStaleContent:!run.questionId});history.push({role:m.role,content:m.text});}catch{}}
    await this.store.serial(async()=>{run=await this.store.read('runs',id);if(run.status==='cancelled')return;run.status='running';run.progress='Hermes está preparando la respuesta.';await this.store.write('runs',run);});if(run.status==='cancelled')return;
    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Object.assign(Error('timeout'),{code:'timeout'}));},this.deadlineMs);timer.unref?.();});
    // Mis áreas: catálogo activo y membresía del propio interlocutor, solo lectura, para
    // que Hermes pueda proponer team.my-areas con identificadores reales (nunca terceros).
    let team;try{const d=await this.teamDirectory?.load();if(d){const membership=d.memberships.find(m=>m.actorId===actor.id)||null;/* Plan a: solo las áreas que la persona ya tiene; agregar áreas es de coordinación. */team={areas:d.areas.filter(a=>a.active!==false&&membership?.areaIds.includes(a.id)).map(({id,name})=>({id,name})),membership};}}catch{}
-   const result=await Promise.race([this.profile.generate({runId:id,actorId:actor.id,caseId:run.caseId,scope:{clientId:run.clientId,projectId:run.projectId},context:run.context,history,text:run.text,intent:run.intent,...(team?{team}:{})},{signal:controller.signal}),timeout]);
+   const selectedHistory=boundedChatHistory(history),historyLimited=selectedHistory.length!==history.length||historyCandidates.length>12;
+   const providerContext=historyLimited?{...run.context,coverage:{...run.context.coverage,partial:true,limitations:[...(run.context.coverage.limitations||[]),'Ventana de conversación reducida: se conservaron solo turnos completos recientes dentro del presupuesto. El historial original permanece guardado.']}}:run.context;
+   const result=await Promise.race([this.profile.generate({runId:id,actorId:actor.id,caseId:run.caseId,scope:{clientId:run.clientId,projectId:run.projectId},context:providerContext,history:selectedHistory,text:run.text,intent:run.intent,...(team?{team}:{})},{signal:controller.signal}),timeout]);
    if(typeof result?.text!=='string'||!result.text.trim()||Buffer.byteLength(result.text)>32000||!Array.isArray(result.citations||[]))fail(502,'invalid-output','Respuesta inválida.');
    const readSourceIds=Array.isArray(result.toolTrace)?result.toolTrace.filter(e=>e.status==='executed'&&Array.isArray(e.sourceIds)).flatMap(e=>e.sourceIds):[];
    const citations=validateCitations(result.citations||[],run.context,run.questionId?{readSourceIds}:{});

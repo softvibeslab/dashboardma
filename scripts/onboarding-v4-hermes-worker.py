@@ -3,6 +3,7 @@
 Importing this module is side-effect free so its protocol/permission functions can
 be tested without a provider or a Hermes installation.
 """
+import copy
 import hashlib
 import json
 import os
@@ -45,6 +46,157 @@ TOOLS = [
     schema('v4_job_status', 'Read the current authorized run status; does not reexecute work.', {'runId': TEXT}, ('runId',))
 ]
 ALLOWED = tuple(tool['function']['name'] for tool in TOOLS)
+
+
+def build_provider_request(body):
+    if not isinstance(body, dict) or body.get('model') != MODEL or body.get('tools') != TOOLS:
+        raise ValueError('provider-schema-denied')
+    if len(encode(body)) > 40000:
+        raise ValueError('context-limit')
+    inputs, instructions = [], []
+    for message in body.get('messages', []):
+        role = message.get('role')
+        if role in ('system', 'developer'):
+            instructions.append(message['content'])
+        elif role == 'tool':
+            inputs.append({'type': 'function_call_output', 'call_id': message['tool_call_id'], 'output': message['content']})
+        elif role in ('user', 'assistant'):
+            if message.get('content'):
+                inputs.append({'role': role, 'content': message['content']})
+            for call in message.get('tool_calls', []):
+                name = call['function']['name']
+                if name not in ALLOWED:
+                    raise ValueError('capability-denied')
+                inputs.append({'type': 'function_call', 'call_id': call['id'], 'name': name, 'arguments': call['function']['arguments']})
+        else:
+            raise ValueError('provider-schema-denied')
+    tools = [{'type': 'function', **tool['function']} for tool in TOOLS]
+    result = {'model': MODEL, 'instructions': '\n'.join(instructions), 'input': inputs, 'tools': tools,
+              'store': False, 'stream': True, 'reasoning': {'effort': 'low'}, 'max_output_tokens': 2000}
+    if len(encode(result)) > 40000:
+        raise ValueError('context-limit')
+    return result
+
+
+class ProviderContextBudget:
+    """Budget the actual wire, including nested JSON, before any provider request.
+
+    Original captures/history stay untouched. Reads record the union actually sent
+    across this run, even if an older excerpt is shortened in a later request.
+    """
+    def __init__(self, prompt):
+        self.prompt = prompt
+        self.sent = {}
+        self.reads = {}
+
+    @staticmethod
+    def fits(body):
+        try:
+            build_provider_request(body)
+            return True
+        except ValueError as error:
+            if str(error) != 'context-limit':
+                raise
+            return False
+
+    def prepare(self, original):
+        body = copy.deepcopy(original)
+        messages = body['messages']
+        # Reuse the exact prior tool excerpts, not the larger in-memory originals.
+        for message in messages:
+            if message.get('role') == 'tool' and message.get('tool_call_id') in self.sent:
+                message['content'] = self.sent[message['tool_call_id']]
+        positions = [i for i, m in enumerate(messages) if m.get('role') == 'user' and m.get('content') == self.prompt]
+        if not positions:
+            raise ValueError('provider-schema-denied')
+        current = positions[-1]
+        # Whole oldest turns go first. System policy and the current instruction are immutable.
+        removed = False
+        while not self.fits(body):
+            start = next((i for i, m in enumerate(messages[:current]) if m.get('role') not in ('system', 'developer')), None)
+            if start is None:
+                break
+            end = next((i for i in range(start + 1, current) if messages[i].get('role') == 'user'), current)
+            del messages[start:end]
+            current -= end - start
+            if not removed:
+                system = next((m for m in messages if m.get('role') == 'system'), None)
+                if system:
+                    system['content'] += '\n\nContext window: older conversation turns were omitted to fit. Use current sources; ask for clarification if prior details are needed.'
+                removed = True
+        if not self.fits(body):
+            self.compact_tools(body)
+        if not self.fits(body):
+            # No silent truncation of a human instruction or of the system policy.
+            raise ValueError('context-limit')
+        for message in messages:
+            if message.get('role') != 'tool':
+                continue
+            call_id = message['tool_call_id']
+            self.sent[call_id] = message['content']
+            read = source_trace(json.loads(message['content']))
+            previous = self.reads.get(call_id, {'sourceIds': [], 'partialSourceIds': []})
+            self.reads[call_id] = {key: sorted(set(previous[key]) | set(read[key])) for key in previous}
+        return body
+
+    def compact_tools(self, body):
+        tools = []
+        for message in body['messages']:
+            if message.get('role') == 'tool':
+                result = json.loads(message['content'])
+                if isinstance(result.get('sources'), list):
+                    tools.append((message, result))
+        if not tools:
+            return
+        # Remove duplicate evidence in this request while keeping its first exact citation.
+        seen = set()
+        retained = []
+        for message, result in tools:
+            sources = []
+            for source in result['sources']:
+                identity = encode({key: source.get(key) for key in ('id', 'version', 'contentHash', 'locator', 'text')})
+                if identity not in seen:
+                    sources.append(source)
+                    seen.add(identity)
+            retained.append((message, result, sources))
+
+        def render(limit):
+            for message, original, sources in retained:
+                result = copy.deepcopy(original)
+                result['sources'] = []
+                shortened = False
+                for source in sources:
+                    item = dict(source)
+                    if len(item.get('text', '')) > limit:
+                        item['text'] = item['text'][:limit]
+                        item['coverage'] = 'partial'
+                        shortened = True
+                    result['sources'].append(item)
+                omitted = len(original['sources']) - len(sources)
+                if shortened or omitted:
+                    result['partial'] = True
+                    result['coverage'] = 'partial: excerpts selected within the total context budget; original sources preserved'
+                    result['omittedSourceCount'] = original.get('omittedSourceCount', 0) + omitted
+                message['content'] = encode(result).decode()
+
+        # First preserve a short excerpt per source; metadata never pretends to be read text.
+        minimum = 64
+        render(minimum)
+        while not self.fits(body) and any(sources for _, _, sources in retained):
+            # Prefer the latest read if minimal metadata itself cannot fit.
+            next(sources for _, _, sources in retained if sources).pop()
+            render(minimum)
+        if not self.fits(body):
+            return
+        low, high = minimum, max((len(s.get('text', '')) for _, _, sources in retained for s in sources), default=minimum)
+        while low < high:
+            middle = (low + high + 1) // 2
+            render(middle)
+            if self.fits(body):
+                low = middle
+            else:
+                high = middle - 1
+        render(low)
 
 
 def load_profile(directory):
@@ -233,6 +385,7 @@ def main():
     from openai import OpenAI
     context = ContextTools(payload.get('request', {'context': {}}))
     traces = []
+    budget = ProviderContextBudget(payload.get('prompt', ''))
     registry._tools.clear()
     for tool in TOOLS:
         name = tool['function']['name']
@@ -263,7 +416,7 @@ def main():
                 content = json.loads(result['content'])
                 traces.append({'toolCallId': call.id, 'name': call.function.name,
                                'status': 'failed' if content.get('error') else 'executed',
-                               **source_trace(content)})
+                               'sourceIds': [], 'partialSourceIds': []})
     if payload.get('audit'):
         from types import SimpleNamespace
         sealed = SealedAgent.__new__(SealedAgent)
@@ -280,7 +433,11 @@ def main():
               'allowedTools': list(ALLOWED), 'agentLoopDenialsVerified': True})
         return
     def transport(request):
-        body = json.loads(request.content)
+        body = budget.prepare(json.loads(request.content))
+        # A tool executed is not necessarily a source the model read. Trace only
+        # the final excerpts actually sent, retaining reads from preceding rounds.
+        for trace in traces:
+            trace.update(budget.reads.get(trace['toolCallId'], {'sourceIds': [], 'partialSourceIds': []}))
         emit({'type': 'inference', 'body': body})
         raw = wire_in.readline(262145)
         if len(raw.encode()) > 262144:

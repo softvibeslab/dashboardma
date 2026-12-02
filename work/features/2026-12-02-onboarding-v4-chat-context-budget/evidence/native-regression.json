@@ -1,0 +1,79 @@
+{
+  "result": "PASS",
+  "nativeLoop": true,
+  "inference": "deterministic-fixture",
+  "cases": [
+    {
+      "intent": "ask",
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+      "isolation": {
+        "hostHomeHidden": true,
+        "hostWorkspacesHidden": true,
+        "credentialsHidden": true,
+        "networkDisabled": true,
+        "runtimeReadOnly": true,
+        "profileReadOnly": true,
+        "capabilitiesDropped": true
+      },
+      "inferenceRequests": 2,
+      "providerRequests": 0,
+      "sourceIds": [
+        "synthetic-need"
+      ]
+    },
+    {
+      "intent": "propose",
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+      "isolation": {
+        "hostHomeHidden": true,
+        "hostWorkspacesHidden": true,
+        "credentialsHidden": true,
+        "networkDisabled": true,
+        "runtimeReadOnly": true,
+        "profileReadOnly": true,
+        "capabilitiesDropped": true
+      },
+      "inferenceRequests": 2,
+      "providerRequests": 0,
+      "sourceIds": [
+        "synthetic-need"
+      ]
+    },
+    {
+      "intent": "documentary",
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+      "isolation": {
+        "hostHomeHidden": true,
+        "hostWorkspacesHidden": true,
+        "credentialsHidden": true,
+        "networkDisabled": true,
+        "runtimeReadOnly": true,
+        "profileReadOnly": true,
+        "capabilitiesDropped": true
+      },
+      "inferenceRequests": 2,
+      "providerRequests": 0,
+      "sourceIds": [
+        "synthetic-need"
+      ]
+    },
+    {
+      "intent": "diagnose",
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+      "isolation": {
+        "hostHomeHidden": true,
+        "hostWorkspacesHidden": true,
+        "credentialsHidden": true,
+        "networkDisabled": true,
+        "runtimeReadOnly": true,
+        "profileReadOnly": true,
+        "capabilitiesDropped": true
+      },
+      "inferenceRequests": 2,
+      "providerRequests": 0,
+      "sourceIds": [
+        "synthetic-need"
+      ]
+    }
+  ]
+}

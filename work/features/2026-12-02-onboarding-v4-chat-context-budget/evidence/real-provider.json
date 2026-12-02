@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "nativeRuntime": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+  "productionWrites": 0,
+  "providerRequests": 2,
+  "results": [
+    {
+      "mode": "real-provider",
+      "providerRequests": 2,
+      "sizes": [
+        {
+          "bodyBytes": 35600,
+          "providerBytes": 35504
+        },
+        {
+          "bodyBytes": 35600,
+          "providerBytes": 35504
+        },
+        {
+          "bodyBytes": 37695,
+          "providerBytes": 37557
+        },
+        {
+          "bodyBytes": 37695,
+          "providerBytes": 37557
+        }
+      ],
+      "readSourceCount": 3,
+      "citationsVerified": true,
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60"
+    }
+  ]
+}

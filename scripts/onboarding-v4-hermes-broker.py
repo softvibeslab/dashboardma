@@ -57,34 +57,7 @@ Use concise Spanish and respect the four-tool-call and three-provider-request bu
 
 
 def build_provider_request(body):
-    if not isinstance(body, dict) or body.get('model') != MODEL or body.get('tools') != worker.TOOLS:
-        raise ValueError('provider-schema-denied')
-    if len(encode(body)) > 40000:
-        raise ValueError('context-limit')
-    inputs, instructions = [], []
-    for message in body.get('messages', []):
-        role = message.get('role')
-        if role in ('system', 'developer'):
-            instructions.append(message['content'])
-        elif role == 'tool':
-            inputs.append({'type': 'function_call_output', 'call_id': message['tool_call_id'], 'output': message['content']})
-        elif role in ('user', 'assistant'):
-            if message.get('content'):
-                inputs.append({'role': role, 'content': message['content']})
-            for call in message.get('tool_calls', []):
-                name = call['function']['name']
-                if name not in worker.ALLOWED:
-                    raise ValueError('capability-denied')
-                inputs.append({'type': 'function_call', 'call_id': call['id'], 'name': name, 'arguments': call['function']['arguments']})
-        else:
-            raise ValueError('provider-schema-denied')
-    tools = [{'type': 'function', **tool['function']} for tool in worker.TOOLS]
-    result = {'model': MODEL, 'instructions': '\n'.join(instructions), 'input': inputs, 'tools': tools,
-              'store': False, 'stream': True, 'reasoning': {'effort': 'low'}, 'max_output_tokens': 2000}
-    if len(encode(result)) > 40000:
-        raise ValueError('context-limit')
-    return result
-
+    return worker.build_provider_request(body)
 
 def provider(body, timeout):
     request = build_provider_request(body)
