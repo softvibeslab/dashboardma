@@ -1,6 +1,6 @@
 # FTD: nombre renombrado visible en fuentes y grafo
 
-**Status:** done — pendiente de publicar (requiere «publica» del PO)
+**Status:** done — publicado 2026-12-02 (`7ec1dfa`)
 **Lane:** FTD
 **Author:** RogerDevAndroid
 **Branch:** `fix/v4-renombrar-visible-20261202` (desde `release/v4-editar-eliminar-20261202`)
@@ -64,6 +64,13 @@ Excepcion TDD: N/A
 
 ## Siguiente
 
-Publicar solo la web V4 cuando el PO diga «publica» (base de producción actual: `a7bd6d0`; verificar antes que no haya cambiado).
+## Publicación
+
+- Pedido del PO: «hazlo» (respuesta a «dime publica», 2026-12-02).
+- Producción había avanzado a `be518e2` (ecosystem enrichment, otra sesión, conserva editar/eliminar). El FTD se fusionó sobre esa base (`707f0ed`, sin conflictos); receta en `7ec1dfa` (`deploy/web-deploy.py`, derivada de la del ecosistema con compuerta de mantenimiento; 15/15 pruebas offline).
+- Rama fusionada: `check:v4` exit 0 · People 27/27 · V4 464/464.
+- Artefacto SHA-256 `68ea526b2e8c07edfe03ab361c52c28634b2021db8604a40ba7b9f67191ab15d` verificado en el servidor; PREPARE-OK sin cambios en producción; CUTOVER-OK con respaldo `backups/renombrar-visible-20261202T132422.175772Z`, datos y demás servicios preservados, extractor `ee15c66` intacto (`evidence/deployment.json`).
+- Verificación: smoke público 7/7 (`evidence/smoke-public.json`); el contenedor contiene los tres cambios de D-02 y `ecosystem-methodology.js`; `app.js` público mantiene el menú «⋯».
+- Reversión: la receta recrea la imagen `be518e2` con su política de egress.
 
 Verificado también: ningún hash usa el registro completo de fuentes (`diagnosisInputHash` usa `contextDependencyHash`; el catálogo elige campos sin `displayName`). Los grafos ya guardados conservan su etiqueta original.
