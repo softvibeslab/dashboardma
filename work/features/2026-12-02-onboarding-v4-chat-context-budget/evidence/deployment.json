@@ -1,0 +1,65 @@
+{
+  "published": true,
+  "revision": "804309cace21dcef36f64c7cf1dfde45c48271af",
+  "baseRevision": "5e6deb6ccc287e18e260f7f89bf90a6af32dab11",
+  "extractorRevision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+  "webAndHermes": true,
+  "at": "2026-12-02T11:37:23.129154+00:00",
+  "backup": "/root/.config/dashboardma-onboarding-v4/backups/context-budget-20261202T113612.920565Z",
+  "dataPreserved": true,
+  "backupVerified": true,
+  "fileCount": 17,
+  "dataManifestHash": "b6491b4fa62f7ec6234961d955b3d6bdd14ac66c6b8152d82bd1329b88d706cb",
+  "privateConfigurationPreserved": true,
+  "otherServicesPreserved": true,
+  "extractorPreserved": true,
+  "profilePreserved": true,
+  "hermesHashes": {
+    "/srv/mobilityapps/hermes/onboarding-v4/release/scripts/onboarding-v4-hermes-broker.py": "33d77dea9a35024246216ea5e32811506cb0300a7b0722fb96fb4433482c7fe1",
+    "/srv/mobilityapps/hermes/onboarding-v4/release/scripts/onboarding-v4-hermes-worker.py": "c21331e21eb8b2e9edc90c3e7141a7c7306fd92cdf11f59d91e64f73041a3910"
+  },
+  "hermes": {
+    "available": true,
+    "activeRuns": 0,
+    "profileId": "onboarding-v4",
+    "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60"
+  },
+  "service": {
+    "id": "f616abbcdf2333ceb2b656d4515a0cd4c259ceb0adcb2133b0c49a5746897e6d",
+    "image": "dashboardma-onboarding-v4:804309cace21dcef36f64c7cf1dfde45c48271af",
+    "imageId": "sha256:0936f685583739234c4b8956e0b67db2ff7c76ace9f43d51854696e830f06abb",
+    "startedAt": "2026-12-02T11:36:51.596937868Z"
+  },
+  "extractor": {
+    "id": "c90c212966f22cc1f1b4de3153bc378682d3d5b43041f59bd61dfc6eb30c5241",
+    "image": "dashboardma-onboarding-v4-extractor:ee15c662a64489203a01bc3b5b0494588570c0d1",
+    "imageId": "sha256:84d717f9cdfed7f58de7f4eb8c928c84d036431336577c6022d9cf8090762a19",
+    "startedAt": "2026-11-27T18:14:44.733226582Z"
+  },
+  "healthy": true,
+  "drain": {
+    "documentary": 0,
+    "context": 0,
+    "chat": 0,
+    "files": 0,
+    "hermes": {
+      "available": true,
+      "activeRuns": 0,
+      "profileId": "onboarding-v4",
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60"
+    },
+    "extractor": {
+      "available": true,
+      "identity": {
+        "id": "v4-native-context",
+        "version": "1",
+        "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+      }
+    }
+  },
+  "egress": {
+    "applied": true,
+    "policyHash": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775",
+    "receipt": "/var/lib/dashboardma-v4-egress/cd9d4dc465.json"
+  }
+}

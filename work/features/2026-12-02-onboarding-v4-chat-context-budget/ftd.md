@@ -1,6 +1,6 @@
 # FTD: Presupuesto completo del contexto de Hermes
 
-**Status:** in-progress
+**Status:** done
 **Lane:** FTD
 **Author:** Codex
 **Branch:** fix/v4-chat-context-budget-20261202
@@ -47,7 +47,7 @@ Que una conversación acumulada no obligue al usuario a quitar documentos del re
 - [x] T02-test: reproducción de 40 KB con historial, herramientas acumuladas, Unicode y JSON anidado; trazas de fuentes realmente enviadas; RED.
 - [x] T02-impl: presupuesto de la solicitud efectiva, preservando protocolo y cobertura; GREEN.
 - [x] T03: regresión V4, runtime fijado con fixture y proveedor real, revisión y gobierno.
-- [ ] T04: publicación aislada con respaldo y comprobación posterior.
+- [x] T04: publicación aislada con respaldo y comprobación posterior.
 
 ## Evidencia
 
@@ -62,7 +62,7 @@ Que una conversación acumulada no obligue al usuario a quitar documentos del re
 | T03 | GREEN | `v4_context_budget_native_smoke.py` sobre runtime fijado | Cuatro lecturas en una/dos tandas; máximos 40.000/39.995 bytes, dentro de límite. [Nativo](evidence/native-budget.json). |
 | T03 | GREEN | `v4_native_runtime_smoke.py` | ask/propose/documentary/diagnose con aislamiento y citas verificados. [Regresión nativa](evidence/native-regression.json). |
 | T03 | GREEN | `v4_context_budget_native_smoke.py --real-only` | Proveedor real: respuesta y citas válidas, dos solicitudes, máximo 37.695 bytes; cero escrituras productivas. [Real](evidence/real-provider.json). |
-| Operación | GREEN | `deploy/validate-offline.py` | 7/7: preparación, publicación y reversión de web/scripts conservando datos. [Salida](deploy/offline-tests.txt). |
+| Operación | GREEN | `deploy/validate-offline.py` | 9/9: preparación, publicación, marcadores periódicos y reversión de web/scripts conservando datos. [Salida](deploy/offline-tests.txt). |
 
 ## TRUST 5 (alcance FTD)
 
@@ -70,11 +70,11 @@ Que una conversación acumulada no obligue al usuario a quitar documentos del re
 - [x] Readable: política de presupuesto explícita.
 - [x] Unified: mismos contratos de Hermes y citas.
 - [x] Secured: aislamiento, límites, instrucciones humanas y fuentes originales conservados.
-- [ ] Trackable: evidencia y publicación en esta feature.
+- [x] Trackable: evidencia y publicación en esta feature.
 
 ## Siguiente
 
-Publicar el release aislado y verificar el recorrido HTTP completo con proveedor real después del cambio.
+Completado y publicado. [Publicación y prueba HTTP real posterior](publication.md).
 
 ## Revisión y decisiones
 
@@ -89,3 +89,7 @@ La primera preparación se detuvo al detectar que otra publicación había cambi
 ## Comprobación operativa del perfil
 
 Antes de detener servicios, el despliegue detectó cambios exclusivamente en dos marcadores periódicos de actividad (`cron/ticker_heartbeat`, `cron/ticker_last_success`), con scripts, proceso y revisión de perfil iguales. Se corrigió la comparación para excluir únicamente esos dos marcadores, sin editarlos; se mantiene la verificación de todos los demás archivos. RED y GREEN en `deploy/ticker-red.txt` y `deploy/offline-tests.txt`; nueve pruebas operativas. No hubo cambios productivos en ese intento.
+
+## Cierre
+
+Publicación verificada sobre la base vigente. 381/381 pruebas y prueba posterior HTTP con respuesta real y conservación del historial de 32 KB aprobadas. Seis comprobaciones públicas y datos/servicios preservados. [Acta de publicación](publication.md).
