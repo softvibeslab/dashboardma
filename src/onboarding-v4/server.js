@@ -18,7 +18,9 @@ import {KnowledgeCatalog} from './knowledge-catalog.js';
 import {HermesProfileClient} from './hermes-profile-client.js';
 import {profileDocumentaryIntegrations} from './profile-documentary.js';
 import {QuestionService} from './question-service.js';
-import {TeamDirectory,teamDirectoryHash} from './team-directory.js';
+import {TeamDirectory,teamDirectoryHash,areaProfile} from './team-directory.js';
+import {buildGuide,caseFacts,parseAzureInput,createRateLimiter} from './guide.js';
+import {azureScope} from '../onboarding-v3/azure-links.js';
 import {AttachmentService} from './attachments.js';
 import {ContextFileService} from './context-files.js';
 import {handleContextRoutes} from './context-routes.js';
@@ -90,6 +92,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const attachments=new AttachmentService({azureIntake:attachmentConnector,catalog,readCase:get});
  const questions=new QuestionService({caseStore:store,catalog,profile,users,teamDirectory:directory,view});
  const chat=new ChatService({caseStore:store,catalog,profile,users,view,teamDirectory:directory,deadlineMs:chatDeadlineMs});
+ const guideLimiter=createRateLimiter({limit:10,windowMs:60000});
  const contextFiles=new ContextFileService({store,catalog,users,extractor:contextExtractor,urlCapture:contextUrlCapture||new ContextUrlCapture({deniedHosts:[...(publicOrigin?[new URL(publicOrigin).hostname]:[]),...contextUrlDeniedHosts]}),onChanged:async id=>chat.sourceChanged(id)});
  catalog.setContextReader((state,source)=>contextFiles.readFragments(state,source));
  const contextGraphs=new ContextGraphService({caseStore:store,catalog,questionService:questions,teamDirectory:directory,users,readContextSource:(state,source)=>contextFiles.readFragments(state,source)});
@@ -177,6 +180,31 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
       const payloadHash=hash({type:'create',input});if(existing){if(existing.creationRequest.payloadHash!==payloadHash)fail(409,'request-conflict','Solicitud de creación ya utilizada.');return {state:existing,replayed:true};}
       const state=createCase({id:randomUUID(),title:input.title,actor,clientRequestId:input.clientRequestId,payloadHash});await store.write(state);return {state,replayed:false};
      });return send(res,result.replayed?200:201,await view(result.state,actor));
+    }
+    // Guía «Tu siguiente paso» (historia 2026-12-02-onboarding-v4-guia-inicio): reglas deterministas.
+    if(route==='/api/guide/state'&&req.method==='GET'){
+     if([...url.searchParams.keys()].length)fail(400,'query','La guía no admite filtros.');
+     const all=await store.list();
+     const mine=c=>c.assignments.functionalOwnerId===actor.id||c.assignments.functionalApproverId===actor.id||c.functional.criteria.some(x=>x.reviewerId===actor.id)||c.functional.questions.some(x=>x.ownerId===actor.id);
+     const owned=all.filter(mine),items=owned.flatMap(c=>caseFacts(caseView(c,actor,users),actor));
+     const byId=new Map(owned.map(c=>[c.id,c])),proposalCases=new Set();
+     for(const p of await chat.store.list('proposals'))if(p.actorId===actor.id&&p.status==='pending-review'&&byId.has(p.caseId)&&(p.teamAreas||p.baseFunctionalHash===functionalHash(byId.get(p.caseId))))proposalCases.add(p.caseId);
+     for(const id of proposalCases){const c=byId.get(id);items.push({type:'proposal',caseId:id,caseTitle:c.functional.title||'Sin título',tab:'context',text:'Revisa la propuesta de Hermes',at:c.updatedAt||''});}
+     let needsAreas=false;try{needsAreas=!areaProfile(await questions.directory.load(),actor.id).areaIds.length;}catch{/* directorio no disponible: no bloquea la guía */}
+     return send(res,200,{...buildGuide({needsAreas,items}),actor:{id:actor.id,name:actor.displayName||actor.name||''},canImport:actor.roles.includes('editor'),azureAvailable:Boolean((await services.available()).azure)});
+    }
+    if(route==='/api/guide/azure/lookup'&&req.method==='POST'){
+     editor(actor);const input=await parseBody(req);fields(input,['input']);
+     if(!guideLimiter.allow(actor.id))fail(429,'rate-limited','Demasiadas búsquedas; espera un momento e intenta de nuevo.');
+     const parsed=parseAzureInput(input.input,azureScope);
+     if(parsed.kind==='invalid')fail(400,'invalid-input','Escribe el número del ticket, su link de Azure o al menos 2 letras del título.');
+     if(parsed.kind==='foreign')fail(422,'foreign-link','Ese link no pertenece al proyecto configurado. Revisa el número o el link.');
+     if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está disponible ahora. Puedes crear el requerimiento manualmente.');
+     const result=await services.search(parsed.kind==='title'?parsed.query:String(parsed.id));
+     const found=(result.items||[]).filter(item=>parsed.kind==='title'||item.id===parsed.id).slice(0,10);
+     const all=await store.list();
+     const existing=id=>all.find(c=>c.sourceSnapshots?.some(s=>s.snapshot?.root?.id===id&&s.snapshot?.project===azureScope.project))?.id||null;
+     return send(res,200,{kind:parsed.kind,items:found.map(item=>({id:item.id,title:String(item.title||''),project:item.project,importAllowed:item.importAllowed!==false,existingCaseId:existing(item.id)}))});
     }
     if(route==='/api/azure/search'&&req.method==='GET'){
      editor(actor);if([...url.searchParams.keys()].some(k=>k!=='q')||url.searchParams.getAll('q').length!==1)fail(400,'query','Busca por ID o título.');
@@ -345,7 +373,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/my-areas.js':'my-areas.js','/context.js':'context.js','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);

@@ -1,6 +1,8 @@
 import {importProposal} from '../onboarding-v2/azure-proposal.js';
 import {digest} from '../onboarding-v2/model.js';
 const organization='https://dev.azure.com/MobileappsAmerica',project='agileNestCorp';
+/** Alcance Azure configurado, para validar links pegados por personas (guía V4). */
+export const azureScope=Object.freeze({organization:organization.slice('https://dev.azure.com/'.length),project});
 export function workItemUrl(id,scope){
  return scope===project&&Number.isSafeInteger(id)&&id>0?`${organization}/${project}/_workitems/edit/${id}`:null;
 }

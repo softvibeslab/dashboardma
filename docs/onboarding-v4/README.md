@@ -59,6 +59,20 @@ Si ves «Tu usuario aún no está vinculado al directorio del equipo», pide a c
 
 **Pedírselo a Hermes.** En el chat de un expediente abierto, con el modo de propuesta, escribe por ejemplo «cámbiame a QA como principal» o «quítame de Backend». Hermes propone una tarjeta **Mis áreas** solo entre las áreas que ya tienes; nada cambia hasta que pulses **Aplicar en mis áreas**. Para agregar un área nueva, Hermes te orienta a **Mis áreas → Configurar áreas**. Hermes nunca cambia las áreas de otras personas. Tras recargar, la tarjeta del historial puede verse «Por revisar» aunque ya la aplicaste; la fuente de verdad es tu membresía en **Mis áreas**.
 
+## Tu siguiente paso y traer de Azure
+
+Al entrar a V4 (después de Mis áreas), se abre el panel **Tu siguiente paso**. Muestra hasta 3 tareas que te tocan, en este orden: configurar tus áreas, preguntas **bloqueantes** que debes responder, criterios por revisar, versión funcional pendiente de tu decisión, expedientes tuyos con pendientes y propuestas de Hermes sin revisar. **Ir** abre el expediente en la pestaña correcta. **Ver todos** muestra hasta 5. **Ocultar por ahora** lo cierra hasta tu próxima sesión del navegador. El botón **Mi siguiente paso** de la barra superior, con el contador de pendientes, lo reabre cuando quieras. Solo aparecen expedientes donde tienes un rol.
+
+**Traer un requerimiento de Azure** (solo con permiso de edición): pulsa **Traer de Azure** y escribe el número del ticket (`901`), pega su link (`https://dev.azure.com/<organización>/<proyecto>/_workitems/edit/901` o `https://<organización>.visualstudio.com/<proyecto>/_workitems/edit/901`) o parte del título. La guía muestra el resultado con **Importar este requerimiento** y **Buscar otro**. También puedes escribir **importar** o **sí**, que funciona solo cuando hay un único resultado; con varios te pide elegir. Si el ticket ya está en V4, verás **Ya lo tienes: abrir**; importar de nuevo nunca duplica. Al importar se abre el expediente y la guía te dice el siguiente paso.
+
+Los links de otra organización o proyecto se rechazan. La búsqueda es de solo lectura y respeta la política de Azure vigente. Hay un máximo de 10 búsquedas por minuto por persona. Si Azure no está disponible, la guía ofrece **Crear requerimiento**. El agente no decide ni importa por su cuenta: cada importación requiere tu botón o tu «importar».
+
+Referencia técnica:
+
+- `GET /api/guide/state` devuelve `{counts, suggestions (≤5), idle, actor, canImport, azureAvailable}`.
+- `POST /api/guide/azure/lookup {input}` devuelve `{kind:'id'|'link'|'title', items:[{id,title,project,importAllowed,existingCaseId}]}`. Errores: 400 si la entrada es inválida, 403 sin rol `editor`, 422 si el link es ajeno, 429 si se supera el límite y 503 si Azure no está disponible.
+- La importación usa `POST /api/cases/import-azure`, que ya existía y es idempotente.
+
 ## Configuración interna
 
 `npm run start:v4` utiliza SSO por defecto y falla si falta `SESSION_SECRET`. Reutiliza la cookie firmada `ma_ct_session` y el ingreso corporativo `/dashboard/auth/login`. El servicio de autenticación/proxy existente debe estar disponible en ese origen; el servidor V4 no implementa otro proveedor de identidad.
