@@ -1,0 +1,124 @@
+{
+  "schema": "onboarding.v4.t06-controlled-validation-receipt.v1",
+  "recordedAt": "2026-12-02T16:53:52.410574+00:00",
+  "status": "PASS",
+  "executedBy": "coordinator",
+  "executions": 1,
+  "elapsedSeconds": 13.61,
+  "providerRequests": 2,
+  "inferenceRequests": 2,
+  "toolCalls": 1,
+  "rounds": [
+    {
+      "ordinal": 1,
+      "toolChoice": "auto",
+      "bodyBytes": 23578,
+      "providerBytes": 23482,
+      "toolDefinitions": 5,
+      "priorToolOutputs": 0,
+      "returnedToolCalls": 1,
+      "returnedTextBytes": 0
+    },
+    {
+      "ordinal": 2,
+      "toolChoice": "auto",
+      "bodyBytes": 28699,
+      "providerBytes": 28561,
+      "toolDefinitions": 5,
+      "priorToolOutputs": 1,
+      "returnedToolCalls": 0,
+      "returnedTextBytes": 909
+    }
+  ],
+  "isolation": {
+    "hostHomeHidden": true,
+    "hostWorkspacesHidden": true,
+    "credentialsHidden": true,
+    "networkDisabled": true,
+    "runtimeReadOnly": true,
+    "profileReadOnly": true,
+    "capabilitiesDropped": true
+  },
+  "healthBefore": {
+    "available": true,
+    "activeRuns": 0,
+    "profileId": "onboarding-v4",
+    "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+    "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+    "model": "gpt-6.1-sol"
+  },
+  "caseUnchanged": true,
+  "brokerDatabaseUnchanged": true,
+  "integrity": {
+    "before": {
+      "case": "04a59b4bdf9f9ba22f2afec9b1917c3cabfeac59fed68b5a1782d7b4d40e2340",
+      "brokerDatabase": "209485895161e2af4f023fee7040bd3c4c3af9022484fe745376f5e8cb608ed9",
+      "databaseSidecars": {}
+    },
+    "after": {
+      "case": "04a59b4bdf9f9ba22f2afec9b1917c3cabfeac59fed68b5a1782d7b4d40e2340",
+      "brokerDatabase": "209485895161e2af4f023fee7040bd3c4c3af9022484fe745376f5e8cb608ed9",
+      "databaseSidecars": {}
+    }
+  },
+  "brokerExecuteCalled": false,
+  "payloadBytes": 18918,
+  "payloadHash": "e3d4df0bb55ff0e3a8a5b2329bbacfb80d33edb49d5d3c32414f3590220bd1db",
+  "brokerHash": "fcd817d5f1d552ad365dd24f36bd6f1cf0cf6fd9c5b258393ccb5cefc1420060",
+  "workerHash": "de0b1b61fd57ae3f375ce4b49c15be8d208d63f52bba9640bc694a41a1a1da25",
+  "remoteHashesMatch": true,
+  "validation": {
+    "schema": "onboarding.v4.t06-diagnosis-controlled-validation.v1",
+    "status": "PASS",
+    "validator": "createDiagnosisService.generate / validateDiagnosisOutput",
+    "payloadBytes": 18918,
+    "payloadHash": "e3d4df0bb55ff0e3a8a5b2329bbacfb80d33edb49d5d3c32414f3590220bd1db",
+    "payloadIdentical": true,
+    "contextHashMatches": true,
+    "contextHashComparedTo": "exact-request-manifest",
+    "directNativeEnvelopeHasContextHash": false,
+    "contextRevalidated": true,
+    "caseObjectUnchanged": true,
+    "resultObjectUnchanged": true,
+    "diagnosisStatus": "partial",
+    "findings": [
+      {
+        "kind": "known",
+        "refs": [
+          {
+            "basis": null,
+            "kind": "case-field",
+            "read": true
+          }
+        ]
+      },
+      {
+        "kind": "gap",
+        "refs": []
+      },
+      {
+        "kind": "gap",
+        "refs": []
+      }
+    ],
+    "questions": [],
+    "readSources": 6,
+    "partialReadSources": 5,
+    "providerRequests": 2,
+    "inferenceRequests": 2,
+    "isolation": {
+      "hostHomeHidden": true,
+      "hostWorkspacesHidden": true,
+      "credentialsHidden": true,
+      "networkDisabled": true,
+      "runtimeReadOnly": true,
+      "profileReadOnly": true,
+      "capabilitiesDropped": true
+    },
+    "newInferences": 0,
+    "applicationWrites": 0
+  },
+  "newInferencesDuringValidation": 0,
+  "applicationWrites": 0,
+  "instrumentationCorrection": "The initial private helper expected contextHash on direct run_native output. Broker.execute adds that envelope field; the helper now verifies the reconstructed manifest against the identical request and catalog.revalidate. No product code, output or validator was changed for this correction; no extra inference."
+}

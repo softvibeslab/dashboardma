@@ -84,7 +84,7 @@ class Fixture:
                 (root/'source'/relative).write_text('new' if changed else 'old')
             (root/'private').mkdir();(root/'private/v4.deploy.env').write_text('V4_RELEASE='+m.OLD_WEB_REVISION)
             (root/'private/keep-existing-extractor.override.yml').write_text('same-pin')
-        self.native=self.root/'3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd'
+        self.native=self.root/m.OLD_NATIVE_REVISION
         shutil.copytree(self.old,self.native)
         for target in self.targets:
             target.parent.mkdir(exist_ok=True);target.write_text('old')
@@ -173,7 +173,7 @@ class SequenceTests(unittest.TestCase):
     def test_native_base_can_advance_while_web_image_remains_pinned(self):
         with tempfile.TemporaryDirectory() as directory:
             f=Fixture(directory)
-            native_revision='3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd'
+            native_revision=m.OLD_NATIVE_REVISION
             for relative in f.targets.values():(f.old/'source'/relative).write_text('obsolete-web-native')
             with f.patched(),patch.object(m,'RELEASES',f.root):
                 f.prepare();f.cutover()

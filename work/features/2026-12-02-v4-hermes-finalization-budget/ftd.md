@@ -1,10 +1,10 @@
 # FTD — Reservar la última llamada de Hermes para finalizar
 
-**Status:** followup — adaptador publicado; precisión del contrato de operaciones en validación
+**Status:** followup-validation — adaptador y T05 publicados; T06 en validación controlada; recorrido E2E del caso en curso
 **Carril:** FTD — corrección acotada del adaptador backend, sin cambio de contrato público, perfil, permisos ni límites.
 **Fecha:** 2026-12-02
 **Base:** `a7869eb`.
-**Autorización:** conversación del usuario: «optimiza como se genera el contexto para que no exceda el limite», «valida todas las conexiones con hermes y llamadas desde el onboarding», «hazlo y publicalo»; continúa la validación autorizada. No se realiza otra inferencia real durante esta implementación.
+**Autorización:** conversación del usuario: «optimiza como se genera el contexto para que no exceda el limite», «valida todas las conexiones con hermes y llamadas desde el onboarding», «hazlo y publicalo»; continúa la validación autorizada. Las comprobaciones reales controladas fueron autorizadas por el coordinador y se registran separadas de las fixtures; no consumieron intentos del job ni modificaron el caso.
 
 ## Intencion
 
@@ -20,7 +20,7 @@ Evitar que tres rondas de lectura consuman todas las solicitudes permitidas y ob
 
 - **Hecho cuando:** una fixture con el AIAgent fijado reproduce tres rondas de herramientas y el intento de cuarta antes del cambio; después conserva las dos primeras rondas, finaliza en la tercera sin nuevas herramientas y conserva las citas trazables, los esquemas existentes y la cobertura. Permanecen máximos de tres solicitudes, cuatro llamadas de herramienta, 40000 bytes serializados, 2000 tokens de salida y 60 segundos. No se modifica el caso, job, perfil, SOUL ni recursos de otros perfiles.
 
-**Preguntas abiertas:** ninguna. La compatibilidad con el proveedor real se comprobará después bajo coordinación; una fixture determinista no prueba disponibilidad ni respuesta del proveedor real.
+**Preguntas abiertas:** ninguna para este ajuste. Las comprobaciones del proveedor real están documentadas más abajo; una fixture determinista por sí sola no prueba disponibilidad ni respuesta del proveedor real. El recorrido completo del caso permanece pendiente de su evidencia propia.
 
 ## Alcance
 
@@ -53,7 +53,8 @@ Esta corrección implementa el contrato existente dentro del adaptador. No cambi
 - [x] T01-test/impl: RED local y nativo reproducidos; GREEN con tercera llamada final.
 - [x] T02-test/impl: cuatro modalidades y rechazo de herramienta final validados en AIAgent fijado, sin proveedor real.
 - [x] Regresión local acoplada y sintaxis.
-- [ ] Revisión independiente, suite completa y publicación/validación real a cargo del coordinador.
+- [x] Revisión independiente, suite completa inicial y publicación/validación real a cargo del coordinador; T05 incluye regresiones pertinentes y comprobación real separada.
+- [ ] Recorrido E2E del caso: ocho etapas, revisión e incorporación, diagnóstico posterior y preservación de respuestas. No se cierra con las fixtures ni los recibos de publicación.
 
 ## Evidencia
 
@@ -72,7 +73,7 @@ La ejecución intermedia conservó las cuatro modalidades positivas, pero el neg
 
 ## TRUST 5
 
-- **Tested:** RED → GREEN local y native AIAgent fijado; 13 pruebas acopladas aprobadas. Revisión independiente y suite completa pendientes del coordinador antes de publicación.
+- **Tested:** RED → GREEN local y native AIAgent fijado; 13 pruebas acopladas y 483 de regresión completa inicial aprobadas. T05: 21 pruebas pertinentes, siete casos nativos y validación real separada; receta actual 19/19. Revisiones independientes aprobadas. E2E completo del caso todavía pendiente.
 - **Readable:** comentarios explican la reserva de la tercera solicitud y el rechazo fuera de SDK; FTD documenta el intento intermedio y su corrección.
 - **Unified:** dos adaptadores backend existentes; sin dependencias, modelos públicos ni perfil nuevos. Mantiene el contrato de dominio y NFR-01.
 - **Secured:** conserva herramientas, validación de citas, presupuesto y aislamiento; nunca ejecuta la herramienta de una completion que viola `none`. Fixtures sintéticas en staging privado, sin credenciales copiadas, inferencias reales ni modificaciones de producción.
@@ -80,7 +81,7 @@ La ejecución intermedia conservó las cuatro modalidades positivas, pero el neg
 
 ## Siguiente
 
-Ejecutar primero las pruebas rojas, implementar únicamente la reserva de finalización, repetir las fixtures y regresiones, documentar resultados y entregar el parche al coordinador. No desplegar ni modificar casos/jobs durante esta tarea.
+Completar desde la interfaz el mismo trabajo, revisar e incorporar la propuesta que cumpla el contrato y ejecutar la auditoría final de preguntas, fuentes, bloqueantes y progreso. Conservar las respuestas previas y las etapas ya completadas. Las decisiones humanas y la evidencia de implementación del producto se registran por separado; no se deducen de la publicación del adaptador.
 
 ## Regresión completa del coordinador
 
@@ -117,7 +118,7 @@ Adaptador nativo publicado desde `3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd` el 2
 
 La receta confirmó 19 archivos de datos y 61 filas de SQLite preservados tanto en bytes como en semántica. Drenado 109.141 segundos, dos muestras sin trabajos activos; gate retirado. Auditoría posterior: 13/13 PASS, caso idéntico con dos respuestas confirmadas. El smoke público posterior pasó. Evidencia en `publication-*.json/md` y `public-smoke.json`.
 
-La reanudación del mismo trabajo completó sus primeras dos etapas. Una validación del contenido de la etapa de reglas permanece en revisión; no se interpreta como fallo del adaptador ni se incorpora una respuesta inválida. El cierre funcional del requerimiento sigue sujeto a revisión humana y evidencia.
+La reanudación del mismo trabajo completó sus primeras dos etapas y rechazó la salida de reglas por destinos repetidos. La causa y el ajuste T05 se documentan abajo; no se incorporó esa respuesta inválida. El cierre funcional del requerimiento sigue sujeto a revisión humana y evidencia.
 
 ## T05 — Precisar agrupamiento de operaciones de listas
 
@@ -140,3 +141,48 @@ Excepcion TDD: ajuste acotado de configuración de prompt, sin cambio de algorit
 La revisión independiente aprobó el texto y las pruebas (`evidence/operation-grouping-independent-review.md`). El coordinador autorizó después una única reproducción real de `rules` con el payload exacto del fallo y los scripts revisados, sin `Broker.execute`, sin alterar el caso/SQLite ni consumir otro intento del job.
 
 Esa reproducción fue **PASS**: tres solicitudes en 31.75 segundos, `auto/auto/none`, máximo 32968 bytes body / 32788 wire. `validateStageResult` con el estado/contexto originales aprobó dos operaciones: un `append` de cuatro elementos en `businessRules` y un `append` de un elemento en `wireframes`; tres citas válidas y cuatro fuentes leídas, dos parciales. Los hashes del caso y SQLite permanecieron idénticos; se conservaron dos etapas completadas y el contador de un intento de reglas. No se aplicó la respuesta ni se publicó desde esta prueba. Evidencia sanitizada: `evidence/t05-real-controlled-validation.json`; resultado completo y validado en artefactos privados `0600` fuera de Git. No hubo otra inferencia ni reintento automático.
+
+## Segunda publicación observada — instrucciones de listas
+
+El coordinador publicó `8c4de364fadd8f09b07eacfcc2750d9fa65808c5` el 2026-12-02 a las **16:38:08 UTC / 11:38:08 America/Cancun**. Solo cambió el broker; el worker permanece en la versión nativa `3cd3a11`. Web conserva `a7869eb` y el mismo image ID. Se mantuvieron perfil/SOUL, modelo, commit nativo, extractor, configuración, egress y servicios ajenos.
+
+La receta separa ahora `OLD_NATIVE_REVISION=3cd3a11…` de `OLD_WEB_REVISION=a7869eb…`: compara los scripts instalados contra la base nativa, conserva los Compose/env de la base Web y exige `nativeBaseRevision` en el recibo antes de detener servicios.
+
+| Tarea | Fase | Comando | Resultado observado |
+|---|---|---|---|
+| T04 — bases separadas | RED | `python3 -B deploy/test-deploy.py` desde esta feature | La fixture con base nativa distinta del Web rechaza los scripts actuales al compararlos con la copia antigua del Web. Sin error de sintaxis. `evidence/deploy-native-base-red.txt`. |
+| T04 — bases separadas | GREEN | `python3 -B deploy/test-deploy.py` desde esta feature | 19/19: las 16 anteriores y bases distintas, broker-only con worker preservado y rechazo de recibo con otra base nativa. `evidence/deploy-native-base-green.txt`. Segunda revisión independiente PASS. |
+| T05 — publicación | PASS | `prepare` y `cutover` de la receta revisada con `python3 -B` | 19 archivos de datos preservados; SQLite de 64 filas con bytes y semántica idénticos. Drenaje de 109.293 segundos, dos muestras sin jobs activos; gate verificado y retirado. Solo un script sustituido. |
+| T05 — auditoría posterior | PASS | Lectura de estado, hashes y recibos a las 16:38:22 UTC | 13/13 comprobaciones: caso idéntico de 573825 bytes, revisión 42 / versión funcional 6, dos confirmaciones previas y dos etapas completadas preservadas; Web/Hermes/extractor saludables y gate ausente. Cero inferencias o escrituras por la auditoría. |
+
+Recibos y revisión: [baseline posterior](evidence/rules-publication-readonly-baseline.json), [preflight](evidence/rules-publication-preflight.json), [publicación](evidence/rules-publication-deployment.json) y [revisión de lectura](evidence/rules-publication-readonly-review.md). Conservan solo estados, conteos y hashes; los originales completos permanecen privados. Las evidencias de `3cd3a11` no se sobrescribieron.
+
+**Límite de esta entrega:** el corte y las 13 comprobaciones prueban publicación y preservación, no el E2E completo. Tras renovar la sesión Microsoft existente, el coordinador reanudó el mismo job desde la interfaz. Su conclusión, incorporación y diagnóstico posterior todavía requieren evidencia; no se declara CP5 funcional ni aceptación humana a partir de estos recibos.
+
+## T06 — Distinguir hipótesis en el diagnóstico
+
+**Alcance autorizado y entendido antes del código:** después de incorporar la selección, el diagnóstico de la reserva revisión 45 / versión funcional 7 fue rechazado por `invalid-output`. Un hallazgo `known` cita dos fuentes `derived-proposal` cuyo `basis` es `hypothesis`. Aunque el texto describa su carácter provisional o incorporación, esas citas están prohibidas para `known` por el contrato vigente. La captura y las fuentes conservaron sus metadatos; el validador rechazó correctamente la salida. Evidencia saneada del replay exacto: `evidence/t06-diagnosis-replay.json`.
+
+Se modifica únicamente el texto de instrucciones del intent `diagnose` en el broker: `known` y respuestas sugeridas `supported` no pueden citar fuentes con `basis` igual a `hypothesis` o `pending`, tampoco al describir sus metadatos. La necesidad de confirmar se expresa como `gap` o como respuesta sugerida explícitamente hipotética. Se conserva el uso válido de fuentes en contradicciones y preguntas; no se excluyen todas las fuentes `derived-proposal`. No se reclasifican fuentes ni se normaliza la salida. Validador, API, auth, límites, modelo, perfil y SOUL permanecen sin cambios.
+
+**Hecho cuando:** se conserva el rechazo del caso real y una fixture sintética verifica que `known`/`supported` rechazan ambas bases inciertas mientras `gap`, contradicciones y sugerencias hipotéticas válidas pasan. Las regresiones proporcionadas y el runtime nativo siguen dentro de presupuesto. Se prepara una sola validación real con el mismo payload, sin ejecutarla hasta indicación del coordinador; nunca usa `Broker.execute`, escribe el caso/SQLite ni consume un intento del job.
+
+Excepcion TDD: configuración acotada de prompt, sin modificación de algoritmo o contrato. El RED corresponde al diagnóstico real reproducido y preservado en `t06-diagnosis-replay.json`; las pruebas comprueban comportamiento del validador y transporte, no coincidencia de strings ni obediencia simulada del proveedor.
+
+| Tarea | Fase | Comando | Resultado observado |
+|---|---|---|---|
+| T06 | RED observado | Replay exacto mediante el servicio/validador de diagnóstico, sin inferencia nueva | Un hallazgo `known` cita dos fuentes de base `hypothesis`; falla `refs(..., confirmed:true)` con `invalid-output`. `evidence/t06-diagnosis-replay.json`. |
+| T06 | GREEN contrato | `node work/features/2026-12-02-v4-hermes-finalization-budget/evidence/diagnosis-basis-contract-check.mjs` | 12 comprobaciones del validador vigente: rechaza ambas bases inciertas en `known`/`supported`, admite `gap`, hipótesis y contradicciones válidas, y conserva evidencia derivada `supported`. Contexto intacto y cero inferencias. `evidence/t06-basis-contract-check.json`. |
+| T06 | GREEN regresión | `node --test test/v4-diagnosis.test.js test/v4-diagnosis-runtime.test.js test/v4-ecosystem-knowledge.test.js test/v4-chat-runtime.test.js test/v4-provider-context-budget.test.js test/v4-hermes-finalization-budget.test.js` | 24/24 PASS. `evidence/t06-local-regression.txt`. |
+| T06 | GREEN receta | `python3 -B deploy/test-deploy.py` desde esta feature, ejecutado por el coordinador de la receta | 19/19 PASS. `evidence/t06-deploy-green.txt`. Esta evidencia offline no acredita un despliegue. |
+| T06 | PASS revisión | Revisión independiente del replay, instrucciones y delta de receta | Sin bloqueantes; contrato y presupuestos conservados. `evidence/t06-independent-review.md`. |
+
+La única reproducción real T06 corresponde al coordinador, con el payload exacto de 18918 bytes y los scripts verificados. El wrapper utiliza `run_native`, nunca `Broker.execute`; verifica Hermes libre, preserva el entorno en memoria, perfil y aislamiento, y compara hashes de caso/SQLite. La validación posterior reconstruye `createDiagnosisService.generate` con un proveedor stub, exige igualdad byte a byte del payload y revalida el catálogo. No se normaliza el resultado. Una comprobación incidental inicial del helper esperaba `contextHash` en el resultado directo; ese campo lo añade `Broker.execute`, por lo que se corrigió el helper privado para contrastar el manifest reconstruido con el request exacto. El servicio de diagnóstico ya había validado la salida antes de esa aserción; no se generó otra inferencia.
+
+La reproducción real controlada del coordinador fue **PASS**: dos solicitudes en 13.61 segundos, máximo 28699 bytes body / 28561 wire y una llamada `authorized_context`. El servicio y validador de diagnóstico aprobaron tres hallazgos: uno `known` con fuente `case-field` y dos `gap`; no generó preguntas nuevas. Se leyeron seis fuentes, cinco parcialmente, por lo que el estado conserva `partial`. El payload coincide byte a byte con el original, el contexto revalida y los hashes del caso/SQLite permanecen iguales. Perfil, aislamiento y límites preservados; no hubo `Broker.execute`, escrituras de aplicación ni otra inferencia. Evidencia saneada: `evidence/t06-real-controlled-validation.json`. El resultado completo permanece privado fuera de Git. Este control no equivale a publicar el cambio ni persistir un diagnóstico nuevo en V4.
+
+| Tarea | Fase | Comando | Resultado observado |
+|---|---|---|---|
+| T06 | GREEN gobierno | `bash /Users/rogergv/Documents/SoftvibesLab/px-onboarding-mob-gen/install/verify-governance.sh /Users/rogergv/Documents/SoftvibesLab/px-onboarding-mob-gen --feature /Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-evidence-fix/work/features/2026-12-02-v4-hermes-finalization-budget --strict`; `ast.parse` del broker; `node --check` de fixture; `git diff --check` | Exit 0 en los cuatro controles. `evidence/t06-governance.txt`. |
+
+**TRUST 5 T06 proporcional:** pruebas de contrato y regresión ejecutadas; configuración de prompt legible y aislada al intent; caso/SQLite conservados por hashes; cobertura parcial y límites reportados explícitamente; revisión independiente del contrato y receta sin bloqueantes. La publicación y el diagnóstico persistido posterior los registra el coordinador con evidencia propia.

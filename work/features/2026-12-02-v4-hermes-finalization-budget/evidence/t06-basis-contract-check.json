@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "checks": 12,
+  "contextUnchanged": true,
+  "inferences": 0,
+  "writes": 0,
+  "cases": [
+    {
+      "name": "known cannot cite hypothesis even to describe its status",
+      "result": "rejected"
+    },
+    {
+      "name": "supported answer cannot cite hypothesis",
+      "result": "rejected"
+    },
+    {
+      "name": "gap may describe confirmation missing from hypothesis",
+      "result": "accepted"
+    },
+    {
+      "name": "hypothetical answer may cite hypothesis",
+      "result": "accepted"
+    },
+    {
+      "name": "contradiction may cite hypothesis",
+      "result": "accepted"
+    },
+    {
+      "name": "known cannot cite pending even to describe its status",
+      "result": "rejected"
+    },
+    {
+      "name": "supported answer cannot cite pending",
+      "result": "rejected"
+    },
+    {
+      "name": "gap may describe confirmation missing from pending",
+      "result": "accepted"
+    },
+    {
+      "name": "hypothetical answer may cite pending",
+      "result": "accepted"
+    },
+    {
+      "name": "contradiction may cite pending",
+      "result": "accepted"
+    },
+    {
+      "name": "known may cite supported derived evidence",
+      "result": "accepted"
+    },
+    {
+      "name": "supported answer may cite supported derived evidence",
+      "result": "accepted"
+    }
+  ]
+}

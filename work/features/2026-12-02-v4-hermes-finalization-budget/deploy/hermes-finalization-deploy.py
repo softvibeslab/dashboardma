@@ -29,7 +29,7 @@ import urllib.request
 import uuid
 
 OLD_WEB_REVISION = 'a7869eb97304f82c08c32c61886e96d1221a5d82'
-OLD_NATIVE_REVISION = '3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd'
+OLD_NATIVE_REVISION = '8c4de364fadd8f09b07eacfcc2750d9fa65808c5'
 EXISTING_EXTRACTOR_REVISION = 'ee15c662a64489203a01bc3b5b0494588570c0d1'
 RELEASES = Path('/root/.config/dashboardma-onboarding-v4/releases')
 BACKUPS = Path('/root/.config/dashboardma-onboarding-v4/backups')

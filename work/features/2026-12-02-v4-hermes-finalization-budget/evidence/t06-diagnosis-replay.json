@@ -1,0 +1,138 @@
+{
+  "schema": "onboarding.v4.post-apply-diagnosis-readonly-replay.v1",
+  "at": "2026-12-02T16:47:17.766Z",
+  "brokerStatus": "completed",
+  "providerRequests": 3,
+  "payloadBytes": 18918,
+  "contextBytes": 16000,
+  "contextHashMatches": true,
+  "payloadHashMatches": true,
+  "contextRevalidated": true,
+  "caseObjectUnchanged": true,
+  "outcome": {
+    "status": "REJECTED",
+    "code": "invalid-output",
+    "message": "Hermes no devolvi\u00f3 un diagn\u00f3stico v\u00e1lido.",
+    "frames": [
+      "at fail (src/onboarding-v4/diagnosis-contract.js:5:37)",
+      "at refs (src/onboarding-v4/diagnosis-contract.js:22:267)",
+      "at validateDiagnosisOutput (src/onboarding-v4/diagnosis-contract.js:23:168)"
+    ]
+  },
+  "diagnosisKeys": [
+    "status",
+    "summary",
+    "findings",
+    "questions"
+  ],
+  "status": "needs-answers",
+  "summaryLength": 150,
+  "findings": [
+    {
+      "index": 0,
+      "keys": [
+        "kind",
+        "text",
+        "sourceRefs"
+      ],
+      "kind": "gap",
+      "textLength": 146,
+      "refs": [
+        {
+          "visible": true,
+          "read": true,
+          "kind": "case-field",
+          "basis": null,
+          "uncertain": false
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "keys": [
+        "kind",
+        "text",
+        "sourceRefs"
+      ],
+      "kind": "known",
+      "textLength": 136,
+      "refs": [
+        {
+          "visible": true,
+          "read": true,
+          "kind": "derived-proposal",
+          "basis": "hypothesis",
+          "uncertain": true
+        },
+        {
+          "visible": true,
+          "read": true,
+          "kind": "derived-proposal",
+          "basis": "hypothesis",
+          "uncertain": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "keys": [
+        "kind",
+        "text",
+        "sourceRefs"
+      ],
+      "kind": "gap",
+      "textLength": 134,
+      "refs": [
+        {
+          "visible": true,
+          "read": true,
+          "kind": "derived-proposal",
+          "basis": "hypothesis",
+          "uncertain": true
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "index": 0,
+      "keys": [
+        "text",
+        "reason",
+        "areaId",
+        "blocking",
+        "suggestedAnswer",
+        "sourceRefs"
+      ],
+      "textLength": 102,
+      "reasonLength": 108,
+      "areaAllowed": true,
+      "blockingType": "boolean",
+      "sourceRefs": [
+        {
+          "visible": true,
+          "read": true,
+          "kind": "derived-proposal",
+          "basis": "hypothesis",
+          "uncertain": true
+        }
+      ],
+      "answer": {
+        "keys": [
+          "text",
+          "basis",
+          "sourceRefs"
+        ],
+        "basis": "unknown",
+        "textLength": 0,
+        "sourceRefs": []
+      }
+    }
+  ],
+  "inferences": 0,
+  "writes": 0,
+  "sourceBasisPreservedInReadExcerpts": true,
+  "baselineRevision": 45,
+  "currentRevisionAfterFailedDiagnostic": 47,
+  "functionalVersion": 7
+}
