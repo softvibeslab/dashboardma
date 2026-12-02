@@ -1,6 +1,7 @@
 # Spec (CP2)
 
-**Status:** draft — pendiente de ratificación del PO
+**Status:** ratificado
+**Ratificación:** Ratificado por el PO el 2026-12-02 en la sesión de Claude Code (respuesta a la pregunta de cierre): «Ratifico y agrega los NFR (Recomendado)».
 **Feature:** onboarding-v4-editar-eliminar
 **Date:** 2026-12-02
 
@@ -15,6 +16,14 @@ Criterios aceptados: historia, secciones 11–14.
 - REQ-005: `POST /api/cases/{id}/delete` `{expectedRevision, clientRequestId, confirmTitle}` → solo `createdBy`. Mueve el expediente a un almacén interno de eliminados (borrado lógico). Desaparece de listados, la guía y la detección de «ya importado». `GET /api/cases/{id}` responde 410 `case-deleted`.
 - REQ-006: El listado incluye `canDelete` por fila (`createdBy === actor`).
 - REQ-007: Editar título e iniciativa desde la lista usa `POST /api/cases/{id}/functional` (sin cambio de contrato).
+
+## Non-Functional Requirements
+
+| ID | Requisito | Verificación |
+|---|---|---|
+| NFR-01 | Menús «⋯», formularios y confirmaciones sin desborde horizontal a 390 px | `test/v4-edit-delete-browser.test.js` (`scrollWidth === 390`) |
+| NFR-02 | Renombrar, cambiar enlace, eliminar fuente y eliminar requerimiento son idempotentes por `clientRequestId` y rechazan revisión obsoleta (409) | `test/v4-context-edit-delete-http.test.js`, `test/v4-case-delete-http.test.js` |
+| NFR-03 | Renombrar no cambia versiones, `contentHash` ni la selección del contexto | `test/v4-context-edit-delete-http.test.js` (AC-02) |
 
 ## Security
 
