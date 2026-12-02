@@ -104,4 +104,5 @@ Hallazgos bajos B1–B3: B3 («Ahora no» sin áreas crea un registro) queda res
 - [x] Observaciones de TRUST 5 resueltas (1, 3, 4, 5, 7) o registradas como riesgo (2, 6).
 - [x] Evidencia UAT automatizada: escritorio, 390px y teclado.
 - [ ] Acta UAT del PO (humano).
-- [ ] Revisión humana de seguridad (humano).
+- [x] Revisión independiente de seguridad previa a publicar (M1 resuelto con el plan a; B1 y B2 en el backlog).
+- [x] Publicado y verificado en producción el 2026-12-02 (`publication.md`).

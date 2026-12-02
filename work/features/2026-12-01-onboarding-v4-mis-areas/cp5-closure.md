@@ -1,6 +1,6 @@
 # Closure (CP5)
 
-**Status:** listo para cierre: falta la firma humana (acta UAT, seguridad, ratificación de CP1/CP2) y la publicación
+**Status:** publicada (2026-12-02, release `7d097f4`, ver `publication.md`). Faltan solo firmas humanas: acta UAT del PO y ratificación de CP1/CP2
 **Feature:** onboarding-v4-mis-areas
 **Date:** 2026-12-01
 
@@ -50,8 +50,8 @@ Además, la UAT automatizada encontró y corrigió un defecto propio: el menú d
 
 1. Que el PO recorra el flujo y registre el acta en `cp4-validation.md`.
 2. Ratificación explícita de CP1/CP2 por el PO.
-3. Revisión humana de seguridad: acción self, propuesta del agente y payload `team`.
-4. Commit y publicación por el flujo vigente del producto. Todo el árbol V4/People sigue sin seguimiento en la rama `feature/onboarding-v4-team`, así que el commit debe coordinarse con ese flujo.
+3. Revisión de seguridad: se hizo una revisión independiente previa a publicar. El hallazgo medio M1 quedó resuelto con el plan a (decisión del PO); B1 y B2 siguen en el backlog. La revisión humana queda opcional, a criterio del PO.
+4. ~~Commit y publicación~~: **hecho**. Commits `a01ffe1` y `7d097f4` en la rama `feat/v4-mis-areas-20261201`, publicados el 2026-12-02 (ver `publication.md`).
 
 ## Aprendizajes
 

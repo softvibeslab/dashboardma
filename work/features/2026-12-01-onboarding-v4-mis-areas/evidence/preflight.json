@@ -1,0 +1,36 @@
+{
+  "prepared": true,
+  "revision": "7d097f467794046ede9111ebe7df6a1bb2e91b5a",
+  "baseWebRevision": "4372bd26e1f19cf034b9f21639e03595222e7662",
+  "basePeopleRevision": "f581c5f2765d102d76693e100c35d04031cdf5d2",
+  "extractorRevision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+  "webImageId": "sha256:49dbbd0e4ccb9644ead51968ebadb1893e1d2fe766a7b1b54464875116c43a54",
+  "peopleImageId": "sha256:71c7fa5e478b8b263388b0f32266e1bc36d039d1363f3747ede4085112ac1172",
+  "preflight": {
+    "mode": "sso",
+    "inheritance": {
+      "enabled": true,
+      "sources": [
+        "V3_AZURE_PAT",
+        "V3_AZURE_IMPORT_POLICY",
+        "V3_AZURE_ALLOWED_PROJECT",
+        "V3_HERMES_MODEL",
+        "V3_HERMES_BROKER_KEY",
+        "V3_HERMES_AUTHORIZED"
+      ]
+    },
+    "identityCount": 11,
+    "runtimeValid": true,
+    "ssoConfigured": true,
+    "azureConfigured": true,
+    "documentaryReady": true,
+    "hermesProfile": "onboarding-v4",
+    "data": "dedicated-v4",
+    "basePath": "/dashboard/onboarding-v4"
+  },
+  "hermesStage": {
+    "profileId": "onboarding-v4",
+    "profileRevision": "8f322ca2afde7a7deb98c6d9f22fb7892609a6fcab5f7c6784ca357e9893f01c",
+    "skills": 8
+  }
+}
