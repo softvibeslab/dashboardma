@@ -38,6 +38,7 @@ import {AutoEnrichService} from './auto-enrich.js';
 import {UsageLedger,withUsageTracking,usageReport} from './usage-ledger.js';
 import {BriefService} from './case-brief.js';
 import {artifactHtml} from './artifact-html.js';
+import {DiscoveryReportService} from './discovery-report.js';
 import {buildStageProgress} from './stage-progress.js';
 import {projectCheckpoints,applyCheckpointAction,ecosystemArtifacts} from './checkpoint-domain.js';
 
@@ -120,12 +121,14 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const contextGraphs=new ContextGraphService({caseStore:store,catalog,questionService:questions,teamDirectory:directory,users,readContextSource:(state,source)=>contextFiles.readFragments(state,source)});
  questions.graphs=contextGraphs;
  const proposalReview=new ProposalReviewService({caseStore:store,catalog,documentary:services,questionService:questions,view});
- const ecosystem=new EcosystemService({caseStore:store,catalog,profile:track('ecosystem'),users,teamDirectory:directory,questionService:questions,view,onApplied:async id=>{await chat.sourceChanged(id);await briefs.refresh(id).catch(()=>{});},onFinished:async id=>briefs.refresh(id)});
+ const ecosystem=new EcosystemService({caseStore:store,catalog,profile:track('ecosystem'),users,teamDirectory:directory,questionService:questions,view,onApplied:async id=>{await chat.sourceChanged(id);await briefs.refresh(id).catch(()=>{});},onFinished:async id=>{await briefs.refresh(id);await discoveryReports.autoAfterEnrichment(id,enrichConfig).catch(()=>{});}});
  // Administración del enriquecimiento automático (E2): la allowlist viene del runtime, nunca de la UI.
  const adminKeys=new Set((adminAllowlist||[]).map(String).filter(Boolean));
  const enrichConfig=new EnrichConfigService({dataDir});
  const vaultIngest=new VaultIngestService({store,contextFiles,attachments,users});
  const autoEnrich=new AutoEnrichService({store,config:enrichConfig,vault:vaultIngest,ecosystem,questions,contextFiles});
+ // Reporte de descubrimiento publicado por requerimiento Azure (feature 2026-12-03).
+ const discoveryReports=new DiscoveryReportService({store,users,catalog,profile:track('discovery-report'),publishRoot:path.join(dataDir,'published-reports')});
  const receipt=(state,type,input,actor)=>{
   requestId(input.clientRequestId);const payloadHash=hash({type,input});
   const prev=(state.requestReceipts||[]).find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);
@@ -152,6 +155,24 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
    res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');
    const url=new URL(req.url,'http://localhost');
+   // Reporte de descubrimiento publicado: /dashboard/enrich/<id azure>/ tras la MISMA sesión.
+   // Solo ids numéricos exactos (enrich/sfa y similares siguen en su servicio estático).
+   const published=url.pathname.match(/^\/dashboard\/enrich\/([0-9]{1,10})\/(?:index\.html)?$/);
+   if(published){
+    if(req.method!=='GET')fail(405,'method','Solo lectura.');
+    if(authMode==='sso'){
+     let claims;try{claims=getSession(req,{enabled:true,sessionSecret});}catch{claims=null;}
+     if(!claims?.tid||!claims?.oid){res.writeHead(302,{location:'/dashboard/auth/login?returnTo='+encodeURIComponent(url.pathname)});return res.end();}
+     if(!users.find(u=>u.tid===claims.tid&&u.oid===claims.oid))fail(403,'unassigned','Identidad sin asignación V4.');
+    }else{
+     const key=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('v4_session='))?.slice(11);
+     const saved=sessions.get(key);if(!saved||saved.expires<Date.now())fail(401,'authentication','Sesión requerida para ver este reporte.');
+    }
+    let html;try{html=await readFile(path.join(dataDir,'published-reports',published[1],'index.html'));}catch{fail(404,'not-found','No hay un reporte publicado para ese requerimiento.');}
+    res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
+    res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'});
+    return res.end(html);
+   }
    if(url.pathname!==basePath&&!url.pathname.startsWith(basePath+'/'))return send(res,404,{error:{code:'not-found',message:'Ruta fuera de V4.'}});
    const route=url.pathname.slice(basePath.length)||'/';
    // Attachment errors may be displayed by the same-origin PDF frame. This does
@@ -294,6 +315,13 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      }
      if(tail==='/ecosystem/checkpoints'&&req.method==='POST'){
       const input=await parseBody(req);const next=await store.serial(async()=>{const state=await get(id);await catalog.resolve(state,actor);const next=applyCheckpointAction(state,input,actor,users);if(next.revision!==state.revision)await store.write(next);return next;});return send(res,200,await view(next,actor));
+     }
+     // Reporte de descubrimiento: generar (editor) y consultar progreso (toda identidad con acceso).
+     if(tail==='/discovery-report'){
+      const state=await get(id);
+      if(req.method==='GET')return send(res,200,{report:discoveryReports.latest(state)});
+      if(req.method==='POST')return send(res,202,await discoveryReports.generate(id,actor,await parseBody(req)));
+      fail(404,'not-found','Acción no disponible.');
      }
      if(tail==='/ecosystem/artifacts'&&req.method==='GET'){const state=await get(id);await catalog.resolve(state,actor);const current=await view(state,actor);return send(res,200,ecosystemArtifacts(state,current));}
      // E6: proyección HTML autocontenida del expediente (patrón SFA build.py/template.html).
