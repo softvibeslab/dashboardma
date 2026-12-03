@@ -116,6 +116,13 @@ firma↔skill (BR-12) y paridad plantilla (Q-09); UAT ESC-09 con Estrella usando
    completo. Drenar jobs antes de cada despliegue (runbook existente).
 3. Rollback: `flag=off` restaura el comportamiento actual (REQ-007); la bóveda es aditiva.
 
+## 6. Criterios de aceptacion
+
+Los criterios de aceptación AC-01..AC-14 y los escenarios ESC-01..ESC-12 viven en el
+expediente `work/stories/2026-12-03-v4-azure-import-enriquecimiento-inicial.md` (fuente
+única; esta SPEC no los duplica). Estado PO: pendientes de aceptación por Estrella —
+mismo gate que la aprobación de esta SPEC.
+
 ## Gate CP2 -> CP3
 
 - [ ] Aprobación de Estrella (PO) de esta SPEC y del ADR-011

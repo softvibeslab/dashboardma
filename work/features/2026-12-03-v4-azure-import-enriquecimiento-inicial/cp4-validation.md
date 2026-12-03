@@ -3,7 +3,7 @@
 **Status:** en curso (desarrollo por entregas E1→E6)
 **Feature:** v4-azure-import-enriquecimiento-inicial
 **Plan:** `cp3-implementation-plan.md`
-**Excepción Ready:** D-07 del decision-log (arranque autorizado por el solicitante; CP5 no cierra sin Estrella)
+Excepción Ready: D-07 del decision-log (arranque autorizado por el solicitante; CP5 no cierra sin Estrella)
 
 ## Evidencia RED → GREEN
 
@@ -49,3 +49,24 @@
 
 - E5 (informe OneDrive, sin código) y T19 (documentación/runbook).
 - ESC-09 UAT con Estrella y smoke de staging (T20).
+
+## TRUST 5 — corrida del gate (2026-12-03, entregas E1–E6, rama `feat/v4-azure-import-enriquecimiento-inicial`)
+
+| Gate | Comando | Resultado |
+|---|---|---|
+| Build/Lint | `npm run check:v4` | PASA — `node --check` de los 56 módulos V4, exit 0 |
+| Tests (corrida 1) | `npm run test:v4` | 497/503 — 6 timeouts, todos en `test/v4-chat-browser.test.js` (navegador real bajo carga completa) |
+| Tests (aislada) | `node --test test/v4-chat-browser.test.js` | 7/7 pass — confirma flakiness de infraestructura de prueba, no de producto (ya anotada arriba en E6) |
+| Tests (corrida 2) | `npm run test:v4` | **503/503 pass, exit 0** — suite completa en verde |
+| Gobernanza | `install/verify-governance.sh <raiz> --feature <carpeta> --strict` | Iniciativa: solo falta `cp5-closure` + aviso de Excepción Ready (esperado: CP5 bloqueado por D-07 hasta aprobación de Estrella). A nivel repo: `Falta extensibilidad` (el marco no está instalado en dashboardma — pre-existente, fuera del alcance de esta feature; dueño: solicitante) |
+| Secured (muestreo del diff E1–E6) | grep de secretos/logs sobre `17bdc25^..a953fe9` | Sin secretos hardcoded (`SESSION_SECRET`/allowlist vía env); sin `console.*` en módulos nuevos; `escapeHtml` + CSP propia en `artifact-html.js` (cubierto por T16) |
+
+Hallazgos del gate (deduplicados; confirmados por ejecución directa, no especulativos):
+
+1. Flakiness navegador bajo carga (med) — reproducida (corrida 1) y trazada (aislada 7/7; corrida 2 limpia). No bloquea; riesgo de infra de prueba ya documentado, dueño: equipo, revisar si se repite en CI.
+2. `Excepción Ready` no era legible por `verify-governance` (línea con `**`) — **reparado** en este documento (línea 6 en formato plano; contenido idéntico a D-07).
+3. `cp2-spec` sin sección de criterios de aceptación (strict) — **reparado**: nueva §6 que referencia AC-01..14/ESC-01..12 del expediente (fuente única), sin duplicarlos.
+4. Cierre CP5 bloqueado (alto, por diseño) — faltan: aprobación de Estrella (historia LISTA, CP1/CP2/ADR-011), UAT ESC-09, smoke T20 (fija Q-07/NFR-01) y `cp5-closure.md`. No reparable por el agente; dueño: Estrella (PO).
+5. Commits `bf1ca37` (E6) y `a953fe9` (E5+T19) con asunto en español (la regla pide commits en inglés) (bajo) — decisión pendiente: no se reescribe historia publicada por cuenta propia.
+
+**Veredicto TRUST 5: NO PASA para cierre (CP5)** — las entregas E1–E6 pasan los gates técnicos (build, suite completa 503/503, evidencia TDD por par o excepción declarada, seguridad y trazabilidad), pero la iniciativa no puede cerrarse sin los pendientes del punto 4.
