@@ -1,0 +1,19 @@
+# Decision Log — v4-azure-import-enriquecimiento-inicial
+
+| # | Fecha | Decisión | Quién | Evidencia |
+|---|---|---|---|---|
+| D-01 | 2026-12-03 | Subconjunto de etapas configurable con dashboard CRUD; allowlist Rogelio Garcia + Mauricio Solano | Solicitante (Rogelio Garcia) | Chat 2026-12-03; historia §17 Q-01/Q-11 |
+| D-02 | 2026-12-03 | Tracking de tokens por importación con detalle colapsable + indicadores de mejora | Solicitante | Chat 2026-12-03; historia Q-02 (C7) |
+| D-03 | 2026-12-03 | Bóveda por requerimiento en el VPS; análisis Hermes con skills por formato; formatos comunes; evaluar soporte extra; explorar OneDrive | Solicitante | Chat 2026-12-03; historia Q-03 (C1/C4/C8) |
+| D-04 | 2026-12-03 | Recomendaciones IA confirmadas («si documenta todo»): topes 8 runs/import y 100 runs/día; bóveda `data/onboarding-v4/vault/` 100 MB/caso sin llaves dedicadas en fase 1; worker de análisis dedicado (ADR-011) | Solicitante | Chat 2026-12-03; historia Q-02/Q-12/Q-14 |
+| D-05 | 2026-12-03 | PO de la iniciativa: **Estrella** (identidad corporativa por confirmar en People) | Solicitante | Chat 2026-12-03 («el PO es estrella») |
+| D-06 | 2026-12-03 | **Q-10 consolidación ejecutada:** la base V4 que vivía sin versionar en el árbol de trabajo se consolidó en `feat/v4-azure-import-enriquecimiento-inicial` (commit `80758e2`, 290 archivos) y encima se aplicó la feature publicada descubrimiento-Azure con `git cherry-pick -x` de `9460530`, `550891b` y `0c2ae4f` (sin conflictos; `cp4-validation.md` local coincidía con la versión publicada). Excluidos a propósito: `Alvaro/` (documentos del cliente), `meet/`, artefactos `work/` de otras features. Evidencia: `npm run test:v4` → **480/480 pass** sobre la base consolidada | Solicitante («consolida») + agente | Commits en la rama; salida de tests 2026-12-03 |
+
+## Pendientes de decisión
+
+| Pregunta | Estado |
+|---|---|
+| Q-04 (propuesta global vs por etapa), Q-05 (E6 ahora o después), Q-13 (OneDrive dónde), Q-15 (pptx/doc) | Abiertas, no bloquean E1–E4 |
+| Q-06 | Propuesta de resolución en CP2 §2.5 (brief ≤ 4 KB); la cierra Estrella al aprobar CP2 |
+| Q-07 (umbral NFR-01) | Se fija con el smoke de staging (T20) |
+| Aprobaciones de Estrella: CP0, CP1, CP2 + ADR-011, historia LISTA | Pendientes — bloquean el inicio de código (T01) |
