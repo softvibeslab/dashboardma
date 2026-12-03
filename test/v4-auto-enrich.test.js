@@ -135,10 +135,14 @@ test('caps_per_import_and_daily_skip_with_visible_reason',async t=>{
  assert.equal((await f.read()).autoEnrichRuns.at(-1).status,'completed');
  // Tope diario alcanzado: se registra la pausa sin ingestar ni crear jobs. Usa otra
  // fuente (snapshot nuevo) para no caer en la idempotencia por requestId.
- const withNewSource=await f.read();
- const snapshot=structuredClone(withNewSource.sourceSnapshots[0].snapshot);snapshot.root.rev=2;
- withNewSource.sourceSnapshots.push({id:`AZ-8101-r2-${hash(snapshot).slice(0,12)}`,kind:'azure',version:2,sourceHash:hash(snapshot),retrievedAt:new Date().toISOString(),snapshot,sourceRefs:[]});
- withNewSource.revision++;await f.store.write(withNewSource);
+ // Dentro de serial: una escritura directa competiría con los commits en segundo plano
+ // (drenado de extracciones/brief) y podría perder el snapshot nuevo.
+ await f.store.serial(async()=>{
+  const withNewSource=await f.read();
+  const snapshot=structuredClone(withNewSource.sourceSnapshots[0].snapshot);snapshot.root.rev=2;
+  withNewSource.sourceSnapshots.push({id:`AZ-8101-r2-${hash(snapshot).slice(0,12)}`,kind:'azure',version:2,sourceHash:hash(snapshot),retrievedAt:new Date().toISOString(),snapshot,sourceRefs:[]});
+  withNewSource.revision++;await f.store.write(withNewSource);
+ });
  await f.auto.trigger(f.id,actor('ba'));
  let latest=(await f.read()).autoEnrichRuns.at(-1);
  assert.equal(latest.status,'skipped');

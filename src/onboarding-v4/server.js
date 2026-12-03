@@ -36,6 +36,7 @@ import {EnrichConfigService} from './enrich-config.js';
 import {AutoEnrichService} from './auto-enrich.js';
 import {UsageLedger,withUsageTracking,usageReport} from './usage-ledger.js';
 import {BriefService} from './case-brief.js';
+import {artifactHtml} from './artifact-html.js';
 import {buildStageProgress} from './stage-progress.js';
 import {projectCheckpoints,applyCheckpointAction,ecosystemArtifacts} from './checkpoint-domain.js';
 
@@ -289,6 +290,15 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
       const input=await parseBody(req);const next=await store.serial(async()=>{const state=await get(id);await catalog.resolve(state,actor);const next=applyCheckpointAction(state,input,actor,users);if(next.revision!==state.revision)await store.write(next);return next;});return send(res,200,await view(next,actor));
      }
      if(tail==='/ecosystem/artifacts'&&req.method==='GET'){const state=await get(id);await catalog.resolve(state,actor);const current=await view(state,actor);return send(res,200,ecosystemArtifacts(state,current));}
+     // E6: proyección HTML autocontenida del expediente (patrón SFA build.py/template.html).
+     if(tail==='/ecosystem/artifacts/html'&&req.method==='GET'){
+      const state=await get(id);await catalog.resolve(state,actor);const current=await view(state,actor);
+      const artifact=ecosystemArtifacts(state,current);
+      const html=artifactHtml({markdown:artifact.markdown,title:`Historia enriquecida — ${state.functional.title||'Sin título'}`,subtitle:`Expediente ${state.id} · versión funcional ${state.functionalVersion}`});
+      res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
+      res.writeHead(200,{'content-type':'text/html; charset=utf-8','content-disposition':`inline; filename="${artifact.filename.replace(/\.md$/,'.html')}"`,'cache-control':'private, no-store','x-content-type-options':'nosniff'});
+      return res.end(html);
+     }
      if(await handleEcosystemRoutes({req,res,url,id,tail,actor,service:ecosystem,send,parseBody,projectView:async(state,actor)=>{await catalog.resolve(state,actor);const current=await view(state,actor);return {...current.ecosystem,stageProgress:current.stageProgress};}}))return;
 
      if(tail==='/context/analyze'&&req.method==='POST'){const result=await contextGraphs.analyze(id,actor,await parseBody(req));return send(res,result.status||202,result);}
