@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding V4 — Expediente de entrega · Wiki del equipo</title>
+<meta name="description" content="Informe, onboarding, casos de uso y arquitectura del Onboarding V4. Edición 2026-12-01.">
+<style>
+/* ============================================================
+   ONBOARDING V4 · EXPEDIENTE DE ENTREGA
+   Autocontenido: sin fuentes ni scripts externos.
+   Tokens — la IA propone (petróleo), la persona decide (granate).
+   ============================================================ */
+:root{
+  --paper:#FAFAF7;         /* fondo documento */
+  --paper-2:#F1F1EC;       /* superficie secundaria */
+  --card:#FFFFFF;
+  --ink:#22262E;           /* texto principal */
+  --ink-2:#5A6170;         /* texto secundario */
+  --line:#D9D9D2;          /* reglas y bordes */
+  --petrol:#0E5F5A;        /* acento IA / evidencia */
+  --petrol-soft:#E3EFED;
+  --seal:#8C2F3F;          /* decisión humana (sello) */
+  --seal-soft:#F6E8EA;
+  --amber:#8A6512;         /* pendiente */
+  --amber-soft:#F5EDDA;
+  --mono:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+  --display:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --maxw:72rem;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(34,38,46,.06),0 8px 24px -12px rgba(34,38,46,.14);
+}
+html[data-theme="dark"]{
+  --paper:#171A20;
+  --paper-2:#1F232B;
+  --card:#1C2027;
+  --ink:#E8E6DF;
+  --ink-2:#A6ACB8;
+  --line:#343A45;
+  --petrol:#53B3A9;
+  --petrol-soft:#17322F;
+  --seal:#D78B97;
+  --seal-soft:#3A2228;
+  --amber:#D3A94E;
+  --amber-soft:#332B16;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.6);
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    --paper:#171A20;--paper-2:#1F232B;--card:#1C2027;--ink:#E8E6DF;--ink-2:#A6ACB8;
+    --line:#343A45;--petrol:#53B3A9;--petrol-soft:#17322F;--seal:#D78B97;--seal-soft:#3A2228;
+    --amber:#D3A94E;--amber-soft:#332B16;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 16px/1.65 var(--body);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--petrol);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--petrol);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--card);padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- barra superior ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:1rem;
+  padding:.65rem 1.25rem;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
+.monogram{
+  width:34px;height:34px;flex:none;border-radius:8px;
+  background:var(--petrol);color:#fff;
+  display:grid;place-items:center;
+  font:700 15px/1 var(--mono);letter-spacing:-.5px;
+}
+html[data-theme="dark"] .monogram,
+html[data-theme="auto"] .monogram{color:var(--paper)}
+.brand b{font:600 15px/1.2 var(--body)}
+.brand small{display:block;font:500 11px/1.2 var(--mono);color:var(--ink-2);letter-spacing:.08em;text-transform:uppercase}
+.topbar .spacer{flex:1}
+.btn{
+  font:500 13px/1 var(--body);color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:.5rem .9rem;cursor:pointer;
+}
+.btn:hover{border-color:var(--petrol);color:var(--petrol)}
+
+/* ---------- distribución ---------- */
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:var(--maxw);margin:0 auto;gap:0 3rem;padding:0 1.25rem}
+.sidebar{
+  position:sticky;top:64px;align-self:start;
+  padding:2rem 0 2rem;
+  max-height:calc(100vh - 64px);overflow:auto;
+}
+.sidebar .cap{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:1.4rem 0 .5rem}
+.sidebar a{
+  display:block;padding:.34rem .6rem;margin-left:-.6rem;border-radius:6px;
+  font-size:13.5px;text-decoration:none;color:var(--ink-2);
+  border-left:2px solid transparent;
+}
+.sidebar a:hover{color:var(--ink);background:var(--paper-2)}
+.sidebar a.active{color:var(--petrol);border-left-color:var(--petrol);background:var(--petrol-soft);font-weight:600}
+main{padding:2.5rem 0 5rem;min-width:0}
+section{margin:0 0 4.5rem;scroll-margin-top:84px}
+
+/* ---------- tipografía ---------- */
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--petrol);margin:0 0 .8rem}
+h1{font:600 clamp(2rem,4.5vw,3.1rem)/1.12 var(--display);letter-spacing:-.01em;margin:.1rem 0 1rem}
+h2{font:600 clamp(1.4rem,2.6vw,1.85rem)/1.2 var(--display);margin:0 0 .4rem}
+h3{font:650 1.05rem/1.3 var(--body);margin:2rem 0 .6rem}
+p{margin:.4rem 0 1rem}
+.lede{font-size:1.12rem;color:var(--ink-2);max-width:46rem}
+.sub{color:var(--ink-2);max-width:46rem;margin-bottom:1.6rem}
+code,.mono{font:500 .85em var(--mono)}
+code{background:var(--paper-2);border:1px solid var(--line);border-radius:5px;padding:.08em .35em}
+.hr{border:0;border-top:1px solid var(--line);margin:2.2rem 0}
+
+/* ---------- sellos de estado ---------- */
+.stamp{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font:700 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .55rem;border-radius:4px;border:1.5px solid currentColor;
+  transform:rotate(-1.2deg);
+}
+.stamp::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.stamp.ok{color:var(--petrol);background:var(--petrol-soft)}
+.stamp.human{color:var(--seal);background:var(--seal-soft)}
+.stamp.todo{color:var(--amber);background:var(--amber-soft)}
+
+/* ---------- héroe ---------- */
+.hero-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:1.2rem 0 0;font:500 12.5px/1.5 var(--mono);color:var(--ink-2)}
+.hero-meta b{color:var(--ink);font-weight:600}
+
+/* KPI: tiles de dato (número grande, etiqueta pequeña, tinta de texto) */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:2rem 0 0}
+.kpi{background:var(--card);padding:1.1rem 1.2rem}
+.kpi b{display:block;font:600 1.9rem/1.1 var(--display);letter-spacing:-.02em}
+.kpi span{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+
+/* ---------- línea de tiempo (elemento firma) ---------- */
+.timeline{margin:2.6rem 0 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);padding:1.6rem 1.4rem 1.2rem;overflow-x:auto}
+.timeline .tl-title{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 1.4rem}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));row-gap:1.3rem;margin:0;padding:0}
+.tl li{list-style:none;position:relative;padding:1.5rem .6rem 0 0}
+.tl li::before{ /* espina */
+  content:"";position:absolute;top:10px;left:0;right:0;height:2px;background:var(--line);
+}
+.tl li::after{ /* nodo */
+  content:"";position:absolute;top:5px;left:0;width:12px;height:12px;border-radius:50%;
+  background:var(--petrol);border:2.5px solid var(--card);box-shadow:0 0 0 1.5px var(--petrol);
+}
+.tl li.human::after{background:var(--seal);box-shadow:0 0 0 1.5px var(--seal)}
+.tl time{display:block;font:600 11px/1.3 var(--mono);color:var(--ink-2);letter-spacing:.04em}
+.tl b{display:block;font:600 13.5px/1.35 var(--body);margin:.25rem 0 .15rem}
+.tl span{display:block;font-size:12px;color:var(--ink-2);line-height:1.45}
+
+/* ---------- tarjetas de entrega ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.1rem;margin-top:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem 1.3rem 1.1rem;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:.45rem;
+  transition:transform .18s ease,border-color .18s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--petrol)}
+.card .num{font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--petrol)}
+.card h4{margin:.1rem 0 .1rem;font:650 1.02rem/1.3 var(--body)}
+.card p{margin:0;font-size:13.5px;color:var(--ink-2);flex:1}
+.card .meta{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin-top:.55rem;font:500 11px/1.5 var(--mono);color:var(--ink-2);border-top:1px dashed var(--line);padding-top:.6rem}
+.card .meta b{color:var(--ink);font-weight:600}
+
+/* ---------- reglas / garantías ---------- */
+.rules{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.4rem;padding:0}
+.rules li{
+  counter-increment:r;list-style:none;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.15rem;
+}
+.rules li::before{
+  content:counter(r,decimal-leading-zero);
+  font:600 11px/1 var(--mono);letter-spacing:.1em;color:var(--seal);
+  display:block;margin-bottom:.55rem;
+}
+.rules b{display:block;font-size:14.5px;margin-bottom:.25rem}
+.rules span{font-size:13px;color:var(--ink-2)}
+
+/* ---------- casos de uso ---------- */
+.uc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.1rem;margin-top:1.4rem}
+.uc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.25rem;box-shadow:var(--shadow)}
+.uc .id{font:600 11px/1 var(--mono);letter-spacing:.1em;color:var(--petrol)}
+.uc h4{margin:.3rem 0 .35rem;font:650 1rem/1.3 var(--body)}
+.uc .actor{font:500 11px/1 var(--mono);color:var(--seal);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:.5rem}
+.uc p{margin:0 0 .5rem;font-size:13.5px;color:var(--ink-2)}
+.uc .rule{font-size:12.5px;border-left:3px solid var(--seal);padding:.15rem 0 .15rem .65rem;color:var(--ink)}
+.uc .rule b{color:var(--seal)}
+
+/* ---------- flujo (stepper) ---------- */
+.flow{margin:1.6rem 0 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);padding:1.4rem 1.5rem}
+.flow ol{margin:0;padding:0}
+.flow li{
+  list-style:none;position:relative;padding:0 0 1.4rem 2.2rem;
+}
+.flow li::before{
+  content:"";position:absolute;left:9px;top:22px;bottom:-2px;width:2px;background:var(--line);
+}
+.flow li:last-child::before{display:none}
+.flow li::after{
+  content:"";position:absolute;left:3px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:var(--card);border:3px solid var(--petrol);
+}
+.flow li.decide::after{border-color:var(--seal)}
+.flow b{font-size:14.5px}
+.flow p{margin:.15rem 0 0;font-size:13px;color:var(--ink-2);max-width:40rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.chip{font:500 11.5px/1 var(--mono);padding:.35rem .6rem;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink)}
+.chip.ok{border-color:var(--petrol);color:var(--petrol);background:var(--petrol-soft)}
+.chip.warn{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
+.chip.seal{border-color:var(--seal);color:var(--seal);background:var(--seal-soft)}
+
+/* ---------- máquina de estados ---------- */
+.machine{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0 0;padding:1.1rem 1.2rem;border:1px dashed var(--line);border-radius:var(--radius);background:var(--paper-2)}
+.machine .arrow{color:var(--ink-2);font:600 13px/1 var(--mono)}
+.machine .state{font:600 12px/1 var(--mono);padding:.5rem .7rem;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+.machine .state.final{border-color:var(--seal);color:var(--seal)}
+.machine .state.start{border-color:var(--petrol);color:var(--petrol)}
+.machine-note{font-size:12.5px;color:var(--ink-2);margin:.5rem 0 0}
+
+/* ---------- tablas ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin-top:1.2rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:.75rem .9rem;border-bottom:1px solid var(--line);background:var(--paper-2)}
+td{padding:.65rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+
+/* ---------- arquitectura SVG ---------- */
+.diagram{margin:1.6rem 0 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);padding:1rem;overflow-x:auto}
+.diagram svg{display:block;min-width:720px;width:100%;height:auto}
+.diagram .cap{font:500 11.5px/1.5 var(--mono);color:var(--ink-2);padding:.6rem .4rem 0;display:block}
+svg .box{fill:var(--paper-2);stroke:var(--line);stroke-width:1.3;rx:8}
+svg .box-main{fill:var(--petrol-soft);stroke:var(--petrol);stroke-width:1.5}
+svg .box-human{fill:var(--seal-soft);stroke:var(--seal);stroke-width:1.3}
+svg .box-ext{fill:var(--card);stroke:var(--line);stroke-dasharray:5 4}
+svg text{font:600 12px var(--body);fill:var(--ink)}
+svg .small{font:500 10.5px var(--mono);fill:var(--ink-2)}
+svg .edge{stroke:var(--ink-2);stroke-width:1.4;fill:none;marker-end:url(#arr)}
+svg .edge-ro{stroke-dasharray:5 4}
+svg .lbl{font:500 10px var(--mono);fill:var(--ink-2)}
+
+/* ---------- perfiles onboarding ---------- */
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;margin-top:1.4rem}
+.profile{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--petrol);border-radius:var(--radius);padding:1.2rem 1.3rem;box-shadow:var(--shadow)}
+.profile.op{border-top-color:var(--amber)}
+.profile.dev{border-top-color:var(--seal)}
+.profile h4{margin:0 0 .6rem;font:650 1.02rem/1.2 var(--body)}
+.profile ol{margin:0;padding-left:1.1rem;font-size:13.5px;color:var(--ink-2)}
+.profile li{margin-bottom:.45rem}
+.profile code{font-size:.82em}
+
+/* ---------- pie ---------- */
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:1.6rem 0 2.5rem;font-size:12.5px;color:var(--ink-2)}
+footer .mono{letter-spacing:.03em}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0}
+  .sidebar{position:static;max-height:none;padding:1.2rem 0 0;display:flex;flex-wrap:wrap;gap:.2rem .4rem;border-bottom:1px solid var(--line)}
+  .sidebar .cap{display:none}
+  .sidebar a{border-left:0;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;margin:0;font-size:12.5px}
+  .sidebar a.active{border-color:var(--petrol)}
+}
+
+/* ---------- impresión ---------- */
+@media print{
+  .topbar,.sidebar,.btn{display:none!important}
+  .shell{display:block;max-width:none;padding:0 .5cm}
+  body{font-size:11.5px;background:#fff;color:#1a1d23}
+  section{break-inside:avoid-page;margin-bottom:1.6rem}
+  .card,.uc,.profile,.timeline,.flow,.diagram,.tablewrap{box-shadow:none}
+  a{color:inherit;text-decoration:none}
+  .tl{min-width:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inicio">Saltar al contenido</a>
+
+<header class="topbar">
+  <a class="brand" href="#inicio">
+    <span class="monogram">V4</span>
+    <span><b>Onboarding V4</b><small>Expediente de entrega · wiki del equipo</small></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="btn" id="themeBtn" type="button" aria-label="Cambiar tema">◐ Tema</button>
+  <button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button>
+</header>
+
+<div class="shell">
+
+<nav class="sidebar" aria-label="Secciones">
+  <p class="cap">Expediente</p>
+  <a href="#inicio">Inicio</a>
+  <a href="#cronologia">Cronología</a>
+  <a href="#entregas">Las 6 entregas</a>
+  <a href="#garantias">Garantías</a>
+  <p class="cap">Uso</p>
+  <a href="#recorrido">Recorrido</a>
+  <a href="#casos">Casos de uso</a>
+  <a href="#onboarding">Onboarding</a>
+  <p class="cap">Técnico</p>
+  <a href="#arquitectura">Arquitectura</a>
+  <a href="#pendientes">Pendientes</a>
+  <a href="#referencias">Referencias</a>
+</nav>
+
+<main id="main">
+
+<!-- ================= INICIO ================= -->
+<section id="inicio">
+  <p class="eyebrow">Expediente de entrega · 26–27 nov 2026</p>
+  <h1>El requerimiento se analiza antes de construirse.</h1>
+  <p class="lede">Onboarding V4 es el espacio donde el equipo completa la ficha funcional, la IA diagnostica qué falta, cada pregunta la confirma una persona responsable y un aprobador independiente acepta la versión exacta — antes de escribir código.</p>
+  <div class="hero-meta">
+    <span>URL <b>iamobilityappsinc.com/dashboard/onboarding-v4/</b></span>
+    <span>Revisión <b>ce3534d</b></span>
+    <span>Edición <b>2026-12-01</b></span>
+    <span><span class="stamp ok">Publicado y verificado</span></span>
+  </div>
+
+  <div class="kpis" role="group" aria-label="Indicadores de la entrega">
+    <div class="kpi"><b>6</b><span>features CP0–CP5</span></div>
+    <div class="kpi"><b>330<small style="font-size:55%;color:var(--ink-2)">/330</small></b><span>pruebas en verde</span></div>
+    <div class="kpi"><b>9</b><span>ADRs aceptados</span></div>
+    <div class="kpi"><b>12</b><span>casos de uso</span></div>
+    <div class="kpi"><b>0</b><span>reinicios de V2 y V3</span></div>
+  </div>
+</section>
+
+<!-- ================= CRONOLOGÍA ================= -->
+<section id="cronologia">
+  <p class="eyebrow">Cronología</p>
+  <h2>Seis entregas y una corrección en 48 horas</h2>
+  <p class="sub">Cada punto es una publicación verificada en producción: smoke, hashes de datos antes y después, respaldo previo y receta de rollback. Los puntos granate marcan correcciones pedidas por el PO el mismo día.</p>
+
+  <div class="timeline">
+    <p class="tl-title">26 nov — 27 nov 2026 · America/Cancun</p>
+    <ol class="tl">
+      <li><time>26 nov</time><b>Espacio del equipo</b><span>Base V4: bandeja, ficha, revisión y aceptación por versión</span></li>
+      <li><time>27 nov · 10:40</time><b>Equipo / People</b><span>Áreas y membresías proyectadas a V4</span></li>
+      <li><time>27 nov · 11:40</time><b>Visor de adjuntos</b><span>Texto, imágenes y PDF dentro de V4</span></li>
+      <li><time>27 nov</time><b>Perfil Hermes</b><span>Chat contextual con ámbito RK-001</span></li>
+      <li><time>27 nov</time><b>Diagnóstico y preguntas</b><span>Suficiencia de contexto y preguntas por área</span></li>
+      <li><time>27 nov · 13:15</time><b>Contexto y propuestas</b><span>Fuentes propias, OCR, grafo y puntos por área</span></li>
+      <li class="human"><time>27 nov · 18:38</time><b>Corrección compacta</b><span>Lista simple de adjuntos; el bloque pasó de 5659 a 614 px</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= ENTREGAS ================= -->
+<section id="entregas">
+  <p class="eyebrow">Las seis entregas</p>
+  <h2>Qué se construyó, con su evidencia</h2>
+  <p class="sub">Cada tarjeta resume una feature con ciclo completo CP0–CP5. El detalle, contratos y evidencia viven en <code>work/features/</code>.</p>
+
+  <div class="cards">
+    <article class="card">
+      <span class="num">01 · 26 NOV</span>
+      <h4>Espacio del equipo (base V4)</h4>
+      <p>Bandeja Mi trabajo / Equipo, ficha funcional completa, comentarios por sección o criterio, conflictos de guardado resueltos sin perder borradores, y aceptación funcional por versión exacta con aprobador independiente. Aislada de V3 con herencia controlada de configuración.</p>
+      <div class="meta"><span>Pruebas <b>98/98</b></span><span>Smoke <b>7/7</b></span><span class="mono">ADR-001 · 002</span></div>
+    </article>
+    <article class="card">
+      <span class="num">02 · 27 NOV 10:40</span>
+      <h4>Equipo / People conectado a V4</h4>
+      <p>Vista sencilla para buscar personas de la copia Azure, asignar áreas y principal, y administrar áreas (crear, renombrar, archivar, restaurar). People publica un directorio derivado versionado que V4 relee sin reiniciarse; la UI compara revisión y huella antes de anunciar «Aplicado en V4».</p>
+      <div class="meta"><span>Áreas <b>9</b></span><span>Membresías <b>11</b></span><span class="mono">rev f581c5f</span></div>
+    </article>
+    <article class="card">
+      <span class="num">03 · 27 NOV</span>
+      <h4>Perfil Hermes y chat contextual</h4>
+      <p>Perfil nativo <code>onboarding-v4</code> con 8 skills y servicio propio. Chat flotante con sesiones privadas por persona y expediente. Preguntar responde; completar propone; el modelo nunca escribe la ficha. Ámbito RK-001: proyecto → proyectos del cliente → biblioteca aprobada.</p>
+      <div class="meta"><span>Aislamiento <b>7/7 propiedades</b></span><span class="mono">ADR-003 · rev bfe5494</span></div>
+    </article>
+    <article class="card">
+      <span class="num">04 · 27 NOV 11:40</span>
+      <h4>Visor de adjuntos</h4>
+      <p>Ver archivo dentro de V4: TXT, MD, SQL, CSV y JSON; PNG, JPEG y WebP; PDF nativo. Office se consulta por descarga del original. Ver un archivo no implica que Hermes lo haya leído: la cobertura de extracción no cambia por abrir el visor.</p>
+      <div class="meta"><span>Pruebas <b>258/258</b></span><span>Azure real <b>6/6</b></span><span class="mono">ADR-006 · rev 11a0791</span></div>
+    </article>
+    <article class="card">
+      <span class="num">05 · 27 NOV</span>
+      <h4>Diagnóstico y preguntas por área</h4>
+      <p>Analizar contexto dictamina suficiente, enriquecible, faltan decisiones o parcial, con hallazgos y contadores de lectura real. Preguntas clasificadas por área con sugerencia IA separada de la respuesta humana, asignación, toma, borrador privado, confirmación con fundamento y reconfirmación cuando cambia la evidencia.</p>
+      <div class="meta"><span>Pruebas <b>225/225</b></span><span>Sonda Hermes <b>14 fuentes</b></span><span class="mono">ADR-004 · rev b911161</span></div>
+    </article>
+    <article class="card">
+      <span class="num">06 · 27 NOV 13:15 + 18:38</span>
+      <h4>Contexto, OCR, grafo y propuestas</h4>
+      <p>Carga de documentos propios y captura de URLs con versionado; OCR es/en acotado en un servicio extractor sin red ni credenciales; selección explícita de contexto; grafo de evidencia inmutable; puntos de propuesta por área incorporables a Preguntas; control de egress por IP. Corrección del mismo día: lista compacta de adjuntos y «Añade fuentes» debajo.</p>
+      <div class="meta"><span>Pruebas <b>330/330</b></span><span>UI <b>5659→614 px</b></span><span class="mono">ADR-007·008·009 · rev ce3534d</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= GARANTÍAS ================= -->
+<section id="garantias">
+  <p class="eyebrow">Garantías</p>
+  <h2>Lo que se mantuvo en todas las entregas</h2>
+  <ol class="rules">
+    <li><b>La IA propone, la persona decide</b><span>Ninguna ruta permite que el modelo escriba la ficha, confirme respuestas o acepte el funcional.</span></li>
+    <li><b>Procedencia y lectura real</b><span>Un diagnóstico sin lecturas reales se rechaza. «Disponible» no es «leído»; la cobertura parcial queda registrada.</span></li>
+    <li><b>Aislamiento</b><span>Datos, proceso y cookie propios. Azure en solo lectura, egress controlado, extractor sin red ni credenciales.</span></li>
+    <li><b>Reversibilidad</b><span>Respaldo privado antes de cada corte, hashes antes y después, rollback documentado por release.</span></li>
+    <li><b>Sin secretos en Git</b><span>Identidades, catálogo, directorio y claves viven en archivos privados del servidor.</span></li>
+  </ol>
+</section>
+
+<!-- ================= RECORRIDO ================= -->
+<section id="recorrido">
+  <p class="eyebrow">Recorrido</p>
+  <h2>La vida de un requerimiento</h2>
+  <p class="sub">La IA acelera el análisis; cada avance de estado — incorporar, asignar, confirmar, aceptar — es una acción humana registrada con persona, fecha y evidencia. Los nodos granate son decisiones que solo una persona puede tomar.</p>
+
+  <div class="flow">
+    <ol>
+      <li><b>Crear o importar el requerimiento</b>
+        <p>Manual o desde Azure (solo lectura, ámbito fijo autorizado). Trae descripción, criterios, hijos, comentarios y adjuntos.</p></li>
+      <li><b>Completar la ficha funcional</b>
+        <p>Contexto → Funcional → Preguntas → Revisión → Entrega. Conflictos de guardado conservan tu borrador.</p></li>
+      <li><b>Revisar adjuntos y añadir fuentes propias</b>
+        <p>Visor para texto, imágenes y PDF. Los archivos propios se extraen con OCR cuando corresponde; los enlaces se leen por una acción explícita. Las fuentes propias nuevas requieren «Agregar al contexto»; las fuentes Azure y las selecciones anteriores conservan su uso.</p></li>
+      <li><b>Analizar contexto (Hermes)</b>
+        <p>Cuatro dictámenes posibles; bloqueantes sin confirmar impiden declarar suficiente.</p>
+        <div class="chips">
+          <span class="chip ok">sufficient</span>
+          <span class="chip">enrichable</span>
+          <span class="chip seal">needs-answers</span>
+          <span class="chip warn">partial</span>
+        </div></li>
+      <li class="decide"><b>Gestionar preguntas por área</b>
+        <p>Coordinador asigna o un integrante del área la toma. El responsable prepara borrador privado — con ayuda del chat por pregunta si quiere — y confirma con fundamento. Si cambia la evidencia citada: requiere reconfirmación.</p></li>
+      <li><b>Enriquecer con propuestas</b>
+        <p>Generar propuesta produce contenido para revisar; se incorpora exactamente la selección. Los puntos por área entran al flujo de preguntas. Nunca hay bucles de generación.</p></li>
+      <li class="decide"><b>Revisión de criterios y aceptación funcional</b>
+        <p>Cada revisor decide su criterio; el aprobador independiente acepta la versión exacta o devuelve con motivo.</p></li>
+      <li><b>Exportar y preparar la entrega técnica</b>
+        <p>Ficha o paquete histórico con decisiones, fuentes y huellas de integridad, vinculado a la versión aceptada.</p></li>
+    </ol>
+  </div>
+
+  <h3>Estados de una pregunta</h3>
+  <div class="machine" role="img" aria-label="Estados: pendiente de asignar, pendiente de respuesta, borrador, confirmada, requiere reconfirmación">
+    <span class="state start">Pendiente de asignar</span><span class="arrow">→</span>
+    <span class="state">Pendiente de respuesta</span><span class="arrow">→</span>
+    <span class="state">Borrador privado</span><span class="arrow">→</span>
+    <span class="state final">Confirmada</span><span class="arrow">⇄</span>
+    <span class="state">Requiere reconfirmación</span>
+  </div>
+  <p class="machine-note">Solo el responsable confirma, con respuesta y fundamento. La confirmación registra persona, fecha y evidencia; cambiar el contenido citado la invalida, y A→B→A no la revive. Las rutas legadas devuelven <code>question-workflow-required</code>.</p>
+
+  <h3>Estados de una fuente propia</h3>
+  <div class="machine" role="img" aria-label="Estados: registrada, extraída, en contexto, excluida">
+    <span class="state start">Registrada</span><span class="arrow">→</span>
+    <span class="state">Extraída / OCR</span><span class="arrow">→</span>
+    <span class="state final">En contexto</span><span class="arrow">⇄</span>
+    <span class="state">Excluida</span>
+  </div>
+  <p class="machine-note">Cargar nunca selecciona automáticamente. Versionar conserva la intención previa (elegida o excluida). Cobertura parcial exige aceptación explícita de la persona.</p>
+</section>
+
+<!-- ================= CASOS DE USO ================= -->
+<section id="casos">
+  <p class="eyebrow">Casos de uso</p>
+  <h2>Doce casos, un criterio: quién decide</h2>
+  <p class="sub">Roles: <code>editor</code> crea y edita · <code>coordinator</code> asigna y administra áreas · <code>reviewer</code> acepta o devuelve · <code>qa</code> responde y revisa criterios. El servidor valida permisos con la identidad corporativa exacta (tid+oid).</p>
+
+  <div class="uc-grid">
+    <article class="uc"><span class="id">UC-01</span><h4>Crear o importar un requerimiento</h4><span class="actor">editor</span>
+      <p>Requerimiento manual o importación explícita de un ticket Azure dentro de la política autorizada. Trae descripción, criterios, hijos, comentarios y adjuntos.</p>
+      <p class="rule"><b>Regla.</b> Azure nunca se escribe; no se precargan expedientes.</p></article>
+    <article class="uc"><span class="id">UC-02</span><h4>Completar la ficha funcional</h4><span class="actor">editor</span>
+      <p>Necesidad, alcance, actores, proceso y criterios; secciones opcionales admiten «no aplica» con explicación. Historial y versiones.</p>
+      <p class="rule"><b>Regla.</b> Cambiar contenido invalida las decisiones afectadas; el conflicto conserva tu borrador.</p></article>
+    <article class="uc"><span class="id">UC-03</span><h4>Consultar adjuntos de Azure</h4><span class="actor">cualquier integrante</span>
+      <p>Lista única con Abrir (visor de texto, imágenes y PDF) o Descargar original (Office y demás). Límites: 1 MiB texto, 20 MiB binarios.</p>
+      <p class="rule"><b>Regla.</b> Ver o descargar no equivale a que Hermes lo haya leído.</p></article>
+    <article class="uc"><span class="id">UC-04</span><h4>Añadir fuentes propias</h4><span class="actor">editor</span>
+      <p>Adjuntar archivos (lectura/OCR automática) o añadir enlaces (capturar es explícito). Cada fuente muestra estado y «Agregar al contexto».</p>
+      <p class="rule"><b>Regla.</b> Cargar nunca selecciona; sin texto utilizable no se agrega; quitar conserva el original.</p></article>
+    <article class="uc"><span class="id">UC-05</span><h4>Diagnóstico de contexto</h4><span class="actor">cualquiera consulta · editor adopta</span>
+      <p>Hermes dictamina suficiente, enriquecible, faltan decisiones o parcial, con hallazgos, contradicciones y candidatos a pregunta.</p>
+      <p class="rule"><b>Regla.</b> Sin lecturas reales se rechaza; el servidor asigna los IDs, nunca el modelo.</p></article>
+    <article class="uc"><span class="id">UC-06</span><h4>Gestionar preguntas por área</h4><span class="actor">coordinator asigna · responsable confirma</span>
+      <p>Asignar o tomar, borrador privado, confirmación con fundamento, reconfirmación al cambiar la evidencia citada.</p>
+      <p class="rule"><b>Regla.</b> La sugerencia IA nunca se convierte en decisión sola; no hay dos responsables.</p></article>
+    <article class="uc"><span class="id">UC-07</span><h4>Consultar a Hermes</h4><span class="actor">cualquier integrante</span>
+      <p>Chat general privado por persona y expediente; chat centrado en una pregunta con copia al borrador.</p>
+      <p class="rule"><b>Regla.</b> Ámbito RK-001; el chat por pregunta no hereda el historial privado general.</p></article>
+    <article class="uc"><span class="id">UC-08</span><h4>Generar propuesta y puntos por área</h4><span class="actor">editor</span>
+      <p>Resumir contexto o enriquecer funcional; el popup agrupa puntos por área que se incorporan a Preguntas.</p>
+      <p class="rule"><b>Regla.</b> Se incorpora exactamente la selección; nunca hay bucle de generación.</p></article>
+    <article class="uc"><span class="id">UC-09</span><h4>Leer el grafo de evidencia</h4><span class="actor">cualquier integrante</span>
+      <p>Fuentes, fragmentos, preguntas y asignaciones. Líneas continuas: procedencia y asignaciones humanas. Discontinuas: citas o sugerencias IA.</p>
+      <p class="rule"><b>Regla.</b> El grafo histórico es inmutable; una cita no certifica una conclusión.</p></article>
+    <article class="uc"><span class="id">UC-10</span><h4>Revisión y aceptación funcional</h4><span class="actor">revisores · reviewer</span>
+      <p>Cada revisor decide su criterio; el aprobador acepta la versión funcional exacta o devuelve con motivo.</p>
+      <p class="rule"><b>Regla.</b> Confirmar una pregunta no acepta el funcional; los comentarios no aprueban.</p></article>
+    <article class="uc"><span class="id">UC-11</span><h4>Administrar áreas y personas</h4><span class="actor">coordinator (en People)</span>
+      <p>En Equipo: editar áreas de una persona, elegir principal, crear/renombrar/archivar áreas. V4 relee el directorio derivado y confirma «Aplicado en V4».</p>
+      <p class="rule"><b>Regla.</b> Asignar áreas no crea identidades ni concede permisos.</p></article>
+    <article class="uc"><span class="id">UC-12</span><h4>Exportar y preparar la entrega</h4><span class="actor">dev · editor</span>
+      <p>Descarga de la ficha o paquete histórico con decisiones, fuentes y huellas de integridad, vinculado a la versión aceptada.</p>
+      <p class="rule"><b>Regla.</b> Estimaciones, cronograma y publicación en Azure quedan para un incremento posterior.</p></article>
+  </div>
+</section>
+
+<!-- ================= ONBOARDING ================= -->
+<section id="onboarding">
+  <p class="eyebrow">Onboarding</p>
+  <h2>Tu primer día, según tu perfil</h2>
+
+  <div class="profiles">
+    <div class="profile">
+      <h4>Usuario</h4>
+      <ol>
+        <li>Entra con <b>Ingresar con mi cuenta</b> (Microsoft). Si no entras, un operador debe vincular tu identidad exacta; tu correo no basta.</li>
+        <li>Conoce tu rol (<code>editor</code>, <code>coordinator</code>, <code>reviewer</code>, <code>qa</code>) y pide tu área al coordinador en <b>Equipo</b>.</li>
+        <li>Abre un requerimiento y recorre Contexto → Funcional → Preguntas → Revisión → Entrega.</li>
+        <li>Sigue con los <a href="#casos">casos de uso</a> y la guía de usuario de la wiki.</li>
+      </ol>
+    </div>
+    <div class="profile dev">
+      <h4>Desarrollador</h4>
+      <ol>
+        <li>Node.js 20+ y Chrome. Arranca con <code>npm run review:v4</code> → <code>127.0.0.1:4194</code>. Identidades sintéticas, Azure/IA deshabilitados.</li>
+        <li>Verifica con <code>npm run check:v4</code> y <code>npm run test:v4</code> (330 pruebas).</li>
+        <li>Cada cambio: carril declarado, contrato antes del código, RED→GREEN, TRUST 5. Todo flujo nuevo se presenta con wireframes y diagramas antes de implementar.</li>
+        <li>Lee <a href="#arquitectura">arquitectura</a>, el CP2 de tu feature y sus ADRs.</li>
+      </ol>
+    </div>
+    <div class="profile op">
+      <h4>Operador</h4>
+      <ol>
+        <li>Servicios: V4 web, perfil Hermes, extractor (arranque explícito) y People. V2/V3 no se tocan.</li>
+        <li>Rito de despliegue: drenar trabajos → respaldar → cambiar solo V4 → smoke → verificar preservación.</li>
+        <li>Tras reiniciar el host: <b>reaplicar egress con su recibo</b> y arrancar el extractor antes de habilitar captura.</li>
+        <li>Errores operativos (<code>stale-revision</code>, <code>diagnosis-stale</code>…) en la referencia técnica.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>Las cinco reglas que no cambian</h3>
+  <ol class="rules">
+    <li><b>La IA propone; tú decides</b><span>Ninguna sugerencia se guarda sola.</span></li>
+    <li><b>Confirma el responsable</b><span>Respuesta y fundamento obligatorios; nadie más.</span></li>
+    <li><b>Ver no es leer</b><span>Revisa los contadores de cobertura antes de confiar en un análisis.</span></li>
+    <li><b>Cambiar invalida</b><span>Se reconfirma con la evidencia nueva, no se asume.</span></li>
+    <li><b>Aceptar es aparte</b><span>La aceptación funcional es una decisión independiente sobre una versión exacta.</span></li>
+  </ol>
+</section>
+
+<!-- ================= ARQUITECTURA ================= -->
+<section id="arquitectura">
+  <p class="eyebrow">Arquitectura</p>
+  <h2>Servicios y fronteras</h2>
+  <p class="sub">V4 convive con V2 y V3 sin tocarlas: proceso, ruta, cookie, datos e imágenes propios. Las líneas discontinuas son accesos de solo lectura.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 920 560" role="img" aria-label="Diagrama de servicios: proxy SSO al frente; V4 conectada a Azure en solo lectura, al perfil Hermes y al extractor por sockets privados; People publica el directorio de áreas; V2 y V3 intactas; egress controlado hacia internet.">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-2)"/>
+        </marker>
+      </defs>
+
+      <!-- usuario y proxy -->
+      <rect class="box-human" x="20" y="24" width="190" height="56" rx="8"/>
+      <text x="115" y="48" text-anchor="middle">Integrante</text>
+      <text class="small" x="115" y="66" text-anchor="middle">cuenta Microsoft</text>
+
+      <rect class="box" x="300" y="24" width="320" height="56" rx="8"/>
+      <text x="460" y="48" text-anchor="middle">Proxy + SSO corporativo</text>
+      <text class="small" x="460" y="66" text-anchor="middle">iamobilityappsinc.com · cookie ma_ct_session</text>
+
+      <path class="edge" d="M210 52 H296"/>
+      <text class="lbl" x="252" y="44" text-anchor="middle">HTTPS</text>
+
+      <!-- V4 principal -->
+      <rect class="box-main" x="300" y="150" width="320" height="86" rx="8"/>
+      <text x="460" y="182" text-anchor="middle">dashboardma-onboarding-v4</text>
+      <text class="small" x="460" y="202" text-anchor="middle">Node.js · :4194 · /dashboard/onboarding-v4/</text>
+      <text class="small" x="460" y="220" text-anchor="middle">un escritor · JSON por expediente</text>
+      <path class="edge" d="M460 80 V146"/>
+
+      <!-- V2 / V3 -->
+      <rect class="box-ext" x="690" y="24" width="210" height="56" rx="8"/>
+      <text x="795" y="48" text-anchor="middle">V2 · V3</text>
+      <text class="small" x="795" y="66" text-anchor="middle">intactas, sin reinicios</text>
+      <path class="edge edge-ro" d="M620 52 H686"/>
+
+      <!-- Azure -->
+      <rect class="box-ext" x="20" y="165" width="190" height="56" rx="8"/>
+      <text x="115" y="189" text-anchor="middle">Azure DevOps</text>
+      <text class="small" x="115" y="207" text-anchor="middle">tickets y adjuntos</text>
+      <path class="edge edge-ro" d="M300 193 H214"/>
+      <text class="lbl" x="257" y="185" text-anchor="middle">solo lectura</text>
+
+      <!-- Hermes -->
+      <rect class="box" x="60" y="300" width="250" height="72" rx="8"/>
+      <text x="185" y="328" text-anchor="middle">Perfil Hermes onboarding-v4</text>
+      <text class="small" x="185" y="346" text-anchor="middle">8 skills · ≤3 inferencias · 60 s</text>
+      <text class="small" x="185" y="362" text-anchor="middle">propone, nunca escribe</text>
+      <path class="edge" d="M380 236 L240 296"/>
+      <text class="lbl" x="276" y="258">socket privado + clave</text>
+
+      <!-- extractor -->
+      <rect class="box" x="610" y="300" width="250" height="72" rx="8"/>
+      <text x="735" y="328" text-anchor="middle">onboarding-v4-extractor</text>
+      <text class="small" x="735" y="346" text-anchor="middle">lectura / OCR es·en</text>
+      <text class="small" x="735" y="362" text-anchor="middle">sin red · sin credenciales · 1 trabajo</text>
+      <path class="edge" d="M540 236 L680 296"/>
+      <text class="lbl" x="628" y="258" text-anchor="end">socket privado</text>
+
+      <!-- volumen -->
+      <rect class="box" x="335" y="420" width="250" height="60" rx="8"/>
+      <text x="460" y="446" text-anchor="middle">Volumen de datos V4</text>
+      <text class="small" x="460" y="464" text-anchor="middle">respaldos y hashes por release</text>
+      <path class="edge" d="M460 236 V416"/>
+      <path class="edge edge-ro" d="M700 372 L560 424"/>
+      <text class="lbl" x="648" y="404" text-anchor="end">originales · solo lectura</text>
+
+      <!-- People -->
+      <rect class="box-human" x="60" y="420" width="230" height="60" rx="8"/>
+      <text x="175" y="446" text-anchor="middle">People / Equipo</text>
+      <text class="small" x="175" y="464" text-anchor="middle">escritor canónico de áreas</text>
+      <path class="edge edge-ro" d="M290 440 C330 400 360 300 398 240"/>
+      <text class="lbl" x="318" y="330">directorio derivado · ro</text>
+
+      <!-- egress -->
+      <rect class="box-ext" x="640" y="470" width="250" height="56" rx="8"/>
+      <text x="765" y="494" text-anchor="middle">Internet (captura de URLs)</text>
+      <text class="small" x="765" y="512" text-anchor="middle">egress por IP · recibo privado</text>
+      <path class="edge" d="M585 468 L636 488"/>
+    </svg>
+    <span class="cap">Fronteras: identidad por tid+oid exactos · Azure jamás se escribe · el perfil Hermes tiene presupuestos duros (40 KB contexto, 2000 tokens salida) · el origen público de V4 está denegado como destino de captura.</span>
+  </div>
+
+  <h3>Datos y concurrencia</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Mecanismo</th><th>Comportamiento</th></tr>
+    <tr><td class="mono">expectedRevision + clientRequestId</td><td>Toda mutación es idempotente: el mismo ID con igual carga recupera el recibo; otra carga produce conflicto.</td></tr>
+    <tr><td class="mono">stale-revision</td><td>Otra escritura ocurrió; se conserva tu borrador y se reconcilia la versión.</td></tr>
+    <tr><td>Trabajos</td><td><span class="mono">queued → in-progress → completed | failed | obsolete</span>; tras reinicio los inciertos quedan <span class="mono">interrupted</span> y no se repiten solos.</td></tr>
+    <tr><td>Límites</td><td>200 expedientes · 100 versiones funcionales · 200 criterios/preguntas · 20 fuentes propias, 60 versiones y 200 MiB por expediente. Llegar al límite devuelve conflicto: nunca se borra evidencia en silencio.</td></tr>
+    <tr><td>Confirmaciones</td><td>Nunca se revierten por un reanálisis fallido. La invalidación queda registrada: A→B→A no revive una confirmación.</td></tr>
+  </table></div>
+
+  <h3>Decisiones de arquitectura</h3>
+  <div class="tablewrap"><table>
+    <tr><th>ADR</th><th>Decisión</th></tr>
+    <tr><td class="mono">ADR-001</td><td>V4 aislada de V3, con herencia controlada de configuración</td></tr>
+    <tr><td class="mono">ADR-002</td><td>Contexto documental acotado</td></tr>
+    <tr><td class="mono">ADR-003</td><td>Perfil Hermes dedicado; chat sin escritura directa</td></tr>
+    <tr><td class="mono">ADR-004</td><td>Confianza de sugerencias y compatibilidad de preguntas</td></tr>
+    <tr><td class="mono">ADR-006</td><td>Lectura autenticada de adjuntos</td></tr>
+    <tr><td class="mono">ADR-007</td><td>Puntos de propuesta revisables por área</td></tr>
+    <tr><td class="mono">ADR-008</td><td>Fuentes propias y grafo de evidencia</td></tr>
+    <tr><td class="mono">ADR-009</td><td>Runtime extractor aislado</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= PENDIENTES ================= -->
+<section id="pendientes">
+  <p class="eyebrow">Pendientes</p>
+  <h2>Lo que falta, dicho sin adornos <span class="stamp todo">Pendiente</span></h2>
+  <div class="tablewrap"><table>
+    <tr><th>Pendiente</th><th>Detalle</th></tr>
+    <tr><td>Cierre global de la base V4</td><td>La suite heredada necesita su entorno Linux/Hermes/Chromium; 10 fallos y 14 omisiones ajenos a V4.</td></tr>
+    <tr><td>UAT formal</td><td>La aprobación del PO cubrió contratos; falta UAT del producto con usuarios.</td></tr>
+    <tr><td>Roles reviewer / qa corporativos</td><td>Se heredaron 5 integrantes editor/coordinator; faltan designaciones para revisión independiente.</td></tr>
+    <tr><td>Egress tras reinicio</td><td>Se reaplica a mano con su recibo; no hay daemon de reaplicación.</td></tr>
+    <tr><td>Extractor con arranque explícito</td><td><span class="mono">restart: no</span>; debe estar saludable antes de habilitar captura/extracción.</td></tr>
+    <tr><td>17 identidades sin vínculo V4</td><td>Del snapshot Azure de 28 personas; las vincula operación, no la UI.</td></tr>
+    <tr><td>Ramas locales sin push</td><td>El código V4 vive en ramas locales (<span class="mono">feat/v4-*-20261127</span>); consolidar y empujar al remoto.</td></tr>
+  </table></div>
+  <p class="sub" style="margin-top:1rem">Fuera de alcance por contrato: acceso externo de clientes, estimaciones automáticas, cronograma, publicación de vuelta en Azure, bóveda binaria automatizada, grafos Graphify, indexación global y OCR automático de adjuntos Azure.</p>
+</section>
+
+<!-- ================= REFERENCIAS ================= -->
+<section id="referencias">
+  <p class="eyebrow">Referencias</p>
+  <h2>Dónde vive la fuente de verdad</h2>
+  <p class="sub">Este documento se genera desde la wiki Markdown; ante cualquier duda, manda el expediente de la feature.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Necesidad</th><th>Documento (ruta en el repositorio)</th></tr>
+    <tr><td>Informe completo con enlaces a evidencia</td><td><a href="informe-2026-11.md" class="mono">docs/onboarding-v4/wiki/informe-2026-11.md</a></td></tr>
+    <tr><td>Onboarding por perfil</td><td><a href="onboarding-equipo.md" class="mono">docs/onboarding-v4/wiki/onboarding-equipo.md</a></td></tr>
+    <tr><td>Casos de uso con diagramas Mermaid</td><td><a href="casos-de-uso.md" class="mono">docs/onboarding-v4/wiki/casos-de-uso.md</a></td></tr>
+    <tr><td>Arquitectura y ADRs</td><td><a href="arquitectura.md" class="mono">docs/onboarding-v4/wiki/arquitectura.md</a></td></tr>
+    <tr><td>Manual de usuario (paso a paso)</td><td><a href="user-guide.md" class="mono">docs/onboarding-v4/wiki/user-guide.md</a></td></tr>
+    <tr><td>Referencia técnica (API, permisos, errores)</td><td><a href="technical-reference.md" class="mono">docs/onboarding-v4/wiki/technical-reference.md</a></td></tr>
+    <tr><td>Contexto, OCR, grafo y propuestas</td><td><a href="../context-files-and-proposal-review.md" class="mono">docs/onboarding-v4/context-files-and-proposal-review.md</a></td></tr>
+    <tr><td>Manual de Equipo / People</td><td><a href="../../people/equipo.md" class="mono">docs/people/equipo.md</a></td></tr>
+    <tr><td>Despliegue · egress · operación Hermes</td><td><span class="mono">docs/onboarding-v4/deploy.md · context-egress.md · hermes-chat-operations.md</span></td></tr>
+    <tr><td>Expedientes CP0–CP5 y evidencia</td><td><span class="mono">work/features/2026-11-26-onboarding-v4-team … 2026-11-27-onboarding-v4-proposal-review</span></td></tr>
+  </table></div>
+
+  <footer>
+    <p><span class="stamp ok">Publicado</span> &nbsp;<span class="stamp human">Decisión humana</span> &nbsp;<span class="stamp todo">Pendiente</span></p>
+    <p class="mono">Onboarding V4 · wiki del equipo · edición 2026-12-01 · revisión publicada ce3534d · generado desde los expedientes CP0–CP5 — sin recursos externos; funciona sin conexión y se exporta a PDF con Imprimir.</p>
+  </footer>
+</section>
+
+</main>
+</div>
+
+<script>
+/* Tema: auto → claro → oscuro, persistido */
+(function(){
+  var btn=document.getElementById('themeBtn');
+  var order=['auto','light','dark'];
+  var labels={auto:'◐ Tema',light:'○ Claro',dark:'● Oscuro'};
+  var saved=localStorage.getItem('v4wiki-theme')||'auto';
+  document.documentElement.setAttribute('data-theme',saved);
+  btn.textContent=labels[saved];
+  btn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var next=order[(order.indexOf(cur)+1)%order.length];
+    document.documentElement.setAttribute('data-theme',next);
+    localStorage.setItem('v4wiki-theme',next);
+    btn.textContent=labels[next];
+  });
+})();
+/* Scrollspy del índice */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.sidebar a[href^="#"]'));
+  var map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){a.classList.remove('active')});
+        var a=map[e.target.id]; if(a)a.classList.add('active');
+      }
+    });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main section[id]').forEach(function(s){obs.observe(s)});
+})();
+</script>
+</body>
+</html>

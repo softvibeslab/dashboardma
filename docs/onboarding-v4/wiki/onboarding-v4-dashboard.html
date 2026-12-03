@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding V4 — Qué hace, cómo funciona y qué valor aporta al equipo</title>
+<style>
+/* ============ Tokens ============ */
+:root{
+  --paper:#FAFAF7; --surface:#FFFFFF; --ink:#1C2321; --ink-2:#5C6662;
+  --line:#E3E2DB; --grid:#ECEBE4; --petrol:#0E5F5A; --petrol-soft:#E3EEEC;
+  --seal:#8C2F3F; --seal-soft:#F3E6E8; --amber:#8A6210; --amber-soft:#F5EDDC;
+  --mono:"SF Mono",SFMono-Regular,ui-monospace,Menlo,monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+html[data-theme="dark"]{
+  --paper:#111917; --surface:#18211F; --ink:#E8EAE6; --ink-2:#9AA6A1;
+  --line:#2A3430; --grid:#222C29; --petrol:#5FB3AA; --petrol-soft:#1B2B29;
+  --seal:#D98A96; --seal-soft:#2E2124; --amber:#D9B25C; --amber-soft:#2C2619;
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    --paper:#111917; --surface:#18211F; --ink:#E8EAE6; --ink-2:#9AA6A1;
+    --line:#2A3430; --grid:#222C29; --petrol:#5FB3AA; --petrol-soft:#1B2B29;
+    --seal:#D98A96; --seal-soft:#2E2124; --amber:#D9B25C; --amber-soft:#2C2619;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--petrol)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.4rem}
+
+/* ============ Topbar ============ */
+.topbar{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:1rem;padding:.55rem 1.4rem}
+.topbar .brand{font:600 .95rem var(--serif);letter-spacing:.02em}
+.topbar .brand .v{color:var(--seal)}
+.topbar .spacer{flex:1}
+.topbar button,.topbar a.btn{font:500 .78rem var(--sans);color:var(--ink-2);background:none;
+  border:1px solid var(--line);border-radius:7px;padding:.3rem .7rem;cursor:pointer;text-decoration:none}
+.topbar button:hover,.topbar a.btn:hover{color:var(--ink);border-color:var(--ink-2)}
+.topbar :focus-visible{outline:2px solid var(--petrol);outline-offset:2px}
+
+/* ============ Hero ============ */
+.hero{padding:3rem 0 2.2rem;border-bottom:1px solid var(--line)}
+.hero .eyebrow{font:600 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--seal)}
+.hero h1{font:700 clamp(1.9rem,4vw,2.8rem)/1.15 var(--serif);margin:.5rem 0 .6rem;max-width:26ch}
+.hero p.lede{max-width:66ch;color:var(--ink-2);margin:0 0 1.4rem}
+.hero p.lede strong{color:var(--ink)}
+.stamp{display:inline-block;font:700 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  border:2px solid var(--petrol);color:var(--petrol);border-radius:4px;padding:.18rem .55rem;transform:rotate(-2deg)}
+.stamp.human{border-color:var(--seal);color:var(--seal)}
+.stamp.todo{border-color:var(--amber);color:var(--amber)}
+.hero .meta{font:.74rem var(--mono);color:var(--ink-2)}
+
+/* ============ Secciones ============ */
+section{padding:2.6rem 0;border-bottom:1px solid var(--line)}
+section h2{font:700 1.5rem var(--serif);margin:0 0 .3rem}
+section p.sub{color:var(--ink-2);margin:0 0 1.5rem;max-width:70ch}
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+@media (max-width:860px){.cols-2{grid-template-columns:1fr}}
+
+/* antes / ahora */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.3rem}
+.panel.bad{border-left:4px solid var(--seal)}
+.panel.good{border-left:4px solid var(--petrol)}
+.panel h3{font:650 1.05rem var(--serif);margin:0 0 .6rem}
+.panel ul{margin:0;padding-left:1.1rem}
+.panel li{margin:.4rem 0;font:.88rem/1.55 var(--sans);color:var(--ink-2)}
+.panel li strong{color:var(--ink)}
+
+/* funcionalidades */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;
+  display:flex;flex-direction:column;gap:.4rem}
+.feat .tag{font:700 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--petrol)}
+.feat .tag.h{color:var(--seal)}
+.feat h3{font:650 1.02rem var(--serif);margin:0}
+.feat p{margin:0;font:.86rem/1.55 var(--sans);color:var(--ink-2)}
+.feat p strong{color:var(--ink)}
+.feat .who{margin-top:auto;padding-top:.5rem;border-top:1px dashed var(--line);font:.7rem var(--mono);color:var(--ink-2)}
+
+/* ============ Workflow ============ */
+.flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow>li{position:relative;padding:0 0 1.5rem 3.4rem;counter-increment:f}
+.flow>li::before{content:counter(f,decimal-leading-zero);position:absolute;left:0;top:.05rem;
+  width:2.3rem;height:2.3rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font:700 .8rem var(--mono);background:var(--petrol-soft);color:var(--petrol);border:2px solid var(--petrol)}
+.flow>li::after{content:"";position:absolute;left:1.12rem;top:2.6rem;bottom:.2rem;width:2px;background:var(--line)}
+.flow>li:last-child::after{display:none}
+.flow>li.decide::before{background:var(--seal-soft);color:var(--seal);border-color:var(--seal)}
+.flow h3{font:650 1.08rem var(--serif);margin:.2rem 0 .3rem}
+.flow h3 .badge{font:700 .6rem var(--mono);letter-spacing:.1em;text-transform:uppercase;vertical-align:2px;
+  color:var(--seal);border:1px solid var(--seal);border-radius:4px;padding:.08rem .4rem;margin-left:.5rem}
+.flow h3 .badge.ia{color:var(--petrol);border-color:var(--petrol)}
+.flow p{margin:0 0 .4rem;max-width:72ch;font:.9rem/1.6 var(--sans);color:var(--ink-2)}
+.flow p strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 0}
+.chip{font:600 .7rem var(--mono);border-radius:99px;padding:.18rem .65rem;background:var(--petrol-soft);color:var(--petrol)}
+.chip.warn{background:var(--amber-soft);color:var(--amber)}
+.chip.h{background:var(--seal-soft);color:var(--seal)}
+
+/* ============ Valor por rol ============ */
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.role .r{font:700 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--seal)}
+.role h3{font:650 1rem var(--serif);margin:.3rem 0 .4rem}
+.role ul{margin:0;padding-left:1.05rem}
+.role li{margin:.3rem 0;font:.82rem/1.5 var(--sans);color:var(--ink-2)}
+.role li strong{color:var(--ink)}
+
+/* beneficios */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;counter-reset:r}
+.rule{background:var(--petrol-soft);border-radius:10px;padding:.95rem 1rem;counter-increment:r}
+.rule::before{content:counter(r,decimal-leading-zero);font:700 .7rem var(--mono);color:var(--petrol)}
+.rule h3{font:650 .95rem var(--serif);margin:.25rem 0 .3rem}
+.rule p{margin:0;font:.79rem/1.5 var(--sans);color:var(--ink-2)}
+
+/* evidencia strip */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem}
+.kpi .n{font:700 1.6rem/1.1 var(--serif);font-variant-numeric:tabular-nums;color:var(--petrol)}
+.kpi .n small{font:600 .95rem var(--serif);color:var(--ink-2)}
+.kpi .l{font:.72rem var(--sans);color:var(--ink-2);margin-top:.2rem}
+
+/* footer */
+footer{padding:2rem 0 3rem;color:var(--ink-2);font:.8rem var(--sans)}
+footer .links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-bottom:1rem}
+footer a{color:var(--petrol)}
+
+@media print{
+  .topbar{display:none}
+  body{background:#fff;color:#111}
+  section{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">Onboarding <span class="v">V4</span> · Presentación para el equipo</span>
+  <span class="spacer"></span>
+  <a class="btn" href="onboarding-v4-wiki.html">Wiki completa</a>
+  <button id="themeBtn" type="button" aria-label="Cambiar tema">◐ Tema</button>
+  <button type="button" onclick="window.print()">Imprimir / PDF</button>
+</header>
+
+<main class="wrap">
+
+<!-- ============ Hero ============ -->
+<div class="hero">
+  <div class="eyebrow">Qué es · cómo funciona · qué valor aporta</div>
+  <h1>La historia de usuario llega a desarrollo cuando ya está lista — no antes.</h1>
+  <p class="lede"><strong>Onboarding V4</strong> es el espacio compartido donde el equipo <strong>enriquece un
+  requerimiento antes de construirlo</strong>: reúne el contexto completo, la IA diagnostica qué falta, cada
+  pregunta la responde y confirma la persona responsable, y un aprobador acepta la versión funcional exacta.
+  El resultado es una historia con alcance, criterios, decisiones con dueño y fuentes citables —
+  <strong>todo listo para que dev construya sin adivinar</strong>.</p>
+  <span class="stamp">En producción</span>
+  <span class="meta"> &nbsp;https://iamobilityappsinc.com/dashboard/onboarding-v4/ · acceso con cuenta Microsoft</span>
+</div>
+
+<!-- ============ El problema ============ -->
+<section id="problema">
+  <h2>El problema que resuelve</h2>
+  <p class="sub">Casi todo retrabajo de desarrollo nace antes del código: historias ambiguas, contexto disperso y decisiones que nadie confirmó.</p>
+  <div class="cols-2">
+    <div class="panel bad">
+      <h3>Sin V4</h3>
+      <ul>
+        <li>El contexto vive <strong>disperso</strong>: tickets, correos, chats, adjuntos que nadie abrió.</li>
+        <li>Las dudas se resuelven <strong>durante</strong> el desarrollo — cada una interrumpe y retrasa.</li>
+        <li>Las decisiones quedan en una conversación: <strong>sin dueño, sin fundamento, sin fecha</strong>.</li>
+        <li>«Aprobado» significa cosas distintas para cada quién; el alcance se renegocia a mitad de sprint.</li>
+        <li>Dev construye sobre supuestos y lo descubre en QA o en producción.</li>
+      </ul>
+    </div>
+    <div class="panel good">
+      <h3>Con V4</h3>
+      <ul>
+        <li>Un <strong>expediente único</strong> por requerimiento: ficha funcional, fuentes, preguntas, decisiones e historial.</li>
+        <li>La IA <strong>diagnostica los huecos antes</strong> de comprometer el desarrollo.</li>
+        <li>Cada respuesta tiene <strong>responsable, fundamento y confirmación</strong> citables.</li>
+        <li>Se acepta una <strong>versión funcional exacta</strong>; si el contenido cambia, se reconfirma — no se asume.</li>
+        <li>Dev recibe la historia <strong>LISTA</strong>: qué, por qué, con qué criterios y quién decidió cada cosa.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Funcionalidades ============ -->
+<section id="funcionalidades">
+  <h2>Las funcionalidades</h2>
+  <p class="sub">Todo ocurre dentro del expediente del requerimiento. Las etiquetas indican quién tiene la última palabra en cada pieza.</p>
+  <div class="feats">
+    <div class="feat"><span class="tag h">Decisión humana</span>
+      <h3>Ficha funcional compartida</h3>
+      <p>Necesidad, alcance, actores, proceso y criterios de aceptación en secciones guiadas. Comentarios
+      contextuales por sección o criterio, borradores que no se pierden y resolución de conflictos cuando dos
+      personas guardan a la vez.</p>
+      <div class="who">BA / editor escribe · todo el equipo consulta</div></div>
+
+    <div class="feat"><span class="tag">Contexto</span>
+      <h3>Fuentes propias, captura de URLs y OCR</h3>
+      <p>Carga documentos y captura páginas con versionado; lectura y OCR español–inglés. <strong>Cargar no
+      incorpora nada</strong>: «Agregar al contexto» es una selección explícita que preserva hashes y permisos.</p>
+      <div class="who">Cualquier editor · selección siempre humana</div></div>
+
+    <div class="feat"><span class="tag">Contexto</span>
+      <h3>Visor de adjuntos Azure</h3>
+      <p>Texto, imágenes y PDF se leen dentro de V4 sin salir al ticket. Con una honestidad clave:
+      <strong>ver un archivo no significa que la IA lo haya leído</strong> — la cobertura se muestra con contadores propios.</p>
+      <div class="who">Todo el equipo · Azure en solo lectura</div></div>
+
+    <div class="feat"><span class="tag ia" style="color:var(--petrol)">IA · propone</span>
+      <h3>Diagnóstico de contexto</h3>
+      <p>Hermes analiza las fuentes seleccionadas y dictamina si el contexto <strong>alcanza para desarrollar</strong>,
+      con hallazgos («qué está claro, qué falta»), contadores de lectura real y candidatos a pregunta.</p>
+      <div class="who">Hermes dictamina · el equipo decide qué hacer</div></div>
+
+    <div class="feat"><span class="tag ia" style="color:var(--petrol)">IA · propone</span>
+      <h3>Enriquecimiento y puntos por área</h3>
+      <p>«Generar propuesta» produce mejoras de la ficha y puntos a resolver clasificados por área.
+      <strong>Nada se guarda solo</strong>: la incorporación es selectiva, punto por punto, por una persona.</p>
+      <div class="who">Hermes redacta · BA incorpora lo que acepta</div></div>
+
+    <div class="feat"><span class="tag ia" style="color:var(--petrol)">IA · propone</span>
+      <h3>Chat contextual con ámbito controlado</h3>
+      <p>Chat privado por persona y expediente para preguntar sobre el requerimiento. Solo usa el proyecto, los
+      proyectos autorizados del cliente y la biblioteca común aprobada — <strong>nunca el conocimiento global</strong> (regla RK-001).</p>
+      <div class="who">Cada integrante · sesiones privadas</div></div>
+
+    <div class="feat"><span class="tag h">Decisión humana</span>
+      <h3>Preguntas por área con responsable</h3>
+      <p>Cada duda se asigna al área correcta (Backend, QA, Producto…); el responsable prepara su respuesta en
+      borrador privado, puede consultar a Hermes, y <strong>confirma con fundamento</strong>. La sugerencia IA
+      queda siempre separada de la respuesta humana.</p>
+      <div class="who">Coordinador asigna · el responsable confirma</div></div>
+
+    <div class="feat"><span class="tag">Trazabilidad</span>
+      <h3>Grafo de evidencia</h3>
+      <p>Cada afirmación conecta con su fuente: líneas continuas para procedencia y asignaciones humanas,
+      discontinuas para citas y sugerencias IA. El grafo histórico es <strong>inmutable</strong>: siempre se puede
+      responder «¿de dónde salió esto?».</p>
+      <div class="who">Se construye solo · lo consulta todo el equipo</div></div>
+
+    <div class="feat"><span class="tag h">Decisión humana</span>
+      <h3>Revisión y aceptación por versión</h3>
+      <p>Revisores por criterio y un aprobador independiente que acepta <strong>la versión funcional exacta que
+      leyó</strong>. Cambiar contenido invalida las decisiones afectadas y dispara reconfirmación; una devolución
+      exige motivo.</p>
+      <div class="who">Revisores + aprobador · nunca la IA</div></div>
+
+    <div class="feat"><span class="tag">Entrega</span>
+      <h3>Paquete de entrega para dev</h3>
+      <p>Ficha descargable y paquete histórico con decisiones, fuentes y huellas de integridad. La entrega
+      conserva el alcance aprobado: <strong>lo que dev recibe es lo que el equipo acordó</strong>.</p>
+      <div class="who">Dev consume · con todo el porqué incluido</div></div>
+
+    <div class="feat"><span class="tag">Organización</span>
+      <h3>Equipo, áreas y «Mi trabajo»</h3>
+      <p>Las áreas y membresías se administran en Equipo (People) y V4 las aplica sin reiniciarse. La bandeja
+      <strong>«Mi trabajo»</strong> filtra lo que te toca: preguntas asignadas, criterios por revisar, siguiente acción.</p>
+      <div class="who">Coordinador administra · cada quien ve lo suyo</div></div>
+
+    <div class="feat"><span class="tag">Organización</span>
+      <h3>Importación de tickets Azure</h3>
+      <p>Un requerimiento puede nacer de un ticket Azure autorizado: descripción, criterios, hijos, comentarios y
+      adjuntos llegan como contexto original legible. V4 <strong>nunca escribe de vuelta</strong> en Azure.</p>
+      <div class="who">BA importa · ámbito autorizado, solo lectura</div></div>
+  </div>
+</section>
+
+<!-- ============ Workflow ============ -->
+<section id="workflow">
+  <h2>El workflow: de requerimiento crudo a historia lista para dev</h2>
+  <p class="sub">Los pasos en petróleo los acompaña la IA; los pasos en granate son decisiones que solo una persona puede tomar.</p>
+  <ol class="flow">
+    <li>
+      <h3>Crear o importar el requerimiento</h3>
+      <p>El BA crea el expediente en <strong>Equipo</strong> o importa un ticket Azure autorizado. Desde el primer
+      minuto hay un lugar único donde vivirá todo: ficha, fuentes, preguntas y decisiones.</p>
+    </li>
+    <li>
+      <h3>Reunir el contexto</h3>
+      <p>Se completa la ficha funcional y se juntan las fuentes: adjuntos del ticket, documentos propios, URLs
+      capturadas, OCR de escaneados. <strong>«Agregar al contexto»</strong> deja explícito qué entra al análisis y qué no.</p>
+    </li>
+    <li>
+      <h3>Diagnóstico de suficiencia <span class="badge ia">IA</span></h3>
+      <p>Hermes lee las fuentes seleccionadas y responde la pregunta que importa: <strong>¿esto alcanza para
+      desarrollar?</strong> Entrega hallazgos, cobertura de lectura real y candidatos a pregunta.</p>
+      <div class="chips">
+        <span class="chip">suficiente → a revisión</span>
+        <span class="chip">enriquecible → generar propuesta</span>
+        <span class="chip warn">faltan decisiones → preguntas</span>
+        <span class="chip warn">parcial → completar fuentes</span>
+      </div>
+    </li>
+    <li>
+      <h3>Enriquecer la historia <span class="badge ia">IA propone</span></h3>
+      <p>Si el contexto da para más, «Generar propuesta» produce mejoras concretas de la ficha y puntos por área.
+      El BA <strong>incorpora selectivamente</strong> lo que acepta; lo demás se descarta con registro. Nada entra solo.</p>
+    </li>
+    <li class="decide">
+      <h3>Resolver las preguntas <span class="badge">Decisión humana</span></h3>
+      <p>Las dudas reales se vuelven preguntas asignadas al área correcta. El responsable prepara su respuesta
+      (puede consultar a Hermes), y <strong>la confirma con fundamento</strong>. Una sugerencia IA jamás se convierte
+      en respuesta por sí sola — y si la evidencia citada cambia después, la confirmación se invalida y se reconfirma.</p>
+    </li>
+    <li class="decide">
+      <h3>Revisar y aceptar la versión funcional <span class="badge">Decisión humana</span></h3>
+      <p>Cada revisor decide sobre su criterio; el aprobador independiente acepta <strong>la versión exacta</strong>
+      cuando las preguntas bloqueantes están confirmadas y los criterios revisados. Una devolución exige motivo —
+      «me lo dijeron en el pasillo» deja de ser una aprobación.</p>
+    </li>
+    <li>
+      <h3>Entregar a desarrollo</h3>
+      <p>Se descarga la ficha o el paquete histórico: alcance aprobado, criterios, decisiones con dueño, fuentes y
+      huellas de integridad. <strong>Dev empieza a construir con todo el porqué a la mano</strong> — y QA sabe exactamente
+      contra qué validar.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ Valor por rol ============ -->
+<section id="valor">
+  <h2>Qué gana cada quién</h2>
+  <p class="sub">El mismo expediente le sirve distinto a cada rol — por eso funciona para todo el equipo.</p>
+  <div class="roles">
+    <div class="role"><span class="r">Producto / BA</span>
+      <h3>Historias completas sin perseguir a nadie</h3>
+      <ul>
+        <li>La IA <strong>detecta los huecos</strong> de la historia antes de comprometerla.</li>
+        <li>Propuestas de enriquecimiento listas para incorporar, no para redactar desde cero.</li>
+        <li>Las dudas viajan solas al área correcta con todo el contexto.</li>
+      </ul></div>
+    <div class="role"><span class="r">Expertos de área</span>
+      <h3>Responder una vez, bien, y que conste</h3>
+      <ul>
+        <li>Las preguntas llegan <strong>asignadas y con contexto</strong> — no en un chat perdido.</li>
+        <li>Borrador privado y consulta a Hermes antes de comprometerse.</li>
+        <li>Su respuesta confirmada queda <strong>citable</strong>: no se la vuelven a preguntar.</li>
+      </ul></div>
+    <div class="role"><span class="r">PO / Aprobador</span>
+      <h3>Aprobar con evidencia, no con fe</h3>
+      <ul>
+        <li>Acepta una <strong>versión exacta</strong> con preguntas confirmadas y criterios revisados.</li>
+        <li>Si algo cambia después, el sistema invalida y pide reconfirmar — nada se asume.</li>
+        <li>El historial responde «¿quién decidió esto y por qué?» sin arqueología.</li>
+      </ul></div>
+    <div class="role"><span class="r">Desarrollo</span>
+      <h3>Construir sin adivinar</h3>
+      <ul>
+        <li>Recibe la historia <strong>LISTA</strong>: alcance, criterios, decisiones y fuentes.</li>
+        <li>Menos interrupciones: las dudas se resolvieron <strong>antes</strong> del sprint.</li>
+        <li>Los criterios aceptados son el plan de pruebas natural para QA.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- ============ Beneficios ============ -->
+<section id="beneficios">
+  <h2>El valor para el equipo completo</h2>
+  <p class="sub">Cinco efectos acumulados de trabajar con expedientes en lugar de conversaciones.</p>
+  <div class="rules">
+    <div class="rule"><h3>Menos retrabajo</h3><p>La ambigüedad se resuelve antes del código, donde corregir cuesta minutos y no sprints.</p></div>
+    <div class="rule"><h3>Decisiones con dueño</h3><p>Cada respuesta tiene responsable, fundamento y fecha. El conocimiento deja de vivir en la memoria de alguien.</p></div>
+    <div class="rule"><h3>Contexto en un solo lugar</h3><p>Ticket, documentos, URLs y respuestas en el mismo expediente — quien se incorpora lee, no pregunta.</p></div>
+    <div class="rule"><h3>IA segura por diseño</h3><p>El modelo acelera el análisis pero no puede escribir la ficha, confirmar respuestas ni aceptar el funcional.</p></div>
+    <div class="rule"><h3>Trazabilidad total</h3><p>Versiones, grafo de evidencia y huellas de integridad: toda afirmación es rastreable hasta su fuente.</p></div>
+  </div>
+</section>
+
+<!-- ============ Evidencia ============ -->
+<section id="evidencia">
+  <h2>Respaldado por evidencia, no por promesas</h2>
+  <p class="sub">Publicado en producción el 27-nov-2026 tras seis entregas con ciclo CP0–CP5 completo. El detalle vive en el <a href="informe-2026-11.md">informe</a> y los expedientes de cada feature.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="n">330<small>/330</small></div><div class="l">pruebas PASS, 0 omitidas</div></div>
+    <div class="kpi"><div class="n">6</div><div class="l">features CP0–CP5 cerradas</div></div>
+    <div class="kpi"><div class="n">9</div><div class="l">ADRs de arquitectura aceptados</div></div>
+    <div class="kpi"><div class="n">12</div><div class="l">casos de uso documentados</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">reinicios de V2 y V3</div></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="links">
+    <a href="onboarding-v4-wiki.html">Wiki HTML completa</a>
+    <a href="onboarding-equipo.md">Onboarding del equipo</a>
+    <a href="casos-de-uso.md">12 casos de uso con diagramas</a>
+    <a href="user-guide.md">Guía de usuario paso a paso</a>
+    <a href="arquitectura.md">Arquitectura y ADRs</a>
+  </div>
+  <span class="stamp">En producción</span> comportamiento publicado ·
+  <span class="stamp human">Decisión humana</span> paso que ninguna IA puede dar ·
+  <span class="stamp todo">Pendiente</span> declarado en su expediente.
+  <p>Edición 2026-12-01 · fuente de verdad: expedientes CP0–CP5 en <code>work/features/</code>.</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  var KEY='v4dash-theme', html=document.documentElement, btn=document.getElementById('themeBtn');
+  var order=['auto','light','dark'], labels={auto:'◐ Tema',light:'○ Claro',dark:'● Oscuro'};
+  function apply(t){html.setAttribute('data-theme',t);btn.textContent=labels[t];}
+  var cur=localStorage.getItem(KEY)||'auto'; apply(cur);
+  btn.addEventListener('click',function(){
+    cur=order[(order.indexOf(cur)+1)%order.length];
+    localStorage.setItem(KEY,cur); apply(cur);
+  });
+})();
+</script>
+</body>
+</html>

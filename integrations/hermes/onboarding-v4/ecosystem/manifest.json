@@ -1,0 +1,143 @@
+{
+  "schema": "onboarding.v4.ecosystem-bundle.v1",
+  "repository": "https://dev.azure.com/MobileappsAmerica/mobileApps/_git/px-onboarding-mob-gen",
+  "revision": "a0d4f9fdb50482527dd17140f8159e73330c2381",
+  "resources": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 18734,
+      "sha256": "5dee2d6324e48b6b116bdcb66c9df5234e90e38bb61eb9643756c9eddc2029b2"
+    },
+    {
+      "path": "configs/agent-evaluations.json",
+      "bytes": 5019,
+      "sha256": "2c9b8a0631e29c17881a90f3f42e093afced6c95f18f3f60c73ed71a3c6cd69c"
+    },
+    {
+      "path": "core/definition-of-ready-done.md",
+      "bytes": 2015,
+      "sha256": "13e02d34d6cb2dc50ef71f9645e618b954da0d1945fd43f3f5f5e6bfd6eb6a40"
+    },
+    {
+      "path": "core/feature-lifecycle.md",
+      "bytes": 1956,
+      "sha256": "61e16c9da9e8f0a10b0d5d77f5c79e468ab85e6b8dd5edbe69f1879a5968e95b"
+    },
+    {
+      "path": "core/trust5-checklist.md",
+      "bytes": 1002,
+      "sha256": "2c48c480df6f6a2b45f38383513c708d038592b30e511c03d6e0b17ac0fc1758"
+    },
+    {
+      "path": "docs/agent-run-governance.md",
+      "bytes": 5929,
+      "sha256": "40b555a00db78e444b6be573f9726fd4634da1e8803d86aead03575fadbe4eaa"
+    },
+    {
+      "path": "docs/project-isolation.md",
+      "bytes": 4638,
+      "sha256": "1b90a70998b407ce38706fa670e69d258c80fd504ef825462e72783b88c200d5"
+    },
+    {
+      "path": "docs/repository-knowledge-lifecycle.md",
+      "bytes": 5202,
+      "sha256": "de968ce2e42f6387cf1959536a968a17b4ed199bb28d687027318afb839dfa40"
+    },
+    {
+      "path": "docs/story-readiness.md",
+      "bytes": 6793,
+      "sha256": "5971cb285677c3245f5d742283e4c52bce5cdb019dcc16affe7f465bcc38f3e0"
+    },
+    {
+      "path": "install/e360_validation.py",
+      "bytes": 6881,
+      "sha256": "351df8a678b56241428f12a97cb4c1a6a2642e3065576da2e1b6268863019779"
+    },
+    {
+      "path": "install/repository-knowledge-health.py",
+      "bytes": 17724,
+      "sha256": "8788b54340ec3e912d26cd72fd146afc6ae60114dc54fededffb4d6896644bf0"
+    },
+    {
+      "path": "install/validate-agent-run.py",
+      "bytes": 15514,
+      "sha256": "edf98b48f77e19b56992ef621dc867c5e79d39153d56a62d7ea024d1f40b213c"
+    },
+    {
+      "path": "install/verify-story.sh",
+      "bytes": 5970,
+      "sha256": "471ba3ff0e2fe9d576b8ff9f3364f14bd213784e172d8adf174399893f36f669"
+    },
+    {
+      "path": "rules-neutral/workflow-lanes.md",
+      "bytes": 3550,
+      "sha256": "4ea85427a760332189eba2c9c9d0c9ef5512183fce4b4140126a258bfe759ee9"
+    },
+    {
+      "path": "rules-neutral/workflow-ready.md",
+      "bytes": 1993,
+      "sha256": "9369651d49842b327a838e75d8eff8ecb6f01fde7986789c67712b035fc6664a"
+    },
+    {
+      "path": "rules-neutral/workflow-tdd.md",
+      "bytes": 1927,
+      "sha256": "83522f624e98b86205db5446888ecebfa4894841e3f90962b9d796ec936c8b16"
+    },
+    {
+      "path": "schemas/agent-evaluation-registry.schema.json",
+      "bytes": 3968,
+      "sha256": "719bf466a89cdcb1eb44703d8a36e9b42d6a5cc62073f82c4c4b05f9fb55bd8f"
+    },
+    {
+      "path": "schemas/agent-run.schema.json",
+      "bytes": 5284,
+      "sha256": "1f07a9f55323358338f5f9181c86a4329bd28a4e62dcd86e2acd9b73cdce08da"
+    },
+    {
+      "path": "schemas/repository-knowledge-manifest.schema.json",
+      "bytes": 3363,
+      "sha256": "82e202717a8e13bec7e7d647952fd5805b7da12af84b3a3b1fc3f85b1cb4aa77"
+    },
+    {
+      "path": "skills-neutral/enrich.md",
+      "bytes": 8375,
+      "sha256": "655dae2640d0d0c3f2e99064b16edf95e4d9825820ced7f746cd9da1435e0e83"
+    },
+    {
+      "path": "templates/closure-template.md",
+      "bytes": 1270,
+      "sha256": "900252925c09a8f0a29d458e2300c38b2e7f6a44f3774cb5b5cb1eef5848f380"
+    },
+    {
+      "path": "templates/implementation-plan-template.md",
+      "bytes": 2547,
+      "sha256": "4eedeb33565e25ff66f4e578eafed8b2b2341a0fc87b5d35c909e7493d9029e9"
+    },
+    {
+      "path": "templates/intake-template.md",
+      "bytes": 1347,
+      "sha256": "72ae6402fadd7d78409c99e166af6ef31bd3b7f81acaab05b94b0adc44b612b5"
+    },
+    {
+      "path": "templates/spec-template.md",
+      "bytes": 2602,
+      "sha256": "6af8052753285a68c783c5cef583d8ce39ce0f96e4e3ddceeadd35faa6798301"
+    },
+    {
+      "path": "templates/srs-template.md",
+      "bytes": 1535,
+      "sha256": "7fe7fae5069433974d4503bf797e6bc1e0386dcb54236d666f38aa7ab6130523"
+    },
+    {
+      "path": "templates/story-enrichment-template.md",
+      "bytes": 12554,
+      "sha256": "5df98cb67313ec6a4664532c87f57c16361a667be2069248b5e5a00ac9e9c75e"
+    },
+    {
+      "path": "templates/validation-report-template.md",
+      "bytes": 2078,
+      "sha256": "53179ca2c26c3ab8640f9cc57b86ef8fd44899555982583910725b3a32ed7946"
+    }
+  ],
+  "bundleHash": "ca6468e0a1d76ed41df815f632ce83e9fe0ad6caba635d620f78b4a577e54eac"
+}

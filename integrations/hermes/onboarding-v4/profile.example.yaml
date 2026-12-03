@@ -1,0 +1,7 @@
+# Deployment description; profile.json is the validated runtime manifest.
+profile: onboarding-v4
+home: /root/.hermes/profiles/onboarding-v4
+socket: /srv/mobilityapps/hermes/onboarding-v4/run/agent.sock
+memory: scoped-by-v4
+provider_credentials: supervisor-only
+runtime_commit: ae2a81ccc00e9b7c06301523e5bb09608397149c

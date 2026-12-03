@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Onboarding V4 — así se ve por dentro (slide con capturas)</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --surface:#FFFFFF; --ink:#1C2321; --ink-2:#5C6662;
+    --line:#E3E2DB; --petrol:#0E5F5A; --petrol-soft:#E3EEEC;
+    --seal:#8C2F3F; --seal-soft:#F3E6E8; --amber:#8A6210;
+    --mono:"SF Mono",SFMono-Regular,ui-monospace,Menlo,monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#20302D;display:flex;align-items:center;justify-content:center;min-height:100vh}
+  .slide{width:1920px;height:1080px;background:var(--paper);color:var(--ink);
+    font:16px/1.5 var(--sans);padding:44px 48px 32px;display:flex;flex-direction:column;overflow:hidden}
+
+  /* header */
+  .head{display:flex;align-items:flex-end;gap:2rem;margin-bottom:24px}
+  .head .eyebrow{font:700 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--seal);margin-bottom:8px}
+  .head h1{font:700 40px/1.1 var(--serif);margin:0}
+  .head h1 em{font-style:normal;color:var(--petrol)}
+  .head p{margin:6px 0 0;color:var(--ink-2);font-size:16px;max-width:88ch}
+  .head .right{margin-left:auto;text-align:right;flex-shrink:0;padding-bottom:4px}
+  .stamp{display:inline-block;font:700 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    border:2.5px solid var(--petrol);color:var(--petrol);border-radius:5px;padding:5px 12px;transform:rotate(-2deg)}
+  .head .url{font:11.5px var(--mono);color:var(--ink-2);margin-top:10px}
+
+  /* grid de capturas */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 20px;flex:1;min-height:0}
+  .shot{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(28,35,33,.07)}
+  .shot .cap{display:flex;align-items:baseline;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .shot .cap .n{font:700 13px var(--mono);color:var(--petrol);flex:0 0 auto;overflow:visible;text-overflow:clip}
+  .shot.human .cap .n{color:var(--seal)}
+  .shot .cap h2{font:650 16.5px var(--serif);margin:0;white-space:nowrap}
+  .shot .cap span{font:12px var(--sans);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .shot .img{flex:1;min-height:0;position:relative;background:#EDEDE8}
+  .shot .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+  .shot.human{border-color:var(--seal)}
+
+  /* footer */
+  .foot{display:flex;align-items:center;gap:26px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+  .foot .ev{font:650 15px var(--serif)}
+  .foot .ev b{color:var(--petrol);font:700 20px var(--serif)}
+  .foot .note{margin-left:auto;font:11px var(--mono);color:var(--ink-2);text-align:right}
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="head">
+    <div>
+      <div class="eyebrow">Onboarding V4 · espacio del equipo para enriquecer historias</div>
+      <h1>Así se ve V4 por dentro: <em>la historia se deja lista antes de dev.</em></h1>
+      <p>Seis pantallas reales del recorrido: el expediente guía, la IA propone con evidencia y cada decisión la firma una persona.</p>
+    </div>
+    <div class="right">
+      <span class="stamp">En producción</span>
+      <div class="url">iamobilityappsinc.com/dashboard/onboarding-v4/</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="shot">
+      <div class="cap"><span class="n">01</span><h2>El expediente guía</h2><span>Contexto → Funcional → Preguntas → Revisión → Entrega</span></div>
+      <div class="img"><img src="assets/screens/01-expediente-grafo.png" alt="Expediente funcional con el recorrido de cinco pasos y el mapa de evidencia con fragmentos verificables"></div>
+    </div>
+    <div class="shot">
+      <div class="cap"><span class="n">02</span><h2>Contexto y fuentes</h2><span>Adjuntos Azure y fuentes propias; agregar es explícito</span></div>
+      <div class="img"><img src="assets/screens/02-contexto-fuentes.png" alt="Archivos del requerimiento: adjuntos de Azure, carga de fuentes propias y selección explícita de contexto"></div>
+    </div>
+    <div class="shot human">
+      <div class="cap"><span class="n">03</span><h2>Preguntas por área</h2><span>Sugerencia IA separada; el responsable confirma con fundamento</span></div>
+      <div class="img"><img src="assets/screens/03-preguntas-area.png" alt="Pregunta bloqueante de QA con respuesta sugerida por Hermes separada de la respuesta y fundamento del responsable"></div>
+    </div>
+    <div class="shot">
+      <div class="cap"><span class="n">04</span><h2>Chat Hermes en contexto</h2><span>Ámbito RK-001; «Llevar a mi borrador»</span></div>
+      <div class="img"><img src="assets/screens/04-chat-hermes.png" alt="Panel de chat de Hermes abierto sobre una pregunta, con la opción de llevar la propuesta al borrador"></div>
+    </div>
+    <div class="shot">
+      <div class="cap"><span class="n">05</span><h2>Equipo y áreas</h2><span>People administra áreas y membresías; V4 las aplica sin reiniciarse</span></div>
+      <div class="img"><img src="assets/screens/05-equipo-areas.png" alt="Pantalla Equipo: personas con sus áreas y panel de edición de áreas con área principal"></div>
+    </div>
+    <div class="shot human">
+      <div class="cap"><span class="n">06</span><h2>Entrega aceptada</h2><span>Versión funcional exacta aceptada; lista para la entrega técnica</span></div>
+      <div class="img"><img src="assets/screens/06-entrega-aceptada.png" alt="Pestaña Entrega con la versión funcional aceptada y el botón de preparar entrega técnica"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span class="ev"><b>330/330</b> pruebas PASS</span>
+    <span class="ev"><b>6</b> features CP0–CP5</span>
+    <span class="ev"><b>9</b> ADRs</span>
+    <span class="ev"><b>0</b> reinicios de V2 y V3</span>
+    <span class="note">capturas de revisión local con identidades y datos sintéticos — sin datos de clientes · edición 2026-12-01</span>
+  </div>
+
+</div>
+</body>
+</html>

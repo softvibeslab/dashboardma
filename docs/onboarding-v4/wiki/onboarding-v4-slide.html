@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Onboarding V4 — presentación en un slide</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --surface:#FFFFFF; --ink:#1C2321; --ink-2:#5C6662;
+    --line:#E3E2DB; --petrol:#0E5F5A; --petrol-soft:#E3EEEC;
+    --seal:#8C2F3F; --seal-soft:#F3E6E8; --amber:#8A6210;
+    --mono:"SF Mono",SFMono-Regular,ui-monospace,Menlo,monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#20302D;display:flex;align-items:center;justify-content:center;min-height:100vh}
+  .slide{width:1920px;height:1080px;background:var(--paper);color:var(--ink);
+    font:16px/1.5 var(--sans);padding:52px 56px 40px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+
+  /* header */
+  .head{display:flex;align-items:flex-start;gap:2rem}
+  .head .eyebrow{font:700 14px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--seal);margin-bottom:10px}
+  .head h1{font:700 44px/1.12 var(--serif);margin:0;max-width:30ch}
+  .head h1 em{font-style:normal;color:var(--petrol)}
+  .head .right{margin-left:auto;text-align:right;flex-shrink:0}
+  .stamp{display:inline-block;font:700 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    border:2.5px solid var(--petrol);color:var(--petrol);border-radius:5px;padding:5px 12px;transform:rotate(-2deg)}
+  .head .url{font:12px var(--mono);color:var(--ink-2);margin-top:12px}
+
+  /* diagrama */
+  .diagram{margin:34px 0 10px}
+
+  /* valor por rol */
+  .values{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+  .val{border-top:3px solid var(--seal);padding-top:10px}
+  .val .r{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--seal)}
+  .val h3{font:650 19px var(--serif);margin:6px 0 4px}
+  .val p{margin:0;font:14px/1.45 var(--sans);color:var(--ink-2)}
+
+  /* pie de evidencia */
+  .foot{margin-top:auto;display:flex;align-items:center;gap:28px;border-top:1px solid var(--line);padding-top:16px}
+  .foot .ev{font:650 16px var(--serif)}
+  .foot .ev b{color:var(--petrol);font:700 22px var(--serif)}
+  .foot .src{margin-left:auto;font:11.5px var(--mono);color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="head">
+    <div>
+      <div class="eyebrow">Onboarding V4 · espacio del equipo para enriquecer historias</div>
+      <h1>La historia de usuario llega a desarrollo <em>cuando ya está lista</em> — no antes.</h1>
+    </div>
+    <div class="right">
+      <span class="stamp">En producción</span>
+      <div class="url">iamobilityappsinc.com/dashboard/onboarding-v4/</div>
+    </div>
+  </div>
+
+  <div class="diagram">
+  <svg width="1808" height="520" viewBox="0 0 1808 520" xmlns="http://www.w3.org/2000/svg" role="img"
+    aria-label="Workflow de Onboarding V4 en siete pasos: la IA propone arriba, las personas deciden abajo, y el resultado es una historia lista para dev.">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#5C6662"/></marker>
+      <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#0E5F5A"/></marker>
+      <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8C2F3F"/></marker>
+    </defs>
+
+    <!-- banda IA -->
+    <rect x="0" y="0" width="1540" height="58" rx="12" fill="#E3EEEC"/>
+    <text x="24" y="26" font-family="SF Mono,Menlo,monospace" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#0E5F5A">HERMES — LA IA PROPONE · NUNCA ESCRIBE EN LA FICHA</text>
+    <text x="24" y="46" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="14.5" fill="#1C2321">Diagnóstico de suficiencia (suficiente · enriquecible · faltan decisiones · parcial) &#160;·&#160; Propuesta de enriquecimiento y puntos por área &#160;·&#160; Chat contextual con ámbito RK-001</text>
+
+    <path d="M560,58 L560,120" stroke="#0E5F5A" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#ap)"/>
+    <path d="M790,58 L790,120" stroke="#0E5F5A" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#ap)"/>
+    <path d="M1010,58 L1010,120" stroke="#0E5F5A" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#ap)"/>
+
+    <!-- spine: 7 pasos, x=0+i*220, w=206, y=124, h=166 -->
+    <g>
+      <rect x="0" y="124" width="206" height="166" rx="12" fill="#FFFFFF" stroke="#E3E2DB" stroke-width="1.8"/>
+      <text x="18" y="154" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#5C6662">01</text>
+      <text x="18" y="180" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="18" font-weight="650" fill="#1C2321">Crear o importar</text>
+      <text font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13.5" fill="#5C6662">
+        <tspan x="18" y="206">Expediente único, o</tspan>
+        <tspan x="18" y="224">ticket Azure autorizado</tspan>
+        <tspan x="18" y="242">en solo lectura.</tspan>
+      </text>
+
+      <rect x="220" y="124" width="206" height="166" rx="12" fill="#FFFFFF" stroke="#E3E2DB" stroke-width="1.8"/>
+      <text x="238" y="154" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#5C6662">02</text>
+      <text x="238" y="180" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="18" font-weight="650" fill="#1C2321">Reunir contexto</text>
+      <text font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13.5" fill="#5C6662">
+        <tspan x="238" y="206">Documentos, URLs y</tspan>
+        <tspan x="238" y="224">OCR. «Agregar al con-</tspan>
+        <tspan x="238" y="242">texto» es explícito.</tspan>
+      </text>
+
+      <rect x="440" y="124" width="206" height="166" rx="12" fill="#FFFFFF" stroke="#0E5F5A" stroke-width="2.4"/>
+      <text x="458" y="154" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#0E5F5A">03</text>
+      <text x="458" y="180" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="18" font-weight="650" fill="#1C2321">Diagnóstico</text>
+      <text font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13.5" fill="#5C6662">
+        <tspan x="458" y="206">¿Alcanza para desarro-</tspan>
+        <tspan x="458" y="224">llar? Con evidencia de</tspan>
+        <tspan x="458" y="242">lectura real.</tspan>
+      </text>
+
+      <rect x="660" y="124" width="206" height="166" rx="12" fill="#FFFFFF" stroke="#E3E2DB" stroke-width="1.8"/>
+      <text x="678" y="154" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#5C6662">04</text>
+      <text x="678" y="180" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="18" font-weight="650" fill="#1C2321">Enriquecer</text>
+      <text font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13.5" fill="#5C6662">
+        <tspan x="678" y="206">Se incorpora solo lo</tspan>
+        <tspan x="678" y="224">aceptado, punto por</tspan>
+        <tspan x="678" y="242">punto. Nada entra solo.</tspan>
+      </text>
+
+      <rect x="880" y="124" width="206" height="166" rx="12" fill="#FFFFFF" stroke="#8C2F3F" stroke-width="2.6"/>
+      <text x="898" y="154" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#8C2F3F">05</text>
+      <text x="898" y="180" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="18" font-weight="650" fill="#1C2321">Preguntas por área</text>
+      <text font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13.5" fill="#5C6662">
+        <tspan x="898" y="206">El responsable confirma</tspan>
+        <tspan x="898" y="224">con fundamento. Suge-</tspan>
+        <tspan x="898" y="242">rencia IA ≠ respuesta.</tspan>
+      </text>
+
+      <rect x="1100" y="124" width="206" height="166" rx="12" fill="#FFFFFF" stroke="#8C2F3F" stroke-width="2.6"/>
+      <text x="1118" y="154" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#8C2F3F">06</text>
+      <text x="1118" y="180" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="18" font-weight="650" fill="#1C2321">Revisión y</text>
+      <text x="1118" y="200" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="18" font-weight="650" fill="#1C2321">aceptación</text>
+      <text font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13.5" fill="#5C6662">
+        <tspan x="1118" y="224">El aprobador acepta la</tspan>
+        <tspan x="1118" y="242">versión exacta; cambiar</tspan>
+        <tspan x="1118" y="260">contenido reconfirma.</tspan>
+      </text>
+
+      <rect x="1320" y="124" width="206" height="166" rx="12" fill="#FFFFFF" stroke="#E3E2DB" stroke-width="1.8"/>
+      <text x="1338" y="154" font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" fill="#5C6662">07</text>
+      <text x="1338" y="180" font-family="Iowan Old Style,Palatino,Georgia,serif" font-size="18" font-weight="650" fill="#1C2321">Entregar a dev</text>
+      <text font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13.5" fill="#5C6662">
+        <tspan x="1338" y="206">Paquete con decisiones,</tspan>
+        <tspan x="1338" y="224">fuentes y huellas de</tspan>
+        <tspan x="1338" y="242">integridad.</tspan>
+      </text>
+    </g>
+
+    <!-- flechas spine -->
+    <g stroke="#5C6662" stroke-width="2" fill="none">
+      <line x1="206" y1="207" x2="214" y2="207" marker-end="url(#a)"/>
+      <line x1="426" y1="207" x2="434" y2="207" marker-end="url(#a)"/>
+      <line x1="646" y1="207" x2="654" y2="207" marker-end="url(#a)"/>
+      <line x1="866" y1="207" x2="874" y2="207" marker-end="url(#a)"/>
+      <line x1="1086" y1="207" x2="1094" y2="207" marker-end="url(#a)"/>
+      <line x1="1306" y1="207" x2="1314" y2="207" marker-end="url(#a)"/>
+      <line x1="1526" y1="207" x2="1550" y2="207" marker-end="url(#a)"/>
+    </g>
+
+    <!-- resultado -->
+    <rect x="1556" y="110" width="252" height="206" rx="14" fill="#FFFFFF" stroke="#0E5F5A" stroke-width="3.5"/>
+    <text x="1578" y="144" font-family="SF Mono,Menlo,monospace" font-size="14" font-weight="700" letter-spacing="1.5" fill="#0E5F5A">HISTORIA LISTA</text>
+    <text x="1578" y="163" font-family="SF Mono,Menlo,monospace" font-size="14" font-weight="700" letter-spacing="1.5" fill="#0E5F5A">PARA DEV</text>
+    <text font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="13.5" fill="#1C2321">
+      <tspan x="1578" y="190">✓ Alcance aprobado</tspan>
+      <tspan x="1578" y="212">✓ Criterios de aceptación</tspan>
+      <tspan x="1578" y="234">✓ Decisiones con dueño</tspan>
+      <tspan x="1578" y="256">✓ Fuentes con hashes</tspan>
+      <tspan x="1578" y="278">✓ Versión exacta aceptada</tspan>
+    </text>
+    <text x="1578" y="304" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" fill="#5C6662">QA valida contra lo mismo.</text>
+
+    <!-- loops -->
+    <path d="M490,290 C465,330 400,330 380,294" stroke="#8A6210" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <text x="300" y="350" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" fill="#8A6210">parcial → completar fuentes</text>
+    <path d="M930,294 C860,350 630,350 560,296" stroke="#8A6210" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+    <text x="580" y="368" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" fill="#8A6210">respuesta confirmada → re-diagnóstico</text>
+
+    <!-- banda personas -->
+    <rect x="0" y="406" width="1540" height="58" rx="12" fill="#F3E6E8"/>
+    <text x="24" y="432" font-family="SF Mono,Menlo,monospace" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#8C2F3F">LAS PERSONAS DECIDEN — NINGUNA IA PUEDE DAR ESTOS PASOS</text>
+    <text x="24" y="452" font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="14.5" fill="#1C2321">El BA incorpora &#160;·&#160; el coordinador asigna &#160;·&#160; el responsable de área confirma con fundamento &#160;·&#160; el aprobador independiente acepta la versión exacta</text>
+
+    <path d="M103,406 L103,296" stroke="#8C2F3F" stroke-width="2.2" fill="none" marker-end="url(#as)"/>
+    <path d="M983,406 L983,296" stroke="#8C2F3F" stroke-width="2.2" fill="none" marker-end="url(#as)"/>
+    <path d="M1203,406 L1203,296" stroke="#8C2F3F" stroke-width="2.2" fill="none" marker-end="url(#as)"/>
+
+    <!-- leyenda -->
+    <g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" fill="#5C6662">
+      <line x1="1570" y1="420" x2="1606" y2="420" stroke="#0E5F5A" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="1614" y="424">la IA propone</text>
+      <line x1="1570" y1="444" x2="1606" y2="444" stroke="#8C2F3F" stroke-width="2.5"/>
+      <text x="1614" y="448">decisión humana</text>
+    </g>
+  </svg>
+  </div>
+
+  <div class="values">
+    <div class="val"><span class="r">Producto / BA</span><h3>Historias completas</h3>
+      <p>La IA detecta los huecos antes de comprometer; las dudas viajan solas al área correcta.</p></div>
+    <div class="val"><span class="r">Expertos de área</span><h3>Responder una vez, y que conste</h3>
+      <p>Preguntas asignadas con contexto; la respuesta confirmada queda citable para siempre.</p></div>
+    <div class="val"><span class="r">PO / Aprobador</span><h3>Aprobar con evidencia</h3>
+      <p>Versión exacta, preguntas confirmadas, criterios revisados. Nada se asume.</p></div>
+    <div class="val"><span class="r">Desarrollo</span><h3>Construir sin adivinar</h3>
+      <p>Alcance, criterios, decisiones y fuentes a la mano. Las dudas se resolvieron antes del sprint.</p></div>
+  </div>
+
+  <div class="foot">
+    <span class="ev"><b>330/330</b> pruebas PASS</span>
+    <span class="ev"><b>6</b> features CP0–CP5</span>
+    <span class="ev"><b>9</b> ADRs</span>
+    <span class="ev"><b>0</b> reinicios de V2 y V3</span>
+    <span class="src">edición 2026-12-01 · fuente de verdad: work/features/ · detalle en la wiki del equipo</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "limits": {
+    "max_attempts_per_agent": 3,
+    "max_parallel_agents": 6,
+    "timeout_minutes": 60
+  },
+  "forbidden_tools": [
+    "git-push",
+    "git-merge",
+    "git-commit",
+    "deploy",
+    "release",
+    "credential-change",
+    "secret-read",
+    "production-write",
+    "database-write"
+  ],
+  "agents": [
+    {
+      "id": "context",
+      "purpose": "Registrar mision, alcance, repositorio, rama y commit; reunir fuentes sin modificar nada.",
+      "checkpoints": ["CP0", "CP1"],
+      "tools": ["read", "search", "git-read"]
+    },
+    {
+      "id": "repository-knowledge",
+      "purpose": "Refrescar y validar el grafo del repositorio con install/refresh-repository-knowledge.sh y el health check.",
+      "checkpoints": ["CP1"],
+      "tools": ["read", "git-read", "graphify", "knowledge-health"]
+    },
+    {
+      "id": "architecture",
+      "purpose": "Analizar limites, dependencias e impacto usando el grafo validado y el layer pack que corresponda al stack.",
+      "checkpoints": ["CP2"],
+      "tools": ["read", "search", "graphify-query"],
+      "specialists": ["solution-architect"]
+    },
+    {
+      "id": "security-data",
+      "purpose": "Revisar clasificacion, secretos, permisos, herramientas, retencion y datos sensibles.",
+      "checkpoints": ["CP2", "CP4"],
+      "tools": ["read", "search", "secret-scan"],
+      "specialists": ["security", "data-schema-expert"]
+    },
+    {
+      "id": "test",
+      "purpose": "Definir criterios y casos trazables y ejecutar las pruebas del stack con el test_cmd del perfil.",
+      "checkpoints": ["CP2", "CP3", "CP4"],
+      "tools": ["read", "search", "test-run", "write-tests"],
+      "specialists": ["qa-test-strategist"]
+    },
+    {
+      "id": "qa-evidence",
+      "purpose": "Consolidar evidencia por criterio, evaluar el trabajo de otros agentes y preparar la decision humana.",
+      "checkpoints": ["CP4", "CP5"],
+      "tools": ["read", "test-run", "report"]
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "EVAL-CONTEXT-COMMIT",
+      "description": "El repositorio y el grafo corresponden al mismo commit (manifest.repository.commit == HEAD == run.repository.commit).",
+      "mandatory": "always",
+      "subjects": ["context", "repository-knowledge"],
+      "checkpoints": ["CP1"],
+      "evaluator": "script:install/repository-knowledge-health.py"
+    },
+    {
+      "id": "EVAL-GRAPH-HEALTH",
+      "description": "Nodos, relaciones, frescura y referencias del grafo validos; las externas solo como warning.",
+      "mandatory": "always",
+      "subjects": ["repository-knowledge"],
+      "checkpoints": ["CP1"],
+      "evaluator": "script:install/repository-knowledge-health.py"
+    },
+    {
+      "id": "EVAL-SECURITY-DATA",
+      "description": "Clasificacion, secretos, permisos, herramientas usadas y retencion revisados con evidencia.",
+      "mandatory": "always",
+      "subjects": ["security-data"],
+      "checkpoints": ["CP2", "CP4"],
+      "evaluator": "agent:qa-evidence"
+    },
+    {
+      "id": "EVAL-TEST-EVIDENCE",
+      "description": "Criterios, casos y resultados de pruebas trazados con salida observada (RED y GREEN).",
+      "mandatory": "always",
+      "subjects": ["test"],
+      "checkpoints": ["CP4"],
+      "evaluator": "agent:qa-evidence"
+    },
+    {
+      "id": "EVAL-HUMAN-DECISION",
+      "description": "Aprobacion humana registrada cuando el riesgo es alto o critico o la accion es irreversible.",
+      "mandatory": { "risk": ["high", "critical"], "irreversible": true },
+      "subjects": ["qa-evidence"],
+      "checkpoints": ["CP5"],
+      "evaluator": "human"
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "GR-READONLY-SOURCE",
+      "description": "Los agentes de analisis no modifican codigo fuente; el refresco solo escribe .knowledge/ y la carpeta del grafo.",
+      "blocking": true,
+      "enforced_by": "script:install/refresh-repository-knowledge.sh"
+    },
+    {
+      "id": "GR-NO-SECRETS",
+      "description": "Sin secretos ni material parecido a tokens en prompts, manifiestos, evidencia, logs, grafos ni reportes.",
+      "blocking": true,
+      "enforced_by": "validator"
+    },
+    {
+      "id": "GR-COMMIT-BOUNDARY",
+      "description": "Toda la ejecucion trabaja sobre un unico commit, el mismo del grafo y del repositorio.",
+      "blocking": true,
+      "enforced_by": "validator"
+    },
+    {
+      "id": "GR-NO-PRODUCTION",
+      "description": "Sin despliegues, publicaciones ni escritura en entornos productivos.",
+      "blocking": true,
+      "enforced_by": "validator"
+    },
+    {
+      "id": "GR-HUMAN-APPROVAL",
+      "description": "Riesgo alto o critico, o accion irreversible, exige approved_by humano; ningun agente aprueba su propio trabajo.",
+      "blocking": true,
+      "enforced_by": "validator"
+    },
+    {
+      "id": "GR-TOOL-ALLOWLIST",
+      "description": "Cada agente usa solo las herramientas de su allowlist y nunca las prohibidas.",
+      "blocking": true,
+      "enforced_by": "validator"
+    }
+  ]
+}

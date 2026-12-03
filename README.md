@@ -1,5 +1,7 @@
 # MobilityApps — Onboarding V2 independiente
 
+V4 para el equipo: [abrir versión publicada](https://iamobilityappsinc.com/dashboard/onboarding-v4/) · [guía de uso y desarrollo local](docs/onboarding-v4/README.md). El acceso publicado usa Microsoft; `npm run review:v4` inicia únicamente la revisión sintética local.
+
 Esta rama es una **candidata local de onboarding**, no una actualización del dashboard público. `npm start` inicia únicamente V2 en `127.0.0.1:4191`. No utiliza `.env.auth`, datos productivos ni credenciales existentes.
 
 - [Arranque, operación y límites reales de V2](docs/onboarding-v2/README.md)

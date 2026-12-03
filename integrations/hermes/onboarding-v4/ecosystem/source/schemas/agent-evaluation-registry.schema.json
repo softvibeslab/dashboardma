@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ecosystem360.invalid/schemas/agent-evaluation-registry.schema.json",
+  "title": "Agent Evaluation Registry",
+  "description": "Agentes, evaluaciones, guardrails y allowlist de herramientas que gobiernan una ejecucion multiagente. Instancia por defecto: configs/agent-evaluations.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "limits", "forbidden_tools", "agents", "evaluations", "guardrails"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_attempts_per_agent", "max_parallel_agents"],
+      "properties": {
+        "max_attempts_per_agent": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "max_parallel_agents": { "type": "integer", "minimum": 1 },
+        "timeout_minutes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "forbidden_tools": {
+      "type": "array",
+      "description": "Herramientas prohibidas para todo agente (push, merge, despliegue, credenciales, produccion).",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "purpose", "checkpoints", "tools"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "purpose": { "type": "string", "minLength": 10 },
+          "checkpoints": { "type": "array", "minItems": 1, "items": { "enum": ["CP0", "CP1", "CP2", "CP3", "CP4", "CP5"] } },
+          "tools": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "specialists": { "type": "array", "description": "Agentes de agents-neutral/ o layer-packs a los que puede delegar; opcional y sin plataforma por defecto.", "items": { "type": "string" } }
+        }
+      }
+    },
+    "evaluations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "mandatory", "subjects", "checkpoints"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^EVAL-[A-Z0-9-]+$" },
+          "description": { "type": "string", "minLength": 10 },
+          "mandatory": {
+            "description": "always, never o condicion por riesgo/irreversibilidad.",
+            "oneOf": [
+              { "enum": ["always", "never"] },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "risk": { "type": "array", "items": { "enum": ["low", "medium", "high", "critical"] } },
+                  "irreversible": { "type": "boolean" }
+                }
+              }
+            ]
+          },
+          "subjects": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "checkpoints": { "type": "array", "minItems": 1, "items": { "enum": ["CP0", "CP1", "CP2", "CP3", "CP4", "CP5"] } },
+          "evaluator": { "type": "string", "description": "Evaluador sugerido; nunca uno de los subjects." }
+        }
+      }
+    },
+    "guardrails": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "blocking", "enforced_by"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^GR-[A-Z0-9-]+$" },
+          "description": { "type": "string", "minLength": 10 },
+          "blocking": { "type": "boolean" },
+          "enforced_by": { "type": "string", "minLength": 1, "description": "validator (lo comprueba el validador), script:<ruta> o declared (lo declara la ejecucion con evidencia)." }
+        }
+      }
+    }
+  }
+}

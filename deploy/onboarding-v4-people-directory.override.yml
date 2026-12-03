@@ -1,0 +1,7 @@
+# Mount the parent directory so atomic publications are visible without restarting V4.
+services:
+  onboarding-v4:
+    environment:
+      V4_TEAM_DIRECTORY_FILE: /run/v4/people-directory/team-directory.json
+    volumes:
+      - ${V4_PEOPLE_DIRECTORY_DIR:?Published People directory required}:/run/v4/people-directory:ro

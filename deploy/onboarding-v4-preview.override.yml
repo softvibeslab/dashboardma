@@ -1,0 +1,18 @@
+# Dedicated route on the existing HTTPS proxy; no V3 container or router changes.
+services:
+  onboarding-v4:
+    restart: unless-stopped
+    networks: [coolify]
+    labels:
+      traefik.enable: 'true'
+      traefik.docker.network: coolify
+      traefik.http.routers.dashboardma-onboarding-v4.rule: 'Host(`iamobilityappsinc.com`) && (Path(`/dashboard/onboarding-v4`) || PathPrefix(`/dashboard/onboarding-v4/`))'
+      traefik.http.routers.dashboardma-onboarding-v4.priority: '12000'
+      traefik.http.routers.dashboardma-onboarding-v4.entrypoints: https
+      traefik.http.routers.dashboardma-onboarding-v4.tls: 'true'
+      traefik.http.routers.dashboardma-onboarding-v4.tls.certresolver: letsencrypt
+      traefik.http.routers.dashboardma-onboarding-v4.service: dashboardma-onboarding-v4
+      traefik.http.services.dashboardma-onboarding-v4.loadbalancer.server.port: '4194'
+networks:
+  coolify:
+    external: true

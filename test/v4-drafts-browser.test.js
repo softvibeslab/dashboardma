@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {createV4Server} from '../src/onboarding-v4/server.js';
+import {users} from '../test-support/v4-fixture.js';
+
+test('V4 real-browser draft recovery and concurrent editing',{timeout:120000},async t=>{
+ const dir=await mkdtemp(path.join(tmpdir(),'v4-drafts-browser-'));
+ const server=createV4Server({authMode:'local-review',dataDir:path.join(dir,'data'),users:users.map(u=>({...u,token:`synthetic-v4-${u.id}-token`}))});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}/dashboard/onboarding-v4`;
+ const binary=[process.env.V4_BROWSER_PATH,process.env.CHROME_BIN,'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/chromium','/usr/bin/google-chrome'].find(p=>p&&existsSync(p));assert.ok(binary,'Chrome is required');
+ const browser=spawn(binary,['--headless=new','--no-sandbox','--disable-gpu','--no-first-run',`--user-data-dir=${path.join(dir,'profile')}`,'--remote-debugging-pipe'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
+ let sequence=0,buffer='';const pending=new Map(),exceptions=[];
+ const cdp=async(method,params={},sessionId)=>{const id=++sequence,promise=new Promise(resolve=>pending.set(id,resolve));browser.stdio[3].write(JSON.stringify({id,method,params,sessionId})+'\0');const result=await promise;if(result.error)throw Error(JSON.stringify(result.error));return result.result;};
+ browser.stdio[4].on('data',chunk=>{buffer+=chunk;let end;while((end=buffer.indexOf('\0'))>=0){const r=JSON.parse(buffer.slice(0,end));buffer=buffer.slice(end+1);if(r.method==='Runtime.exceptionThrown')exceptions.push(r.params.exceptionDetails);if(r.method==='Page.javascriptDialogOpening')void cdp('Page.handleJavaScriptDialog',{accept:true},r.sessionId);pending.get(r.id)?.(r);pending.delete(r.id);}});
+ try{
+  const {targetId}=await cdp('Target.createTarget',{url:'about:blank'}),{sessionId}=await cdp('Target.attachToTarget',{targetId,flatten:true});
+  const ev=async expression=>{const r=await cdp('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},sessionId);if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result?.value;};
+  const wait=async expression=>{for(let i=0;i<160;i++){if(await ev(expression))return;await new Promise(r=>setTimeout(r,30));}throw Error('Browser wait: '+expression+'\n'+await ev('document.body.innerText'));};
+  const fill=(selector,value)=>ev(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing '+${JSON.stringify(selector)});e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+  const click=selector=>ev(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  const api=(suffix,body)=>ev(`fetch(${JSON.stringify(base+'/api')}+${JSON.stringify(suffix)},${body?JSON.stringify({method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}):'{}'}).then(async r=>({status:r.status,data:await r.json()}))`);
+  await cdp('Page.enable',{},sessionId);await cdp('Runtime.enable',{},sessionId);await cdp('Page.navigate',{url:base},sessionId);await wait('!!document.querySelector("#loginForm")');await fill('#token','synthetic-v4-ba-token');await ev('document.querySelector("#loginForm").requestSubmit()');await wait('!!document.querySelector("[data-action=new-case]")');
+  const setup=async functional=>{await ev('window.onbeforeunload=null');const created=await api('/cases',{clientRequestId:crypto.randomUUID(),title:'Fixture sintético de borradores'});assert.equal(created.status,201);const id=created.data.case.id;if(functional){const saved=await api(`/cases/${id}/functional`,{clientRequestId:crypto.randomUUID(),expectedRevision:created.data.case.revision,functional});assert.equal(saved.status,200);}await cdp('Page.navigate',{url:base+'?fixture='+id+`#case/${id}/functional`},sessionId);await wait(`!!document.querySelector('[data-field=need]') && document.querySelector('.detail-meta').textContent.includes(${JSON.stringify(id.slice(0,8))})`);await ev('window.confirm=()=>true');return id;};
+
+  await t.test('saving one form and rerendering preserve other answers and comments',async()=>{
+   await setup({questions:[{id:'Q-1',text:'Primera pregunta',ownerId:'ba',blocking:false,answer:'',rationale:''},{id:'Q-2',text:'Segunda pregunta',ownerId:'ba',blocking:false,answer:'',rationale:''}]});await click('[data-tab=questions]');
+   await fill('[data-form=answer][data-id=Q-1] [name=answer]','Respuesta uno');await fill('[data-form=answer][data-id=Q-1] [name=rationale]','Fundamento uno');await fill('[data-form=answer][data-id=Q-2] [name=answer]','Respuesta dos pendiente');
+   await ev('document.querySelector("[data-form=comment]").closest("details").open=true');await fill('[data-form=comment] textarea','Comentario humano pendiente');
+   await ev('document.querySelector("[data-form=answer][data-id=Q-1]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Tu respuesta")');
+   assert.equal(await ev('document.querySelector("[data-form=answer][data-id=Q-2] [name=answer]").value'),'Respuesta dos pendiente');assert.equal(await ev('document.querySelector("[data-form=comment] textarea").value'),'Comentario humano pendiente');
+   await click('[data-action=add-question]');assert.equal(await ev('document.querySelector("[data-form=answer][data-id=Q-2] [name=answer]").value'),'Respuesta dos pendiente');assert.equal(await ev('document.querySelector("[data-form=comment] textarea").value'),'Comentario humano pendiente');
+   assert.ok(await ev('!!document.querySelector("[data-form=answer][data-id=Q-2] [data-action=discard-form-draft]")'),'pending form has an individual discard action');await ev('window.confirm=()=>false');await click('[data-form=answer][data-id=Q-2] [data-action=discard-form-draft]');assert.equal(await ev('document.querySelector("[data-form=answer][data-id=Q-2] [name=answer]").value'),'Respuesta dos pendiente');
+   await ev('window.confirm=()=>true');await click('[data-form=answer][data-id=Q-2] [data-action=discard-form-draft]');assert.equal(await ev('document.querySelector("[data-form=answer][data-id=Q-2] [name=answer]").value'),'');assert.equal(await ev('document.querySelector("[data-form=comment] textarea").value'),'Comentario humano pendiente');
+  });
+  await t.test('typing after the submitted snapshot remains visible and unsaved after its acknowledgement',async()=>{
+   await setup();await fill('[data-field=need]','Texto A enviado');
+   await ev(`window.originalFetch=window.fetch;window.fetch=async (url,options)=>{const response=await window.originalFetch(url,options);if(String(url).endsWith('/functional')&&options?.method==='POST'){window.responseReady=true;await new Promise(resolve=>window.releaseResponse=resolve);}return response;}`);
+   await ev('document.querySelector("[data-form=functional]").requestSubmit()');await wait('window.responseReady===true');await fill('[data-field=need]','Texto B posterior al envío');await ev('window.releaseResponse()');await wait('document.querySelector("#message").textContent.includes("Ficha guardada")');await ev('window.fetch=window.originalFetch');
+   assert.equal(await ev('document.querySelector("[data-field=need]").value'),'Texto B posterior al envío');assert.match(await ev('document.querySelector("[data-save-hint]").textContent'),/sin guardar/);
+   await ev('window.fetch=window.originalFetch');
+  });
+  await t.test('409 merges non-overlapping edits and permits a deliberate retry against the compared revision',async()=>{
+   const id=await setup({need:'Necesidad base',initiative:'Iniciativa base'});await fill('[data-field=need]','Necesidad local');const current=(await api(`/cases/${id}`)).data;
+   await api(`/cases/${id}/functional`,{clientRequestId:crypto.randomUUID(),expectedRevision:current.case.revision,functional:{initiative:'Iniciativa remota'}});
+   await ev('document.querySelector("[data-form=functional]").requestSubmit()');await wait('!!document.querySelector("#modal[open]")');assert.ok(await ev('!!document.querySelector("[data-form=conflict-merge]")'),'conflict offers a safe recovery form');
+   await ev('document.querySelector("[data-form=conflict-merge]").requestSubmit()');await wait('!document.querySelector("#modal[open]")');assert.equal(await ev('document.querySelector("[data-field=initiative]").value'),'Iniciativa remota');assert.equal(await ev('document.querySelector("[data-field=need]").value'),'Necesidad local');
+   await ev('document.querySelector("[data-form=functional]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Ficha guardada")');const saved=(await api(`/cases/${id}`)).data.case;assert.equal(saved.functional.initiative,'Iniciativa remota');assert.equal(saved.functional.need,'Necesidad local');
+  });
+  await t.test('overlapping conflict cannot advance without an explicit field choice',async()=>{
+   const id=await setup({need:'Necesidad base'});await fill('[data-field=need]','Necesidad local');const current=(await api(`/cases/${id}`)).data;await api(`/cases/${id}/functional`,{clientRequestId:crypto.randomUUID(),expectedRevision:current.case.revision,functional:{need:'Necesidad remota'}});
+   await ev('document.querySelector("[data-form=functional]").requestSubmit()');await wait('!!document.querySelector("#modal[open]")');assert.ok(await ev('!!document.querySelector("[data-form=conflict-merge]")'));
+   await ev('document.querySelector("[data-form=conflict-merge]").requestSubmit()');assert.equal(await ev('document.querySelector("#modal").open'),true);
+   await click('[data-merge-choice="functional.need"][value=local]');await ev('document.querySelector("[data-form=conflict-merge]").requestSubmit()');await wait('!document.querySelector("#modal[open]")');await ev('document.querySelector("[data-form=functional]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Ficha guardada")');assert.equal((await api(`/cases/${id}`)).data.case.functional.need,'Necesidad local');
+  });
+  await t.test('continuing to edit after a conflict recomputes the combination from the latest local draft',async()=>{
+   const id=await setup({need:'Base',initiative:'Base'});await fill('[data-field=need]','Borrador A');const current=(await api(`/cases/${id}`)).data;await api(`/cases/${id}/functional`,{clientRequestId:crypto.randomUUID(),expectedRevision:current.case.revision,functional:{initiative:'Cambio remoto'}});
+   await ev('document.querySelector("[data-form=functional]").requestSubmit()');await wait('!!document.querySelector("#modal[open]")');await click('[data-action=close-modal]');await fill('[data-field=need]','Borrador B posterior al conflicto');await ev('document.querySelector("[data-form=functional]").requestSubmit()');await wait('!!document.querySelector("#modal[open]")');await ev('document.querySelector("[data-form=conflict-merge]").requestSubmit()');await wait('!document.querySelector("#modal[open]")');assert.equal(await ev('document.querySelector("[data-field=need]").value'),'Borrador B posterior al conflicto');assert.equal(await ev('document.querySelector("[data-field=initiative]").value'),'Cambio remoto');
+  });
+  await t.test('a conflicting local question cannot replace another persons newer answer',async()=>{
+   const id=await setup({questions:[{id:'Q-1',text:'Pregunta base',ownerId:'qa',blocking:false,answer:'',rationale:''}]});await click('[data-tab=questions]');await fill('[data-field="questions.0.text"]','Pregunta editada localmente');const current=(await api(`/cases/${id}`)).data;
+   await api('/login',{token:'synthetic-v4-qa-token'});assert.equal((await api(`/cases/${id}/questions/Q-1/answer`,{clientRequestId:crypto.randomUUID(),expectedRevision:current.case.revision,answer:'Respuesta actual de QA',rationale:'Fundamento QA'})).status,200);await api('/login',{token:'synthetic-v4-ba-token'});
+   await click('[data-action=save-functional]');await wait('!!document.querySelector("#modal[open]")');assert.equal(await ev('document.querySelector("[data-merge-choice=\\"functional.questions\\"][value=local]").disabled'),true);assert.match(await ev('document.querySelector("#modal").textContent'),/respuestas de otra persona/);
+   await click('[data-merge-choice="functional.questions"][value=remote]');await ev('document.querySelector("[data-form=conflict-merge]").requestSubmit()');await wait('!document.querySelector("#modal[open]")');await fill('[data-field="questions.0.text"]','Pregunta editada localmente');await click('[data-action=save-functional]');await wait('document.querySelector("#message").textContent.includes("Ficha guardada")');const saved=(await api(`/cases/${id}`)).data.case;assert.equal(saved.functional.questions[0].answer,'Respuesta actual de QA');assert.equal(saved.functional.questions[0].text,'Pregunta editada localmente');
+  });
+  await t.test('an editor cannot restore a superseded criterion reviewer while resolving a text conflict',async()=>{
+   const id=await setup({criteria:[{id:'AC-1',text:'Criterio base',expectedOutcome:'Resultado',sourceRefs:[],reviewerId:'reviewer'}]});await api('/login',{token:'synthetic-v4-dev-token'});await cdp('Page.reload',{},sessionId);await wait('document.querySelector("#identity").textContent.includes("Desarrollador")');await fill('[data-field="criteria.0.text"]','Texto local del editor');const current=(await api(`/cases/${id}`)).data;
+   await api('/login',{token:'synthetic-v4-ba-token'});assert.equal((await api(`/cases/${id}/assignments`,{clientRequestId:crypto.randomUUID(),expectedRevision:current.case.revision,criterionReviewers:{'AC-1':'peer'}})).status,200);await api('/login',{token:'synthetic-v4-dev-token'});
+   await ev('document.querySelector("[data-form=functional]").requestSubmit()');await wait('!!document.querySelector("#modal[open]")');assert.equal(await ev('document.querySelector("[data-merge-choice=\\"functional.criteria\\"][value=local]").disabled'),true);assert.match(await ev('document.querySelector("#modal").textContent'),/asignación anterior/);
+   await click('[data-merge-choice="functional.criteria"][value=remote]');await ev('document.querySelector("[data-form=conflict-merge]").requestSubmit()');await wait('!document.querySelector("#modal[open]")');await fill('[data-field="criteria.0.text"]','Texto local del editor');await ev('document.querySelector("[data-form=functional]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Ficha guardada")');const saved=(await api(`/cases/${id}`)).data.case;assert.equal(saved.functional.criteria[0].reviewerId,'peer');assert.equal(saved.functional.criteria[0].text,'Texto local del editor');await api('/login',{token:'synthetic-v4-ba-token'});
+  });
+  await t.test('saved functional edits retain pending comments with their original subject until explicit reanchoring',async()=>{
+   const id=await setup({need:'Texto sobre el que se comenta'});await fill('[data-field=need]','Texto funcional cambiado');await click('[data-tab=questions]');await ev('document.querySelector("[data-form=comment]").closest("details").open=true');await fill('[data-form=comment] textarea','Observación sobre la versión anterior');await click('[data-action=save-functional]');await wait('document.querySelector("#message").textContent.includes("Ficha guardada")');
+   assert.equal(await ev('document.querySelector("[data-form=comment] textarea").value'),'Observación sobre la versión anterior');await ev('document.querySelector("[data-form=comment]").requestSubmit()');assert.match(await ev('document.querySelector("#message").textContent'),/versión anterior/);assert.equal((await api(`/cases/${id}`)).data.case.comments.length,0);
+   await click('[data-action=reanchor-comment]');await ev('document.querySelector("[data-form=comment]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Comentario publicado")');const detail=(await api(`/cases/${id}`)).data;assert.equal(detail.case.comments[0].subjectHash,detail.functionalHash);
+  });
+  assert.deepEqual(exceptions,[],'no browser runtime errors');
+ }finally{browser.kill('SIGTERM');await new Promise(resolve=>{if(browser.exitCode!==null)return resolve();browser.once('exit',resolve);});await new Promise(resolve=>server.close(resolve));await rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});}
+});

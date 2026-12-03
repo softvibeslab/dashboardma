@@ -1,0 +1,16 @@
+{
+  "schema": "onboarding.v4.knowledge-catalog.v1",
+  "revision": 1,
+  "clients": [{"id": "client-synthetic", "name": "Cliente sintético"}],
+  "projects": [{
+    "id": "project-synthetic",
+    "clientId": "client-synthetic",
+    "name": "Proyecto sintético",
+    "readerActorIds": ["editor-synthetic"],
+    "azureBindings": [{"organization": "synthetic-org", "project": "synthetic-project"}]
+  }],
+  "caseBindings": [],
+  "caseReaders": [],
+  "sources": [],
+  "repositories": []
+}

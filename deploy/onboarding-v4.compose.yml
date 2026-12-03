@@ -1,0 +1,34 @@
+# Isolated recipe: no host ports or proxy routing. Private config is explicit.
+services:
+  onboarding-v4:
+    image: dashboardma-onboarding-v4:${V4_RELEASE:?Set the reviewed full commit}
+    build:
+      context: ..
+      dockerfile: Dockerfile.onboarding-v4
+      args:
+        V4_REVISION: ${V4_RELEASE:?Set the reviewed full commit}
+    container_name: dashboardma-onboarding-v4
+    env_file:
+      - ${V4_RUNTIME_ENV_FILE:?Private approved runtime file required}
+    environment:
+      V4_INHERIT_V3: 'false'
+      V4_AUTH_MODE: sso
+      V4_LISTEN_HOST: 0.0.0.0
+      V4_PORT: '4194'
+      V4_BASE_PATH: /dashboard/onboarding-v4
+      V4_PUBLIC_ORIGIN: ${V4_PUBLIC_ORIGIN:?Exact corporate origin required}
+      V4_DATA_DIR: /app/data/onboarding-v4
+      V4_IDENTITY_ROLES_FILE: /run/v4/roles.json
+    volumes:
+      - onboarding_v4_data:/app/data/onboarding-v4
+      - ${V4_ROLES_FILE:?Private approved exact tenant and oid identities required}:/run/v4/roles.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 128
+    restart: 'no'
+volumes:
+  onboarding_v4_data:
+    name: dashboardma-onboarding-v4-data
