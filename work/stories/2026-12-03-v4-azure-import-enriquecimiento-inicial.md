@@ -1,6 +1,6 @@
 # Historia Enriquecida: Enriquecimiento inicial automático al importar de Azure (Onboarding V4)
 
-**Readiness:** EN REVISION
+**Readiness:** LISTA
 **ID:** HU-V4-2026-010
 **Solicitante:** Roger GV (coordinador)
 **Product Owner (aprueba):** Estrella (designada por el solicitante, chat 2026-12-03; identidad corporativa por confirmar en People)
@@ -447,11 +447,11 @@ Distribuidor) replicando la estructura de los documentos de `dashboardma/Alvaro/
 
 ## 22. Aprobacion Del Product Owner
 
-**Decision del PO:** Pendiente
-**Aprobado por (nombre y rol):** —
-**Fecha de aprobacion:** —
-**Evidencia de aprobacion (cita y canal):** —
-**Version aprobada:** —
+**Decision del PO:** APROBADA
+**Aprobado por (nombre y rol):** Roger GV, solicitante y coordinador — asume la aprobación de esta iniciativa (la designación de Estrella en D-05 queda superada para esta historia por decisión del propio solicitante)
+**Fecha de aprobacion:** 2026-12-03
+**Evidencia de aprobacion (cita y canal):** «ya cierra la iniciativa yo la apruebo» — sesión Claude Code, 2026-12-03
+**Version aprobada:** v5
 
 ## 23. Revisiones
 
@@ -461,6 +461,7 @@ Distribuidor) replicando la estructura de los documentos de `dashboardma/Alvaro/
 | v2 | 2026-12-03 | Decisiones del solicitante: Q-01 y Q-03 respondidas, Q-02 parcial; nuevos componentes C6 (dashboard de configuración CRUD con allowlist), C7 (indicadores de consumo/tokens), C8 (spike OneDrive); C1 redefinido como bóveda por requerimiento; nuevas Q-11..Q-15; AC-11..AC-14, ESC-10..12, DS-04, BR-09..12 | Respuestas de Roger GV en el chat del 2026-12-03 |
 | v3 | 2026-12-03 | Q-11 respondida (allowlist: Rogelio Garcia y Mauricio Solano, correos corporativos registrados); recomendaciones IA detalladas en Q-02 (topes 8 runs/import, 100 runs/día), Q-12 (bóveda en `data/onboarding-v4/vault/`, cuota 100 MB/caso, cifrado de disco, sin llaves dedicadas en fase 1) y Q-14 (worker de análisis documental con skill por formato, perfil de chat intacto, ADR en CP2) — pendientes de confirmación del solicitante/PO | Solicitante pidió recomendación en los puntos 2–4 (chat, 2026-12-03) |
 | v4 | 2026-12-03 | Q-02, Q-12 y Q-14 confirmadas («si documenta todo»); se abre la feature CP0 `work/features/2026-12-03-v4-azure-import-enriquecimiento-inicial/` | Confirmación del solicitante en el chat del 2026-12-03 |
+| v5 | 2026-12-03 | Readiness LISTA y aprobación registrada (sección 22); E1–E6 publicadas en producción (release `01bb5794`) y UAT con el caso real `795af1bf` (ticket Azure 3567) | Aprobación del solicitante en el chat del 2026-12-03 |
 
 ## 24. Estimacion Para Cotizacion
 
