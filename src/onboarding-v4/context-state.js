@@ -4,13 +4,29 @@ export const contextHash=value=>createHash('sha256').update(JSON.stringify(canon
 const fail=(status,code,message)=>{throw Object.assign(Error(message),{status,code});};
 const coverage=value=>({partial:value?.partial===true,limitations:Array.isArray(value?.limitations)?[...value.limitations]:[]});
 const status=value=>({queued:'pending',extracting:'pending',capturing:'pending',interrupted:'failed',cancelled:'failed'}[value]||value||'registered');
+const HTML_ENTITIES={nbsp:' ',amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",aacute:'á',eacute:'é',iacute:'í',oacute:'ó',uacute:'ú',ntilde:'ñ',Aacute:'Á',Eacute:'É',Iacute:'Í',Oacute:'Ó',Uacute:'Ú',Ntilde:'Ñ',uuml:'ü',Uuml:'Ü',iquest:'¿',iexcl:'¡',ldquo:'“',rdquo:'”',lsquo:'‘',rsquo:'’',hellip:'…',ndash:'–',mdash:'—'};
+/** Azure entrega descripción/criterios/comentarios como HTML; a Hermes le llega texto plano legible. */
+export function azurePlainText(value){
+ const raw=String(value||'');
+ if(!/<[a-z!/]/i.test(raw)&&!raw.includes('&'))return raw;
+ return raw
+  .replace(/<(br|\/p|\/div|\/li|\/tr|\/h[1-6]|\/ul|\/ol|\/table)[^>]*>/gi,'\n')
+  .replace(/<li[^>]*>/gi,'\n- ')
+  .replace(/<\/t[dh]>/gi,' | ')
+  .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi,' ')
+  .replace(/<[^>]+>/g,'')
+  .replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16)))
+  .replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(Number(d)))
+  .replace(/&([a-zA-Z]+);/g,(m,name)=>HTML_ENTITIES[name]??m)
+  .replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/[ \t]{2,}/g,' ').trim();
+}
 export function azureContextSourceRecords(state){
  const result=[];
  for(const snapshot of state.sourceSnapshots||[]){if(!snapshot.snapshot?.root)continue;
   for(const item of [snapshot.snapshot.root,...(snapshot.snapshot.children||[]).filter(x=>x.fields)]){
    const prefix=`AZ-${item.id}-r${item.rev}`,base={kind:'azure',scope:'project',projectId:null,version:snapshot.version,parentId:snapshot.id,status:'ready',coverage:'complete'};
-   for(const [key,name]of [['System.Title','title'],['System.Description','description'],['Microsoft.VSTS.Common.AcceptanceCriteria','acceptanceCriteria']]){const text=String(item.fields?.[key]||'');if(text.trim())result.push({...base,id:`${prefix}:${name}`,name,contentHash:contextHash(text),locator:`${snapshot.id}/${prefix}/${name}`,text});}
-   for(const comment of item.comments?.items||[]){const text=String(comment.text||'');if(text.trim())result.push({...base,id:`${prefix}:comment-${comment.id}-v${comment.version}`,name:'Comentario Azure',contentHash:contextHash(text),locator:`${snapshot.id}/${prefix}/comments/${comment.id}`,text});}
+   for(const [key,name]of [['System.Title','title'],['System.Description','description'],['Microsoft.VSTS.Common.AcceptanceCriteria','acceptanceCriteria']]){const text=azurePlainText(item.fields?.[key]);if(text.trim())result.push({...base,id:`${prefix}:${name}`,name,contentHash:contextHash(text),locator:`${snapshot.id}/${prefix}/${name}`,text});}
+   for(const comment of item.comments?.items||[]){const text=azurePlainText(comment.text);if(text.trim())result.push({...base,id:`${prefix}:comment-${comment.id}-v${comment.version}`,name:'Comentario Azure',contentHash:contextHash(text),locator:`${snapshot.id}/${prefix}/comments/${comment.id}`,text});}
    for(const [index,attachment]of(item.attachments||[]).entries()){const text=attachment.status==='extracted'?String(attachment.text||''):'';result.push({...base,id:`${prefix}:attachment-${index}`,contentHash:contextHash(text||{name:attachment.name,status:attachment.status}),locator:`${snapshot.id}/${prefix}/attachments/${index}`,coverage:text.trim()?'complete':'not-read',status:text.trim()?'ready':'unsupported',text,name:String(attachment.name||'')});}
   }
  }
