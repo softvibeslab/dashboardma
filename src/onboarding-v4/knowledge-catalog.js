@@ -76,6 +76,8 @@ function caseSources(state){
   const value=state.functional[field];if(value===undefined)continue;
   result.push({id:`case.${state.id}.${field}`,kind:'case-field',scope:'case',projectId:null,version:state.functionalVersion,contentHash:hash(value),locator:`functional.${field}`,coverage:'complete',text:typeof value==='string'?value:JSON.stringify(value),field});
  }
+ // Brief del caso (E4 · REQ-014): fragmento fijo citable; su huella queda en el manifiesto.
+ if(state.brief?.text&&state.brief.hash===hash(state.brief.text))result.push({id:`case.${state.id}.brief`,kind:'case-brief',scope:'case',projectId:null,version:state.brief.version||0,contentHash:state.brief.hash,locator:'brief',coverage:'complete',text:state.brief.text});
  result.push(...azureContextSourceRecords(state),...ecosystemDetailSources(state));
  // Later versions of the same source reference supersede duplicate capture metadata.
  return [...new Map(result.map(x=>[x.id,x])).values()];
@@ -155,7 +157,7 @@ export class KnowledgeCatalog{
    retrievalOrder.push(trace);
   }
   const seenDocuments=new Set(),priority=new Map();
-  for(const source of candidates){let rank=source.kind==='case-field'?(['title','need'].includes(source.field)?100:60):source.kind==='azure'&&source.name==='description'?75:70;if(source.decisionState==='incorporated-not-approved'&&terms.some(term=>source.name.toLocaleLowerCase().includes(term)||source.id.endsWith('.'+term)))rank=85;if(source.fragmentId){rank=seenDocuments.has(source.sourceId)?10:80;seenDocuments.add(source.sourceId);}priority.set(source.id,rank);}
+  for(const source of candidates){let rank=source.kind==='case-brief'?110:source.kind==='case-field'?(['title','need'].includes(source.field)?100:60):source.kind==='azure'&&source.name==='description'?75:70;if(source.decisionState==='incorporated-not-approved'&&terms.some(term=>source.name.toLocaleLowerCase().includes(term)||source.id.endsWith('.'+term)))rank=85;if(source.fragmentId){rank=seenDocuments.has(source.sourceId)?10:80;seenDocuments.add(source.sourceId);}priority.set(source.id,rank);}
   candidates.sort((a,b)=>priority.get(b.id)-priority.get(a.id));
   // The dependency hash binds every selected source; omit only redundant nulls here.
   // ContextGraphService restores the nullable fields for its public binding contract.
@@ -239,7 +241,7 @@ export class KnowledgeCatalog{
    if(source.draft)continue;
    if(['file','url'].includes(source.kind)){
     if(!allowStaleContent){const now=ownSources.get(source.sourceId||source.id);if(!now||source.version!==now.version||source.fragmentId&&(source.originalHash!==now.originalHash||source.extractedHash!==now.extractedHash))fail(409,'proposal-stale','Cambió la evidencia original.');if(source.fragmentId){if(!verifiedFragments.has(now.id)){let fragments;try{fragments=await this.readContextSource?.(state,now);}catch{fail(409,'context-integrity','No se pudo verificar la evidencia original.');}if(!Array.isArray(fragments))fail(409,'context-integrity','No se pudo verificar la evidencia original.');verifiedFragments.set(now.id,new Map(fragments.map(f=>[f.id,f])));}const fragment=verifiedFragments.get(now.id).get(source.id);if(!fragment||fragment.sourceId!==now.id||fragment.version!==now.version||fragment.originalHash!==now.originalHash||fragment.extractedHash!==now.extractedHash||fragment.textHash!==source.contentHash||hash(fragment.text)!==source.contentHash)fail(409,'proposal-stale','Cambió un fragmento de la evidencia original.');}}
-   }else if(source.kind==='case-field'||source.parentId){
+   }else if(source.kind==='case-field'||source.kind==='case-brief'||source.parentId){
     const now=localSources.get(source.id);if(!allowStaleContent&&(!now||now.contentHash!==source.contentHash||now.version!==source.version))fail(409,'proposal-stale','Cambió una fuente del expediente.');
    }else{
     const now=catalog.sources.find(x=>x.id===source.id);if(!now||!current.sourceIds.includes(source.id))fail(403,'forbidden','Una fuente ya no está autorizada.');

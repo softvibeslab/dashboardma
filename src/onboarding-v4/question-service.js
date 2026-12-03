@@ -16,8 +16,8 @@ function receipt(state,actor,type,input){request(input);const payloadHash=hash({
 
 /** The model recommends. This service serializes human actions and bounded analysis jobs. */
 export class QuestionService{
- constructor({caseStore,catalog,profile,users,teamDirectory,view}){
-  this.store=caseStore;this.catalog=catalog;this.profile=profile;this.users=users;this.view=view;
+ constructor({caseStore,catalog,profile,users,teamDirectory,view,briefs}){
+  this.store=caseStore;this.catalog=catalog;this.profile=profile;this.users=users;this.view=view;this.briefs=briefs;
   this.directory=teamDirectory instanceof TeamDirectory?teamDirectory:new TeamDirectory(teamDirectory?{directory:teamDirectory}:{});
   this.diagnosis=createDiagnosisService({profile,catalog,teamDirectory:this.directory});this.running=new Map();this.automatic=new Map();this.ready=this.recover();
  }
@@ -66,7 +66,11 @@ export class QuestionService{
  }
  schedule(caseId,actor,cause){
   const key=caseId+':'+actor.id;if(this.automatic.has(key))return this.automatic.get(key);
-  const task=(async()=>{await this.ready;if(!await this.supported())return;const state=await this.state(caseId);if(await this.current(state,actor))return;const inputHash=diagnosisInputHash(state);if((state.contextJobs||[]).some(job=>job.actorId===actor.id&&job.inputHash===inputHash&&['answer-confirmed','enrichment-applied','review-points-adopted','azure-imported'].includes(job.cause)))return;await this.runDiagnostic(caseId,actor,{internal:true,cause});})().catch(()=>{/* A saved human decision is not undone by unavailable analysis. */}).finally(()=>this.automatic.delete(key));this.automatic.set(key,task);return task;
+  const task=(async()=>{await this.ready;if(!await this.supported())return;
+   // E4: el brief se regenera ANTES de capturar el diagnóstico; si cambiara después,
+   // el manifiesto capturado dejaría obsoleto el análisis recién producido.
+   await this.briefs?.refresh(caseId).catch(()=>{});
+   const state=await this.state(caseId);if(await this.current(state,actor))return;const inputHash=diagnosisInputHash(state);if((state.contextJobs||[]).some(job=>job.actorId===actor.id&&job.inputHash===inputHash&&['answer-confirmed','enrichment-applied','review-points-adopted','azure-imported'].includes(job.cause)))return;await this.runDiagnostic(caseId,actor,{internal:true,cause});})().catch(()=>{/* A saved human decision is not undone by unavailable analysis. */}).finally(()=>this.automatic.delete(key));this.automatic.set(key,task);return task;
  }
  async act(caseId,actor,type,input,{questionId,diagnosisId}={}){
   await this.ready;

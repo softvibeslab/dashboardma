@@ -35,6 +35,7 @@ import {VaultIngestService} from './vault-ingest.js';
 import {EnrichConfigService} from './enrich-config.js';
 import {AutoEnrichService} from './auto-enrich.js';
 import {UsageLedger,withUsageTracking,usageReport} from './usage-ledger.js';
+import {BriefService} from './case-brief.js';
 import {buildStageProgress} from './stage-progress.js';
 import {projectCheckpoints,applyCheckpointAction,ecosystemArtifacts} from './checkpoint-domain.js';
 
@@ -106,7 +107,9 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
   return projected;
  };
  const attachments=new AttachmentService({azureIntake:attachmentConnector,catalog,readCase:get});
- const questions=new QuestionService({caseStore:store,catalog,profile:track('diagnosis'),users,teamDirectory:directory,view});
+ // Brief del caso (E4): resumen persistente ≤ 4 KB que el catálogo antepone al contexto.
+ const briefs=new BriefService({store});
+ const questions=new QuestionService({caseStore:store,catalog,profile:track('diagnosis'),users,teamDirectory:directory,view,briefs});
  const chat=new ChatService({caseStore:store,catalog,profile:track('chat'),users,view,teamDirectory:directory,deadlineMs:chatDeadlineMs});
  const guideLimiter=createRateLimiter({limit:10,windowMs:60000});
  const contextFiles=new ContextFileService({store,catalog,users,extractor:contextExtractor,urlCapture:contextUrlCapture||new ContextUrlCapture({deniedHosts:[...(publicOrigin?[new URL(publicOrigin).hostname]:[]),...contextUrlDeniedHosts]}),onChanged:async id=>chat.sourceChanged(id)});
@@ -114,7 +117,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const contextGraphs=new ContextGraphService({caseStore:store,catalog,questionService:questions,teamDirectory:directory,users,readContextSource:(state,source)=>contextFiles.readFragments(state,source)});
  questions.graphs=contextGraphs;
  const proposalReview=new ProposalReviewService({caseStore:store,catalog,documentary:services,questionService:questions,view});
- const ecosystem=new EcosystemService({caseStore:store,catalog,profile:track('ecosystem'),users,teamDirectory:directory,questionService:questions,view,onApplied:async id=>chat.sourceChanged(id)});
+ const ecosystem=new EcosystemService({caseStore:store,catalog,profile:track('ecosystem'),users,teamDirectory:directory,questionService:questions,view,onApplied:async id=>{await chat.sourceChanged(id);await briefs.refresh(id).catch(()=>{});},onFinished:async id=>briefs.refresh(id)});
  // Administración del enriquecimiento automático (E2): la allowlist viene del runtime, nunca de la UI.
  const adminKeys=new Set((adminAllowlist||[]).map(String).filter(Boolean));
  const enrichConfig=new EnrichConfigService({dataDir});
@@ -261,7 +264,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      });
      // E2: el primer paso tras importar es el enriquecimiento inicial; nunca bloquea la respuesta
      // ni se repite en retomas (source.link-existing) o replays.
-     if(result.isNew)void autoEnrich.trigger(result.state.id,actor).catch(()=>{});
+     if(result.isNew){await briefs.refresh(result.state.id).catch(()=>{});void autoEnrich.trigger(result.state.id,actor).catch(()=>{});}
      return send(res,200,await view(result.state,actor));
     }
     const matched=route.match(/^\/api\/cases\/([a-fA-F0-9-]+)(.*)$/);
@@ -320,7 +323,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
       }
       if(sessionId&&kind==='proposals'&&resourceId){
        if(!action&&req.method==='GET')return send(res,200,await chat.proposal(id,actor,sessionId,resourceId));
-       if(action==='apply'&&req.method==='POST'){const result=await chat.apply(id,actor,sessionId,resourceId,await parseBody(req));await questions.schedule(id,actor,'enrichment-applied');return send(res,200,{...result,view:await view(await get(id),actor)});}
+       if(action==='apply'&&req.method==='POST'){const result=await chat.apply(id,actor,sessionId,resourceId,await parseBody(req));await questions.schedule(id,actor,'enrichment-applied');await briefs.refresh(id).catch(()=>{});return send(res,200,{...result,view:await view(await get(id),actor)});}
       }
       fail(404,'not-found','Acción de conversación no disponible.');
      }
@@ -349,11 +352,11 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      }
      if(req.method!=='POST')fail(404,'not-found','Acción no disponible.');
      const input=await parseBody(req);const common=['expectedRevision','clientRequestId'];
-     if(tail==='/ai/review-points/adopt')return send(res,200,await proposalReview.adopt(id,actor,input));
+     if(tail==='/ai/review-points/adopt'){const adopted=await proposalReview.adopt(id,actor,input);await briefs.refresh(id).catch(()=>{});return send(res,200,adopted);}
      if(tail==='/diagnosis'){fields(input,common);const result=await questions.runDiagnostic(id,actor,input);return send(res,202,{...result,view:await view(await get(id),actor)});}
      const diagnosisAdopt=tail.match(/^\/diagnoses\/([a-f0-9-]+)\/adopt$/i),questionAction=tail.match(/^\/questions\/([^/]+)\/(assign|claim|draft|confirm)$/);
      if(diagnosisAdopt){fields(input,[...common,'selection']);return send(res,200,await questions.act(id,actor,'adopt',input,{diagnosisId:diagnosisAdopt[1]}));}
-     if(questionAction){const type=questionAction[2];fields(input,[...common,...(type==='assign'?['areaId','ownerId']:['draft','confirm'].includes(type)?['answer','rationale']:[])]);return send(res,200,await questions.act(id,actor,type,input,{questionId:routeId(questionAction[1])}));}
+     if(questionAction){const type=questionAction[2];fields(input,[...common,...(type==='assign'?['areaId','ownerId']:['draft','confirm'].includes(type)?['answer','rationale']:[])]);const acted=await questions.act(id,actor,type,input,{questionId:routeId(questionAction[1])});if(type==='confirm')await briefs.refresh(id).catch(()=>{});return send(res,200,acted);}
      const actions={
       '/functional':['functional',['functional','sectionDeclarations']],
       '/assignments':['assignments',['functionalOwnerId','functionalApproverId','criterionReviewers']],
@@ -379,8 +382,9 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      if(tail==='/azure-refresh'){
       editor(actor);fields(input,common);if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura Azure no está configurada.');
       const refreshed=await mutate(id,'azure-refresh',input,actor,async state=>{const source=state.sourceSnapshots.findLast(s=>s.kind==='azure'||s.snapshot?.root);if(!source)fail(409,'source-missing','Este expediente no tiene ticket Azure vinculado.');const snapshot=await services.read(source.snapshot.root.id);const imported=importSnapshot(state,snapshot,actor);return applyAction(state,{...input,type:'source-import',sourceSnapshot:imported.sourceSnapshot,initial:false},actor,users);});
-      // E2: el refresh vuelve a revisar adjuntos y re-analiza sin duplicar corridas completas.
+      // E2/E4: el refresh vuelve a revisar adjuntos, re-analiza sin duplicar y regenera el brief.
       void autoEnrich.onRefresh(id,actor).catch(()=>{});
+      await briefs.refresh(id).catch(()=>{});
       return send(res,200,refreshed);
      }
      // Historia 2026-12-02-onboarding-v4-descubrimiento-antes-de-azure · CP2 REQ-003 · ADR-010.
@@ -418,7 +422,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
         if(proposal.purpose!=='summary')fail(400,'purpose','Selecciona una propuesta de resumen.');const next=structuredClone(state);next.summaryReviews||=[];next.summaryReviews.push({proposalId:proposal.id,version:proposal.version||proposal.revision,outputHash:proposal.outputHash,sourceHash:proposal.sourceHash,contextDependencyHash:proposal.contextDependencyHash,actor:actor.id,at:timestamp(),revision:state.revision+1});return next;
        }
        const dto=services.adoption?await services.adoption(state,proposal,input.selection,actor):adoption(state,proposal,input.selection,actor);const next=applyAction(state,{expectedRevision:input.expectedRevision,clientRequestId:input.clientRequestId,type:'functional',functional:dto,sectionDeclarations:state.sectionDeclarations},actor,users);return services.attachReceipt?services.attachReceipt(next,proposal,input.selection,input,actor):next;
-      });if(type==='ai.adopt')await questions.schedule(id,actor,'enrichment-applied');return send(res,200,type==='ai.adopt'?await view(await get(id),actor):result);
+      });if(type==='ai.adopt'){await questions.schedule(id,actor,'enrichment-applied');await briefs.refresh(id).catch(()=>{});}return send(res,200,type==='ai.adopt'?await view(await get(id),actor):result);
      }
      if(tail==='/ai/generate'){
       editor(actor);fields(input,['expectedRevision','executionId','purpose','includeSummary','contextSelectionRevision','allowPartial']);requestId(input.executionId);

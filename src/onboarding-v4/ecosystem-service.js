@@ -29,8 +29,8 @@ const diagnosisShape={status:'sufficient|enrichable|needs-answers|partial',summa
 
 /** Case-only, durable stages. Model output never writes a case or approves a checkpoint. */
 export class EcosystemService{
- constructor({caseStore,catalog,profile,users,teamDirectory,questionService,methodology=defaultMethodology,view,onApplied}){
-  this.store=caseStore;this.catalog=catalog;this.profile=profile;this.users=users;this.directory=teamDirectory instanceof TeamDirectory?teamDirectory:new TeamDirectory(teamDirectory?{directory:teamDirectory}:{});this.questions=questionService;this.methodology=methodology;this.view=view;this.onApplied=onApplied;this.running=new Map();this.ready=this.recover();
+ constructor({caseStore,catalog,profile,users,teamDirectory,questionService,methodology=defaultMethodology,view,onApplied,onFinished}){
+  this.store=caseStore;this.catalog=catalog;this.profile=profile;this.users=users;this.directory=teamDirectory instanceof TeamDirectory?teamDirectory:new TeamDirectory(teamDirectory?{directory:teamDirectory}:{});this.questions=questionService;this.methodology=methodology;this.view=view;this.onApplied=onApplied;this.onFinished=onFinished;this.running=new Map();this.ready=this.recover();
  }
  configured(actor,{edit=false}={}){if(!actor?.authenticated)fail(401,'authentication','Identificación requerida.');const user=this.users.find(u=>u.id===actor.id);if(!user||edit&&!user.roles?.includes('editor'))fail(403,'forbidden','No tienes permiso para esta acción.');return {...actor,roles:[...(user.roles||[])]};}
  async state(id){const state=await this.store.read(id);if(!state)fail(404,'not-found','Requerimiento no encontrado.');return state;}
@@ -127,7 +127,9 @@ export class EcosystemService{
      await this.assertCurrent(state,actor,job);await this.catalog.revalidate(state,actor,capture.context);stage.context=clone(capture.context);stage.result=validated;stage.status='completed';stage.finishedAt=now();await this.store.write(state);return true;
     });if(!saved)return;
    }catch(error){
-    await this.store.serial(async()=>{const state=await this.state(id),job=this.job(state,jobId,actor),stage=job.stages.find(s=>s.id===definition.id);if(!ACTIVE_ECOSYSTEM_JOBS.has(job.status)||runId&&stage?.runId!==runId)return;if(stage){stage.status='failed';stage.finishedAt=now();stage.error=safeError(error);}job.status=['proposal-stale','scope-changed','methodology-changed'].includes(error.code)?'obsolete':'failed';job.error=safeError(error);job.finishedAt=now();touch(state,actor,'ecosystem.enrichment.failed',{jobId,...(stage?{stageId:stage.id}:{}),status:job.status});await this.store.write(state);});return;
+    await this.store.serial(async()=>{const state=await this.state(id),job=this.job(state,jobId,actor),stage=job.stages.find(s=>s.id===definition.id);if(!ACTIVE_ECOSYSTEM_JOBS.has(job.status)||runId&&stage?.runId!==runId)return;if(stage){stage.status='failed';stage.finishedAt=now();stage.error=safeError(error);}job.status=['proposal-stale','scope-changed','methodology-changed'].includes(error.code)?'obsolete':'failed';job.error=safeError(error);job.finishedAt=now();touch(state,actor,'ecosystem.enrichment.failed',{jobId,...(stage?{stageId:stage.id}:{}),status:job.status});await this.store.write(state);});
+    try{await this.onFinished?.(id);}catch{/* el brief nunca bloquea el resultado del job */}
+    return;
    }
   }
   await this.store.serial(async()=>{
@@ -135,6 +137,8 @@ export class EcosystemService{
    try{await this.assertCurrent(state,actor,job);const assembled=assembleEcosystemProposal(job,state,actor);job.proposal=assembled.proposal;job.chatProposal=assembled.chatProposal;job.status='completed';delete job.error;}catch(error){job.status=error.status===409?'obsolete':'failed';job.error=safeError(error);}
    job.finishedAt=now();touch(state,actor,'ecosystem.enrichment.finished',{jobId,status:job.status});await this.store.write(state);
   });
+  // E4: el brief del caso se regenera al terminar el job (éxito o fallo), fuera del turno serial.
+  try{await this.onFinished?.(id);}catch{/* el brief nunca bloquea el resultado del job */}
  }
  async apply(id,actor,jobId,input){
   validateEcosystemRequest(input,['proposalHash','selection','userInstruction']);await this.ready;actor=this.configured(actor,{edit:true});
