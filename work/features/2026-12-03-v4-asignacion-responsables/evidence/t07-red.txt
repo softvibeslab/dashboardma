@@ -1,0 +1,23 @@
+✔ build_generates_board_manifest (4.009625ms)
+✖ report_assigns_by_area_and_question_with_shared_board (1217.305125ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1311.724417
+
+✖ failing tests:
+
+test at test/report-assignments.browser.test.mjs:52:1
+✖ report_assigns_by_area_and_question_with_shared_board (1217.305125ms)
+  Error: Error: Falta [data-wbs-person]
+      at <anonymous>:1:71
+      at <anonymous>:1:176
+      at ev (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/work/features/2026-12-01-sfa-rutas-2026/dashboard/test/report-assignments.browser.test.mjs:90:157)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/work/features/2026-12-01-sfa-rutas-2026/dashboard/test/report-assignments.browser.test.mjs:165:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
