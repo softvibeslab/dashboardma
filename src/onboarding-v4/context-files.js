@@ -82,13 +82,14 @@ export class ContextFileService{
   const entity=result.fileId?state.contextFiles.find(f=>f.id===result.fileId):state.contextUrls.find(u=>u.id===result.urlId),job=state.contextFileJobs.find(j=>j.id===result.jobId);
   return {caseRevision:state.revision,...(result.fileId?{file:publicEntity(entity)}:{url:publicEntity(entity)}),...(result.version&&result.urlId?{capture:publicEntity(entity).captures.find(c=>c.version===result.version)}:{}),...(job?{job:publicJob(job)}:{}),selection:getContextSelection(state)};
  }
- async upload(id,actor,input,file,fileId=null){
+ async upload(id,actor,input,file,fileId=null,origin=null){
   exact(input,['expectedRevision','clientRequestId','name']);const name=validName(input.name);if(file?.name!==input.name)fail(400,'context-name','El nombre del archivo no coincide con sus metadatos.');const bytes=file.bytes,mediaType=contextMediaType(bytes,name),originalHash=digest(bytes);
-  const r=await this.mutate(id,actor,input,fileId?'context-file-version':'context-file-upload',{fileId,originalHash},async state=>{
+  const r=await this.mutate(id,actor,input,fileId?'context-file-version':'context-file-upload',{fileId,originalHash,origin},async state=>{
    let entity=fileId?state.contextFiles.find(f=>f.id===fileId):null;if(fileId&&!entity)fail(404,'context-not-found','Archivo no encontrado en este expediente.');
    this.quota(state,{newSource:!entity,newVersion:true,bytes:bytes.length});
    const old=entity?.versions.find(v=>v.version===entity.activeVersion),version=(entity?.versions.length||0)+1;
-   if(!entity){entity={id:randomUUID(),caseId:id,name,createdBy:actor.id,createdAt:now(),activeVersion:version,versions:[]};state.contextFiles.push(entity);}
+   // Procedencia de la bóveda (E1): el origen identifica el adjunto Azure del que proviene el original.
+   if(!entity){entity={id:randomUUID(),caseId:id,name,...(origin?{origin:clone(origin)}:{}),createdBy:actor.id,createdAt:now(),activeVersion:version,versions:[]};state.contextFiles.push(entity);}
    const sourceId=`FILE-${entity.id}-v${version}`,job=this.makeJob(state,actor,{kind:'extract',fileId:entity.id,version,inputHash:hash({originalHash,name})});
    await this.writeOriginal(id,entity.id,version,bytes);
    entity.versions.push({version,sourceId,originalHash,sizeBytes:bytes.length,mediaType,createdBy:actor.id,createdAt:now(),extractionJobId:job.id,status:'queued',extractedHash:null,extractor:null,fragmentCount:0,coverage:emptyCoverage(),errorCode:null,storedName:name});entity.activeVersion=version;
