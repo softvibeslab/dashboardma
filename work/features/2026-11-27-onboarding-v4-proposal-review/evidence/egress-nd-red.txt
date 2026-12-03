@@ -1,0 +1,44 @@
+........F.
+======================================================================
+FAIL: test_ipv6_neighbor_discovery_allows_only_ns_na_with_hop_limit_255 (__main__.PolicyTests.test_ipv6_neighbor_discovery_allows_only_ns_na_with_hop_limit_255)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-egress.test.py", line 35, in test_ipv6_neighbor_discovery_allows_only_ns_na_with_hop_limit_255
+    self.assertEqual(rules[1:3],expected,'Kernel neighbor discovery must precede local-address rejection')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [['!', '-d', '2000::/3', '-j', 'REJECT'], ['[29 chars]CT']] != [['-p', 'ipv6-icmp', '-m', 'icmp6', '--icmpv[163 chars]RN']]
+
+First differing element 0:
+['!', '-d', '2000::/3', '-j', 'REJECT']
+['-p', 'ipv6-icmp', '-m', 'icmp6', '--icmpv[56 chars]URN']
+
+- [['!', '-d', '2000::/3', '-j', 'REJECT'], ['-d', '2001::/23', '-j', 'REJECT']]
++ [['-p',
++   'ipv6-icmp',
++   '-m',
++   'icmp6',
++   '--icmpv6-type',
++   '135',
++   '-m',
++   'hl',
++   '--hl-eq',
++   '255',
++   '-j',
++   'RETURN'],
++  ['-p',
++   'ipv6-icmp',
++   '-m',
++   'icmp6',
++   '--icmpv6-type',
++   '136',
++   '-m',
++   'hl',
++   '--hl-eq',
++   '255',
++   '-j',
++   'RETURN']] : Kernel neighbor discovery must precede local-address rejection
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.011s
+
+FAILED (failures=1)

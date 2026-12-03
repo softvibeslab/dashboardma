@@ -1,0 +1,76 @@
+{
+  "published": true,
+  "revision": "7ec1dfa98f7070f246c2a4deafd242ee241d6f9c",
+  "baseRevision": "be518e2e53331ea6428dac569c4b4c1f1daac148",
+  "extractorRevision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+  "webOnly": true,
+  "at": "2026-12-02T13:27:47.997347+00:00",
+  "backup": "/root/.config/dashboardma-onboarding-v4/backups/renombrar-visible-20261202T132422.175772Z",
+  "dataPreserved": true,
+  "backupVerified": true,
+  "fileCount": 19,
+  "dataManifestHash": "2b34581258c78d550bc9795e327dd199fdcfa6d45e1a00cc2900bf0e84eb6eb1",
+  "privateConfigurationPreserved": true,
+  "otherServicesPreserved": true,
+  "extractorPreserved": true,
+  "service": {
+    "id": "2a3148341db710398e0a182f009a2ae6eeb761b01e75715837e2038d31359653",
+    "image": "dashboardma-onboarding-v4:7ec1dfa98f7070f246c2a4deafd242ee241d6f9c",
+    "imageId": "sha256:8aa646780271151b639d77a2ea765c80694bc611684bff4c87289ad9b3eaeb9d",
+    "startedAt": "2026-12-02T13:27:16.510482826Z"
+  },
+  "extractor": {
+    "id": "c90c212966f22cc1f1b4de3153bc378682d3d5b43041f59bd61dfc6eb30c5241",
+    "image": "dashboardma-onboarding-v4-extractor:ee15c662a64489203a01bc3b5b0494588570c0d1",
+    "imageId": "sha256:84d717f9cdfed7f58de7f4eb8c928c84d036431336577c6022d9cf8090762a19",
+    "startedAt": "2026-11-27T18:14:44.733226582Z"
+  },
+  "healthy": true,
+  "drain": {
+    "documentary": 0,
+    "context": 0,
+    "chat": 0,
+    "files": 0,
+    "ecosystem": 0,
+    "hermes": {
+      "available": true,
+      "activeRuns": 0,
+      "profileId": "onboarding-v4"
+    },
+    "extractor": {
+      "available": true,
+      "identity": {
+        "id": "v4-native-context",
+        "version": "1",
+        "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+      }
+    },
+    "waitedSeconds": 109.323,
+    "settleSeconds": 105,
+    "zeroSamples": 2
+  },
+  "methodology": {
+    "revision": "a0d4f9fdb50482527dd17140f8159e73330c2381",
+    "bundleHash": "ca6468e0a1d76ed41df815f632ce83e9fe0ad6caba635d620f78b4a577e54eac",
+    "resourceCount": 27
+  },
+  "egress": {
+    "applied": true,
+    "policyHash": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775",
+    "receipt": "/var/lib/dashboardma-v4-egress/cd9d4dc465.json"
+  },
+  "maintenance": {
+    "owner": "33edd167-1ac6-4519-a0db-1373f375411b",
+    "attempted": true,
+    "enabled": true,
+    "removed": true,
+    "id": "ca0a0a702e1c9635f8f3275e76d9e0ed522bd0eed076655f8e62c85c23ab9aed",
+    "enabledAt": "2026-12-02T13:24:22.750804+00:00",
+    "verified": true,
+    "verifiedAt": "2026-12-02T13:24:55.190214+00:00",
+    "postStatus": 503,
+    "getStatus": 200,
+    "removedAt": "2026-12-02T13:27:48.501560+00:00",
+    "releaseErrors": []
+  }
+}

@@ -1,0 +1,31 @@
+✖ a snapshot read just before generation finishes does not become a false interrupted response (63.626667ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.329417
+
+✖ failing tests:
+
+test at test/v4-generation-race.test.js:9:1
+✖ a snapshot read just before generation finishes does not become a false interrupted response (63.626667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'interrupted'
+  - 'completed'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-generation-race.test.js:22:56)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'interrupted',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

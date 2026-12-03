@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Guía «Tu siguiente paso» y asistente de Azure (datos sintéticos)</title>
+<style>
+:root{--ink:#1d352d;--muted:#5f6f66;--line:#d7e1d5;--green:#196449;--soft:#f1f5ed;--warn:#fff6e5;--err:#fff1ed}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f3;color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px}
+h1{font-size:18px;margin:0 0 4px}.note{color:var(--muted);font-size:12px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px;align-items:start}
+.frame{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.frame>h2{font-size:14px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.state{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;box-shadow:0 10px 28px #1d352d14}
+.panel h3{margin:0 0 2px;font-size:16px}.panel .sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+.sug{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px}
+.sug .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--soft);flex-shrink:0}
+.sug.block .ic{background:#fbe9e3;color:#9d4b3e}.sug b{display:block;font-size:13px}.sug small{color:var(--muted)}
+.sug button{margin-left:auto}
+button{font:inherit;font-size:12px;border-radius:8px;padding:7px 11px;border:1px solid #b9cbb9;background:#fff;color:var(--green);font-weight:600}
+.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.link{font-size:12px;color:var(--green);text-decoration:underline}
+.msg{border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13px}.bot{background:var(--soft)}.me{background:#e7efe0;margin-left:40px}
+.input{display:flex;gap:6px;margin-top:8px}.input input{flex:1;border:1px solid #b9cbb9;border-radius:8px;padding:8px 10px;font:inherit}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0}.card b{display:block}.card small{color:var(--muted)}
+.warn{background:var(--warn);border:1px solid #ecd9b0;border-radius:8px;padding:9px 12px;font-size:12px;color:#5f4410}
+.err{background:var(--err);border:1px solid #edcfc5;border-radius:8px;padding:9px 12px;font-size:12px;color:#9d4b3e}
+.topbar{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:var(--muted)}
+.badge{background:#9d4b3e;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;margin-left:6px}
+.mobile{max-width:390px}
+</style>
+</head>
+<body>
+<h1>Guía «Tu siguiente paso» · asistente de Azure</h1>
+<p class="note">Wireframe estático con datos sintéticos. Historia: work/stories/2026-12-02-onboarding-v4-guia-inicio.md. Tokens de V4.</p>
+<div class="grid">
+
+<section class="frame">
+ <h2>1 · Botón en la barra superior + panel con pendientes (Ana)</h2>
+ <div class="topbar"><span>Onboarding / Equipo</span><button>Mi siguiente paso <span class="badge">3</span></button></div>
+ <div class="panel" role="complementary" aria-label="Tu siguiente paso">
+  <h3>Hola, Ana</h3><p class="sub">Esto es lo que te toca ahora, en orden de prioridad.</p>
+  <div class="sug block"><span class="ic">!</span><span><b>1 pregunta bloqueante por responder</b><small>C1 · Consultar disponibilidad · Preguntas</small></span><button class="primary">Ir</button></div>
+  <div class="sug"><span class="ic">✓</span><span><b>Revisa el criterio AC-01</b><small>C2 · Alta de proveedores · Revisión</small></span><button>Ir</button></div>
+  <div class="sug"><span class="ic">◇</span><span><b>Tu expediente tiene pendientes para avanzar</b><small>C3 · Detalle sintético · Funcional</small></span><button>Ir</button></div>
+  <a class="link">Ver todos (3)</a>
+  <div class="row"><button>Traer de Azure</button><button>Crear requerimiento</button><button>Ocultar por ahora</button></div>
+ </div>
+</section>
+
+<section class="frame">
+ <h2>2 · Sin pendientes (Bruno, editor) → asistente de Azure</h2>
+ <div class="panel">
+  <h3>Hola, Bruno</h3><p class="sub">No tienes pendientes. ¿Empezamos algo nuevo?</p>
+  <div class="msg bot">¿Traemos un requerimiento de Azure? Escribe el <b>número del ticket</b> o pega su <b>link</b>.</div>
+  <div class="msg me">https://dev.azure.com/OrgEjemplo/ProyectoEjemplo/_workitems/edit/901</div>
+  <div class="msg bot">Encontré este requerimiento:</div>
+  <div class="card"><b>Fuente sintética Azure</b><small>#901 · ProyectoEjemplo</small><div class="row"><button class="primary">Importar este requerimiento</button><button>Buscar otro</button></div></div>
+  <div class="msg bot">Puedes pulsar «Importar» o escribir <b>importar</b>.</div>
+  <div class="input"><input aria-label="Número o link del ticket" placeholder="Número o link del ticket, o «importar»"><button class="primary">Enviar</button></div>
+ </div>
+</section>
+
+<section class="frame">
+ <h2>3 · Estados del asistente</h2>
+ <div class="state">Ya importado</div>
+ <div class="card"><b>Detalle sintético importado</b><small>#902 · ProyectoEjemplo · ya está en V4</small><div class="row"><button class="primary">Ya lo tienes: abrir</button></div></div>
+ <div class="state">Varios resultados + «importar»</div>
+ <div class="card"><b>Fuente sintética Azure</b><small>#901</small><div class="row"><button>Importar este</button></div></div>
+ <div class="card"><b>Fuente sintética secundaria</b><small>#903</small><div class="row"><button>Importar este</button></div></div>
+ <div class="msg bot">¿Cuál? Elige uno de la lista.</div>
+ <div class="state">Link de otro proyecto</div>
+ <div class="err">Ese link no pertenece al proyecto configurado. Revisa el número o el link.</div>
+ <div class="state">Sin rol de edición (Carla)</div>
+ <div class="warn">Para importar desde Azure necesitas permiso de edición. Pide apoyo a coordinación.</div>
+ <div class="state">Azure no disponible</div>
+ <div class="warn">La lectura de Azure no está disponible ahora. Puedes crear el requerimiento manualmente. <button>Crear requerimiento</button></div>
+ <div class="state">Demasiadas búsquedas</div>
+ <div class="err">Demasiadas búsquedas; espera un momento.</div>
+</section>
+
+<section class="frame">
+ <h2>4 · Después de importar</h2>
+ <div class="panel">
+  <div class="msg bot">Listo: importé <b>#901 · Fuente sintética Azure</b> y abrí su expediente.</div>
+  <div class="msg bot"><b>Siguiente paso:</b> revisa el Contexto y completa la ficha funcional.</div>
+  <div class="row"><button class="primary">Ir a Contexto</button><button>Traer otro</button></div>
+ </div>
+</section>
+
+<section class="frame mobile">
+ <h2>5 · Móvil 390px (hoja inferior)</h2>
+ <div class="panel">
+  <h3>Hola, Ana</h3>
+  <div class="sug block"><span class="ic">!</span><span><b>1 pregunta bloqueante</b><small>C1 · Preguntas</small></span><button class="primary">Ir</button></div>
+  <div class="row"><button>Traer de Azure</button><button>Ocultar</button></div>
+ </div>
+</section>
+
+</div>
+</body>
+</html>

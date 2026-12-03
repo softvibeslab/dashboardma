@@ -1,0 +1,60 @@
+✔ Hermes activity tracks accepted async work until its persisted terminal state (1.481333ms)
+✔ Hermes activity explains only persisted changed fields and newly added questions (0.261291ms)
+✔ Hermes activity isolates cases, ignores old results, and resets on identity changes (0.10225ms)
+✔ Hermes activity distinguishes unknown network outcome, failure, cancelled and recovery (0.215084ms)
+✖ one diagnostic graph job is not duplicated by the two projections (0.529584ms)
+✖ a polling failure reports uncertainty and an observed result resolves it (0.187583ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.776208
+
+✖ failing tests:
+
+test at test/v4-hermes-activity.test.js:26:1
+✖ one diagnostic graph job is not duplicated by the two projections (0.529584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  2 !== 1
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-hermes-activity.test.js:29:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-hermes-activity.test.js:31:1
+✖ a polling failure reports uncertainty and an observed result resolves it (0.187583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'running'
+  - 'unknown'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-hermes-activity.test.js:32:151)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'running',
+    expected: 'unknown',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "file": "rules.sql",
+      "status": "ready",
+      "fragments": 1,
+      "ocrUnits": 0
+    },
+    {
+      "file": "page.html",
+      "status": "ready",
+      "fragments": 1,
+      "ocrUnits": 0
+    },
+    {
+      "file": "scan.png",
+      "status": "ready",
+      "fragments": 1,
+      "ocrUnits": 1
+    },
+    {
+      "file": "scan.pdf",
+      "status": "ready",
+      "fragments": 1,
+      "ocrUnits": 1
+    },
+    {
+      "file": "rules.docx",
+      "status": "ready",
+      "fragments": 1,
+      "ocrUnits": 0
+    },
+    {
+      "file": "rules.xlsx",
+      "status": "ready",
+      "fragments": 1,
+      "ocrUnits": 0
+    }
+  ],
+  "health": {
+    "available": true,
+    "version": "1",
+    "extractor": {
+      "id": "v4-native-context",
+      "version": "1",
+      "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+    },
+    "capabilities": {
+      "pdf": true,
+      "docx": true,
+      "xlsx": true,
+      "text": true,
+      "html": true,
+      "ocr": true,
+      "languages": [
+        "eng",
+        "spa"
+      ]
+    },
+    "tools": {
+      "pdftotext": true,
+      "pdftoppm": true,
+      "tesseract": true,
+      "pillow": "11.2.1"
+    }
+  },
+  "unixSocket": "passed",
+  "isolation": {
+    "nonRoot": true,
+    "dataReadOnly": true,
+    "networkNone": true
+  },
+  "revision": "e8a5f1d40cc07bd5f83bb5b044c62066732d10a8"
+}

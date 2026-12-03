@@ -1,0 +1,35 @@
+{
+  "mode": "read-only-in-memory-production-case-simulated-provider",
+  "sourceRevision": 10,
+  "caseUnchanged": true,
+  "results": [
+    {
+      "purpose": "summary",
+      "simulatedTransportCalls": 1,
+      "realProviderCalls": 0,
+      "payloadBytes": 32218,
+      "coverage": {
+        "partial": true,
+        "originalBytes": 142113,
+        "sentBytes": 30357,
+        "omittedCount": 18,
+        "truncatedCount": 3
+      },
+      "proposalValidated": true
+    },
+    {
+      "purpose": "enrich",
+      "simulatedTransportCalls": 1,
+      "realProviderCalls": 0,
+      "payloadBytes": 32217,
+      "coverage": {
+        "partial": true,
+        "originalBytes": 142113,
+        "sentBytes": 30358,
+        "omittedCount": 18,
+        "truncatedCount": 3
+      },
+      "proposalValidated": true
+    }
+  ]
+}

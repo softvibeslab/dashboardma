@@ -1,0 +1,125 @@
+✔ question workspace orders the current area first without deriving it from roles (1.908916ms)
+✔ suggestion is distinct from human response and does not confirm or autofill it (0.223709ms)
+✔ diagnosis explains incomplete coverage and preserves question proposals for explicit adoption (0.236125ms)
+✔ rendering escapes source/user content and unknown suggestions are honest (0.149042ms)
+✔ manual local rows remain editable and do not expose server actions before being saved (0.183709ms)
+✔ managed questions retain text editing without bypassing assignment or answer actions (41.874042ms)
+✔ unread sources and server analysis permissions remain explicit (0.260916ms)
+✔ legacy answers disclose first adoption and saved drafts are not confirmations (0.219083ms)
+✔ new manual questions offer only previously eligible assignees with display-name fallback (0.824709ms)
+✔ question edit permission overrides generic editor controls without removing assigned response actions (0.292042ms)
+✖ area assignees include only eligible members including secondary memberships (1.517375ms)
+✖ individual assignment without an area preserves every eligible actor (0.527166ms)
+✖ area without eligible members offers the area inbox and explains the empty selector (0.257875ms)
+✖ saved incompatible owner is disclosed outside candidates and cannot be silently removed on load (0.226417ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 10
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.798541
+
+✖ failing tests:
+
+test at test/v4-question-workspace-ui.test.js:73:1
+✖ area assignees include only eligible members including secondary memberships (1.517375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      '',
+      'qa-user',
+  +   'unassigned-user',
+      'multi-user'
+    ]
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-question-workspace-ui.test.js:74:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '', 'qa-user', 'unassigned-user', 'multi-user' ],
+    expected: [ '', 'qa-user', 'multi-user' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-question-workspace-ui.test.js:77:1
+✖ individual assignment without an area preserves every eligible actor (0.527166ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Sin persona asignada/. Input:
+
+  '<form data-form="question-assign" data-id="Q-Q" class="question-assignment"><label class="field">Área responsable<select name="areaId" data-question-area="Q-Q"><option value="">Sin área</option><option value="qa" >QA</option><option value="product" >Producto</option><option value="backend" >Backend</option><option value="empty" >Área sin integrantes</option></select></label><label class="field">Persona responsable<select name="ownerId"><option value="">Bandeja del área · sin persona</option><option value="qa-user" >Persona QA</option><option value="product-user" >Persona Producto</option><option value="unassigned-user" selected>Persona sin área</option><option value="multi-user" >Persona multiárea</option></select></label><button class="button small">Guardar asignación</button></form>'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-question-workspace-ui.test.js:80:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<form data-form="question-assign" data-id="Q-Q" class="question-assignment"><label class="field">Área responsable<select name="areaId" data-question-area="Q-Q"><option value="">Sin área</option><option value="qa" >QA</option><option value="product" >Producto</option><option value="backend" >Backend</option><option value="empty" >Área sin integrantes</option></select></label><label class="field">Persona responsable<select name="ownerId"><option value="">Bandeja del área · sin persona</option><option value="qa-user" >Persona QA</option><option value="product-user" >Persona Producto</option><option value="unassigned-user" selected>Persona sin área</option><option value="multi-user" >Persona multiárea</option></select></label><button class="button small">Guardar asignación</button></form>',
+    expected: /Sin persona asignada/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/v4-question-workspace-ui.test.js:83:1
+✖ area without eligible members offers the area inbox and explains the empty selector (0.257875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      '',
+  +   'unassigned-user'
+    ]
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-question-workspace-ui.test.js:85:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '', 'unassigned-user' ],
+    expected: [ '' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-question-workspace-ui.test.js:90:1
+✖ saved incompatible owner is disclosed outside candidates and cannot be silently removed on load (0.226417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      '',
+      'qa-user',
+  +   'product-user',
+  +   'unassigned-user',
+      'multi-user'
+    ]
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-question-workspace-ui.test.js:92:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '', 'qa-user', 'product-user', 'unassigned-user', 'multi-user' ],
+    expected: [ '', 'qa-user', 'multi-user' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

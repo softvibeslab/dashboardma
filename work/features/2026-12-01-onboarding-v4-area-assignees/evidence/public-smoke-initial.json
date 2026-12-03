@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-01T17:50:45.555167+00:00",
+  "revision": "e49d9271b0c39efe78526eebc01efb943f6f32d5",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/config",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/health",
+      "status": 401,
+      "expected": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/access",
+      "status": 401,
+      "expected": 401,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "4fda1589e2287de1c8d9310905ae76a501108c18109d46170e0df5e43fd8d5d0",
+      "matchesRelease": true
+    },
+    {
+      "path": "/question-workspace.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "f3562cbf63d03556a663fabbf0ba40da788a0166425b3470d48a7f2b167fac7c",
+      "matchesRelease": true
+    },
+    {
+      "path": "/proposal-review-ui.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "e198178c997b922af07b40cf8af43e3c80c47c668b24f695b164be342e527efd",
+      "matchesRelease": true
+    }
+  ],
+  "passed": false,
+  "writes": 0
+}

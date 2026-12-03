@@ -1,0 +1,55 @@
+#0 building with "colima" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.onboarding-v4
+#1 transferring dockerfile: 1.43kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24-alpine
+#2 DONE 0.8s
+
+#3 [1/9] FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+#3 resolve docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 99.48kB 0.0s done
+#4 DONE 0.0s
+
+#5 [2/9] WORKDIR /app
+#5 CACHED
+
+#6 [3/9] COPY --chown=node:node package.json ./
+#6 DONE 0.1s
+
+#7 [4/9] COPY --chown=node:node src/auth.js ./src/auth.js
+#7 DONE 0.0s
+
+#8 [5/9] COPY --chown=node:node src/onboarding-v2 ./src/onboarding-v2
+#8 DONE 0.1s
+
+#9 [6/9] COPY --chown=node:node src/onboarding-v3 ./src/onboarding-v3
+#9 DONE 0.0s
+
+#10 [7/9] COPY --chown=node:node src/onboarding-v4 ./src/onboarding-v4
+#10 DONE 0.0s
+
+#11 [8/9] COPY --chown=node:node public/onboarding-v4 ./public/onboarding-v4
+#11 DONE 0.0s
+
+#12 [9/9] RUN mkdir -p /app/data/onboarding-v4 && chown -R node:node /app/data
+#12 DONE 0.5s
+
+#13 exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:a198523d1d4ef501ecb71c3bb3f3e5f483fc3bfa7b95c77169dd52e6b99780e6 done
+#13 exporting config sha256:e45026a296122049aa0fbe29af123699f018225bdbd39988f66cea58fb229109 done
+#13 exporting attestation manifest sha256:aeec96fc36aec31b5d469db7d7b7ae27658e4803b6a5ceafb92aab20244c2861 done
+#13 exporting manifest list sha256:5183fef090d54927241eb4b7038d6c58cd3d9059f32dc7ffa3d76320526dbcd7 done
+#13 naming to docker.io/library/dashboardma-onboarding-v4:local-resume-d5591ea517451c8c done
+#13 unpacking to docker.io/library/dashboardma-onboarding-v4:local-resume-d5591ea517451c8c 0.0s done
+#13 DONE 0.2s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "V4_AUTH_MODE") (line 5)
+
+View build details: docker-desktop://dashboard/build/colima/colima/t5lmb21muldvj7gfjnn0lyryo

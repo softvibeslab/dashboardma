@@ -1,0 +1,345 @@
+{
+  "schema": "onboarding.v4.authorized-context-readonly-replay.v1",
+  "toolLimit": 8000,
+  "stages": [
+    {
+      "id": "functional-overview",
+      "toolBytes": 2841,
+      "toolSourceCount": 4,
+      "textBytes": 631,
+      "sourceTypes": [
+        "case-field",
+        "case-field",
+        "file",
+        "azure"
+      ],
+      "needTextPresent": true,
+      "azureDescriptionPresent": true,
+      "fileFragmentPresent": true,
+      "allSourcesBound": true,
+      "sourceTextBytes": [
+        {
+          "kind": "case-field",
+          "field": "title",
+          "bytes": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "case-field",
+          "field": "need",
+          "bytes": 402,
+          "coverage": "partial"
+        },
+        {
+          "kind": "file",
+          "field": "fragment",
+          "bytes": 18,
+          "coverage": "complete"
+        },
+        {
+          "kind": "azure",
+          "field": "description",
+          "bytes": 203,
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "toolBytes": 2839,
+      "toolSourceCount": 4,
+      "textBytes": 614,
+      "sourceTypes": [
+        "case-field",
+        "case-field",
+        "file",
+        "azure"
+      ],
+      "needTextPresent": true,
+      "azureDescriptionPresent": true,
+      "fileFragmentPresent": true,
+      "allSourcesBound": true,
+      "sourceTextBytes": [
+        {
+          "kind": "case-field",
+          "field": "title",
+          "bytes": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "case-field",
+          "field": "need",
+          "bytes": 385,
+          "coverage": "partial"
+        },
+        {
+          "kind": "file",
+          "field": "fragment",
+          "bytes": 18,
+          "coverage": "complete"
+        },
+        {
+          "kind": "azure",
+          "field": "description",
+          "bytes": 203,
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "toolBytes": 2845,
+      "toolSourceCount": 4,
+      "textBytes": 630,
+      "sourceTypes": [
+        "case-field",
+        "case-field",
+        "file",
+        "azure"
+      ],
+      "needTextPresent": true,
+      "azureDescriptionPresent": true,
+      "fileFragmentPresent": true,
+      "allSourcesBound": true,
+      "sourceTextBytes": [
+        {
+          "kind": "case-field",
+          "field": "title",
+          "bytes": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "case-field",
+          "field": "need",
+          "bytes": 402,
+          "coverage": "partial"
+        },
+        {
+          "kind": "file",
+          "field": "fragment",
+          "bytes": 18,
+          "coverage": "complete"
+        },
+        {
+          "kind": "azure",
+          "field": "description",
+          "bytes": 202,
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "acceptance",
+      "toolBytes": 2838,
+      "toolSourceCount": 4,
+      "textBytes": 611,
+      "sourceTypes": [
+        "case-field",
+        "case-field",
+        "file",
+        "azure"
+      ],
+      "needTextPresent": true,
+      "azureDescriptionPresent": true,
+      "fileFragmentPresent": true,
+      "allSourcesBound": true,
+      "sourceTextBytes": [
+        {
+          "kind": "case-field",
+          "field": "title",
+          "bytes": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "case-field",
+          "field": "need",
+          "bytes": 379,
+          "coverage": "partial"
+        },
+        {
+          "kind": "file",
+          "field": "fragment",
+          "bytes": 18,
+          "coverage": "complete"
+        },
+        {
+          "kind": "azure",
+          "field": "description",
+          "bytes": 206,
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "business-context",
+      "toolBytes": 2841,
+      "toolSourceCount": 4,
+      "textBytes": 626,
+      "sourceTypes": [
+        "case-field",
+        "case-field",
+        "file",
+        "azure"
+      ],
+      "needTextPresent": true,
+      "azureDescriptionPresent": true,
+      "fileFragmentPresent": true,
+      "allSourcesBound": true,
+      "sourceTextBytes": [
+        {
+          "kind": "case-field",
+          "field": "title",
+          "bytes": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "case-field",
+          "field": "need",
+          "bytes": 398,
+          "coverage": "partial"
+        },
+        {
+          "kind": "file",
+          "field": "fragment",
+          "bytes": 18,
+          "coverage": "complete"
+        },
+        {
+          "kind": "azure",
+          "field": "description",
+          "bytes": 202,
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "quality-security",
+      "toolBytes": 2839,
+      "toolSourceCount": 4,
+      "textBytes": 611,
+      "sourceTypes": [
+        "case-field",
+        "case-field",
+        "file",
+        "azure"
+      ],
+      "needTextPresent": true,
+      "azureDescriptionPresent": true,
+      "fileFragmentPresent": true,
+      "allSourcesBound": true,
+      "sourceTextBytes": [
+        {
+          "kind": "case-field",
+          "field": "title",
+          "bytes": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "case-field",
+          "field": "need",
+          "bytes": 380,
+          "coverage": "partial"
+        },
+        {
+          "kind": "file",
+          "field": "fragment",
+          "bytes": 18,
+          "coverage": "complete"
+        },
+        {
+          "kind": "azure",
+          "field": "description",
+          "bytes": 205,
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "implementation-handoff",
+      "toolBytes": 2845,
+      "toolSourceCount": 4,
+      "textBytes": 633,
+      "sourceTypes": [
+        "case-field",
+        "case-field",
+        "file",
+        "azure"
+      ],
+      "needTextPresent": true,
+      "azureDescriptionPresent": true,
+      "fileFragmentPresent": true,
+      "allSourcesBound": true,
+      "sourceTextBytes": [
+        {
+          "kind": "case-field",
+          "field": "title",
+          "bytes": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "case-field",
+          "field": "need",
+          "bytes": 405,
+          "coverage": "partial"
+        },
+        {
+          "kind": "file",
+          "field": "fragment",
+          "bytes": 18,
+          "coverage": "complete"
+        },
+        {
+          "kind": "azure",
+          "field": "description",
+          "bytes": 202,
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "toolBytes": 2842,
+      "toolSourceCount": 4,
+      "textBytes": 629,
+      "sourceTypes": [
+        "case-field",
+        "case-field",
+        "file",
+        "azure"
+      ],
+      "needTextPresent": true,
+      "azureDescriptionPresent": true,
+      "fileFragmentPresent": true,
+      "allSourcesBound": true,
+      "sourceTextBytes": [
+        {
+          "kind": "case-field",
+          "field": "title",
+          "bytes": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "case-field",
+          "field": "need",
+          "bytes": 400,
+          "coverage": "partial"
+        },
+        {
+          "kind": "file",
+          "field": "fragment",
+          "bytes": 18,
+          "coverage": "complete"
+        },
+        {
+          "kind": "azure",
+          "field": "description",
+          "bytes": 203,
+          "coverage": "partial"
+        }
+      ]
+    }
+  ],
+  "inferences": 0,
+  "productionWrites": 0,
+  "status": "PASS"
+}

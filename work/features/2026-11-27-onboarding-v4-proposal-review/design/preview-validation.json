@@ -1,0 +1,49 @@
+{
+  "kind": "design-artifact-smoke-check",
+  "browser": "Chrome headless, isolated temporary profile",
+  "screenshots": [
+    {
+      "file": "01-preparar-contexto-desktop.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "02-grafo-contexto-desktop.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "03-resultado-preguntas-desktop.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "04-preparar-contexto-mobile.png",
+      "width": 390,
+      "height": 2275
+    },
+    {
+      "file": "05-preguntas-asignacion-desktop.png",
+      "width": 1440,
+      "height": 1200
+    }
+  ],
+  "checks": [
+    "Three navigable views",
+    "Clickable graph inspector including web capture",
+    "Equivalent accessible list",
+    "Synthetic file added; no file input",
+    "Automatic extraction simulation after adding",
+    "Synthetic URL form, no fetch, login required stays excluded",
+    "Separate explicit context analysis simulation",
+    "Explicit partial-context generation",
+    "Progress to result simulation",
+    "Question adoption and assignment simulation",
+    "No mobile document horizontal overflow",
+    "No runtime exceptions",
+    "No HTTP/HTTPS requests"
+  ],
+  "networkRequests": [
+    "file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/work/features/2026-11-27-onboarding-v4-proposal-review/design/wireframes.html"
+  ]
+}

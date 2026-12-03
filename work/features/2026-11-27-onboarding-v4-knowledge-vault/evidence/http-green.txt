@@ -1,0 +1,19 @@
+✔ chat requires authentication and advertises actual profile without inference (32.212875ms)
+✔ manual case can converse and propose without mutating saved functional; explicit apply saves once (182.331625ms)
+✔ chat messages and sessions are private even when two editors can view the same case (19.236ms)
+✔ replayed message returns original run without duplicate inference, payload mismatch conflicts (74.076583ms)
+✔ stale functional proposal does not overwrite human edits and receipt is durable across restart (88.721208ms)
+✔ default context omits unsent drafts, errors are bounded and no blind retry occurs (65.526334ms)
+✔ invalid message fields are rejected before provider and profile unavailability is truthful (16.585458ms)
+✔ cancelling a running turn keeps a terminal cancelled run and does not publish late output (185.509833ms)
+✔ documentary buttons call native profile for manual requirement and retain reviewed output shape (6.423375ms)
+✔ profile documentary evidence remains external and selection changes only proposed fields (1.271792ms)
+✔ native documentary proposal becomes stale after human edit and unavailable profile never falls back (1.900541ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 748.233417

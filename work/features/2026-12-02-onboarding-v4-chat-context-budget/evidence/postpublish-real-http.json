@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "productionCaseWrites": 0,
+  "syntheticStoredAnswerBytes": 32000,
+  "inferenceHistoryBytes": 2,
+  "windowDisclosed": true,
+  "originalConversationPreserved": true,
+  "realAnswerCompleted": true,
+  "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60"
+}

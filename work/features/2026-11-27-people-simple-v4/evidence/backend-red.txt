@@ -1,0 +1,194 @@
+✖ area-only save preserves organizational fields and audits the exact primary area (8.015667ms)
+✖ one area becomes primary, no area clears primary, and several require a valid choice (2.29025ms)
+✖ legacy save retains primary and unknown fields; replacing its primary among several requires a choice (4.399958ms)
+✖ archived areas may be retained or removed but cannot become new memberships (1.801125ms)
+✔ area-only input cannot grant roles, invent identities or bypass confirmation and revisions (3.544625ms)
+✖ concurrent area-only saves admit one revision and preserve the other caller from lost updates (2.241583ms)
+✖ Equipo aliases preserve corporate auth and expose exact binding status without private IDs (25.760167ms)
+✖ semantic changes advance projection once; notes and idempotent retries do not invalidate its revision (8.500167ms)
+✖ binding mismatch keeps last good projection and safe pending status; explicit repair recovers (7.4145ms)
+✖ failed publication still saves People; GET retries without duplicating canonical history (9.092583ms)
+✖ published areas cannot be deleted, archiving keeps memberships, and identity roles remain unchanged (4.156084ms)
+✖ duplicate or orphan bindings fail closed without overwriting the published directory (4.3725ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 1
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.346958
+
+✖ failing tests:
+
+test at test/people-simple-domain.test.js:19:1
+✖ area-only save preserves organizational fields and audits the exact primary area (8.015667ms)
+  Error: Acción no permitida. Las identidades solo proceden de Azure.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/people/store.js:5:62)
+      at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/people/store.js:17:8 {
+    status: 400
+  }
+
+test at test/people-simple-domain.test.js:24:1
+✖ one area becomes primary, no area clears primary, and several require a valid choice (2.29025ms)
+  Error: Acción no permitida. Las identidades solo proceden de Azure.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/people/store.js:5:62)
+      at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/people/store.js:17:8 {
+    status: 400
+  }
+
+test at test/people-simple-domain.test.js:31:1
+✖ legacy save retains primary and unknown fields; replacing its primary among several requires a choice (4.399958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'product'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-simple-domain.test.js:34:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'product',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/people-simple-domain.test.js:39:1
+✖ archived areas may be retained or removed but cannot become new memberships (1.801125ms)
+  Error: Acción no permitida. Las identidades solo proceden de Azure.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/people/store.js:5:62)
+      at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/people/store.js:17:8 {
+    status: 400
+  }
+
+test at test/people-simple-domain.test.js:51:1
+✖ concurrent area-only saves admit one revision and preserve the other caller from lost updates (2.241583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-simple-domain.test.js:53:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/people-v4-projection.test.js:23:1
+✖ Equipo aliases preserve corporate auth and expose exact binding status without private IDs (25.760167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 401
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:24:92)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/people-v4-projection.test.js:28:1
+✖ semantic changes advance projection once; notes and idempotent retries do not invalidate its revision (8.500167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at Object.state (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:21:198)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:29:27)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/people-v4-projection.test.js:34:1
+✖ binding mismatch keeps last good projection and safe pending status; explicit repair recovers (7.4145ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at Object.state (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:21:198)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:35:131)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/people-v4-projection.test.js:38:1
+✖ failed publication still saves People; GET retries without duplicating canonical history (9.092583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:39:199)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/people-v4-projection.test.js:42:1
+✖ published areas cannot be deleted, archiving keeps memberships, and identity roles remain unchanged (4.156084ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at Object.state (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:21:198)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:43:27)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/people-v4-projection.test.js:46:1
+✖ duplicate or orphan bindings fail closed without overwriting the published directory (4.3725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at Object.state (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:21:198)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-v4-projection.test.js:47:27)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

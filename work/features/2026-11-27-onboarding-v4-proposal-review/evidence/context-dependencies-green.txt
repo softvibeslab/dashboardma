@@ -1,0 +1,14 @@
+✔ excluding immutable evidence requires reconfirmation and reselecting does not revive it (3.119625ms)
+✔ historical URL capture is explicitly selectable after failed refresh without silent fallback (0.284ms)
+✔ case-only retrieval reads selected own fragments including matching final fragment (8.218541ms)
+✔ explicit exclusion prevents reading own sources and invalidates prior binding (4.812791ms)
+✔ revalidation rereads immutable evidence and refuses changed fragment content (3.643875ms)
+✔ current recorded citations give bounded priority to original fragments during enrichment (10.012917ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.708208

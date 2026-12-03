@@ -1,0 +1,49 @@
+✔ board_assignment_is_shared_across_users (42.00175ms)
+✔ assignment_requires_listed_assigner (13.247333ms)
+✔ board_without_access_file_is_read_only (6.581375ms)
+✔ assignments_require_session_and_degrade_gracefully (4.243917ms)
+✔ question_owner_defaults_to_area_leader_and_is_editable (11.350542ms)
+✔ area_owner_assigns_every_task_of_the_area (6.49275ms)
+✔ changing_or_clearing_area_owner_reassigns_all_tasks (13.372542ms)
+✔ manual_question_owner_survives_area_leader_change (10.366583ms)
+✔ assignment_rejects_unknown_person_or_item (13.897ms)
+✔ assignment_rejects_stale_revision (10.270334ms)
+✔ assignment_is_idempotent_per_request (6.469541ms)
+✔ assignment_changes_are_audited (7.1275ms)
+✔ assignment_survives_directory_change_and_is_flagged (6.9535ms)
+✔ assignment_never_writes_directory_or_manifest (11.538083ms)
+✔ board_response_is_private_and_without_emails (10.726583ms)
+✔ invalid_manifest_is_reported_not_guessed (4.761792ms)
+✔ corrupt_state_reports_integrity_error (5.47025ms)
+✔ area_code_named_like_prototype_key_has_no_owner (6.072833ms)
+✔ idempotent_retry_survives_person_leaving_directory (6.137625ms)
+✖ email_shaped_actor_ids_are_never_exposed (4.21ms)
+✔ board_view_is_fast_for_sfa_size (8.443083ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 299.972417
+
+✖ failing tests:
+
+test at test/v4-assignment-boards-http.test.js:271:1
+✖ email_shaped_actor_ids_are_never_exposed (4.21ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /@/. Input:
+
+  '{"boardId":"demo-board","title":"Tablero sintético","revision":0,"updatedAt":null,"canAssign":true,"areas":[{"code":"PM","label":"PM / Gobierno","teamAreaId":"product","teamAreaName":"Producto","owner":null,"lastChange":null},{"code":"BE","label":"Backend","teamAreaId":"backend","teamAreaName":"Backend","owner":null,"lastChange":null},{"code":"QA","label":"QA","teamAreaId":"qa","teamAreaName":"QA","owner":null,"lastChange":null}],"people":[{"actorId":"pa","name":"Persona A","areaIds":["backend"]},{"actorId":"pb","name":"Persona B","areaIds":["backend","data"]},{"actorId":"e1","name":"Persona C","areaIds":["product"]},{"actorId":"pd","name":"Persona D","areaIds":["qa"]},{"actorId":"pe@corp.test","name":"Persona E","areaIds":["backend"]}],"items":[{"key":"question:Q-01","kind":"question","area":"PM","label":"Q-01","owner":null,"lastChange":null},{"key":"question:Q-05","kind":"question","area":"BE","label":"Q-05","owner":null,"lastChange":null},{"key":"question:Q-12","kind":"question","area":"BE","label":"Q-12","owner":null,"lastChange":null},{"key":"task:F0.BE-01","kind":"task","area":"BE","label":"F0.BE-01","owner":null,"lastChange":null},{"key":"task:F0.BE-01.1","kind":"task","area":"BE","label":"F0.BE-01.1","owner":null,"lastChange":null},{"key":"task:F0.BE-01.2","kind":"task","area":"BE","label":"F0.BE-01.2","owner":null,"lastChange":null},{"key":"task:F1.BE-02","kind":"task","area":"BE","label":"F1.BE-02","owner":null,"lastChange":null},{"key":"task:F1.BE-02.1","kind":"task","area":"BE","label":"F1.BE-02.1","owner":null,"lastChange":null},{"key":"task:F0.QA-01","kind":"task","area":"QA","label":"F0.QA-01","owner":null,"lastChange":null},{"key":"task:F0.QA-01.1","kind":"task","area":"QA","label":"F0.QA-01.1","owner":null,"lastChange":null}]}'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:276:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"boardId":"demo-board","title":"Tablero sintético","revision":0,"updatedAt":null,"canAssign":true,"areas":[{"code":"PM","label":"PM / Gobierno","teamAreaId":"product","teamAreaName":"Producto","owner":null,"lastChange":null},{"code":"BE","label":"Backend","teamAreaId":"backend","teamAreaName":"Backend","owner":null,"lastChange":null},{"code":"QA","label":"QA","teamAreaId":"qa","teamAreaName":"QA","owner":null,"lastChange":null}],"people":[{"actorId":"pa","name":"Persona A","areaIds":["backend"]},{"actorId":"pb","name":"Persona B","areaIds":["backend","data"]},{"actorId":"e1","name":"Persona C","areaIds":["product"]},{"actorId":"pd","name":"Persona D","areaIds":["qa"]},{"actorId":"pe@corp.test","name":"Persona E","areaIds":["backend"]}],"items":[{"key":"question:Q-01","kind":"question","area":"PM","label":"Q-01","owner":null,"lastChange":null},{"key":"question:Q-05","kind":"question","area":"BE","label":"Q-05","owner":null,"lastChange":null},{"key":"question:Q-12","kind":"question","area":"BE","label":"Q-12","owner":null,"lastChange":null},{"key":"task:F0.BE-01","kind":"task","area":"BE","label":"F0.BE-01","owner":null,"lastChange":null},{"key":"task:F0.BE-01.1","kind":"task","area":"BE","label":"F0.BE-01.1","owner":null,"lastChange":null},{"key":"task:F0.BE-01.2","kind":"task","area":"BE","label":"F0.BE-01.2","owner":null,"lastChange":null},{"key":"task:F1.BE-02","kind":"task","area":"BE","label":"F1.BE-02","owner":null,"lastChange":null},{"key":"task:F1.BE-02.1","kind":"task","area":"BE","label":"F1.BE-02.1","owner":null,"lastChange":null},{"key":"task:F0.QA-01","kind":"task","area":"QA","label":"F0.QA-01","owner":null,"lastChange":null},{"key":"task:F0.QA-01.1","kind":"task","area":"QA","label":"F0.QA-01.1","owner":null,"lastChange":null}]}',
+    expected: /@/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

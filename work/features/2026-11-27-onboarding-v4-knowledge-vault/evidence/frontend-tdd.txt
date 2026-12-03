@@ -1,0 +1,84 @@
+Frontend TDD — 2026-11-27
+
+T07 RED — node --test test/v4-chat-browser.test.js
+✖ V4 contextual chat Chrome interactions and draft preservation (1130.766375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1184.667625
+
+✖ failing tests:
+
+test at test/v4-chat-browser.test.js:13:1
+✖ V4 contextual chat Chrome interactions and draft preservation (1130.766375ms)
+  AssertionError [ERR_ASSERTION]: authenticated case exposes the contextual Hermes launcher
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-browser.test.js:36:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+
+T03 RED — node --test test/v4-chat-ui.test.js
+✖ chat draft selection excludes assignments, answers and server metadata before hashing (1.236708ms)
+✔ chat draft digest is canonical and measures the submitted snapshot (5.036709ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.647292
+
+✖ failing tests:
+
+test at test/v4-chat-ui.test.js:5:1
+✖ chat draft selection excludes assignments, answers and server metadata before hashing (1.236708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   functionalOwnerId: 'another-actor'
+  + }
+  - undefined
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-ui.test.js:8:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { functionalOwnerId: 'another-actor' },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+T03 GREEN — node --test test/v4-chat-ui.test.js
+✔ chat draft selection excludes assignments, answers and server metadata before hashing (1.341625ms)
+✔ chat draft digest is canonical and measures the submitted snapshot (4.136875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.805375
+
+
+Existing UI/domain draft regression: node --test test/v4-ui.test.js test/v4-ui-inheritance.test.js test/v4-drafts.test.js test/v4-chat-ui.test.js — 26 tests PASS.
+Browser GREEN pending complete backend imports from parallel implementation.

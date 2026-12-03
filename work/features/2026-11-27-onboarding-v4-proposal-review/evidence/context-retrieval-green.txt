@@ -1,0 +1,25 @@
+✔ V4 bounds large UTF8 summary sources through the real broker without changing original evidence (292.325625ms)
+✔ V4 bounds large UTF8 enrich sources through the real broker without changing original evidence (282.385167ms)
+✔ V4 keeps small snapshots and documentary hashes unchanged (0.510541ms)
+✔ V4 rejects citations to omitted content and preserves stable attachment identifiers (72.397917ms)
+✔ V4 budgets seeds and reviewed summaries and keeps current proposals adoptable (420.739917ms)
+✔ V4 refuses oversized reviewed derivatives without truncating human guidance or sending a request (53.322834ms)
+✔ graph contains exact provenance and paginated fragment inspector with all endpoints (78.048666ms)
+✔ case-only retrieval reads selected own fragments including matching final fragment (10.3135ms)
+✔ explicit exclusion prevents reading own sources and invalidates prior binding (5.209417ms)
+✔ searches current project before authorized complementary sources and excludes foreign graphs (7.448791ms)
+✔ editor role does not bypass missing project grants or contradictory bindings (0.671667ms)
+✔ unmapped manual cases use authorized human fields and do not widen to all projects (0.969167ms)
+✔ draft inclusion is explicit, hash bound, never persists and rejects authority fields (2.047417ms)
+✔ source version or revoked grant invalidates captured context while irrelevant catalog changes do not (9.6285ms)
+✔ missing extractors and unread attachments are coverage rather than invented source text (0.917833ms)
+✔ catalog validates duplicate bindings, source grants and approval metadata (0.4965ms)
+✔ bounded selection declares partial coverage and retains relevant late information (2.405708ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1207.582125

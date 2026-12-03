@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 640" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#20211d"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#ffffff;stroke:#c9c9c2;rx:8}
+    .dec{fill:#f0f1e4;stroke:#7a7f3a}
+    .sys{fill:#f6f6f2;stroke:#c9c9c2;stroke-dasharray:4 3}
+    .t{fill:#20211d}
+    .m{fill:#6b6c64;font-size:11px}
+    .l{stroke:#20211d;stroke-width:1.2;marker-end:url(#a);fill:none}
+  </style>
+
+  <text x="20" y="28" font-size="16" class="t">Flujo — Onboarding de áreas, Mis áreas y propuesta del agente (datos sintéticos)</text>
+
+  <!-- Login row -->
+  <rect class="box" x="20" y="50" width="150" height="46" rx="8"/>
+  <text x="40" y="78" class="t">Login SSO en V4</text>
+
+  <rect class="dec" x="210" y="44" width="190" height="58" rx="8"/>
+  <text x="228" y="68" class="t">¿Binding persona↔actor?</text>
+  <text x="228" y="86" class="m">resuelto por tid/oid</text>
+
+  <rect class="box" x="450" y="30" width="220" height="46" rx="8"/>
+  <text x="466" y="58" class="t">Aviso: "pide acceso al coordinator"</text>
+
+  <rect class="dec" x="450" y="100" width="220" height="58" rx="8"/>
+  <text x="468" y="124" class="t">¿Membresía o marca de</text>
+  <text x="468" y="142" class="t">onboarding (completado/pospuesto)?</text>
+
+  <rect class="box" x="730" y="36" width="220" height="46" rx="8"/>
+  <text x="748" y="64" class="t">Entra normal (sin modal)</text>
+
+  <rect class="box" x="730" y="112" width="220" height="56" rx="8"/>
+  <text x="748" y="134" class="t">Modal "Bienvenido":</text>
+  <text x="748" y="152" class="t">áreas activas + principal</text>
+
+  <path class="l" d="M170,73 H210"/>
+  <path class="l" d="M400,62 H450"/>
+  <text x="408" y="52" class="m">no</text>
+  <path class="l" d="M400,86 C430,86 430,126 450,126"/>
+  <text x="408" y="112" class="m">sí</text>
+  <path class="l" d="M670,118 C700,100 706,66 730,60"/>
+  <text x="678" y="96" class="m">tiene</text>
+  <path class="l" d="M670,142 H730"/>
+  <text x="678" y="136" class="m">no tiene / pospuesto</text>
+
+  <!-- Wizard decision -->
+  <rect class="dec" x="730" y="200" width="220" height="50" rx="8"/>
+  <text x="748" y="222" class="t">Guardar o "Ahora no"</text>
+  <text x="748" y="240" class="m">1 área→principal auto; ≥2→elegir; 0→solo posponer</text>
+  <path class="l" d="M840,168 V200"/>
+
+  <rect class="box" x="730" y="286" width="220" height="46" rx="8"/>
+  <text x="748" y="308" class="t">Marca "pospuesto"</text>
+  <text x="748" y="324" class="m">reaparece la próxima sesión</text>
+  <path class="l" d="M900,250 C930,262 930,296 950,300 L950,300"/>
+  <path class="l" d="M870,250 V286"/>
+  <text x="876" y="272" class="m">Ahora no</text>
+
+  <!-- Save path -->
+  <rect class="box" x="450" y="286" width="230" height="56" rx="8"/>
+  <text x="466" y="308" class="t">People: person.areas.self</text>
+  <text x="466" y="326" class="m">valida binding + revision + confirm</text>
+  <path class="l" d="M760,250 C740,264 700,270 680,286"/>
+  <text x="690" y="272" class="m">Guardar</text>
+
+  <rect class="sys" x="450" y="372" width="230" height="56" rx="8"/>
+  <text x="466" y="394" class="t">People guarda (escritor único)</text>
+  <text x="466" y="412" class="m">membresía + marca "completado"</text>
+  <path class="l" d="M565,342 V372"/>
+
+  <rect class="sys" x="450" y="458" width="230" height="50" rx="8"/>
+  <text x="466" y="480" class="t">Republica proyección team-directory</text>
+  <text x="466" y="496" class="m">esquema v1, sin cambio</text>
+  <path class="l" d="M565,428 V458"/>
+
+  <rect class="box" x="450" y="540" width="230" height="46" rx="8"/>
+  <text x="466" y="562" class="t">V4 refleja áreas del actor</text>
+  <text x="466" y="578" class="m">preguntas y selectores por área</text>
+  <path class="l" d="M565,508 V540"/>
+
+  <rect class="box" x="200" y="372" width="200" height="56" rx="8"/>
+  <text x="216" y="394" class="t">Error / conflicto revisión</text>
+  <text x="216" y="412" class="m">selección retenida, reintentar</text>
+  <path class="l" d="M450,314 C430,318 420,360 400,380"/>
+
+  <!-- Edit path -->
+  <rect class="box" x="20" y="200" width="170" height="56" rx="8"/>
+  <text x="38" y="222" class="t">Menú del nombre</text>
+  <text x="38" y="240" class="m">nombre + email · Mis áreas · Cerrar sesión</text>
+
+  <rect class="box" x="20" y="286" width="170" height="46" rx="8"/>
+  <text x="38" y="308" class="t">Editor "Mis áreas"</text>
+  <text x="38" y="324" class="m">precargado</text>
+  <path class="l" d="M105,256 V286"/>
+  <path class="l" d="M190,312 C280,312 360,310 450,310"/>
+
+  <!-- Agent path -->
+  <rect class="box" x="20" y="420" width="170" height="56" rx="8"/>
+  <text x="38" y="442" class="t">Chat del expediente</text>
+  <text x="38" y="460" class="m">«cámbiame a QA» (propose)</text>
+
+  <rect class="dec" x="20" y="508" width="170" height="56" rx="8"/>
+  <text x="38" y="530" class="t">Valida team.my-areas</text>
+  <text x="38" y="548" class="m">solo actor propio, área activa</text>
+  <path class="l" d="M105,476 V508"/>
+
+  <rect class="box" x="230" y="508" width="170" height="56" rx="8"/>
+  <text x="248" y="530" class="t">Tarjeta de propuesta</text>
+  <text x="248" y="548" class="m">humano pulsa Aplicar</text>
+  <path class="l" d="M190,536 H230"/>
+  <path class="l" d="M400,536 C430,536 430,500 450,480 C460,470 460,360 490,342"/>
+  <text x="408" y="526" class="m">Aplicar</text>
+
+  <rect class="box" x="230" y="590" width="170" height="40" rx="8"/>
+  <text x="248" y="614" class="t">Rechazo explicado en chat</text>
+  <path class="l" d="M105,564 C105,600 180,608 230,608"/>
+  <text x="112" y="596" class="m">tercero / archivada</text>
+</svg>

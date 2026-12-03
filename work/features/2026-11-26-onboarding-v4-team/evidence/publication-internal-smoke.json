@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "config.sso",
+      "ok": true,
+      "status": 200,
+      "detail": "Configuraci\u00f3n V4 y modo SSO verificados."
+    },
+    {
+      "name": "routing.index",
+      "ok": true,
+      "status": 200,
+      "detail": "HTML de V4 identificado por su t\u00edtulo."
+    },
+    {
+      "name": "assets.app.js",
+      "ok": true,
+      "status": 200,
+      "detail": "Asset disponible con contenido y MIME compatibles."
+    },
+    {
+      "name": "assets.context.js",
+      "ok": true,
+      "status": 200,
+      "detail": "Asset disponible con contenido y MIME compatibles."
+    },
+    {
+      "name": "assets.styles.css",
+      "ok": true,
+      "status": 200,
+      "detail": "Asset disponible con contenido y MIME compatibles."
+    },
+    {
+      "name": "private-auth.access",
+      "ok": true,
+      "status": 401,
+      "detail": "Acceso an\u00f3nimo rechazado con HTTP 401 y c\u00f3digo authentication."
+    },
+    {
+      "name": "private-auth.cases",
+      "ok": true,
+      "status": 401,
+      "detail": "Acceso an\u00f3nimo rechazado con HTTP 401 y c\u00f3digo authentication."
+    }
+  ],
+  "stage": "internal-vps",
+  "published": false
+}

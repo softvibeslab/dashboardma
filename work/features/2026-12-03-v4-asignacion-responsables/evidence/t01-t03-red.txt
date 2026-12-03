@@ -1,0 +1,296 @@
+✖ board_assignment_is_shared_across_users (29.50925ms)
+✖ assignment_requires_listed_assigner (7.474167ms)
+✖ board_without_access_file_is_read_only (5.143125ms)
+✖ assignments_require_session_and_degrade_gracefully (4.97ms)
+✖ question_owner_defaults_to_area_leader_and_is_editable (4.409917ms)
+✖ area_owner_assigns_every_task_of_the_area (4.217375ms)
+✖ changing_or_clearing_area_owner_reassigns_all_tasks (5.878334ms)
+✖ manual_question_owner_survives_area_leader_change (5.616583ms)
+✖ assignment_rejects_unknown_person_or_item (3.815292ms)
+✖ assignment_rejects_stale_revision (6.95ms)
+✖ assignment_is_idempotent_per_request (3.918625ms)
+✖ assignment_changes_are_audited (4.437625ms)
+✖ assignment_survives_directory_change_and_is_flagged (7.003792ms)
+✖ assignment_never_writes_directory_or_manifest (5.0175ms)
+✖ board_response_is_private_and_without_emails (3.677166ms)
+✖ invalid_manifest_is_reported_not_guessed (3.03725ms)
+✖ board_view_is_fast_for_sfa_size (3.991583ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 0
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 192.311792
+
+✖ failing tests:
+
+test at test/v4-assignment-boards-http.test.js:65:1
+✖ board_assignment_is_shared_across_users (29.50925ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Ruta no disponible."}}
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:68:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-assignment-boards-http.test.js:78:1
+✖ assignment_requires_listed_assigner (7.474167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - true
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:80:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-assignment-boards-http.test.js:89:1
+✖ board_without_access_file_is_read_only (5.143125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - false
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:91:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-assignment-boards-http.test.js:97:1
+✖ assignments_require_session_and_degrade_gracefully (4.97ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'not-found'
+  - 'board-not-found'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:102:42)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'not-found',
+    expected: 'board-not-found',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-assignment-boards-http.test.js:106:1
+✖ question_owner_defaults_to_area_leader_and_is_editable (4.409917ms)
+  TypeError: Cannot read properties of undefined (reading 'find')
+      at Object.item (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:58:36)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:109:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at test/v4-assignment-boards-http.test.js:121:1
+✖ area_owner_assigns_every_task_of_the_area (4.217375ms)
+  TypeError: Cannot read properties of undefined (reading 'find')
+      at Object.item (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:58:36)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:124:42)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at test/v4-assignment-boards-http.test.js:131:1
+✖ changing_or_clearing_area_owner_reassigns_all_tasks (5.878334ms)
+  TypeError: Cannot read properties of undefined (reading 'find')
+      at Object.item (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:58:36)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:135:42)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at test/v4-assignment-boards-http.test.js:142:1
+✖ manual_question_owner_survives_area_leader_change (5.616583ms)
+  TypeError: Cannot read properties of undefined (reading 'find')
+      at Object.item (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:58:36)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:147:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at test/v4-assignment-boards-http.test.js:152:1
+✖ assignment_rejects_unknown_person_or_item (3.815292ms)
+  AssertionError [ERR_ASSERTION]: person-not-in-directory
+
+  404 !== 400
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:162:70)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-assignment-boards-http.test.js:167:1
+✖ assignment_rejects_stale_revision (6.95ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   404,
+  +   404
+  -   200,
+  -   409
+    ]
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:172:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 404, 404 ],
+    expected: [ 200, 409 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-assignment-boards-http.test.js:178:1
+✖ assignment_is_idempotent_per_request (3.918625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:182:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-assignment-boards-http.test.js:190:1
+✖ assignment_changes_are_audited (4.437625ms)
+  Error: ENOENT: no such file or directory, open '/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-boards-PuuPEk/assignment-boards/demo-board.json'
+      at async open (node:internal/fs/promises:640:25)
+      at async readFile (node:internal/fs/promises:1287:14)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:194:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-boards-PuuPEk/assignment-boards/demo-board.json'
+  }
+
+test at test/v4-assignment-boards-http.test.js:202:1
+✖ assignment_survives_directory_change_and_is_flagged (7.003792ms)
+  TypeError: Cannot read properties of undefined (reading 'find')
+      at Object.area (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:59:37)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:208:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at test/v4-assignment-boards-http.test.js:215:1
+✖ assignment_never_writes_directory_or_manifest (5.0175ms)
+  AssertionError [ERR_ASSERTION]: {"action":"set-area-owner","areaCode":"BE","actorId":"pa"}
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:219:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-assignment-boards-http.test.js:224:1
+✖ board_response_is_private_and_without_emails (3.677166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:228:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-assignment-boards-http.test.js:235:1
+✖ invalid_manifest_is_reported_not_guessed (3.03725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 503
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:238:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-assignment-boards-http.test.js:242:1
+✖ board_view_is_fast_for_sfa_size (3.991583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test/v4-assignment-boards-http.test.js:249:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

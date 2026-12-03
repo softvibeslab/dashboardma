@@ -1,0 +1,30 @@
+{
+  "prepared": true,
+  "revision": "3faa9a7d0bb36814679db40af2b7b3fe77564f48",
+  "webImageId": "sha256:24896635971b308a8f7213c1e80d32cbba6972b66aef8b2d991c4503d0f4c58f",
+  "webOnly": true,
+  "extractorPreserved": true,
+  "otherServicesPreserved": true,
+  "preflight": {
+    "mode": "sso",
+    "inheritance": {
+      "enabled": true,
+      "sources": [
+        "V3_AZURE_PAT",
+        "V3_AZURE_IMPORT_POLICY",
+        "V3_AZURE_ALLOWED_PROJECT",
+        "V3_HERMES_MODEL",
+        "V3_HERMES_BROKER_KEY",
+        "V3_HERMES_AUTHORIZED"
+      ]
+    },
+    "identityCount": 11,
+    "runtimeValid": true,
+    "ssoConfigured": true,
+    "azureConfigured": true,
+    "documentaryReady": true,
+    "hermesProfile": "onboarding-v4",
+    "data": "dedicated-v4",
+    "basePath": "/dashboard/onboarding-v4"
+  }
+}

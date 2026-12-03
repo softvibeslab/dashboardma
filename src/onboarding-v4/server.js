@@ -31,6 +31,7 @@ import {ProposalReviewService} from './proposal-review.js';
 import {contextDependencyHash,assertContextReady} from './context-state.js';
 import {EcosystemService} from './ecosystem-service.js';
 import {handleEcosystemRoutes} from './ecosystem-routes.js';
+import {AssignmentBoards} from './assignment-boards.js';
 import {VaultIngestService} from './vault-ingest.js';
 import {EnrichConfigService} from './enrich-config.js';
 import {AutoEnrichService} from './auto-enrich.js';
@@ -85,6 +86,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const directory=teamDirectory instanceof TeamDirectory?teamDirectory:new TeamDirectory(teamDirectory?{directory:teamDirectory}:{});
  const services=profile?profileDocumentaryIntegrations({base:baseServices,profile:track('documentary'),catalog,teamDirectory:directory}):baseServices;
  const identities=users.map(publicUser);
+ const boards=new AssignmentBoards({dataDir,teamDirectory:directory,users:identities});
  const loginUrl='/dashboard/auth/login?returnTo='+encodeURIComponent(basePath);
  const send=(res,status,value)=>{res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store'});res.end(JSON.stringify(value));};
  const get=async id=>{if(!uuid.test(id))fail(404,'not-found','Expediente no encontrado.');const state=await store.read(id);if(!state)fail(404,'not-found','Expediente no encontrado.');return state;};
@@ -180,6 +182,10 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      const {expires,...identity}=saved;actor={...identity,admin:adminKeys.has(identity.id)};
     }
     if(route==='/api/team-directory-status'&&req.method==='GET'){const directory=await questions.directory.load();return send(res,200,{revision:directory.revision,contentHash:teamDirectoryHash(directory)});}
+    // Tableros de asignación (ADR-012): lectura para toda identidad V4; acciones solo para la lista privada de asignadores.
+    const boardMatch=route.match(/^\/api\/assignment-boards\/([^/]+)(\/actions)?$/);
+    if(boardMatch&&!boardMatch[2]&&req.method==='GET'){if(url.search)fail(400,'query','Parámetros inválidos.');return send(res,200,await boards.view(boardMatch[1],actor));}
+    if(boardMatch&&boardMatch[2]&&req.method==='POST')return send(res,200,await boards.act(boardMatch[1],await parseBody(req),actor));
     if(route==='/api/access'&&req.method==='GET')return send(res,200,{actor,identities,permissions:{canEdit:actor.roles.includes('editor'),admin:Boolean(actor.admin)},mode:authMode,loginUrl:authMode==='sso'?loginUrl:null});
     // Configuración del enriquecimiento automático (E2): solo la allowlist del runtime.
     if(route==='/api/admin/enrich-config'){

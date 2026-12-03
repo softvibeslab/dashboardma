@@ -1,0 +1,38 @@
+test_drain_abort_removes_gate_after_old_health_without_stopping_web (__main__.CutoverTests.test_drain_abort_removes_gate_after_old_health_without_stopping_web) ... ok
+test_incomplete_rollback_keeps_gate_closed_for_operator (__main__.CutoverTests.test_incomplete_rollback_keeps_gate_closed_for_operator) ... ok
+test_success_holds_gate_until_new_web_verified_and_records_removal (__main__.CutoverTests.test_success_holds_gate_until_new_web_verified_and_records_removal) ... ok
+test_successful_rollback_keeps_data_and_releases_gate_after_old_health (__main__.CutoverTests.test_successful_rollback_keeps_data_and_releases_gate_after_old_health) ... ok
+test_drain_times_out_without_stopping_web (__main__.MaintenanceTests.test_drain_times_out_without_stopping_web) ... ok
+test_drain_waits_for_active_jobs_and_hermes (__main__.MaintenanceTests.test_drain_waits_for_active_jobs_and_hermes) ... ok
+test_gate_removal_uses_owned_id_and_preserves_unrelated_container (__main__.MaintenanceTests.test_gate_removal_uses_owned_id_and_preserves_unrelated_container) ... ok
+test_gate_uses_old_image_without_private_mounts_and_only_routes_v4_post (__main__.MaintenanceTests.test_gate_uses_old_image_without_private_mounts_and_only_routes_v4_post) ... ok
+test_health_probe_cannot_extend_the_total_drain_deadline (__main__.MaintenanceTests.test_health_probe_cannot_extend_the_total_drain_deadline) ... FAIL
+test_public_probe_does_not_accept_a_login_response_from_old_web (__main__.MaintenanceTests.test_public_probe_does_not_accept_a_login_response_from_old_web) ... ok
+test_public_probe_requires_503_marker_and_uninterrupted_get (__main__.MaintenanceTests.test_public_probe_requires_503_marker_and_uninterrupted_get) ... ok
+
+======================================================================
+FAIL: test_health_probe_cannot_extend_the_total_drain_deadline (__main__.MaintenanceTests.test_health_probe_cannot_extend_the_total_drain_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-web-deploy.py", line 83, in test_health_probe_cannot_extend_the_total_drain_deadline
+    deploy.wait_drained(timeout=4,poll=2)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/web-deploy.py", line 257, in wait_drained
+    health = adapter_health()
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-web-deploy.py", line 77, in health
+    self.assertIn('timeout',kwargs,'pass the remaining drain deadline to the health subprocess')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'timeout' not found in {} : pass the remaining drain deadline to the health subprocess
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.028s
+
+FAILED (failures=1)

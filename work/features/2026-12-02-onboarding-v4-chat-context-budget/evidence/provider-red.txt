@@ -1,0 +1,76 @@
+✖ Hermes budgets the actual serialized context across history and tool rounds (156.999958ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.20725
+
+✖ failing tests:
+
+test at test/v4-provider-context-budget.test.js:4:1
+✖ Hermes budgets the actual serialized context across history and tool rounds (156.999958ms)
+  Error: Command failed: python3 test-support/v4_context_budget_runtime_test.py
+  EE..E
+  ======================================================================
+  ERROR: test_four_reads_without_history_use_one_total_budget (__main__.ContextBudgetTests.test_four_reads_without_history_use_one_total_budget)
+  ----------------------------------------------------------------------
+  Traceback (most recent call last):
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test-support/v4_context_budget_runtime_test.py", line 69, in test_four_reads_without_history_use_one_total_budget
+      self.assert_fits(bounded)
+      ~~~~~~~~~~~~~~~~^^^^^^^^^
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test-support/v4_context_budget_runtime_test.py", line 47, in assert_fits
+      wire = broker.build_provider_request(value)
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/scripts/onboarding-v4-hermes-broker.py", line 63, in build_provider_request
+      raise ValueError('context-limit')
+  ValueError: context-limit
+
+  ======================================================================
+  ERROR: test_large_history_and_four_reads_fit_without_changing_originals (__main__.ContextBudgetTests.test_large_history_and_four_reads_fit_without_changing_originals)
+  ----------------------------------------------------------------------
+  Traceback (most recent call last):
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test-support/v4_context_budget_runtime_test.py", line 59, in test_large_history_and_four_reads_fit_without_changing_originals
+      self.assert_fits(bounded)
+      ~~~~~~~~~~~~~~~~^^^^^^^^^
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test-support/v4_context_budget_runtime_test.py", line 47, in assert_fits
+      wire = broker.build_provider_request(value)
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/scripts/onboarding-v4-hermes-broker.py", line 63, in build_provider_request
+      raise ValueError('context-limit')
+  ValueError: context-limit
+
+  ======================================================================
+  ERROR: test_two_rounds_and_escaped_unicode_preserve_call_pairs_and_sent_reads (__main__.ContextBudgetTests.test_two_rounds_and_escaped_unicode_preserve_call_pairs_and_sent_reads)
+  ----------------------------------------------------------------------
+  Traceback (most recent call last):
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test-support/v4_context_budget_runtime_test.py", line 87, in test_two_rounds_and_escaped_unicode_preserve_call_pairs_and_sent_reads
+      self.assert_fits(first)
+      ~~~~~~~~~~~~~~~~^^^^^^^
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test-support/v4_context_budget_runtime_test.py", line 47, in assert_fits
+      wire = broker.build_provider_request(value)
+    File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/scripts/onboarding-v4-hermes-broker.py", line 63, in build_provider_request
+      raise ValueError('context-limit')
+  ValueError: context-limit
+
+  ----------------------------------------------------------------------
+  Ran 5 tests in 0.004s
+
+  FAILED (errors=3)
+
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:925:11)
+      at execFileSync (node:child_process:961:15)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-provider-context-budget.test.js:5:2)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    status: 1,
+    signal: null,
+    output: [ null, <Buffer >, <Buffer 45 45 2e 2e 45 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d ... 3259 more bytes> ],
+    pid: 51332,
+    stdout: <Buffer >,
+    stderr: <Buffer 45 45 2e 2e 45 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d ... 3259 more bytes>
+  }

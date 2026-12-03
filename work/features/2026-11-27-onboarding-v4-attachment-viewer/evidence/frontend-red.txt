@@ -1,0 +1,222 @@
+✖ attachment cards offer scoped preview and download actions with the precise parent or child origin (2.647458ms)
+✖ extracted attachment text remains literal and is clearly separate from original preview (0.800208ms)
+✖ untrusted URLs and text mentions never become attachment actions or external links (0.230791ms)
+✖ child Azure origin requires the same bound project and exact work item URL (0.150375ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.880333
+
+✖ failing tests:
+
+test at test/v4-attachment-cards.test.js:10:1
+✖ attachment cards offer scoped preview and download actions with the precise parent or child origin (2.647458ms)
+  AssertionError [ERR_ASSERTION]: MD, PDF, SQL and PNG offer a preview
+
+  0 !== 4
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachment-cards.test.js:12:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachment-cards.test.js:21:1
+✖ extracted attachment text remains literal and is clearly separate from original preview (0.800208ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /data-attachment-action="extracted"/. Input:
+
+  '<section class="panel context-source"><div class="panel-title"><div><p class="eyebrow">EL CONTEXTO, ANTES DEL ACUERDO</p><h2>Qué recibimos de Azure</h2></div><span class="badge">Solo lectura</span></div><h3 class="context-source-title">Item sintético 8101</h3><p class="hint">#8101 · Tipo no informado · Estado no informado · revisión 3</p><a class="source-link" href="https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/8101" target="_blank" rel="noopener noreferrer">Abrir requerimiento en Azure ↗</a><section class="context-text"><h3>Descripción original</h3><p class="read-text">No registrado en la fuente</p></section><section class="context-text"><h3>Criterios originales</h3><p class="read-text">No registrado en la fuente</p></section><div class="context-facts"><div><small>LECTURA REGISTRADA</small><span>Sin fecha</span></div><div><small>RECURSOS DEL SNAPSHOT</small><span>1/1 hijos leídos · 2 comentarios · 6 adjuntos</span></div></div><p class="hint">Vista de la fuente conservada, sin análisis IA. Leer o navegar no modifica Azure ni acepta el alcance.</p></section>\n' +
+    ' <section class="panel"><div class="panel-title"><h2>Recursos y límites de lectura</h2></div><details class="context-resource"><summary>Comentarios de Azure · 1 leídos</summary><article class="source"><small>Comentario #1</small><p class="read-text">Se mencionó absent.xlsx, pero no es un adjunto vigente.</p></article><p class="hint">Estado informado: read</p></details><details class="context-resource"><summary>Requerimientos hijos · 1 de 1 leídos</summary><article class="source"><strong>#8102 · Item sintético 8102</strong><section class="context-text"><h3>Descripción</h3><p class="read-text">No registrado en la fuente</p></section><section class="context-text"><h3>Criterios</h3><p class="read-text">No registrado en la fuente</p></section><details class="context-resource"><summary>Comentarios de Azure · 1 leídos</summary><article class="source"><small>Comentario #1</small><p class="read-text">Se mencionó absent.xlsx, pero no es un adjunto vigente.</p></article><p class="hint">Estado informado: read</p></details></article></details><h3>Adjuntos · 6</h3><div class="attachment-grid"><article class="attachment-card"><strong>guide.md</strong><small>#8101 · Texto extraído · revisar límites</small><details><summary>Revisar texto extraído</summary><p class="read-text"># Prueba\n' +
+    'SELECT 1 WHERE 2 &lt; 3;</p></details></article><article class="attachment-card"><strong>plan.pdf</strong><small>#8101 · Contenido no leído · solo metadatos</small></article><article class="attachment-card"><strong>rules.sql</strong><small>#8101 · Contenido no leído · solo metadatos</small></article><article class="attachment-card"><strong>tests.xlsx</strong><small>#8102 · Contenido no leído · solo metadatos</small></article><article class="attachment-card"><strong>photo.png</strong><small>#8102 · Contenido no leído · solo metadatos</small></article><article class="attachment-card"><strong>code.svg</strong><small>#8102 · Contenido no leído · solo metadatos</small></article></div><p class="hint">Un nombre o enlace no demuestra lectura. Solo el texto extraído está disponible como contexto; no se descargan aquí URLs ni repositorios.</p><details class="context-resource"><summary>Evidencia original del snapshot</summary><pre>{\n' +
+    '  &quot;organization&quot;: &quot;https://dev.azure.com/MobileappsAmerica&quot;,\n' +
+    '  &quot;project&quot;: &quot;agileNestCorp&quot;,\n' +
+    '  &quot;root&quot;: {\n' +
+    '    &quot;id&quot;: 8101,\n' +
+    '    &quot;rev&quot;: 3,\n' +
+    '    &quot;webUrl&quot;: &quot;https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/8101&quot;,\n' +
+    '    &quot;fields&quot;: {\n' +
+    '      &quot;System.Title&quot;: &quot;Item sintético 8101&quot;,\n' +
+    '      &quot;System.TeamProject&quot;: &quot;agileNestCorp&quot;\n' +
+    '    },\n' +
+    '    &quot;comments&quot;: {\n' +
+    '      &quot;status&quot;: &quot;read&quot;,\n' +
+    '      &quot;items&quot;: [\n' +
+    '        {\n' +
+    '          &quot;id&quot;: 1,\n' +
+    '          &quot;text&quot;: &quot;Se mencionó absent.xlsx, pero no es un adjunto vigente.&quot;\n' +
+    '        }\n' +
+    '      ]\n' +
+    '    },\n' +
+    '    &quot;attachments&quot;: [\n' +
+    '      {\n' +
+    '        &quot;name&quot;: &quot;guide.md&quot;,\n' +
+    '        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081010&quot;,\n' +
+    '        &quot;status&quot;: &quot;extracted&quot;,\n' +
+    '        &quot;text&quot;: &quot;# Prueba\\nSELECT 1 WHERE 2 &lt; 3;\\n&lt;script&gt;not executed&lt;/script&gt;&quot;\n' +
+    '      },\n' +
+    '      {\n' +
+    '        &quot;name&quot;: &quot;plan.pdf&quot;,\n' +
+    '        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081011&quot;,\n' +
+    '        &quot;status&quot;: &quot;metadata-only&quot;\n' +
+    '      },\n' +
+    '      {\n' +
+    '        &quot;name&quot;: &quot;rules.sql&quot;,\n' +
+    '        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081012&quot;,\n' +
+    '        &quot;status&quot;: &quot;metadata-only&quot;\n' +
+    '      }\n' +
+    '    ],\n' +
+    '    &quot;relations&quot;: [\n' +
+    '      {\n' +
+    '        &quot;rel&quot;: &quot;AttachedFile&quot;,\n' +
+    '        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081010&quot;,\n' +
+    '        &quot;attributes&quot;: {\n' +
+    '          &quot;name&quot;: &quot;guide.md&quot;\n' +
+    '        }\n' +
+    '      },\n' +
+    '      {\n' +
+    '        &quot;rel&quot;: &quot;AttachedFile&quot;,\n' +
+    '        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081011&quot;,\n' +
+    '        &quot;attributes&quot;: {\n' +
+    '          &quot;name&quot;: &quot;plan.pdf&quot;\n' +
+    '        }\n' +
+    '      },\n' +
+    '      {\n' +
+    '        &quot;rel&quot;: &quot;AttachedFile&quot;,\n' +
+    '        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081012&quot;,\n' +
+    '        &quot;attributes&quot;: {\n' +
+    '          &quot;name&quot;: &quot;rules.sql&quot;\n' +
+    '        }\n' +
+    '      }\n' +
+    '    ]\n' +
+    '  },\n' +
+    '  &quot;children&quot;: [\n' +
+    '    {\n' +
+    '      &quot;id&quot;: 8102,\n' +
+    '      &quot;rev&quot;: 3,\n' +
+    '      &quot;webUrl&quot;: &quot;https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/8102&quot;,\n' +
+    '      &quot;fields&quot;: {\n' +
+    '        &quot;System.Title&quot;: &quot;Item sintético 8102&quot;,\n' +
+    '        &quot;System.TeamProject&quot;: &quot;agileNestCorp&quot;\n' +
+    '      },\n' +
+    '      &quot;comments&quot;: {\n' +
+    '        &quot;status&quot;: &quot;read&quot;,\n' +
+    '        &quot;items&quot;: [\n' +
+    '          {\n' +
+    '            &quot;id&quot;: 1,\n' +
+    '            &quot;text&quot;: &quot;Se mencionó absent.xlsx, pero no es un adjunto vigente.&quot;\n' +
+    '          }\n' +
+    '        ]\n' +
+    '      },\n' +
+    '      &quot;attachments&quot;: [\n' +
+    '        {\n' +
+    '          &quot;name&quot;: &quot;tests.xlsx&quot;,\n' +
+    '          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081020&quot;,\n' +
+    '          &quot;status&quot;: &quot;metadata-only&quot;\n' +
+    '        },\n' +
+    '        {\n' +
+    '          &quot;name&quot;: &quot;photo.png&quot;,\n' +
+    '          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081021&quot;,\n' +
+    '          &quot;status&quot;: &quot;metadata-only&quot;\n' +
+    '        },\n' +
+    '        {\n' +
+    '          &quot;name&quot;: &quot;code.svg&quot;,\n' +
+    '          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081022&quot;,\n' +
+    '          &quot;status&quot;: &quot;metadata-only&quot;\n' +
+    '        }\n' +
+    '      ],\n' +
+    '      &quot;relations&quot;: [\n' +
+    '        {\n' +
+    '          &quot;rel&quot;: &quot;AttachedFile&quot;,\n' +
+    '          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081020&quot;,\n' +
+    '          &quot;attributes&quot;: {\n' +
+    '            &quot;name&quot;: &quot;tests.xlsx&quot;\n' +
+    '          }\n' +
+    '        },\n' +
+    '        {\n' +
+    '          &quot;rel&quot;: &quot;AttachedFile&quot;,\n' +
+    '          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081021&quot;,\n' +
+    '          &quot;attributes&quot;: {\n' +
+    '            &quot;name&quot;: &quot;photo.png&quot;\n' +
+    '          }\n' +
+    '        },\n' +
+    '        {\n' +
+    '          &quot;rel&quot;: &quot;AttachedFile&quot;,\n' +
+    '          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081022&quot;,\n' +
+    '          &quot;attributes&quot;: {\n' +
+    '            &quot;name&quot;: &quot;code.svg&quot;\n' +
+    '          }\n' +
+    '        }\n' +
+    '      ]\n' +
+    '    }\n' +
+    '  ]\n' +
+    '}</pre></details></section>'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachment-cards.test.js:26:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="panel context-source"><div class="panel-title"><div><p class="eyebrow">EL CONTEXTO, ANTES DEL ACUERDO</p><h2>Qué recibimos de Azure</h2></div><span class="badge">Solo lectura</span></div><h3 class="context-source-title">Item sintético 8101</h3><p class="hint">#8101 · Tipo no informado · Estado no informado · revisión 3</p><a class="source-link" href="https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/8101" target="_blank" rel="noopener noreferrer">Abrir requerimiento en Azure ↗</a><section class="context-text"><h3>Descripción original</h3><p class="read-text">No registrado en la fuente</p></section><section class="context-text"><h3>Criterios originales</h3><p class="read-text">No registrado en la fuente</p></section><div class="context-facts"><div><small>LECTURA REGISTRADA</small><span>Sin fecha</span></div><div><small>RECURSOS DEL SNAPSHOT</small><span>1/1 hijos leídos · 2 comentarios · 6 adjuntos</span></div></div><p class="hint">Vista de la fuente conservada, sin análisis IA. Leer o navegar no modifica Azure ni acepta el alcance.</p></section>\n <section class="panel"><div class="panel-title"><h2>Recursos y límites de lectura</h2></div><details class="context-resource"><summary>Comentarios de Azure · 1 leídos</summary><article class="source"><small>Comentario #1</small><p class="read-text">Se mencionó absent.xlsx, pero no es un adjunto vigente.</p></article><p class="hint">Estado informado: read</p></details><details class="context-resource"><summary>Requerimientos hijos · 1 de 1 leídos</summary><article class="source"><strong>#8102 · Item sintético 8102</strong><section class="context-text"><h3>Descripción</h3><p class="read-text">No registrado en la fuente</p></section><section class="context-text"><h3>Criterios</h3><p class="read-text">No registrado en la fuente</p></section><details class="context-resource"><summary>Comentarios de Azure · 1 leídos</summary><article class="source"><small>Comentario #1</small><p class="read-text">Se mencionó absent.xlsx, pero no es un adjunto vigente.</p></article><p class="hint">Estado informado: read</p></details></article></details><h3>Adjuntos · 6</h3><div class="attachment-grid"><article class="attachment-card"><strong>guide.md</strong><small>#8101 · Texto extraído · revisar límites</small><details><summary>Revisar texto extraído</summary><p class="read-text"># Prueba\nSELECT 1 WHERE 2 &lt; 3;</p></details></article><article class="attachment-card"><strong>plan.pdf</strong><small>#8101 · Contenido no leído · solo metadatos</small></article><article class="attachment-card"><strong>rules.sql</strong><small>#8101 · Contenido no leído · solo metadatos</small></article><article class="attachment-card"><strong>tests.xlsx</strong><small>#8102 · Contenido no leído · solo metadatos</small></article><article class="attachment-card"><strong>photo.png</strong><small>#8102 · Contenido no leído · solo metadatos</small></article><article class="attachment-card"><strong>code.svg</strong><small>#8102 · Contenido no leído · solo metadatos</small></article></div><p class="hint">Un nombre o enlace no demuestra lectura. Solo el texto extraído está disponible como contexto; no se descargan aquí URLs ni repositorios.</p><details class="context-resource"><summary>Evidencia original del snapshot</summary><pre>{\n  &quot;organization&quot;: &quot;https://dev.azure.com/MobileappsAmerica&quot;,\n  &quot;project&quot;: &quot;agileNestCorp&quot;,\n  &quot;root&quot;: {\n    &quot;id&quot;: 8101,\n    &quot;rev&quot;: 3,\n    &quot;webUrl&quot;: &quot;https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/8101&quot;,\n    &quot;fields&quot;: {\n      &quot;System.Title&quot;: &quot;Item sintético 8101&quot;,\n      &quot;System.TeamProject&quot;: &quot;agileNestCorp&quot;\n    },\n    &quot;comments&quot;: {\n      &quot;status&quot;: &quot;read&quot;,\n      &quot;items&quot;: [\n        {\n          &quot;id&quot;: 1,\n          &quot;text&quot;: &quot;Se mencionó absent.xlsx, pero no es un adjunto vigente.&quot;\n        }\n      ]\n    },\n    &quot;attachments&quot;: [\n      {\n        &quot;name&quot;: &quot;guide.md&quot;,\n        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081010&quot;,\n        &quot;status&quot;: &quot;extracted&quot;,\n        &quot;text&quot;: &quot;# Prueba\\nSELECT 1 WHERE 2 &lt; 3;\\n&lt;script&gt;not executed&lt;/script&gt;&quot;\n      },\n      {\n        &quot;name&quot;: &quot;plan.pdf&quot;,\n        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081011&quot;,\n        &quot;status&quot;: &quot;metadata-only&quot;\n      },\n      {\n        &quot;name&quot;: &quot;rules.sql&quot;,\n        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081012&quot;,\n        &quot;status&quot;: &quot;metadata-only&quot;\n      }\n    ],\n    &quot;relations&quot;: [\n      {\n        &quot;rel&quot;: &quot;AttachedFile&quot;,\n        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081010&quot;,\n        &quot;attributes&quot;: {\n          &quot;name&quot;: &quot;guide.md&quot;\n        }\n      },\n      {\n        &quot;rel&quot;: &quot;AttachedFile&quot;,\n        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081011&quot;,\n        &quot;attributes&quot;: {\n          &quot;name&quot;: &quot;plan.pdf&quot;\n        }\n      },\n      {\n        &quot;rel&quot;: &quot;AttachedFile&quot;,\n        &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081012&quot;,\n        &quot;attributes&quot;: {\n          &quot;name&quot;: &quot;rules.sql&quot;\n        }\n      }\n    ]\n  },\n  &quot;children&quot;: [\n    {\n      &quot;id&quot;: 8102,\n      &quot;rev&quot;: 3,\n      &quot;webUrl&quot;: &quot;https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/8102&quot;,\n      &quot;fields&quot;: {\n        &quot;System.Title&quot;: &quot;Item sintético 8102&quot;,\n        &quot;System.TeamProject&quot;: &quot;agileNestCorp&quot;\n      },\n      &quot;comments&quot;: {\n        &quot;status&quot;: &quot;read&quot;,\n        &quot;items&quot;: [\n          {\n            &quot;id&quot;: 1,\n            &quot;text&quot;: &quot;Se mencionó absent.xlsx, pero no es un adjunto vigente.&quot;\n          }\n        ]\n      },\n      &quot;attachments&quot;: [\n        {\n          &quot;name&quot;: &quot;tests.xlsx&quot;,\n          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081020&quot;,\n          &quot;status&quot;: &quot;metadata-only&quot;\n        },\n        {\n          &quot;name&quot;: &quot;photo.png&quot;,\n          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081021&quot;,\n          &quot;status&quot;: &quot;metadata-only&quot;\n        },\n        {\n          &quot;name&quot;: &quot;code.svg&quot;,\n          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081022&quot;,\n          &quot;status&quot;: &quot;metadata-only&quot;\n        }\n      ],\n      &quot;relations&quot;: [\n        {\n          &quot;rel&quot;: &quot;AttachedFile&quot;,\n          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081020&quot;,\n          &quot;attributes&quot;: {\n            &quot;name&quot;: &quot;tests.xlsx&quot;\n          }\n        },\n        {\n          &quot;rel&quot;: &quot;AttachedFile&quot;,\n          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081021&quot;,\n          &quot;attributes&quot;: {\n            &quot;name&quot;: &quot;photo.png&quot;\n          }\n        },\n        {\n          &quot;rel&quot;: &quot;AttachedFile&quot;,\n          &quot;url&quot;: &quot;https://dev.azure.com/MobileappsAmerica/_apis/wit/attachments/00000000-0000-4000-8000-000000081022&quot;,\n          &quot;attributes&quot;: {\n            &quot;name&quot;: &quot;code.svg&quot;\n          }\n        }\n      ]\n    }\n  ]\n}</pre></details></section>',
+    expected: /data-attachment-action="extracted"/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/v4-attachment-cards.test.js:30:1
+✖ untrusted URLs and text mentions never become attachment actions or external links (0.230791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 2
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachment-cards.test.js:35:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachment-cards.test.js:42:1
+✖ child Azure origin requires the same bound project and exact work item URL (0.150375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/8101'
+  - 'https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/8102'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachment-cards.test.js:44:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/8101',
+    expected: 'https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/8102',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

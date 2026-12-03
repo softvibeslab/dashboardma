@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-02T11:46:37.568873+00:00",
+  "revision": "f0809c2c03568a3b79572a458ccea0d3e170066d",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/config",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/access",
+      "status": 401,
+      "expected": 401,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "7e834c05b184f2ec61e39683155a0b9c2219e1644474d9bbd59d0ce9b746f6eb",
+      "matchesRelease": true
+    },
+    {
+      "path": "/context.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "c39a5656b5a8f21ae66ec6bbb2979c221f9a10e2d27d5f67d4d25be82cfb3b31",
+      "matchesRelease": true
+    }
+  ],
+  "passed": true,
+  "writes": 0,
+  "healthProbe": "/api/config: existing Docker HEALTHCHECK endpoint"
+}

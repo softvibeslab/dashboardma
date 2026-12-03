@@ -1,0 +1,61 @@
+✔ ecosystem stage control renders server percentage, requirements and direct next action (0.78ms)
+✔ ecosystem percentage remains unevaluated when server has no evaluable requirements (0.122208ms)
+✔ ecosystem content escapes source text and checkpoint approval follows server capability (0.292333ms)
+✔ proposal review exposes exact selections, prior values, evidence and pending sources (0.29075ms)
+✔ Hermes activity follows ecosystem stages and explains application only after a receipt (0.717083ms)
+✖ Hermes explains ecosystem-only details from persisted receipt without claiming functional edits (0.472334ms)
+✖ observed ecosystem request resolves an uncertain start without retaining a false unknown status (0.334292ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.962792
+
+✖ failing tests:
+
+test at test/v4-ecosystem-ui.test.js:43:1
+✖ Hermes explains ecosystem-only details from persisted receipt without claiming functional edits (0.472334ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Seguridad y privacidad/. Input:
+  
+  'La operación fue confirmada; no hay campos funcionales nuevos en esta respuesta.'
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-ui.test.js:46:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'La operación fue confirmada; no hay campos funcionales nuevos en esta respuesta.',
+    expected: /Seguridad y privacidad/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-ui.test.js:50:1
+✖ observed ecosystem request resolves an uncertain start without retaining a false unknown status (0.334292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'unknown'
+  - 'completed'
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-ui.test.js:55:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unknown',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

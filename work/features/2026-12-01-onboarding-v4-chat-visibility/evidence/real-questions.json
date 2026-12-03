@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "identity": "synthetic",
+  "productionCaseWrites": 0,
+  "profileId": "onboarding-v4",
+  "profileRevision": "6d42dd53a884c02f3202d865a4c8206b4b4b73f461c6a6c5a70833518a65201b",
+  "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+  "modelMode": "real-provider",
+  "results": [
+    {
+      "intent": "diagnose",
+      "status": "completed",
+      "readSources": 14,
+      "questions": 1
+    },
+    {
+      "intent": "question-chat",
+      "status": "completed",
+      "copyToDraft": true,
+      "noAutomaticWrite": true
+    },
+    {
+      "intent": "confirm-and-reanalyze",
+      "status": "completed"
+    },
+    {
+      "intent": "enrich",
+      "status": "completed",
+      "reviewRequired": true
+    }
+  ]
+}

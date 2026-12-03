@@ -1,0 +1,30 @@
+{
+  "stage": "internal-vps",
+  "host": "161.97.147.176",
+  "revision": "50dc06db160ea710b4a817c7f1084d805a75b9a8",
+  "architecture": "amd64",
+  "image": "dashboardma-onboarding-v4:50dc06db160ea710b4a817c7f1084d805a75b9a8",
+  "imageId": "sha256:11a02be2f64a44ee8437ab43eec0587913a8f67a160509bd8cb714a859af92f9",
+  "running": true,
+  "health": "healthy",
+  "ssoSecretMatchesExistingSigner": true,
+  "runtimeValid": true,
+  "ssoConfigured": true,
+  "azureConfigured": true,
+  "documentaryReady": true,
+  "identityCount": 5,
+  "roleCounts": {
+    "editor": 5,
+    "coordinator": 5,
+    "reviewer": 0,
+    "qa": 0
+  },
+  "published": false,
+  "hostPortsPublished": false,
+  "v4PublicRouter": false,
+  "v3PublicConfigStatus": 200,
+  "v4PublicConfigStatus": 302,
+  "pending": "canonical-domain-confirmation",
+  "corporateInteractiveLoginVerified": false,
+  "azureRemoteReadVerified": false
+}

@@ -1,0 +1,31 @@
+✔ question workspace orders the current area first without deriving it from roles (2.469666ms)
+✔ suggestion is distinct from human response and does not confirm or autofill it (0.356333ms)
+✔ diagnosis explains incomplete coverage and preserves question proposals for explicit adoption (0.255042ms)
+✔ rendering escapes source/user content and unknown suggestions are honest (0.281625ms)
+✔ manual local rows remain editable and do not expose server actions before being saved (0.186208ms)
+✔ managed questions retain text editing without bypassing assignment or answer actions (13.176916ms)
+✔ unread sources and server analysis permissions remain explicit (0.545917ms)
+✔ legacy answers disclose first adoption and saved drafts are not confirmations (0.261791ms)
+✔ new manual questions offer only previously eligible assignees with display-name fallback (0.8135ms)
+✔ question edit permission overrides generic editor controls without removing assigned response actions (0.286083ms)
+✔ V4 question workspace browser flow with explicit protocol fixtures (6203.768792ms)
+✔ V4 queue renders actionable independent cases and escapes source text (1.121791ms)
+✔ V4 empty queue is honest and offers creation without seeded examples (0.215ms)
+✔ V4 question owner can answer without editor privilege (0.763459ms)
+✔ V4 review and handoff actions require server permissions (0.712583ms)
+✔ V4 mutation envelope uses reviewed revision and never grants roles (2.037416ms)
+✔ V4 version comparison reports changed human fields, safe URLs reject executable schemes (2.453625ms)
+✔ V4 inference uses execution ID without an extra mutation receipt field (0.107ms)
+✔ V4 manual case has no inference action even with a configured adapter (0.8325ms)
+✔ V4 criterion discussion stays current after an unrelated functional edit (0.204ms)
+✔ V4 editor without coordination cannot change a question assignee from the form (0.395834ms)
+✔ V4 failed generation explains safe codes and keeps unknown details private (0.467792ms)
+✔ V4 preview and proposals disclose partial context with escaped source references (0.603ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6310.430208

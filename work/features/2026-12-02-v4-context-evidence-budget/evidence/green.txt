@@ -1,0 +1,11 @@
+✔ dense metadata retains readable request, Azure and added-file evidence within 14 KB (22.052667ms)
+✔ dense captures report all omissions and keep bindings for omitted-source invalidation (10.273125ms)
+✔ graph materializes nullable public hashes before its digest without changing private capture (17.661ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.852791

@@ -1,0 +1,790 @@
+✖ build_generates_board_manifest (3.429334ms)
+✖ report_assigns_by_area_and_question_with_shared_board (2.12ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.922667
+
+✖ failing tests:
+
+test at test/report-assignments.browser.test.mjs:34:1
+✖ build_generates_board_manifest (3.429334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + undefined
+  - {
+  -   api: '/dashboard/onboarding-v4/api/assignment-boards/sfa-rutas-2026',
+  -   id: 'sfa-rutas-2026'
+  - }
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/work/features/2026-12-01-sfa-rutas-2026/dashboard/test/report-assignments.browser.test.mjs:37:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { id: 'sfa-rutas-2026', api: '/dashboard/onboarding-v4/api/assignment-boards/sfa-rutas-2026' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/report-assignments.browser.test.mjs:52:1
+✖ report_assigns_by_area_and_question_with_shared_board (2.12ms)
+  Error: ENOENT: no such file or directory, copyfile '/Users/rogergv/Documents/SoftvibesLab/dashboardma/work/features/2026-12-01-sfa-rutas-2026/dashboard/assignment-board.sfa-rutas-2026.json' -> '/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/sfa-board-browser-QHIucf/data/assignment-boards/manifests/sfa-rutas-2026.json'
+      at async copyFile (node:internal/fs/promises:622:10)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/work/features/2026-12-01-sfa-rutas-2026/dashboard/test/report-assignments.browser.test.mjs:56:2)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'copyfile',
+    path: '/Users/rogergv/Documents/SoftvibesLab/dashboardma/work/features/2026-12-01-sfa-rutas-2026/dashboard/assignment-board.sfa-rutas-2026.json',
+    dest: '/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/sfa-board-browser-QHIucf/data/assignment-boards/manifests/sfa-rutas-2026.json'
+  }
+✔ build_generates_board_manifest (3.997125ms)
+✖ report_assigns_by_area_and_question_with_shared_board (8979.199084ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9080.13325
+
+✖ failing tests:
+
+test at test/report-assignments.browser.test.mjs:52:1
+✖ report_assigns_by_area_and_question_with_shared_board (8979.199084ms)
+  Error: Browser wait: location.search==='?v=1' && document.readyState==='complete' && !!document.querySelector('#p-tareas [data-board-status]')
+  Reporte de descubrimiento
+  HU-SFA-2026-001 · CARRIL CONTRATO CP0–CP5
+  Sistema de Tareas en Campo (SFA Rutas 2026)
+  Solicitante: Gerencia Comercial del Distribuidor (vía Alvaro, contacto comercial) · PO: Product Owner del proyecto (pendiente de nombrar) · Expediente del 2026-12-01
+  ✕
+  Readiness: EN REVISION
+  ⤓ Descargar PDF
+  ◐ Tema
+  Resumen
+  Bloqueantes y preguntas6
+  Tareas (Fase 6)112
+  Criterios y pruebas16
+  Fases6
+  Reglas, roles y riesgos15
+  Subtareas validadas
+  0 / 112
+  Estado: Pendiente → Validada / Ajustar / Descartada
+  Con persona asignada
+  0 / 112
+  Una persona del área por subtarea
+  Con horas registradas
+  0 / 112
+  Horas manuales; luego calculadora de contexto
+  Horas totales
+  0 h
+  Suma de horas manuales registradas
+  Tareas padre
+  28
+  Agrupan las 112 subtareas
+  Subtareas por área y fase
+  El peso del trabajo está en Android y Backend durante F1 (preventa). Haz clic en una celda para ver sus subtareas.
+  Área  F0
+  Fundaciones
+    F1
+  Preventa
+    F2
+  Reparto y devoluciones
+    F3
+  Cobranza y liquidación
+    F4
+  Venta directa, supervisión y BI
+    Total
+  Android   4   13  6   7   7   37
+  Backend   7   13  3   3   1   27
+  PM / Gobierno 11  —   —   —   —   11
+  Frontend  4   2   1   1   1   9
+  UX/UI 5   1   1   1   —   8
+  QA    2   3   1   1   1   8
+  Data  4   —   —   —   2   6
+  Infra / DevOps    4   —   —   —   —   4
+  Seguridad 2   —   —   —   —   2
+  Total 43  32  12  13  12  112
+  Subtareas por celda
+  1–2
+  3–4
+  5–7
+  8–10
+  11+
+  Desglose de tareas (WBS)
+  Todas las fases
+  F0 Fundaciones
+  F1 Preventa
+  F2 Reparto y devoluciones
+  F3 Cobranza y liquidación
+  F4 Venta directa, supervisión y BI
+  Todas las áreas
+  Android
+  Backend
+  PM / Gobierno
+  Frontend
+  UX/UI
+  QA
+  Data
+  Infra / DevOps
+  Seguridad
+  Toda validación
+  Pendiente
+  Validada
+  Ajustar
+  Descartada
+  Limpiar
+  112 de 112 subtareas
+  ID    Tarea / subtarea    Área    Depende de  Persona Validación  Horas
+  F0.PM-01  Resolver bloqueantes del expediente PM / Gobierno
+  …
+  Pendiente
+
+  F0.PM-01.1    Confirmar build vs buy con el solicitante (Q-01)    PM / Gobierno       sin asignar
+  …
+  Pendiente
+    —
+  F0.PM-01.2    Sesión fiscal: requisitos de factura en campo DGI (Q-03)    PM / Gobierno       sin asignar
+  …
+  Pendiente
+    —
+  F0.PM-01.3    Inventario técnico de integración JDE con equipo ERP (Q-05) PM / Gobierno       sin asignar
+  …
+  Pendiente
+    —
+  F0.PM-01.4    Inventario técnico WMS: API de devoluciones/retiros (Q-06)  PM / Gobierno       sin asignar
+  …
+  Pendiente
+    —
+  F0.PM-01.5    Obtener parametrización de redondeo de JDE (Q-13)   PM / Gobierno   F0.PM-01.3  sin asignar
+  …
+  Pendiente
+    —
+  F0.PM-01.6    Aprobar ruta de diseño UI por fases (Q-15)  PM / Gobierno       sin asignar
+  …
+  Pendiente
+    —
+  F0.PM-02  Gobierno del arranque   PM / Gobierno   F0.PM-01
+  …
+  Pendiente
+
+  F0.PM-02.1    Nombrar accountable (PO) y registrar en CP0–CP3 PM / Gobierno       sin asignar
+  …
+  Pendiente
+    —
+  F0.PM-02.2    Revisión fila por fila de AC/ESC/DS del expediente con el PO    PM / Gobierno   F0.PM-02.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.PM-02.3    Historia LISTA (aprobación citable + verify-story verde)    PM / Gobierno   F0.PM-02.2  sin asignar
+  …
+  Pendiente
+    —
+  F0.PM-02.4    Aprobación humana de CP1 y CP2  PM / Gobierno   F0.PM-02.3  sin asignar
+  …
+  Pendiente
+    —
+  F0.PM-02.5    Crear perfil del producto SFA (active_layers, verification.* por capa)  PM / Gobierno       sin asignar
+  …
+  Pendiente
+    —
+  F0.UX-01  Diseño UI de Fase 1 UX/UI   F0.PM-01.6
+  …
+  Pendiente
+
+  F0.UX-01.1    Login, registro de dispositivo y estados de error   UX/UI       sin asignar
+  …
+  Pendiente
+    —
+  F0.UX-01.2    Expedición, itinerario y pantalla de parada (asistente / sin asistente) UX/UI       sin asignar
+  …
+  Pendiente
+    —
+  F0.UX-01.3    Orden de venta: captura, totales con impuestos, advertencias (stock, sustituto) UX/UI       sin asignar
+  …
+  Pendiente
+    —
+  F0.UX-01.4    Voucher impreso y cotización (según Q-03/Q-04)  UX/UI   F0.PM-01.2  sin asignar
+  …
+  Pendiente
+    —
+  F0.UX-01.5    Aprobación del diseño F1 por el PO  UX/UI   F0.UX-01.1–4    sin asignar
+  …
+  Pendiente
+    —
+  F0.IN-01  Repos, CI y ambientes   Infra / DevOps  F0.PM-02.5
+  …
+  Pendiente
+
+  F0.IN-01.1    Crear repos sfa-mobile-android y sfa-backoffice con estructura base Infra / DevOps      sin asignar
+  …
+  Pendiente
+    —
+  F0.IN-01.2    Pipelines CI por capa (build + test + lint) Infra / DevOps  F0.IN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.IN-01.3    Ambientes dev y QA (BackOffice + BD)    Infra / DevOps  F0.IN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.IN-01.4    TLS, certificados y gestión de secretos Infra / DevOps  F0.IN-01.3  sin asignar
+  …
+  Pendiente
+    —
+  F0.DA-01  Esquema base del BackOffice Data    F0.IN-01.3
+  …
+  Pendiente
+
+  F0.DA-01.1    Tablas de usuarios, roles, permisos y dispositivos  Data        sin asignar
+  …
+  Pendiente
+    —
+  F0.DA-01.2    Catálogos y parámetros de la app    Data        sin asignar
+  …
+  Pendiente
+    —
+  F0.DA-01.3    Staging de interoperabilidad JDE (entrada/salida)   Data    F0.PM-01.3  sin asignar
+  …
+  Pendiente
+    —
+  F0.DA-01.4    Eventos/auditoría (fecha, hora, GPS) y migraciones versionadas  Data        sin asignar
+  …
+  Pendiente
+    —
+  F0.BE-01  Servicios externos v1   Backend F0.DA-01
+  …
+  Pendiente
+
+  F0.BE-01.1    Gate de dispositivos registrados (par T01)  Backend     sin asignar
+  …
+  Pendiente
+    —
+  F0.BE-01.2    Login + emisión de sesión por rol (authz en servidor)   Backend F0.BE-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.BE-01.3    Generación y descarga de datos operativos por rol (par T02) Backend F0.BE-01.2  sin asignar
+  …
+  Pendiente
+    —
+  F0.BE-01.4    Cifrado del mensaje app↔BackOffice  Backend F0.BE-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.BE-02  Interoperabilidad JDE (lectura) Backend F0.PM-01.3, F0.DA-01.3
+  …
+  Pendiente
+
+  F0.BE-02.1    Conector según mecanismo definido en Q-05   Backend     sin asignar
+  …
+  Pendiente
+    —
+  F0.BE-02.2    Sincronización de catálogos, listas de precios y promociones    Backend F0.BE-02.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.BE-02.3    Sincronización de itinerarios y solvencia (lectura) Backend F0.BE-02.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.FE-01  BackOffice web base Frontend    F0.BE-01
+  …
+  Pendiente
+
+  F0.FE-01.1    Shell + autenticación del administrador Frontend        sin asignar
+  …
+  Pendiente
+    —
+  F0.FE-01.2    CRUD usuarios, roles y permisos Frontend    F0.FE-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.FE-01.3    Registro y autorización de dispositivos Frontend    F0.FE-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.FE-01.4    Parámetros y catálogos de la app    Frontend    F0.FE-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.AN-01  App Android base    Android F0.BE-01, F0.UX-01.1
+  …
+  Pendiente
+
+  F0.AN-01.1    Proyecto Kotlin + arquitectura (capas, DI, navegación)  Android     sin asignar
+  …
+  Pendiente
+    —
+  F0.AN-01.2    Login online/offline (últimas credenciales) Android F0.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.AN-01.3    BD local cifrada + modelo de datos operativos   Android F0.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.AN-01.4    Descarga de datos operativos y shell de menú por rol    Android F0.AN-01.2–3    sin asignar
+  …
+  Pendiente
+    —
+  F0.SE-01  Seguridad F0    Seguridad   F0.BE-01
+  …
+  Pendiente
+
+  F0.SE-01.1    Threat model (design/threat-model.md)   Seguridad       sin asignar
+  …
+  Pendiente
+    —
+  F0.SE-01.2    Revisión de F0 (dispositivos, TLS, authz, BD cifrada)   Seguridad   F0.SE-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F0.QA-01  QA F0   QA  F0.IN-01.2
+  …
+  Pendiente
+
+  F0.QA-01.1    Fixtures DS-01 y armado del ambiente de pruebas QA      sin asignar
+  …
+  Pendiente
+    —
+  F0.QA-01.2    Pruebas T01-test y T02-test en RED (evidencia en cp4)   QA  F0.QA-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-01  Motor de cálculo (paridad JDE)  Backend F0.BE-02, Q-13
+  …
+  Pendiente
+
+  F1.BE-01.1    Descuentos por artículo y global por factura    Backend     sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-01.2    Impuestos: ISC % y fijo tras descuento, IVA tras ISC, exentos/exonerados (par T03)  Backend F1.BE-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-01.3    Bonificaciones (mismo artículo y alterno)   Backend F1.BE-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-01.4    Librería compartible para cálculo móvil offline (par T04, ADR-004)  Backend F1.BE-01.2–3    sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-01.5    Suite de casos dorados extraídos de JDE en CI   Backend F1.BE-01.2–3    sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-02  Servicios de pedido Backend F1.BE-01
+  …
+  Pendiente
+
+  F1.BE-02.1    Disponibilidad + precio/promo en línea (par T05)    Backend     sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-02.2    Venta perdida sin stock (par T06)   Backend F1.BE-02.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-02.3    Sustitución automática con recálculo (par T07)  Backend F1.BE-02.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-02.4    Recepción de pedidos (idempotente, ADR-003) y envío a JDE   Backend F0.BE-02    sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-02.5    Cola de pedidos retenidos + reproceso (par T10) Backend F1.BE-02.4  sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-03  Servicios de clientes   Backend F0.BE-02
+  …
+  Pendiente
+
+  F1.BE-03.1    Alta con validación de cédula/RUC y código temporal (par T08)   Backend     sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-03.2    Regla "sin pedido el mismo día no viaja a JDE"  Backend F1.BE-03.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.BE-03.3    Actualización de datos y coordenadas hacia JDE  Backend F1.BE-03.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-01  Expedición e itinerario Android F0.AN-01, F0.UX-01.2
+  …
+  Pendiente
+
+  F1.AN-01.1    Pantalla resumen de expedición  Android     sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-01.2    Modo asistente: guía, saltos con motivo, reordenar saltadas Android F1.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-01.3    Modo sin asistente  Android F1.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-01.4    Eventos con GPS + seguimiento en segundo plano  Android F1.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-01.5    Motivo de no atención obligatorio (par T09) Android F1.AN-01.2  sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-01.6    Navegación a parada vía Google Maps/Waze    Android F1.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-02  Clientes en campo   Android F0.AN-01, F1.BE-03
+  …
+  Pendiente
+
+  F1.AN-02.1    Alta de cliente (formulario baseline + GPS) Android     sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-02.2    Edición, captura de coordenadas y llamada   Android F1.AN-02.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-03  Orden de venta  Android F1.BE-01.4, F0.UX-01.3
+  …
+  Pendiente
+
+  F1.AN-03.1    Captura de líneas con totales en vivo (online/offline)  Android     sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-03.2    Pedido sugerido (4 modalidades) Android F1.AN-03.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-03.3    Advertencias: sin stock, sustituto, numeración BR-05    Android F1.AN-03.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-03.4    Voucher impreso y cotización (correo/impresión) Android F1.AN-03.1, Q-04    sin asignar
+  …
+  Pendiente
+    —
+  F1.AN-03.5    Mantenimiento de pedidos no enviados + cola offline/sync    Android F1.AN-03.1  sin asignar
+  …
+  Pendiente
+    —
+  F1.FE-01  BackOffice de preventa  Frontend    F1.BE-02
+  …
+  Pendiente
+
+  F1.FE-01.1    Pantalla de pedidos retenidos y reproceso   Frontend        sin asignar
+  …
+  Pendiente
+    —
+  F1.FE-01.2    Catálogos de preventa (sustitutos, sugeridos, consultas)    Frontend        sin asignar
+  …
+  Pendiente
+    —
+  F1.QA-01  QA F1   QA  F1.BE-01.5
+  …
+  Pendiente
+
+  F1.QA-01.1    Suite offline=online automatizada   QA      sin asignar
+  …
+  Pendiente
+    —
+  F1.QA-01.2    e2e de preventa (ESC-02..ESC-08, ESC-14, ESC-16)    QA  F1.AN-03    sin asignar
+  …
+  Pendiente
+    —
+  F1.QA-01.3    UAT de preventa en 1 ruta piloto (acta con PO)  QA  F1.QA-01.2  sin asignar
+  …
+  Pendiente
+    —
+  F1.UX-01  Diseño UI de Fase 2 (entrega, devoluciones, alisto) UX/UI   F0.UX-01.5  sin asignar
+  …
+  Pendiente
+    —
+  F2.AN-01  Entrega de preventa Android F1, F1.UX-01
+  …
+  Pendiente
+
+  F2.AN-01.1    Detalle de mercadería y captura de cantidades (≤ facturado) Android     sin asignar
+  …
+  Pendiente
+    —
+  F2.AN-01.2    Entrega parcial: devolución con motivo + bonificación proporcional  Android F2.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F2.AN-01.3    Cobro contra entrega (contado) e impresiones (factura, comprobante, recibo) Android F2.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F2.AN-01.4    Hoja de alisto (picking de camión) imprimible   Android     sin asignar
+  …
+  Pendiente
+    —
+  F2.AN-02  Devoluciones fuera de ruta (móvil)  Android F2.BE-01
+  …
+  Pendiente
+
+  F2.AN-02.1    Solicitud de devolución (factura, producto, cantidad, motivo)   Android     sin asignar
+  …
+  Pendiente
+    —
+  F2.AN-02.2    Recepción del retiro por el gestor + voucher    Android F2.AN-02.1  sin asignar
+  …
+  Pendiente
+    —
+  F2.BE-01  Servicios de entrega y WMS  Backend Q-06
+  …
+  Pendiente
+
+  F2.BE-01.1    Recepción de entregas/devoluciones en ruta y recálculo de bonificación  Backend F1.BE-01    sin asignar
+  …
+  Pendiente
+    —
+  F2.BE-01.2    Interop WMS: solicitudes, órdenes de retiro, confirmaciones Backend     sin asignar
+  …
+  Pendiente
+    —
+  F2.BE-01.3    Flujo de aprobación en JDE y nota de crédito    Backend F2.BE-01.2  sin asignar
+  …
+  Pendiente
+    —
+  F2.FE-01  Monitoreo de entregas y devoluciones en BackOffice  Frontend    F2.BE-01    sin asignar
+  …
+  Pendiente
+    —
+  F2.QA-01  e2e entrega parcial (ESC-09) + ciclo devolución + UAT reparto   QA  F2.AN-01    sin asignar
+  …
+  Pendiente
+    —
+  F2.UX-01  Diseño UI de Fase 3 (cobranza, depósitos, CEDI, cierre) UX/UI   F1.UX-01    sin asignar
+  …
+  Pendiente
+    —
+  F3.AN-01  Cobranza móvil  Android F2, F2.UX-01
+  …
+  Pendiente
+
+  F3.AN-01.1    Cobro de facturas vencidas (parcial/total, medios de pago)  Android     sin asignar
+  …
+  Pendiente
+    —
+  F3.AN-01.2    Recibo por moneda y cheque posfechado aparte (BR-06)    Android F3.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F3.AN-01.3    Estado de cuenta en línea   Android     sin asignar
+  …
+  Pendiente
+    —
+  F3.AN-01.4    Depósitos bancarios con descarga de caja rodante    Android F3.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F3.AN-02  CEDI y cierre de día    Android F3.BE-01
+  …
+  Pendiente
+
+  F3.AN-02.1    Salida del CEDI: credenciales del guarda + kilometraje + solvencia  Android     sin asignar
+  …
+  Pendiente
+    —
+  F3.AN-02.2    Entrada al CEDI y entrada temporal  Android F3.AN-02.1  sin asignar
+  …
+  Pendiente
+    —
+  F3.AN-02.3    Cierre de día: arqueo + envío de pendientes + última factura    Android     sin asignar
+  …
+  Pendiente
+    —
+  F3.BE-01  Servicios de valores    Backend F1.BE-02
+  …
+  Pendiente
+
+  F3.BE-01.1    Recibos, depósitos y numeración SY (BR-05)  Backend     sin asignar
+  …
+  Pendiente
+    —
+  F3.BE-01.2    Solvencia de expediciones (lectura/validación con Cartera y Cobro)  Backend F0.BE-02.3  sin asignar
+  …
+  Pendiente
+    —
+  F3.BE-01.3    Soporte de liquidación (cotejo, pendientes por usuario) Backend F3.BE-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F3.FE-01  BackOffice de Cartera y Cobro (solvencias, cotejo, asignación de cobros)    Frontend    F3.BE-01    sin asignar
+  …
+  Pendiente
+    —
+  F3.QA-01  Integración multimoneda (ESC-10, ESC-11), solvencia (ESC-13), cierre (ESC-15) + UAT QA  F3.AN-01–02 sin asignar
+  …
+  Pendiente
+    —
+  F3.UX-01  Diseño UI de Fase 4 (venta directa, encuestas, supervisión) UX/UI   F2.UX-01    sin asignar
+  …
+  Pendiente
+    —
+  F4.AN-01  Venta directa   Android F3, F3.UX-01
+  …
+  Pendiente
+
+  F4.AN-01.1    Bodega rodante: inventario, traslados, arqueo   Android     sin asignar
+  …
+  Pendiente
+    —
+  F4.AN-01.2    Facturación con serie propia y secuencial (BR-14)   Android F4.AN-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F4.AN-01.3    Pago y envío de venta/recibo a JDE  Android F4.AN-01.2  sin asignar
+  …
+  Pendiente
+    —
+  F4.AN-02  Mercadeo y supervisión  Android F1
+  …
+  Pendiente
+
+  F4.AN-02.1    Encuestas definidas en BackOffice   Android     sin asignar
+  …
+  Pendiente
+    —
+  F4.AN-02.2    Inventario del cliente (propio y competencia)   Android     sin asignar
+  …
+  Pendiente
+    —
+  F4.AN-02.3    Funciones de supervisión de ruta    Android     sin asignar
+  …
+  Pendiente
+    —
+  F4.AN-02.4    Estadísticas de expedición y consultas generales    Android     sin asignar
+  …
+  Pendiente
+    —
+  F4.BE-01  Servicios de venta directa, encuestas, consultas definibles Backend F3.BE-01    sin asignar
+  …
+  Pendiente
+    —
+  F4.DA-01  ETL hacia Oracle BI Data    Q-07, modelo BI
+  …
+  Pendiente
+
+  F4.DA-01.1    Modelo de datos de indicadores (cuotas, eficiencia, efectividad, venta cruzada, recuperación)   Data        sin asignar
+  …
+  Pendiente
+    —
+  F4.DA-01.2    Pipeline ETL BackOffice → datawarehouse + validación con equipo BI  Data    F4.DA-01.1  sin asignar
+  …
+  Pendiente
+    —
+  F4.FE-01  Reportes y estadísticas de ruta en BackOffice   Frontend    F4.BE-01    sin asignar
+  …
+  Pendiente
+    —
+  F4.QA-01  e2e venta directa (ESC-12) + regresión global + UAT paridad final (ESC-17)  QA  F4.AN-01    sin asignar
+  …
+  Pendiente
+    —
+  Personas por área
+  Área  Rol Persona
+  PM / Gobierno Product Owner / coordinador
+  …
+  Pendiente
+
+  UX/UI Diseñador
+  …
+  Pendiente
+
+  Android   Dev Android
+  …
+  Pendiente
+
+  Backend   Dev Backend
+  …
+  Pendiente
+
+  Frontend  Dev Frontend (BackOffice web)
+  …
+  Pendiente
+
+  Data  Ingeniero de datos / DBA
+  …
+  Pendiente
+
+  Infra / DevOps    DevOps
+  …
+  Pendiente
+
+  QA    QA / automatización
+  …
+  Pendiente
+
+  Seguridad Revisor de seguridad
+  …
+  Pendiente
+
+  Cliente (Distribuidor)    Contrapartes ERP/WMS/BI/Fiscal
+  …
+  Pendiente
+  Planeación por fase
+  Se llena cuando todas las subtareas de la fase están validadas, asignadas y con horas.
+  Fase  Horas   Fechas  Hito de salida  PO
+  F0 Fundaciones    —   —   Login e2e en piloto técnico
+  …
+  Pendiente
+
+  F1 Preventa   —   —   Piloto preventa en 1 ruta
+  …
+  Pendiente
+
+  F2 Reparto    —   —   Piloto de reparto
+  …
+  Pendiente
+
+  F3 Cobranza   —   —   Ciclo de valores completo
+  …
+  Pendiente
+
+  F4 VD + BI    —   —   Paridad funcional total
+  …
+  Pendiente
+  Gate de la Fase 6
+  …
+  Todas las subtareas de la fase a planear en estado Validada (líder de área + PO).
+  …
+  Toda subtarea validada tiene persona asignada de su área (sección 1 completa).
+  …
+  Toda subtarea validada tiene horas registradas (manual).
+  …
+  Tabla de planeación de la fase llena y aprobada por el PO.
+  …
+  Bloqueantes externos de la fase con fecha compromiso del Distribuidor.
+  MobilityApps · Reporte de descubrimiento · iamobilityappsinc.com
+  Generado 2026-12-03 05:39 desde los artefactos del Ecosistema 360. El cliente aparece anonimizado como "el Distribuidor".
+  Fuentes: work/stories/2026-12-01-sfa-rutas-2026.md, work/features/2026-12-01-sfa-rutas-2026/cp0…cp3*.md. Regenerar: python3 -I work/features/2026-12-01-sfa-rutas-2026/dashboard/build.py
+      at waitFor (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-asignacion/test-support/cdp-wait.js:14:8)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async open (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/work/features/2026-12-01-sfa-rutas-2026/dashboard/test/report-assignments.browser.test.mjs:93:98)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/work/features/2026-12-01-sfa-rutas-2026/dashboard/test/report-assignments.browser.test.mjs:101:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)

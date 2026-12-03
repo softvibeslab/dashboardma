@@ -1,0 +1,20 @@
+test_drain_abort_removes_gate_after_old_health_without_stopping_web (__main__.CutoverTests.test_drain_abort_removes_gate_after_old_health_without_stopping_web) ... ok
+test_incomplete_rollback_keeps_gate_closed_for_operator (__main__.CutoverTests.test_incomplete_rollback_keeps_gate_closed_for_operator) ... ok
+test_rollback_with_unavailable_adapter_keeps_gate_closed (__main__.CutoverTests.test_rollback_with_unavailable_adapter_keeps_gate_closed) ... ok
+test_rollback_with_unverified_egress_keeps_gate_closed (__main__.CutoverTests.test_rollback_with_unverified_egress_keeps_gate_closed) ... ok
+test_success_holds_gate_until_new_web_verified_and_records_removal (__main__.CutoverTests.test_success_holds_gate_until_new_web_verified_and_records_removal) ... ok
+test_successful_rollback_keeps_data_and_releases_gate_after_old_health (__main__.CutoverTests.test_successful_rollback_keeps_data_and_releases_gate_after_old_health) ... ok
+test_prepared_image_contains_the_exact_pinned_methodology_without_network (__main__.ImageMethodologyTests.test_prepared_image_contains_the_exact_pinned_methodology_without_network) ... ok
+test_wrong_image_bundle_rejects_prepare (__main__.ImageMethodologyTests.test_wrong_image_bundle_rejects_prepare) ... ok
+test_drain_times_out_without_stopping_web (__main__.MaintenanceTests.test_drain_times_out_without_stopping_web) ... ok
+test_drain_waits_for_active_jobs_and_hermes (__main__.MaintenanceTests.test_drain_waits_for_active_jobs_and_hermes) ... ok
+test_gate_removal_uses_owned_id_and_preserves_unrelated_container (__main__.MaintenanceTests.test_gate_removal_uses_owned_id_and_preserves_unrelated_container) ... ok
+test_gate_uses_old_image_without_private_mounts_and_only_routes_v4_post (__main__.MaintenanceTests.test_gate_uses_old_image_without_private_mounts_and_only_routes_v4_post) ... ok
+test_health_probe_cannot_extend_the_total_drain_deadline (__main__.MaintenanceTests.test_health_probe_cannot_extend_the_total_drain_deadline) ... ok
+test_public_probe_does_not_accept_a_login_response_from_old_web (__main__.MaintenanceTests.test_public_probe_does_not_accept_a_login_response_from_old_web) ... ok
+test_public_probe_requires_503_marker_and_uninterrupted_get (__main__.MaintenanceTests.test_public_probe_requires_503_marker_and_uninterrupted_get) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.031s
+
+OK

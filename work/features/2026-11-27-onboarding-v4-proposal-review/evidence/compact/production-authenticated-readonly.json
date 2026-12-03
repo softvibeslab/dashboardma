@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "/context-ui-utils.js",
+      "status": 200
+    },
+    {
+      "name": "/context-files-ui.js",
+      "status": 200
+    },
+    {
+      "name": "/context-graph-ui.js",
+      "status": 200
+    },
+    {
+      "name": "/proposal-review-ui.js",
+      "status": 200
+    },
+    {
+      "name": "/context-workspace.css",
+      "status": 200
+    },
+    {
+      "name": "/api/cases/CASE/context",
+      "status": 401
+    },
+    {
+      "name": "/api/cases/CASE/context/graphs/CASE",
+      "status": 401
+    },
+    {
+      "name": "/api/cases/CASE/context",
+      "status": 200
+    },
+    {
+      "name": "/api/cases/CASE",
+      "status": 200
+    }
+  ],
+  "authorizedCasesRead": 1,
+  "extractor": {
+    "available": true,
+    "ocr": true,
+    "languages": [
+      "eng",
+      "spa"
+    ],
+    "identity": {
+      "id": "v4-native-context",
+      "version": "1",
+      "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+    }
+  },
+  "hermes": {
+    "available": true,
+    "profileId": "onboarding-v4"
+  },
+  "mutations": 0,
+  "humanMicrosoftLogin": false
+}

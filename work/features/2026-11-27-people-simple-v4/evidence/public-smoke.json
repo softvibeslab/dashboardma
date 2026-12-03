@@ -1,0 +1,119 @@
+{
+  "at": "2026-11-27T15:40:29.417Z",
+  "ok": true,
+  "checks": [
+    {
+      "name": "equipo.index.html",
+      "ok": true,
+      "status": 200,
+      "exactAsset": true
+    },
+    {
+      "name": "equipo.app.js",
+      "ok": true,
+      "status": 200,
+      "exactAsset": true
+    },
+    {
+      "name": "equipo.styles.css",
+      "ok": true,
+      "status": 200,
+      "exactAsset": true
+    },
+    {
+      "name": "people.index.html",
+      "ok": true,
+      "status": 200,
+      "exactAsset": true
+    },
+    {
+      "name": "people.app.js",
+      "ok": true,
+      "status": 200,
+      "exactAsset": true
+    },
+    {
+      "name": "people.styles.css",
+      "ok": true,
+      "status": 200,
+      "exactAsset": true
+    },
+    {
+      "name": "equipo.private-state",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "equipo.origin-protected",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "people.private-state",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "people.origin-protected",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "v4.directory-status-private",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "equipo.microsoft-login",
+      "ok": true,
+      "status": 302
+    }
+  ],
+  "v4": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "config.sso",
+        "ok": true,
+        "status": 200,
+        "detail": "Configuración V4 y modo SSO verificados."
+      },
+      {
+        "name": "routing.index",
+        "ok": true,
+        "status": 200,
+        "detail": "HTML de V4 identificado por su título."
+      },
+      {
+        "name": "assets.app.js",
+        "ok": true,
+        "status": 200,
+        "detail": "Asset disponible con contenido y MIME compatibles."
+      },
+      {
+        "name": "assets.context.js",
+        "ok": true,
+        "status": 200,
+        "detail": "Asset disponible con contenido y MIME compatibles."
+      },
+      {
+        "name": "assets.styles.css",
+        "ok": true,
+        "status": 200,
+        "detail": "Asset disponible con contenido y MIME compatibles."
+      },
+      {
+        "name": "private-auth.access",
+        "ok": true,
+        "status": 401,
+        "detail": "Acceso anónimo rechazado con HTTP 401 y código authentication."
+      },
+      {
+        "name": "private-auth.cases",
+        "ok": true,
+        "status": 401,
+        "detail": "Acceso anónimo rechazado con HTTP 401 y código authentication."
+      }
+    ]
+  }
+}

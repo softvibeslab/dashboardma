@@ -1,0 +1,47 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "asset": "question-workspace.css",
+      "status": 200,
+      "exactReleaseBytes": true
+    },
+    {
+      "asset": "question-workspace.js",
+      "status": 200,
+      "exactReleaseBytes": true
+    },
+    {
+      "asset": "chat.js",
+      "status": 200,
+      "exactReleaseBytes": true
+    },
+    {
+      "asset": "app.js",
+      "status": 200,
+      "exactReleaseBytes": true
+    },
+    {
+      "index": true,
+      "exactReleaseBytes": true,
+      "cspSelfOnlyStyles": true
+    },
+    {
+      "anonymousRoute": "/chat/sessions",
+      "status": 401
+    },
+    {
+      "anonymousRoute": "/questions/Q-synthetic/confirm",
+      "status": 401
+    },
+    {
+      "anonymousRoute": "/diagnosis",
+      "status": 401
+    },
+    {
+      "login": "Microsoft",
+      "status": 302,
+      "humanSSOSessionTested": false
+    }
+  ]
+}

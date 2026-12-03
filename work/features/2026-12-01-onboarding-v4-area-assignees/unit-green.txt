@@ -1,0 +1,22 @@
+✔ question workspace orders the current area first without deriving it from roles (1.76725ms)
+✔ suggestion is distinct from human response and does not confirm or autofill it (0.303416ms)
+✔ diagnosis explains incomplete coverage and preserves question proposals for explicit adoption (0.334ms)
+✔ rendering escapes source/user content and unknown suggestions are honest (0.215ms)
+✔ manual local rows remain editable and do not expose server actions before being saved (0.209542ms)
+✔ managed questions retain text editing without bypassing assignment or answer actions (14.15625ms)
+✔ unread sources and server analysis permissions remain explicit (0.427125ms)
+✔ legacy answers disclose first adoption and saved drafts are not confirmations (1.787666ms)
+✔ new manual questions offer only previously eligible assignees with display-name fallback (0.739ms)
+✔ question edit permission overrides generic editor controls without removing assigned response actions (1.159459ms)
+✔ area assignees include only eligible members including secondary memberships (1.02775ms)
+✔ individual assignment without an area preserves every eligible actor (0.149958ms)
+✔ area without eligible members offers the area inbox and explains the empty selector (0.158875ms)
+✔ saved incompatible owner is disclosed outside candidates and cannot be silently removed on load (0.270333ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 89.834875

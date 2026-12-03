@@ -1,0 +1,35 @@
+✔ diagnosis validates evidence, hypotheses, unknown answers and exact output shape (7.879291ms)
+✔ native diagnosis captures only shareable context, omits answer drafts and never mutates questions (2.2385ms)
+✔ partial coverage and pending human questions cannot be called sufficient (2.279292ms)
+✔ diagnosis IDs are stable, changes invalidate, and another authorized actor can review (2.039209ms)
+✔ diagnosis results are rejected when profile cites a source without executed read evidence (0.641167ms)
+✖ diagnosis binds the snapshot captured before inference even if caller state changes meanwhile (1.8105ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.357292
+
+✖ failing tests:
+
+test at test/v4-diagnosis.test.js:50:1
+✖ diagnosis binds the snapshot captured before inference even if caller state changes meanwhile (1.8105ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + '41a6d0e2c4a7364b625698f033c090184e1969c2a8bacdf3deaf049eec522916'
+  - '1abfd7750b5829bb85a58c14d2b5352db4ff3a59cd164396096b4ec97e0899a1'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-diagnosis.test.js:53:85)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '41a6d0e2c4a7364b625698f033c090184e1969c2a8bacdf3deaf049eec522916',
+    expected: '1abfd7750b5829bb85a58c14d2b5352db4ff3a59cd164396096b4ec97e0899a1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

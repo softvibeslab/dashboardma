@@ -1,0 +1,283 @@
+✖ eight bounded stages produce a complete reviewable proposal without saving functional fields (2.194208ms)
+✖ exact human selection applies fields, details and area questions once and retains scenario dependency (0.411042ms)
+✖ scenario selection requires its criterion and does not partially save on failure (0.235542ms)
+✖ failed stage requires explicit resume and never repeats completed stages (0.269625ms)
+✖ changed human functional or selected source makes old proposal obsolete without overwriting (0.267875ms)
+✖ unread citations and out-of-stage operations fail without admitting fabricated content (0.218792ms)
+✖ shared readers cannot access private jobs or apply another actors proposal (0.153917ms)
+✖ restart interrupts jobs durably and explicit resume retains completed results (0.150792ms)
+✖ profile failure and invalid input do not reserve a job or perform inference (0.143917ms)
+✖ details-only incorporation invalidates existing functional acceptance and discloses hypotheses (0.177667ms)
+✖ private artifact is literal reviewable markdown with versioned methodology and no context bodies (0.108458ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 0
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.445958
+
+✖ failing tests:
+
+test at test/v4-ecosystem-service.test.js:49:1
+✖ eight bounded stages produce a complete reviewable proposal without saving functional fields (2.194208ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:50:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:59:1
+✖ exact human selection applies fields, details and area questions once and retains scenario dependency (0.411042ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:60:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:71:1
+✖ scenario selection requires its criterion and does not partially save on failure (0.235542ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:72:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:77:1
+✖ failed stage requires explicit resume and never repeats completed stages (0.269625ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:78:33)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:85:1
+✖ changed human functional or selected source makes old proposal obsolete without overwriting (0.267875ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:86:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:91:1
+✖ unread citations and out-of-stage operations fail without admitting fabricated content (0.218792ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:93:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:98:1
+✖ shared readers cannot access private jobs or apply another actors proposal (0.153917ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:99:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:106:1
+✖ restart interrupts jobs durably and explicit resume retains completed results (0.150792ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:107:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:111:1
+✖ profile failure and invalid input do not reserve a job or perform inference (0.143917ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:112:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:116:1
+✖ details-only incorporation invalidates existing functional acceptance and discloses hypotheses (0.177667ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:117:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:122:1
+✖ private artifact is literal reviewable markdown with versioned methodology and no context bodies (0.108458ms)
+  AssertionError [ERR_ASSERTION]: Durable ecosystem service must exist
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:36:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:123:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

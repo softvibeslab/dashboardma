@@ -1,0 +1,9 @@
+✔ upload batch stays in its originating case, stops on conflict and waits for fresh metadata (1404.293708ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1467.533625

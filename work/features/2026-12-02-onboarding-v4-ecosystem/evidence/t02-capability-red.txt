@@ -1,0 +1,40 @@
+✔ eight bounded stages produce a complete reviewable proposal without saving functional fields (62.493833ms)
+✔ exact human selection applies fields, details and area questions once and retains scenario dependency (61.4475ms)
+✔ scenario selection requires its criterion and does not partially save on failure (47.441083ms)
+✔ failed stage requires explicit resume and never repeats completed stages (55.233958ms)
+✔ changed human functional or selected source makes old proposal obsolete without overwriting (46.000708ms)
+✔ unread citations and out-of-stage operations fail without admitting fabricated content (16.23025ms)
+✔ shared readers cannot access private jobs or apply another actors proposal (44.374ms)
+✔ restart interrupts jobs durably and explicit resume retains completed results (3.363375ms)
+✔ profile failure and invalid input do not reserve a job or perform inference (3.258084ms)
+✔ details-only incorporation invalidates existing functional acceptance and discloses hypotheses (48.416166ms)
+✔ private artifact is literal reviewable markdown with versioned methodology and no context bodies (47.278209ms)
+✔ canonical method bundle fits all eight native input budgets (112.026208ms)
+✔ details with an already managed question still invalidate functional approval (140.108042ms)
+✔ three failed attempts stop resuming and keep successful stages (31.164542ms)
+✔ edits during inference reject the captured result and stop remaining stages (11.970958ms)
+✔ stage-local operation keys cannot collide while assembling scenario references (41.077542ms)
+✖ missing diagnosis capability blocks admission before spending earlier stage calls (35.17ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 874.325958
+
+✖ failing tests:
+
+test at test/v4-ecosystem-service.test.js:162:1
+✖ missing diagnosis capability blocks admission before spending earlier stage calls (35.17ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:164:2)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

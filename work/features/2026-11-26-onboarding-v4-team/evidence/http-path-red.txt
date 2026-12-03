@@ -1,0 +1,36 @@
+✔ V4 HTTP isolates sessions, routes, input origins and private exports (36.19025ms)
+✔ V4 HTTP creates independent durable cases with idempotent creation and contextual filters (18.264333ms)
+✔ V4 HTTP enforces independent reviews and immutable accepted handoff; old acceptance cannot revive (19.0575ms)
+✔ V4 HTTP serializes conflicting writes and keeps comments non-authoritative (11.161667ms)
+✔ V4 HTTP SSO consumes exact signed identities without local fallback (4.106459ms)
+✔ V4 HTTP GET does not infer or read Azure and absent integrations remain explicit (5.09425ms)
+✔ V4 functional export preserves scenarios, declarations and acceptance evidence (5.651084ms)
+✖ V4 HTTP binds idempotency to decoded question targets (13.275583ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.506834
+
+✖ failing tests:
+
+test at test/v4-http.test.js:112:1
+✖ V4 HTTP binds idempotency to decoded question targets (13.275583ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"question-not-found","message":"Pregunta no encontrada."}}
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-http.test.js:117:111)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

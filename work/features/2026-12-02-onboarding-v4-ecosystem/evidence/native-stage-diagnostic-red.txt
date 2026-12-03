@@ -1,0 +1,53 @@
+FFFF
+======================================================================
+FAIL: test_known_inference_budget_error_preserves_code_without_raw_result (__main__.NativeDiagnosticTests.test_known_inference_budget_error_preserves_code_without_raw_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-native-stage-diagnostic.py", line 72, in test_known_inference_budget_error_preserves_code_without_raw_result
+    result,events=self.run_probe({'actorId':'synthetic-ecosystem-smoke','fail':True},broker=fake)
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-native-stage-diagnostic.py", line 36, in run_probe
+    self.assertTrue(SCRIPT.is_file(), 'the isolated diagnostic does not exist yet')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : the isolated diagnostic does not exist yet
+
+======================================================================
+FAIL: test_parser_failure_keeps_reference_shape_and_safe_stack_without_exception_text (__main__.NativeDiagnosticTests.test_parser_failure_keeps_reference_shape_and_safe_stack_without_exception_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-native-stage-diagnostic.py", line 60, in test_parser_failure_keeps_reference_shape_and_safe_stack_without_exception_text
+    result,events=self.run_probe({'actorId':'synthetic-ecosystem-smoke','fail':True})
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-native-stage-diagnostic.py", line 36, in run_probe
+    self.assertTrue(SCRIPT.is_file(), 'the isolated diagnostic does not exist yet')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : the isolated diagnostic does not exist yet
+
+======================================================================
+FAIL: test_rejects_non_synthetic_actor_before_importing_broker (__main__.NativeDiagnosticTests.test_rejects_non_synthetic_actor_before_importing_broker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-native-stage-diagnostic.py", line 46, in test_rejects_non_synthetic_actor_before_importing_broker
+    result,events=self.run_probe({'actorId':'other-actor'},broker="raise RuntimeError('must-not-import')")
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-native-stage-diagnostic.py", line 36, in run_probe
+    self.assertTrue(SCRIPT.is_file(), 'the isolated diagnostic does not exist yet')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : the isolated diagnostic does not exist yet
+
+======================================================================
+FAIL: test_success_emits_metrics_only_without_daemon_or_database (__main__.NativeDiagnosticTests.test_success_emits_metrics_only_without_daemon_or_database)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-native-stage-diagnostic.py", line 51, in test_success_emits_metrics_only_without_daemon_or_database
+    result,events=self.run_probe({'actorId':'synthetic-ecosystem-smoke'})
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-native-stage-diagnostic.py", line 36, in run_probe
+    self.assertTrue(SCRIPT.is_file(), 'the isolated diagnostic does not exist yet')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : the isolated diagnostic does not exist yet
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=4)

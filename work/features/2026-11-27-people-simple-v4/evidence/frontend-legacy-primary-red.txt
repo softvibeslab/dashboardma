@@ -1,0 +1,15 @@
+✖ Equipo browser: search, multiple areas, principal, legacy preservation, conflict, archive, XSS, mobile and reader (3227.045208ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3423.36675
+
+✖ failing tests:
+
+test at test/people-simple-browser.test.js:14:1
+✖ Equipo browser: search, multiple areas, principal, legacy preservation, conflict, archive, XSS, mobile and reader (3227.045208ms)
+  [Error: ENOTEMPTY: directory not empty, rmdir '/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/people-simple-browser-7NeIlM/chrome'] { errno: -66, code: 'ENOTEMPTY', syscall: 'rmdir', path: '/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/people-simple-browser-7NeIlM/chrome' }

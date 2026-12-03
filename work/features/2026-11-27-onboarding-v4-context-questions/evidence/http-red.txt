@@ -1,0 +1,157 @@
+✖ diagnosis is reviewable without functional mutation and explicit area membership drives UI (153.033583ms)
+✖ adopt, claim, save draft and confirm keeps AI distinct and reanalysis follows confirmation (42.263291ms)
+✖ assignment cannot manufacture access and only one eligible area member claims (25.311042ms)
+✖ confirmation receipt replays once and wrong actor or stale version cannot replace it (17.611459ms)
+✖ failed diagnosis keeps safe durable state and never adopts a partial model response (25.495375ms)
+✖ enrichment first obtains diagnosis then invokes documentary purpose on the same profile (69.49ms)
+✖ question chat is bound to its question and cannot copy general/private history (26.840917ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 797.838541
+
+✖ failing tests:
+
+test at test/v4-questions-http.test.js:18:1
+✖ diagnosis is reviewable without functional mutation and explicit area membership drives UI (153.033583ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 202
+
+      at Object.analyze (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:14:68)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:18:162)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 202,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-questions-http.test.js:19:1
+✖ adopt, claim, save draft and confirm keeps AI distinct and reanalysis follows confirmation (42.263291ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 202
+
+      at analyze (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:14:68)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Object.adopt (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:15:32)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:19:136)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 202,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-questions-http.test.js:20:1
+✖ assignment cannot manufacture access and only one eligible area member claims (25.311042ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 202
+
+      at analyze (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:14:68)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Object.adopt (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:15:32)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:20:123)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 202,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-questions-http.test.js:21:1
+✖ confirmation receipt replays once and wrong actor or stale version cannot replace it (17.611459ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 202
+
+      at analyze (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:14:68)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Object.adopt (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:15:32)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:21:130)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 202,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-questions-http.test.js:22:1
+✖ failed diagnosis keeps safe durable state and never adopts a partial model response (25.495375ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 202
+
+      at Object.analyze (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:14:68)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:22:144)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 202,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-questions-http.test.js:23:1
+✖ enrichment first obtains diagnosis then invokes documentary purpose on the same profile (69.49ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  -   'diagnose',
+      'documentary'
+    ]
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:23:449)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'documentary' ],
+    expected: [ 'diagnose', 'documentary' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-questions-http.test.js:24:1
+✖ question chat is bound to its question and cannot copy general/private history (26.840917ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 202
+
+      at analyze (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:14:68)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Object.adopt (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:15:32)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-http.test.js:24:124)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 202,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

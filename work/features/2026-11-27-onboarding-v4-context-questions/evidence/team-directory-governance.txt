@@ -1,0 +1,4 @@
+Command: bash install/verify-governance.sh <governance-root> --profile <product-profile> --feature work/features/2026-11-27-onboarding-v4-context-questions --strict
+Exit: 0
+OK: adapters sincronizados con la fuente neutral (16 agentes, 13 skills, 6 rules, 7 bloques multi-herramienta).
+OK: metodologia y plantillas de gobierno completas.

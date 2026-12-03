@@ -1,0 +1,129 @@
+✖ chat history keeps at most six recent complete turns without changing saved messages (0.830333ms)
+✖ chat history counts UTF8 and JSON escaping and retains the exact newest turn (0.223375ms)
+✖ chat history respects the exact serialized boundary without cutting a human instruction (0.07925ms)
+✖ an oversized latest turn produces an empty inference window instead of an older or truncated conversation (0.079792ms)
+✖ HTTP chat continues after a 32000-byte answer while the complete answer remains readable (173.710083ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 265.755958
+
+✖ failing tests:
+
+test at test/v4-chat-history-budget.test.js:20:1
+✖ chat history keeps at most six recent complete turns without changing saved messages (0.830333ms)
+  AssertionError [ERR_ASSERTION]: Chat must select complete recent turns within a serialized byte budget.
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at bounded (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:16:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:22:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-history-budget.test.js:26:1
+✖ chat history counts UTF8 and JSON escaping and retains the exact newest turn (0.223375ms)
+  AssertionError [ERR_ASSERTION]: Chat must select complete recent turns within a serialized byte budget.
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at bounded (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:16:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:30:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-history-budget.test.js:36:1
+✖ chat history respects the exact serialized boundary without cutting a human instruction (0.07925ms)
+  AssertionError [ERR_ASSERTION]: Chat must select complete recent turns within a serialized byte budget.
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at bounded (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:16:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:38:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-history-budget.test.js:42:1
+✖ an oversized latest turn produces an empty inference window instead of an older or truncated conversation (0.079792ms)
+  AssertionError [ERR_ASSERTION]: Chat must select complete recent turns within a serialized byte budget.
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at bounded (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:16:9)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:44:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-history-budget.test.js:49:1
+✖ HTTP chat continues after a 32000-byte answer while the complete answer remains readable (173.710083ms)
+  AssertionError [ERR_ASSERTION]: A large saved answer must not overflow the next inference window.
+  + actual - expected
+
+  + 'failed'
+  - 'completed'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:94:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

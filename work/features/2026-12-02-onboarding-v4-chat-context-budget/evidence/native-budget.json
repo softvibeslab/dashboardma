@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "nativeRuntime": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+  "productionWrites": 0,
+  "providerRequests": 0,
+  "results": [
+    {
+      "batches": 1,
+      "toolCalls": 4,
+      "inferences": 2,
+      "sizes": [
+        {
+          "bodyBytes": 35465,
+          "providerBytes": 35369
+        },
+        {
+          "bodyBytes": 40000,
+          "providerBytes": 39883
+        }
+      ],
+      "partialReadCount": 6
+    },
+    {
+      "batches": 2,
+      "toolCalls": 4,
+      "inferences": 3,
+      "sizes": [
+        {
+          "bodyBytes": 35465,
+          "providerBytes": 35369
+        },
+        {
+          "bodyBytes": 38308,
+          "providerBytes": 38177
+        },
+        {
+          "bodyBytes": 39995,
+          "providerBytes": 39829
+        }
+      ],
+      "partialReadCount": 6
+    }
+  ]
+}

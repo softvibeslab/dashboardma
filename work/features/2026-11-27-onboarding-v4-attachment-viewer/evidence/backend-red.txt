@@ -1,0 +1,220 @@
+✖ attachment endpoint serves literal UTF-8 from root and child without changing source or case (46.057125ms)
+✖ attachment previews verify supported binary types and Office downloads preserve original bytes (10.728333ms)
+✖ attachment endpoint denies unauthenticated and unauthorized users and rechecks grants (6.534167ms)
+✖ attachment endpoint rechecks access after fetching and does not expose bytes after revocation (5.356916ms)
+✖ attachment endpoint requires exact source, work item, attachment and immutable snapshot integrity (8.182917ms)
+✖ attachment retrieval rejects absent relation, external origin and unsafe path before fetching (24.812792ms)
+✔ attachment route rejects unsupported query parameters and invalid modes (8.718666ms)
+✖ attachment preview rejects invalid UTF-8 and binary/type masquerading without altering originals (5.226875ms)
+✖ attachment text limits apply independently to UTF-8 bytes and character count (6.075875ms)
+✖ attachment byte limits are enforced with and without Content-Length, preserving exact 20 MiB download (13.551292ms)
+✖ attachment transport exposes actionable errors without raw upstream details (8.695917ms)
+✖ attachment filenames cannot inject headers or paths and active downloads cannot render inline (3.808042ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 1
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.156542
+
+✖ failing tests:
+
+test at test/v4-attachments-http.test.js:44:1
+✖ attachment endpoint serves literal UTF-8 from root and child without changing source or case (46.057125ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:46:68)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments-http.test.js:52:1
+✖ attachment previews verify supported binary types and Office downloads preserve original bytes (10.728333ms)
+  AssertionError [ERR_ASSERTION]: image.png: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:54:129)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments-http.test.js:60:1
+✖ attachment endpoint denies unauthenticated and unauthorized users and rechecks grants (6.534167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 403
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:61:82)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments-http.test.js:68:1
+✖ attachment endpoint rechecks access after fetching and does not expose bytes after revocation (5.356916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 403
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:71:42)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments-http.test.js:74:1
+✖ attachment endpoint requires exact source, work item, attachment and immutable snapshot integrity (8.182917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 409
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:79:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments-http.test.js:82:1
+✖ attachment retrieval rejects absent relation, external origin and unsafe path before fetching (24.812792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:86:115)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments-http.test.js:95:1
+✖ attachment preview rejects invalid UTF-8 and binary/type masquerading without altering originals (5.226875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 415
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:96:134)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 415,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments-http.test.js:101:1
+✖ attachment text limits apply independently to UTF-8 bytes and character count (6.075875ms)
+  AssertionError [ERR_ASSERTION]: bytes=1048576 chars=349526
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:103:198)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments-http.test.js:106:1
+✖ attachment byte limits are enforced with and without Content-Length, preserving exact 20 MiB download (13.551292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:108:46)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments-http.test.js:113:1
+✖ attachment transport exposes actionable errors without raw upstream details (8.695917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 410
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:114:219)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 410,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-attachments-http.test.js:119:1
+✖ attachment filenames cannot inject headers or paths and active downloads cannot render inline (3.808042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 415
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:120:164)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 415,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

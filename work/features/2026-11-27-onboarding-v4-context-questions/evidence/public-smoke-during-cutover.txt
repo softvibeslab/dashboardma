@@ -1,0 +1,47 @@
+{
+  "ok": false,
+  "checks": [
+    {
+      "name": "config.sso",
+      "ok": false,
+      "status": 302,
+      "detail": "La ruta redirige; no demuestra una publicación V4."
+    },
+    {
+      "name": "routing.index",
+      "ok": false,
+      "status": 302,
+      "detail": "La ruta redirige; no demuestra una publicación V4."
+    },
+    {
+      "name": "assets.app.js",
+      "ok": false,
+      "status": 404,
+      "detail": "La ruta pública no devuelve HTTP 200."
+    },
+    {
+      "name": "assets.context.js",
+      "ok": false,
+      "status": 404,
+      "detail": "La ruta pública no devuelve HTTP 200."
+    },
+    {
+      "name": "assets.styles.css",
+      "ok": false,
+      "status": 404,
+      "detail": "La ruta pública no devuelve HTTP 200."
+    },
+    {
+      "name": "private-auth.access",
+      "ok": false,
+      "status": 302,
+      "detail": "La ruta redirige; no demuestra una publicación V4."
+    },
+    {
+      "name": "private-auth.cases",
+      "ok": false,
+      "status": 302,
+      "detail": "La ruta redirige; no demuestra una publicación V4."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{"event":"stage-start","stage":"functional-overview","intent":"propose","inputBytes":14218,"contextBytes":11717}
+{"event":"stage-returned","stage":"functional-overview","intent":"propose","inputBytes":14218,"contextBytes":11717,"status":"returned","milliseconds":21907,"readSources":11,"operations":1,"sections":0,"questions":0}
+{"event":"stage-start","stage":"scope","intent":"propose","inputBytes":15065,"contextBytes":11714}
+{"event":"stage-returned","stage":"scope","intent":"propose","inputBytes":15065,"contextBytes":11714,"status":"returned","milliseconds":29030,"readSources":11,"operations":4,"sections":0,"questions":0}
+{"event":"stage-start","stage":"rules","intent":"propose","inputBytes":15620,"contextBytes":11723}
+{"event":"stage-failed","stage":"rules","intent":"propose","inputBytes":15620,"contextBytes":11723,"status":"failed","milliseconds":16636,"code":"profile-unavailable"}
+{"event":"job-finished","status":"failed","error":"profile-unavailable","stages":[{"id":"functional-overview","status":"completed","attempts":1,"error":null},{"id":"scope","status":"completed","attempts":1,"error":null},{"id":"rules","status":"failed","attempts":1,"error":"profile-unavailable"},{"id":"acceptance","status":"pending","attempts":0,"error":null},{"id":"business-context","status":"pending","attempts":0,"error":null},{"id":"quality-security","status":"pending","attempts":0,"error":null},{"id":"implementation-handoff","status":"pending","attempts":0,"error":null},{"id":"questions","status":"pending","attempts":0,"error":null}]}
+{"result":"FAIL","code":"ERR_ASSERTION","message":"All eight stages must pass the V4 contract"}

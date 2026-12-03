@@ -1,0 +1,23 @@
+✔ eight bounded stages produce a complete reviewable proposal without saving functional fields (68.904584ms)
+✔ exact human selection applies fields, details and area questions once and retains scenario dependency (59.607583ms)
+✔ scenario selection requires its criterion and does not partially save on failure (45.222916ms)
+✔ failed stage requires explicit resume and never repeats completed stages (54.468334ms)
+✔ changed human functional or selected source makes old proposal obsolete without overwriting (45.90325ms)
+✔ unread citations and out-of-stage operations fail without admitting fabricated content (17.359459ms)
+✔ shared readers cannot access private jobs or apply another actors proposal (46.199958ms)
+✔ restart interrupts jobs durably and explicit resume retains completed results (3.74175ms)
+✔ profile failure and invalid input do not reserve a job or perform inference (2.152375ms)
+✔ details-only incorporation invalidates existing functional acceptance and discloses hypotheses (48.799709ms)
+✔ private artifact is literal reviewable markdown with versioned methodology and no context bodies (44.10675ms)
+✔ canonical method bundle fits all eight native input budgets (120.730625ms)
+✔ details with an already managed question still invalidate functional approval (132.703167ms)
+✔ three failed attempts stop resuming and keep successful stages (23.823458ms)
+✔ edits during inference reject the captured result and stop remaining stages (10.479291ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 788.707917

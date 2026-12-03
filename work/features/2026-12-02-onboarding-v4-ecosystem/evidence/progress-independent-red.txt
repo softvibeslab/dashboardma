@@ -1,0 +1,119 @@
+✔ progress excludes justified non-applicable requirements and floors completed applicable checks (6.117875ms)
+✔ a manual context can complete without Azure and its review cannot revive after A-B-A (2.050166ms)
+✔ partial selected sources require a reasoned review and selection A-B-A invalidates it (1.404709ms)
+✔ question progress distinguishes legacy text, confirmed decisions and invalidation (3.988834ms)
+✖ existing confirmed questions do not conceal an outdated diagnosis (1.325083ms)
+✖ existing confirmed questions do not conceal a new blocking proposal (0.870833ms)
+✖ saved acceptance cannot give review or delivery a complete gate while new functional requirements are missing (0.925084ms)
+✖ a real current handoff increases delivery completion and becomes pending when the functional changes (1.707041ms)
+✔ open criterion observations stay visible and a real resolution clears them (0.881459ms)
+✖ no question inventory or diagnosis reports unevaluated instead of a fabricated 100 percent (0.628166ms)
+✔ critical guidance follows declared dependencies and never invents an order between independent questions (0.825833ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 6
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87.039625
+
+✖ failing tests:
+
+test at test/v4-ecosystem-progress.test.js:69:1
+✖ existing confirmed questions do not conceal an outdated diagnosis (1.325083ms)
+  AssertionError [ERR_ASSERTION]: outdated diagnosis must remain visible with existing questions
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-progress.test.js:72:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-progress.test.js:75:1
+✖ existing confirmed questions do not conceal a new blocking proposal (0.870833ms)
+  AssertionError [ERR_ASSERTION]: new blocking proposals cannot disappear behind confirmed questions
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-progress.test.js:77:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-progress.test.js:80:1
+✖ saved acceptance cannot give review or delivery a complete gate while new functional requirements are missing (0.925084ms)
+  AssertionError [ERR_ASSERTION]: review must disclose incomplete required dependencies
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-progress.test.js:84:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-progress.test.js:89:1
+✖ a real current handoff increases delivery completion and becomes pending when the functional changes (1.707041ms)
+  AssertionError [ERR_ASSERTION]: real model handoff should complete the functional delivery
+  
+  66 !== 100
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-progress.test.js:93:69)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 66,
+    expected: 100,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-progress.test.js:105:1
+✖ no question inventory or diagnosis reports unevaluated instead of a fabricated 100 percent (0.628166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'questions.analysis'
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-progress.test.js:108:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'questions.analysis',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

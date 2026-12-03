@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "dnsResolved": true,
+  "httpsStatus": 200,
+  "directMetadata": {
+    "connected": false,
+    "code": "ECONNREFUSED"
+  }
+}

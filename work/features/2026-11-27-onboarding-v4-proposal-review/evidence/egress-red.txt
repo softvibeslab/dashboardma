@@ -1,0 +1,40 @@
+FFF
+======================================================================
+FAIL: test_host_control_rejects_new_connections (__main__.PolicyTests.test_host_control_rejects_new_connections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-egress.test.py", line 32, in test_host_control_rejects_new_connections
+    self.assertEqual(egress.rules_for(4, 'input'), [['-m','conntrack','--ctstate','ESTABLISHED,RELATED','-j','RETURN'],['-j','REJECT']])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [['-m', 'conntrack', '--ctstate', 'ESTABLI[44 chars]CT']]
+
+Second list contains 2 additional elements.
+First extra element 0:
+['-m', 'conntrack', '--ctstate', 'ESTABLISHED,RELATED', '-j', 'RETURN']
+
+- []
++ [['-m', 'conntrack', '--ctstate', 'ESTABLISHED,RELATED', '-j', 'RETURN'],
++  ['-j', 'REJECT']]
+
+======================================================================
+FAIL: test_ipv6_denies_transition_and_non_global_addresses (__main__.PolicyTests.test_ipv6_denies_transition_and_non_global_addresses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-egress.test.py", line 28, in test_ipv6_denies_transition_and_non_global_addresses
+    self.assertIn(['!','-d','2000::/3','-j','REJECT'], rules)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['!', '-d', '2000::/3', '-j', 'REJECT'] not found in []
+
+======================================================================
+FAIL: test_outbound_allows_existing_then_only_public_http (__main__.PolicyTests.test_outbound_allows_existing_then_only_public_http)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-egress.test.py", line 19, in test_outbound_allows_existing_then_only_public_http
+    self.assertTrue(rules, 'Container egress policy must exist')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : Container egress policy must exist
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

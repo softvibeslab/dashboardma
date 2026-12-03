@@ -1,0 +1,178 @@
+✖ directory accepts explicit archive state and rejects non-boolean active values (15.861667ms)
+✖ directory content hash normalizes legacy active values and ordering but binds archive state (9.128125ms)
+✖ same directory instance sees atomic replacements and rejects archive edits without a new revision (38.62ms)
+✖ archived areas reject new question classifications without removing historical membership (10.753834ms)
+✖ existing archived questions can retain their area, be claimed, drafted and confirmed by eligible members (2.623833ms)
+✖ question selector offers active areas plus the current archived area and preserves its label (1.807375ms)
+✖ diagnosis sends only active areas and rejects model classifications into archived areas (9.102625ms)
+✖ team directory status uses exact SSO identity, reveals only revision/hash, and consumes atomic updates (287.149459ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 940.442584
+
+✖ failing tests:
+
+test at test/v4-team-directory-active.test.js:23:1
+✖ directory accepts explicit archive state and rejects non-boolean active values (15.861667ms)
+  Error: El directorio de áreas requiere una configuración válida.
+      at bad (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:5:36)
+      at exact (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:7:92)
+      at Module.validateTeamDirectory (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:14:43)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:24:25)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    status: 503,
+    code: 'team-directory-invalid'
+  }
+
+test at test/v4-team-directory-active.test.js:28:1
+✖ directory content hash normalizes legacy active values and ordering but binds archive state (9.128125ms)
+  AssertionError [ERR_ASSERTION]: directory consumers need the same semantic content hash
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:29:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-team-directory-active.test.js:37:1
+✖ same directory instance sees atomic replacements and rejects archive edits without a new revision (38.62ms)
+  Error: El directorio de áreas requiere una configuración válida.
+      at bad (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:5:36)
+      at TeamDirectory.load (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:20:723)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:41:96)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    status: 503,
+    code: 'team-directory-invalid'
+  }
+
+test at test/v4-team-directory-active.test.js:47:1
+✖ archived areas reject new question classifications without removing historical membership (10.753834ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+
+  Caught error:
+
+  Error: El directorio de áreas requiere una configuración válida.
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:48:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: El directorio de áreas requiere una configuración válida.
+        at bad (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:5:36)
+        at exact (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:7:92)
+        at validateTeamDirectory (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:14:43)
+        at applyQuestionAction (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/question-workflow.js:21:131)
+        at act (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:20:52)
+        at candidate.id (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:48:20)
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:48:9)
+        at Test.runInAsyncScope (node:async_hooks:227:14),
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/v4-team-directory-active.test.js:54:1
+✖ existing archived questions can retain their area, be claimed, drafted and confirmed by eligible members (2.623833ms)
+  Error: El directorio de áreas requiere una configuración válida.
+      at bad (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:5:36)
+      at exact (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:7:92)
+      at validateTeamDirectory (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:14:43)
+      at projectQuestionWorkspace (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/question-workflow.js:50:61)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:55:40)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    status: 503,
+    code: 'team-directory-invalid'
+  }
+
+test at test/v4-team-directory-active.test.js:63:1
+✖ question selector offers active areas plus the current archived area and preserves its label (1.807375ms)
+  Error: El directorio de áreas requiere una configuración válida.
+      at bad (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:5:36)
+      at exact (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:7:92)
+      at validateTeamDirectory (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/team-directory.js:14:43)
+      at projectQuestionWorkspace (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/src/onboarding-v4/question-workflow.js:50:61)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:65:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    status: 503,
+    code: 'team-directory-invalid'
+  }
+
+test at test/v4-team-directory-active.test.js:70:1
+✖ diagnosis sends only active areas and rejects model classifications into archived areas (9.102625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      {
+  +     id: 'qa',
+  +     name: 'QA histórico'
+  +   },
+  +   {
+        id: 'backend',
+        name: 'Backend'
+      }
+    ]
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-active.test.js:73:149)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { id: 'qa', name: 'QA histórico' }, { id: 'backend', name: 'Backend' } ],
+    expected: [ { id: 'backend', name: 'Backend' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-team-directory-status.test.js:10:1
+✖ team directory status uses exact SSO identity, reveals only revision/hash, and consumes atomic updates (287.149459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/v4-team-directory-status.test.js:20:69)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

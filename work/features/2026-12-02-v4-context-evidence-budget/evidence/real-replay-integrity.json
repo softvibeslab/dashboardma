@@ -1,0 +1,14 @@
+{
+  "before": {
+    "bytes": 515617,
+    "sha256": "5b6c933d1b44665e79eff47593605a6cec8a95e7576c183773ce05abffae3a83"
+  },
+  "after": {
+    "at": "2026-12-02T15:49:27.302Z",
+    "sha256": "5b6c933d1b44665e79eff47593605a6cec8a95e7576c183773ce05abffae3a83",
+    "bytes": 515617,
+    "revision": 38,
+    "functionalVersion": 6
+  },
+  "unchanged": true
+}

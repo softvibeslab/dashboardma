@@ -1,0 +1,47 @@
+✔ context offers the mounted file and graph workspace for manual cases (2.952209ms)
+✔ summary selection hides reviewed-summary inclusion until enrichment is chosen (0.15575ms)
+✔ documentary binding carries selection revision and explicit partial consent (0.379959ms)
+✔ history provides explicit reopen for a proposal and explains obsolete execution (0.391375ms)
+✔ selected registered and OCR partial sources require consent; excluded sources do not (0.099916ms)
+✔ source inventory preserves explicit registered URL, immutable capture date and literal names (0.284416ms)
+✔ OCR coverage reports only actual engine units and scale, never confidence about facts (0.091625ms)
+✔ graph projects only server edges, explicit basis and equivalent textual list (0.252042ms)
+✔ point filters preserve explicit no-area and never derive areas from actor roles (0.131959ms)
+✔ only the initiating tab same-case completed proposal opens once and receipt retains shared IDs (0.155625ms)
+✔ delivery follows the three template blocks and displays the saved enriched story (13.308291ms)
+✔ delivery identifies Azure and V4 separately and never turns project IDs into customer names (0.798958ms)
+✔ delivery preserves explicit non-applicability and exposes uncaptured technical fields honestly (0.361375ms)
+✔ current acceptance is visible to readers without handoff permission and never inferred from workflow alone (2.206167ms)
+✔ a later return decision supersedes an earlier matching acceptance (0.261958ms)
+✔ documentary control shows real R/A assignments and acceptance evidence without manufactured signatures (0.326208ms)
+✔ version control uses version audit events rather than the timestamp and actor archiving an old snapshot (0.448791ms)
+✔ delivery annexes retain scope, complete planned scenarios, questions and saved source references (0.28075ms)
+✔ all document content stays escaped and executable links remain plain text (0.712708ms)
+✔ V4 inherited source projection strips active markup and decodes readable paragraphs without mutating input (0.845583ms)
+✔ V4 canonical source link accepts only the server-bound Azure project and item URL (0.146584ms)
+✔ V4 Contexto is the default first step and distinguishes read source, partial comments and unread attachments (13.259792ms)
+✔ V4 summary presents cited groups and attachment limits instead of raw JSON as primary content (0.1165ms)
+✔ V4 reviewed summary and saved guidance are bound to current documentary source and latest summary (0.113791ms)
+✔ V4 instruction is an explicit editable guidance action and inclusion requires exact reviewed summary (0.476792ms)
+✔ V4 proposal incorporation becomes unavailable when saved guidance changes after generation (0.366875ms)
+✔ V4 enrichment proposal becomes unavailable if its included reviewed summary is superseded (0.090542ms)
+✔ V4 queue renders actionable independent cases and escapes source text (0.819375ms)
+✔ V4 empty queue is honest and offers creation without seeded examples (0.104416ms)
+✔ V4 question owner can answer without editor privilege (0.370416ms)
+✔ V4 review and handoff actions require server permissions (0.692917ms)
+✔ V4 mutation envelope uses reviewed revision and never grants roles (0.383708ms)
+✔ V4 version comparison reports changed human fields, safe URLs reject executable schemes (0.128291ms)
+✔ V4 inference uses execution ID without an extra mutation receipt field (0.069416ms)
+✔ V4 manual case has no inference action even with a configured adapter (0.473334ms)
+✔ V4 criterion discussion stays current after an unrelated functional edit (0.151708ms)
+✔ V4 editor without coordination cannot change a question assignee from the form (0.149042ms)
+✔ V4 failed generation explains safe codes and keeps unknown details private (0.140667ms)
+✔ V4 preview and proposals disclose partial context with escaped source references (0.276291ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.209208
