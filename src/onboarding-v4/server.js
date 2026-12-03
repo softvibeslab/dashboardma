@@ -157,6 +157,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
    const url=new URL(req.url,'http://localhost');
    // Reporte de descubrimiento publicado: /dashboard/enrich/<id azure>/ tras la MISMA sesión.
    // Solo ids numéricos exactos (enrich/sfa y similares siguen en su servicio estático).
+   if(/^\/dashboard\/enrich\/[0-9]{1,10}$/.test(url.pathname)){res.writeHead(301,{location:url.pathname+'/'});return res.end();}
    const published=url.pathname.match(/^\/dashboard\/enrich\/([0-9]{1,10})\/(?:index\.html)?$/);
    if(published){
     if(req.method!=='GET')fail(405,'method','Solo lectura.');
