@@ -3,7 +3,7 @@
 **Readiness:** EN REVISION
 **ID:** HU-V4-2026-010
 **Solicitante:** Roger GV (coordinador)
-**Product Owner (aprueba):** pendiente de nombrar
+**Product Owner (aprueba):** Estrella (designada por el solicitante, chat 2026-12-03; identidad corporativa por confirmar en People)
 **Enriquecido por:** Agente IA (Claude) — harness Ecosistema 360
 **Fecha:** 2026-12-03
 **Version:** v4 (decisiones y confirmaciones del solicitante 2026-12-03 incorporadas)

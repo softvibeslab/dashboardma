@@ -3,7 +3,7 @@
 **Status:** draft
 **Feature:** v4-azure-import-enriquecimiento-inicial
 **Product:** Onboarding V4 (dashboard MobilityApps)
-**Owner:** Product Owner del proyecto (pendiente de nombrar); solicitante: Rogelio Garcia
+**Owner:** Estrella (PO, designada 2026-12-03); solicitante: Rogelio Garcia
 **Date:** 2026-12-03
 **Historia:** `work/stories/2026-12-03-v4-azure-import-enriquecimiento-inicial.md` (Readiness: EN REVISION — debe estar LISTA antes de desarrollo)
 
@@ -95,7 +95,7 @@ sección 24 del expediente).
 |---|---|
 | Solicitante | Rogelio Garcia |
 | Administradores de configuración (allowlist) | Rogelio Garcia, Mauricio Solano |
-| PO (aprueba historia y CP1/CP2) | pendiente de nombrar |
+| PO (aprueba historia y CP1/CP2) | Estrella (identidad por confirmar en People) |
 | Backend lead / Arquitectura (ADR Q-14) | pendiente |
 | Frontend, QA, Infra | pendiente |
 
@@ -108,7 +108,7 @@ XL — ≈ 211 h con contingencia (rango 117–264 h), 6–7 semanas, 6 entregas
 
 - [x] Historia citada (`work/stories/2026-12-03-v4-azure-import-enriquecimiento-inicial.md`) — aún EN REVISION; debe quedar LISTA antes de CP3
 - [x] Carril confirmado: Contrato CP0–CP5
-- [ ] PO nombrado y aprobación de CP0
+- [x] PO nombrada: Estrella (falta su aprobación de CP0)
 - [ ] Q-10 (base de código consolidada) con plan acordado
 - **Siguiente checkpoint:** CP1 (SRS) + ADR Q-14 en borrador
 - **Riesgos principales:** base de código V4 sin consolidar (Q-10); superficie nueva de datos sensibles (bóveda); costo de inferencia sin tope calibrado hasta tener datos de C7
