@@ -17,6 +17,7 @@ const users=[
  {id:'pa',name:'Persona A',email:'pa@example.test',roles:[]},
  {id:'pb',name:'Persona B',email:'pb@example.test',roles:[]},
  {id:'pd',name:'Persona D',email:'pd@example.test',roles:[]},
+ {id:'pe@corp.test',name:'Persona E',email:'pe@corp.test',roles:[]},
 ].map(u=>({...u,token:`synthetic-board-${u.id}-token-2026`}));
 // DS-01: directorio simulado.
 const directory=(revision=1,memberships)=>({schema:'onboarding.v4.team-directory.v1',revision,
@@ -264,6 +265,28 @@ test('idempotent_retry_survives_person_leaving_directory',async t=>{
  const retry=await f.action({action:'set-area-owner',areaCode:'BE',actorId:'pa'},{clientRequestId,expectedRevision:0});
  assert.equal(retry.status,200,JSON.stringify(retry.body));
  assert.equal(retry.body.revision,first.body.revision);
+});
+
+// T08 · NFR-06 en producción: hay ids de actor que son correos; nunca salen en la respuesta.
+test('email_shaped_actor_ids_are_never_exposed',async t=>{
+ const f=await fixture(t);
+ await writeFile(f.directoryFile,JSON.stringify(directory(2,[...directory().memberships,{actorId:'pe@corp.test',primaryAreaId:'backend',areaIds:['backend']}])));
+ const v=(await f.board()).body,pe=v.people.find(p=>p.name==='Persona E');
+ assert.ok(pe,'Persona E elegible');
+ assert.doesNotMatch(JSON.stringify(v),/@/);
+ assert.equal(v.people.find(p=>p.name==='Persona A').actorId,'pa','ids que no son correo no cambian');
+ const r=await f.action({action:'set-area-owner',areaCode:'BE',actorId:pe.actorId});
+ assert.equal(r.status,200,JSON.stringify(r.body));
+ assert.equal(f.area(r.body,'BE').owner.actorId,pe.actorId);
+ assert.equal(f.area(r.body,'BE').owner.name,'Persona E');
+ assert.equal(f.area(r.body,'BE').owner.inArea,true);
+ assert.doesNotMatch(JSON.stringify(r.body),/@/);
+ const stored=JSON.parse(await readFile(path.join(f.dataDir,'assignment-boards',BOARD+'.json'),'utf8'));
+ assert.equal(stored.areaOwners.BE,'pe@corp.test','el almacén guarda el id real');
+ const raw=await f.action({action:'set-area-owner',areaCode:'BE',actorId:'pe@corp.test'});
+ assert.equal(raw.status,400);assert.equal(raw.body.error.code,'person-not-in-directory');
+ const again=(await f.board('e1')).body;
+ assert.equal(again.people.find(p=>p.name==='Persona E').actorId,pe.actorId,'referencia estable');
 });
 
 // T03 · NFR-01: tamaño del tablero SFA (16 preguntas, 140 tareas, 9 áreas).
