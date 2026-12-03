@@ -66,7 +66,7 @@ export class QuestionService{
  }
  schedule(caseId,actor,cause){
   const key=caseId+':'+actor.id;if(this.automatic.has(key))return this.automatic.get(key);
-  const task=(async()=>{await this.ready;if(!await this.supported())return;const state=await this.state(caseId);if(await this.current(state,actor))return;const inputHash=diagnosisInputHash(state);if((state.contextJobs||[]).some(job=>job.actorId===actor.id&&job.inputHash===inputHash&&['answer-confirmed','enrichment-applied','review-points-adopted'].includes(job.cause)))return;await this.runDiagnostic(caseId,actor,{internal:true,cause});})().catch(()=>{/* A saved human decision is not undone by unavailable analysis. */}).finally(()=>this.automatic.delete(key));this.automatic.set(key,task);return task;
+  const task=(async()=>{await this.ready;if(!await this.supported())return;const state=await this.state(caseId);if(await this.current(state,actor))return;const inputHash=diagnosisInputHash(state);if((state.contextJobs||[]).some(job=>job.actorId===actor.id&&job.inputHash===inputHash&&['answer-confirmed','enrichment-applied','review-points-adopted','azure-imported'].includes(job.cause)))return;await this.runDiagnostic(caseId,actor,{internal:true,cause});})().catch(()=>{/* A saved human decision is not undone by unavailable analysis. */}).finally(()=>this.automatic.delete(key));this.automatic.set(key,task);return task;
  }
  async act(caseId,actor,type,input,{questionId,diagnosisId}={}){
   await this.ready;

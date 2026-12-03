@@ -46,7 +46,7 @@ export class EcosystemService{
  }
  async publicJob(state,actor,job){
   let current=true;try{await this.assertCurrent(state,actor,job);}catch{current=false;}
-  const value=Object.fromEntries(['id','actorId','requestId','resumeRequestIds','status','stageId','createdAt','startedAt','finishedAt','error','methodology'].filter(k=>job[k]!==undefined).map(k=>[k,clone(job[k])]));
+  const value=Object.fromEntries(['id','actorId','requestId','resumeRequestIds','status','stageId','cause','createdAt','startedAt','finishedAt','error','methodology'].filter(k=>job[k]!==undefined).map(k=>[k,clone(job[k])]));
   value.stages=job.stages.map(stage=>Object.fromEntries(['id','label','status','attempts','startedAt','finishedAt','error'].filter(k=>stage[k]!==undefined).map(k=>[k,clone(stage[k])])));
   const pending=job.stages.find(s=>s.status!=='completed');
   value.canResume=Boolean(['failed','interrupted'].includes(job.status)&&current&&pending&&pending.attempts<MAX_ATTEMPTS);
@@ -59,8 +59,15 @@ export class EcosystemService{
   return {schema:ECOSYSTEM_SCHEMA,caseRevision:state.revision,methodology:this.methodology.metadata(),jobs,details:getEcosystemDetails(state,this.methodology.metadata()),canEnrich:Boolean(this.profile&&actor.roles.includes('editor')),latestJobId:jobs[0]?.id||null};
  }
  launch(id,actor,jobId){if(this.running.has(jobId))return;const work=Promise.resolve().then(()=>this.execute(id,actor,jobId));this.running.set(jobId,work);void work.finally(()=>this.running.delete(jobId)).catch(()=>{});}
- async start(id,actor,input){
-  validateEcosystemRequest(input,['allowPartial']);if(typeof input.allowPartial!=='boolean')fail(400,'invalid-input','Indica si aceptas contexto parcial.');await this.ready;actor=this.configured(actor,{edit:true});
+ // `options` es interno (disparo automático E2): subconjunto de etapas del preset y causa.
+ async start(id,actor,input,{stageIds,cause}={}){
+  validateEcosystemRequest(input,['allowPartial']);if(typeof input.allowPartial!=='boolean')fail(400,'invalid-input','Indica si aceptas contexto parcial.');
+  let selected=ECOSYSTEM_STAGES;
+  if(stageIds!==undefined){
+   if(!Array.isArray(stageIds)||!stageIds.length||new Set(stageIds).size!==stageIds.length||stageIds.some(sid=>!ECOSYSTEM_STAGES.some(s=>s.id===sid)))fail(400,'invalid-input','Las etapas solicitadas no existen en el Ecosistema 360.');
+   selected=ECOSYSTEM_STAGES.filter(s=>stageIds.includes(s.id));
+  }
+  await this.ready;actor=this.configured(actor,{edit:true});
   const result=await this.store.serial(async()=>{
    const state=await this.state(id);await this.access(state,actor,{edit:true});const type='ecosystem.enrich',r=requestReceipt(state,actor,type,input);
    if(r.prior){const job=this.job(state,r.prior.resultId,actor);return {job:await this.publicJob(state,actor,job),replay:true,caseRevision:state.revision};}
@@ -68,7 +75,7 @@ export class EcosystemService{
    if(current.jobs.some(j=>j.actorId===actor.id&&ACTIVE_ECOSYSTEM_JOBS.has(j.status)))fail(409,'busy','Ya hay una tarea de enriquecimiento en curso.');
    if(current.jobs.length>=MAX_JOBS||this.running.size>=50)fail(409,'capacity','Se alcanzó el límite de tareas; requiere revisión operativa.');
    await this.assertProfile();
-   const method=this.methodology.metadata(),directory=await this.directory.load(),job={id:randomUUID(),actorId:actor.id,requestId:input.clientRequestId,resumeRequestIds:[],status:'queued',stageId:ECOSYSTEM_STAGES[0].id,createdAt:now(),allowPartial:input.allowPartial,baseFunctionalHash:functionalHash(state),contextDependencyHash:contextDependencyHash(state),directoryHash:hash(directory),methodology:method,stages:ECOSYSTEM_STAGES.map(s=>({id:s.id,label:s.label,status:'pending',attempts:0}))};
+   const method=this.methodology.metadata(),directory=await this.directory.load(),job={id:randomUUID(),actorId:actor.id,requestId:input.clientRequestId,resumeRequestIds:[],status:'queued',stageId:selected[0].id,createdAt:now(),allowPartial:input.allowPartial,...(cause?{cause}:{}),baseFunctionalHash:functionalHash(state),contextDependencyHash:contextDependencyHash(state),directoryHash:hash(directory),methodology:method,stages:selected.map(s=>({id:s.id,label:s.label,status:'pending',attempts:0}))};
    workspace(state,{create:true}).jobs.push(job);touch(state,actor,'ecosystem.enrichment.started',{jobId:job.id});addReceipt(state,actor,type,input,r.payloadHash,job.id);await this.store.write(state);
    return {job:await this.publicJob(state,actor,job),replay:false,caseRevision:state.revision};
   });if(!result.replay)this.launch(id,actor,result.job.id);return result;
@@ -109,7 +116,8 @@ export class EcosystemService{
    try{
     const reservation=await this.store.serial(async()=>{
      const state=await this.state(id),job=this.job(state,jobId,actor);if(!ACTIVE_ECOSYSTEM_JOBS.has(job.status))return null;
-     await this.assertCurrent(state,actor,job);const stage=job.stages.find(s=>s.id===definition.id);if(stage.status==='completed')return {skip:true};
+     // Un preset puede omitir etapas: las ausentes del job no se ejecutan jamás.
+     await this.assertCurrent(state,actor,job);const stage=job.stages.find(s=>s.id===definition.id);if(!stage||stage.status==='completed')return {skip:true};
      if(stage.attempts>=MAX_ATTEMPTS)fail(409,'attempt-limit','La etapa alcanzó tres intentos.');runId=randomUUID();stage.attempts++;stage.runId=runId;stage.status='running';stage.startedAt=now();delete stage.error;job.status='running';job.startedAt||=now();job.stageId=stage.id;await this.store.write(state);return {state:clone(state),job:clone(job)};
     });if(!reservation)return;if(reservation.skip)continue;
     capture=await this.payload(reservation.state,actor,reservation.job,definition,runId);
@@ -119,7 +127,7 @@ export class EcosystemService{
      await this.assertCurrent(state,actor,job);await this.catalog.revalidate(state,actor,capture.context);stage.context=clone(capture.context);stage.result=validated;stage.status='completed';stage.finishedAt=now();await this.store.write(state);return true;
     });if(!saved)return;
    }catch(error){
-    await this.store.serial(async()=>{const state=await this.state(id),job=this.job(state,jobId,actor),stage=job.stages.find(s=>s.id===definition.id);if(!ACTIVE_ECOSYSTEM_JOBS.has(job.status)||runId&&stage.runId!==runId)return;stage.status='failed';stage.finishedAt=now();stage.error=safeError(error);job.status=['proposal-stale','scope-changed','methodology-changed'].includes(error.code)?'obsolete':'failed';job.error=safeError(error);job.finishedAt=now();touch(state,actor,'ecosystem.enrichment.failed',{jobId,stageId:stage.id,status:job.status});await this.store.write(state);});return;
+    await this.store.serial(async()=>{const state=await this.state(id),job=this.job(state,jobId,actor),stage=job.stages.find(s=>s.id===definition.id);if(!ACTIVE_ECOSYSTEM_JOBS.has(job.status)||runId&&stage?.runId!==runId)return;if(stage){stage.status='failed';stage.finishedAt=now();stage.error=safeError(error);}job.status=['proposal-stale','scope-changed','methodology-changed'].includes(error.code)?'obsolete':'failed';job.error=safeError(error);job.finishedAt=now();touch(state,actor,'ecosystem.enrichment.failed',{jobId,...(stage?{stageId:stage.id}:{}),status:job.status});await this.store.write(state);});return;
    }
   }
   await this.store.serial(async()=>{

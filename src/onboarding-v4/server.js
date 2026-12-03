@@ -31,6 +31,9 @@ import {ProposalReviewService} from './proposal-review.js';
 import {contextDependencyHash,assertContextReady} from './context-state.js';
 import {EcosystemService} from './ecosystem-service.js';
 import {handleEcosystemRoutes} from './ecosystem-routes.js';
+import {VaultIngestService} from './vault-ingest.js';
+import {EnrichConfigService} from './enrich-config.js';
+import {AutoEnrichService} from './auto-enrich.js';
 import {buildStageProgress} from './stage-progress.js';
 import {projectCheckpoints,applyCheckpointAction,ecosystemArtifacts} from './checkpoint-domain.js';
 
@@ -61,7 +64,7 @@ const markdown=state=>{
 };
 
 /** An isolated, single-writer V4 application. Integrations are injected and never auto-run. */
-export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs,contextExtractor,contextUrlCapture,contextUrlDeniedHosts=[]}={}){
+export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs,contextExtractor,contextUrlCapture,contextUrlDeniedHosts=[],adminAllowlist=[]}={}){
  if(!/^\/[a-zA-Z0-9/_-]+$/.test(basePath))throw Error('V4_BASE_PATH inválido.');
  basePath=basePath.replace(/\/$/,'');
  if(!['sso','local-review'].includes(authMode))throw Error('V4_AUTH_MODE inválido.');
@@ -108,6 +111,11 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  questions.graphs=contextGraphs;
  const proposalReview=new ProposalReviewService({caseStore:store,catalog,documentary:services,questionService:questions,view});
  const ecosystem=new EcosystemService({caseStore:store,catalog,profile,users,teamDirectory:directory,questionService:questions,view,onApplied:async id=>chat.sourceChanged(id)});
+ // Administración del enriquecimiento automático (E2): la allowlist viene del runtime, nunca de la UI.
+ const adminKeys=new Set((adminAllowlist||[]).map(String).filter(Boolean));
+ const enrichConfig=new EnrichConfigService({dataDir});
+ const vaultIngest=new VaultIngestService({store,contextFiles,attachments,users});
+ const autoEnrich=new AutoEnrichService({store,config:enrichConfig,vault:vaultIngest,ecosystem,questions,contextFiles});
  const receipt=(state,type,input,actor)=>{
   requestId(input.clientRequestId);const payloadHash=hash({type,input});
   const prev=(state.requestReceipts||[]).find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);
@@ -140,7 +148,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
    // not admit a request: the normal session and source grants still run below.
    if(req.method==='GET'&&/^\/api\/cases\/[a-fA-F0-9-]+\/sources\/[^/]+\/items\/[1-9]\d*\/attachments\/(?:0|[1-9]\d*)$/.test(route))res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
    const origin=publicOrigin||`http://${req.headers.host}`;
-   if(req.method==='POST'&&req.headers.origin!==origin)fail(403,'origin','Origen no permitido.');
+   if(['POST','PUT'].includes(req.method)&&req.headers.origin!==origin)fail(403,'origin','Origen no permitido.');
    if(route==='/api/config'&&req.method==='GET')return send(res,200,{authMode,basePath,loginUrl:authMode==='sso'?loginUrl:null});
    if(route==='/api/login'&&req.method==='POST'){
     if(authMode!=='local-review')fail(403,'local-disabled','Usa el inicio de sesión corporativo.');
@@ -157,14 +165,21 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      let claims;try{claims=getSession(req,{enabled:true,sessionSecret});}catch{claims=null;}
      if(!claims?.tid||!claims?.oid)fail(401,'authentication','Sesión corporativa requerida.');
      const user=users.find(u=>u.tid===claims.tid&&u.oid===claims.oid);if(!user)fail(403,'unassigned','Identidad sin asignación V4.');
-     actor={...publicUser(user),...displayIdentity(user,claims),authenticated:true,mode:'sso'};
+     actor={...publicUser(user),...displayIdentity(user,claims),authenticated:true,mode:'sso',admin:adminKeys.has(`${claims.tid}:${claims.oid}`)||adminKeys.has(user.id)};
     }else{
      key=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('v4_session='))?.slice(11);
      const saved=sessions.get(key);if(!saved||saved.expires<Date.now()){sessions.delete(key);fail(401,'authentication','Identificación requerida.');}
-     const {expires,...identity}=saved;actor=identity;
+     const {expires,...identity}=saved;actor={...identity,admin:adminKeys.has(identity.id)};
     }
     if(route==='/api/team-directory-status'&&req.method==='GET'){const directory=await questions.directory.load();return send(res,200,{revision:directory.revision,contentHash:teamDirectoryHash(directory)});}
-    if(route==='/api/access'&&req.method==='GET')return send(res,200,{actor,identities,permissions:{canEdit:actor.roles.includes('editor')},mode:authMode,loginUrl:authMode==='sso'?loginUrl:null});
+    if(route==='/api/access'&&req.method==='GET')return send(res,200,{actor,identities,permissions:{canEdit:actor.roles.includes('editor'),admin:Boolean(actor.admin)},mode:authMode,loginUrl:authMode==='sso'?loginUrl:null});
+    // Configuración del enriquecimiento automático (E2): solo la allowlist del runtime.
+    if(route==='/api/admin/enrich-config'){
+     if(!actor.admin)fail(403,'forbidden','Solo el personal autorizado puede administrar esta configuración.');
+     if(req.method==='GET')return send(res,200,{config:await enrichConfig.read()});
+     if(req.method==='PUT')return send(res,200,{config:await enrichConfig.update(actor,await parseBody(req))});
+     fail(404,'not-found','Acción no disponible.');
+    }
     if(route==='/api/logout'&&req.method==='POST'){
      if(authMode==='sso')return send(res,200,{logoutUrl:'/dashboard/auth/logout'});
      sessions.delete(key);res.setHeader('set-cookie',`v4_session=; Path=${basePath}; HttpOnly; SameSite=Strict; Max-Age=0`);return send(res,200,{ok:true});
@@ -223,15 +238,19 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     if(route==='/api/cases/import-azure'&&req.method==='POST'){
      editor(actor);const input=await parseBody(req);fields(input,['clientRequestId','workItemId']);requestId(input.clientRequestId);if(!Number.isSafeInteger(input.workItemId)||input.workItemId<=0)fail(400,'work-item','ID Azure inválido.');
      if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está configurada.');
-     const state=await store.serial(async()=>{
+     const result=await store.serial(async()=>{
       const all=await store.list(),payloadHash=hash({type:'import',input});const replay=all.find(c=>c.creationRequest?.actor===actor.id&&c.creationRequest.clientRequestId===input.clientRequestId);
-      if(replay){if(replay.creationRequest.payloadHash!==payloadHash)fail(409,'request-conflict','Solicitud de importación ya utilizada.');return replay;}
+      if(replay){if(replay.creationRequest.payloadHash!==payloadHash)fail(409,'request-conflict','Solicitud de importación ya utilizada.');return {state:replay,isNew:false};}
       const alias=all.find(c=>c.requestReceipts?.some(r=>r.type==='import-ticket'&&r.actor===actor.id&&r.clientRequestId===input.clientRequestId));
-      if(alias){const stored=alias.requestReceipts.find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);if(stored.payloadHash!==payloadHash)fail(409,'request-conflict','Solicitud de importación ya utilizada.');return alias;}
-      const snapshot=await services.read(input.workItemId);const existing=all.find(c=>c.sourceSnapshots?.some(s=>s.snapshot?.root?.id===snapshot.root.id&&s.snapshot?.project===snapshot.project&&s.snapshot?.organization===snapshot.organization));if(existing){existing.revision++;existing.updatedAt=timestamp();existing.requestReceipts.push({actor:actor.id,clientRequestId:input.clientRequestId,type:'import-ticket',payloadHash,revision:existing.revision});existing.audit.push({type:'source.link-existing',actor:actor.id,at:existing.updatedAt,revision:existing.revision});await store.write(existing);return existing;}
+      if(alias){const stored=alias.requestReceipts.find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);if(stored.payloadHash!==payloadHash)fail(409,'request-conflict','Solicitud de importación ya utilizada.');return {state:alias,isNew:false};}
+      const snapshot=await services.read(input.workItemId);const existing=all.find(c=>c.sourceSnapshots?.some(s=>s.snapshot?.root?.id===snapshot.root.id&&s.snapshot?.project===snapshot.project&&s.snapshot?.organization===snapshot.organization));if(existing){existing.revision++;existing.updatedAt=timestamp();existing.requestReceipts.push({actor:actor.id,clientRequestId:input.clientRequestId,type:'import-ticket',payloadHash,revision:existing.revision});existing.audit.push({type:'source.link-existing',actor:actor.id,at:existing.updatedAt,revision:existing.revision});await store.write(existing);return {state:existing,isNew:false};}
       let created=createCase({id:randomUUID(),title:String(snapshot.root.fields?.['System.Title']||'Requerimiento Azure'),actor,clientRequestId:input.clientRequestId,payloadHash});
-      const imported=importSnapshot(created,snapshot,actor);created=applyAction(created,{type:'source-import',expectedRevision:created.revision,clientRequestId:randomUUID(),...imported,initial:true},actor,users);await store.write(created);return created;
-     });return send(res,200,await view(state,actor));
+      const imported=importSnapshot(created,snapshot,actor);created=applyAction(created,{type:'source-import',expectedRevision:created.revision,clientRequestId:randomUUID(),...imported,initial:true},actor,users);await store.write(created);return {state:created,isNew:true};
+     });
+     // E2: el primer paso tras importar es el enriquecimiento inicial; nunca bloquea la respuesta
+     // ni se repite en retomas (source.link-existing) o replays.
+     if(result.isNew)void autoEnrich.trigger(result.state.id,actor).catch(()=>{});
+     return send(res,200,await view(result.state,actor));
     }
     const matched=route.match(/^\/api\/cases\/([a-fA-F0-9-]+)(.*)$/);
     if(matched){
@@ -347,7 +366,10 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      }));}
      if(tail==='/azure-refresh'){
       editor(actor);fields(input,common);if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura Azure no está configurada.');
-      return send(res,200,await mutate(id,'azure-refresh',input,actor,async state=>{const source=state.sourceSnapshots.findLast(s=>s.kind==='azure'||s.snapshot?.root);if(!source)fail(409,'source-missing','Este expediente no tiene ticket Azure vinculado.');const snapshot=await services.read(source.snapshot.root.id);const imported=importSnapshot(state,snapshot,actor);return applyAction(state,{...input,type:'source-import',sourceSnapshot:imported.sourceSnapshot,initial:false},actor,users);}));
+      const refreshed=await mutate(id,'azure-refresh',input,actor,async state=>{const source=state.sourceSnapshots.findLast(s=>s.kind==='azure'||s.snapshot?.root);if(!source)fail(409,'source-missing','Este expediente no tiene ticket Azure vinculado.');const snapshot=await services.read(source.snapshot.root.id);const imported=importSnapshot(state,snapshot,actor);return applyAction(state,{...input,type:'source-import',sourceSnapshot:imported.sourceSnapshot,initial:false},actor,users);});
+      // E2: el refresh vuelve a revisar adjuntos y re-analiza sin duplicar corridas completas.
+      void autoEnrich.onRefresh(id,actor).catch(()=>{});
+      return send(res,200,refreshed);
      }
      // Historia 2026-12-02-onboarding-v4-descubrimiento-antes-de-azure · CP2 REQ-003 · ADR-010.
      if(tail==='/azure-link'){
@@ -426,7 +448,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/report.js':'report.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/report.js':'report.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);
@@ -447,7 +469,7 @@ export async function createV4ServerFromEnv(env=process.env){
  const chatProfile=config.chat.enabled?new HermesProfileClient({socketPath:config.chat.socketPath,key:config.chat.key}):undefined;
  const knowledgeCatalog=new KnowledgeCatalog(config.chat.catalogFile?{filePath:config.chat.catalogFile}:{});
  const teamDirectory=new TeamDirectory(config.teamDirectoryFile?{filePath:config.teamDirectoryFile}:{});await teamDirectory.load();
- return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,contextExtractor:new ContextExtractorClient({socketPath:config.contextExtractorSocket}),contextUrlDeniedHosts:config.contextUrlDeniedHosts});
+ return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,contextExtractor:new ContextExtractorClient({socketPath:config.contextExtractorSocket}),contextUrlDeniedHosts:config.contextUrlDeniedHosts,adminAllowlist:config.adminAllowlist});
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
