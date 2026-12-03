@@ -88,7 +88,44 @@ function render(){
   el('div',{class:'button-row'},[
    el('button',{class:'button primary',text:'Guardar configuración',onclick:save}),
    el('a',{class:'button quiet',href:base+'/',text:'Volver al espacio del equipo'})
+  ]),
+  el('div',{class:'panel',id:'usage-panel'},[
+   el('div',{class:'panel-title'},[el('h2',{text:'Indicadores de consumo'}),
+    el('button',{class:'button small',text:'Actualizar',onclick:()=>loadUsage()})]),
+   el('div',{id:'usage-body'},[el('p',{class:'hint',text:'Cargando indicadores…'})])
   ])
+ );
+ loadUsage();
+}
+
+function usageRow(row){
+ const detail=el('details',{},[
+  el('summary',{text:`${row.title} · ${(row.tokensIn+row.tokensOut).toLocaleString('es-MX')} tokens`}),
+  el('small',{text:`Importado: ${row.importedAt||'—'} · Caso ${row.caseId}`}),
+  el('ul',{},row.runs.map(run=>el('li',{text:`${run.stage||run.intent||'corrida'} · ${run.origin} · ${run.tokensIn}+${run.tokensOut} tokens${run.estimated?' (estimado)':''} · ${run.durationMs} ms · ${run.result}`}))),
+  ...(row.autoRuns.length?[el('p',{class:'hint',text:'Corridas automáticas: '+row.autoRuns.map(r=>`${r.status}${r.reason?` (${r.reason})`:''}${r.errorCode?` (${r.errorCode})`:''}`).join(' · ')})]:[]),
+  ...(Object.keys(row.notRead||{}).length?[el('p',{class:'hint',text:'No leídos: '+Object.entries(row.notRead).map(([reason,count])=>`${reason}: ${count}`).join(' · ')})]:[])
+ ]);
+ return el('div',{class:'source'},[detail]);
+}
+
+async function loadUsage(offset=0){
+ const body=document.getElementById('usage-body');
+ if(!body)return;
+ const result=await api(`/admin/usage?limit=200&offset=${offset}`);
+ if(result.status!==200){body.replaceChildren(el('p',{class:'hint',text:result.body?.error?.message||'No se pudieron leer los indicadores.'}));return;}
+ const agg=result.body.aggregates;
+ body.replaceChildren(
+  ...agg.alerts.map(alert=>el('div',{class:'callout warning',text:alert})),
+  el('div',{class:'stats'},[
+   el('div',{class:'stat'},[el('div',{},[el('small',{text:'Tokens totales (entrada + salida)'}),el('b',{text:(agg.totalTokensIn+agg.totalTokensOut).toLocaleString('es-MX')})])]),
+   el('div',{class:'stat'},[el('div',{},[el('small',{text:'Promedio por importación'}),el('b',{text:agg.avgTokensPerCase.toLocaleString('es-MX')})])]),
+   el('div',{class:'stat'},[el('div',{},[el('small',{text:'Corridas hoy vs tope'}),el('b',{text:`${agg.runsToday} / ${agg.dailyCap??'—'}`})])])
+  ]),
+  ...(Object.keys(agg.failuresByStage).length?[el('p',{class:'hint',text:'Fallos por etapa: '+Object.entries(agg.failuresByStage).map(([stage,count])=>`${stage}: ${count}`).join(' · ')})]:[]),
+  ...(Object.keys(agg.notReadByReason).length?[el('p',{class:'hint',text:'Fuentes no leídas: '+Object.entries(agg.notReadByReason).map(([reason,count])=>`${reason}: ${count}`).join(' · ')})]:[]),
+  ...(result.body.items.length?result.body.items.map(usageRow):[el('p',{class:'hint',text:'Todavía no hay importaciones con consumo registrado.'})]),
+  ...(result.body.hasMore?[el('button',{class:'button small',text:'Ver siguientes 200',onclick:()=>loadUsage(offset+200)})]:[])
  );
 }
 

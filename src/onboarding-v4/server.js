@@ -34,6 +34,7 @@ import {handleEcosystemRoutes} from './ecosystem-routes.js';
 import {VaultIngestService} from './vault-ingest.js';
 import {EnrichConfigService} from './enrich-config.js';
 import {AutoEnrichService} from './auto-enrich.js';
+import {UsageLedger,withUsageTracking,usageReport} from './usage-ledger.js';
 import {buildStageProgress} from './stage-progress.js';
 import {projectCheckpoints,applyCheckpointAction,ecosystemArtifacts} from './checkpoint-domain.js';
 
@@ -73,11 +74,14 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  if(!Array.isArray(users)||new Set(users.map(u=>u.id)).size!==users.length||users.some(u=>!u.id||!Array.isArray(u.roles)||u.roles.some(r=>!roles.has(r))))throw Error('Identidades V4 inválidas.');
  const store=new CaseStore({dataDir}),sessions=new Map(),running=new Map();
  const profile=chatProfile?serializeProfile(chatProfile):null;
+ // Indicadores de consumo (E3): cada consumidor del perfil contabiliza con su origen.
+ const usageLedger=new UsageLedger({dataDir});
+ const track=origin=>profile?withUsageTracking(profile,usageLedger,origin):profile;
  const catalog=knowledgeCatalog instanceof KnowledgeCatalog?knowledgeCatalog:new KnowledgeCatalog(knowledgeCatalog?{catalog:knowledgeCatalog}:{});
  const attachmentConnector=azureIntake||new AzureIntake();
  const baseServices=integrations||createIntegrations({azureIntake:attachmentConnector,documentaryAI});
  const directory=teamDirectory instanceof TeamDirectory?teamDirectory:new TeamDirectory(teamDirectory?{directory:teamDirectory}:{});
- const services=profile?profileDocumentaryIntegrations({base:baseServices,profile,catalog,teamDirectory:directory}):baseServices;
+ const services=profile?profileDocumentaryIntegrations({base:baseServices,profile:track('documentary'),catalog,teamDirectory:directory}):baseServices;
  const identities=users.map(publicUser);
  const loginUrl='/dashboard/auth/login?returnTo='+encodeURIComponent(basePath);
  const send=(res,status,value)=>{res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store'});res.end(JSON.stringify(value));};
@@ -102,15 +106,15 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
   return projected;
  };
  const attachments=new AttachmentService({azureIntake:attachmentConnector,catalog,readCase:get});
- const questions=new QuestionService({caseStore:store,catalog,profile,users,teamDirectory:directory,view});
- const chat=new ChatService({caseStore:store,catalog,profile,users,view,teamDirectory:directory,deadlineMs:chatDeadlineMs});
+ const questions=new QuestionService({caseStore:store,catalog,profile:track('diagnosis'),users,teamDirectory:directory,view});
+ const chat=new ChatService({caseStore:store,catalog,profile:track('chat'),users,view,teamDirectory:directory,deadlineMs:chatDeadlineMs});
  const guideLimiter=createRateLimiter({limit:10,windowMs:60000});
  const contextFiles=new ContextFileService({store,catalog,users,extractor:contextExtractor,urlCapture:contextUrlCapture||new ContextUrlCapture({deniedHosts:[...(publicOrigin?[new URL(publicOrigin).hostname]:[]),...contextUrlDeniedHosts]}),onChanged:async id=>chat.sourceChanged(id)});
  catalog.setContextReader((state,source)=>contextFiles.readFragments(state,source));
  const contextGraphs=new ContextGraphService({caseStore:store,catalog,questionService:questions,teamDirectory:directory,users,readContextSource:(state,source)=>contextFiles.readFragments(state,source)});
  questions.graphs=contextGraphs;
  const proposalReview=new ProposalReviewService({caseStore:store,catalog,documentary:services,questionService:questions,view});
- const ecosystem=new EcosystemService({caseStore:store,catalog,profile,users,teamDirectory:directory,questionService:questions,view,onApplied:async id=>chat.sourceChanged(id)});
+ const ecosystem=new EcosystemService({caseStore:store,catalog,profile:track('ecosystem'),users,teamDirectory:directory,questionService:questions,view,onApplied:async id=>chat.sourceChanged(id)});
  // Administración del enriquecimiento automático (E2): la allowlist viene del runtime, nunca de la UI.
  const adminKeys=new Set((adminAllowlist||[]).map(String).filter(Boolean));
  const enrichConfig=new EnrichConfigService({dataDir});
@@ -179,6 +183,14 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      if(req.method==='GET')return send(res,200,{config:await enrichConfig.read()});
      if(req.method==='PUT')return send(res,200,{config:await enrichConfig.update(actor,await parseBody(req))});
      fail(404,'not-found','Acción no disponible.');
+    }
+    if(route==='/api/admin/usage'&&req.method==='GET'){
+     if(!actor.admin)fail(403,'forbidden','Solo el personal autorizado puede ver los indicadores.');
+     if([...url.searchParams.keys()].some(k=>!['limit','offset'].includes(k)||url.searchParams.getAll(k).length!==1))fail(400,'query','Parámetros inválidos.');
+     const limit=Number(url.searchParams.get('limit')||50),offset=Number(url.searchParams.get('offset')||0);
+     if(!Number.isInteger(limit)||limit<1||limit>200||!Number.isInteger(offset)||offset<0)fail(400,'query','Paginación inválida (máximo 200 por vista).');
+     const [entries,cases,config]=await Promise.all([usageLedger.list(),store.list(),enrichConfig.read()]);
+     return send(res,200,usageReport(entries,cases,config,{limit,offset}));
     }
     if(route==='/api/logout'&&req.method==='POST'){
      if(authMode==='sso')return send(res,200,{logoutUrl:'/dashboard/auth/logout'});
