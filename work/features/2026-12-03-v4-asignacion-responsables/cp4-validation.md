@@ -1,6 +1,6 @@
 # Validation (CP4)
 
-**Status:** técnico completo en local; falta TRUST 5, despliegue y UAT ESC-14 (T05).
+**Status:** técnico completo y publicado (`b5ba23c`, 2026-12-03; ver `publication.md`). Pendiente: comprobación con sesión real (Q-04) y UAT ESC-14 (T05).
 **Feature:** v4-asignacion-responsables
 **Historia:** `work/stories/2026-12-03-asignacion-responsables-compartida.md` (LISTA, v4)
 **Date:** 2026-12-03
