@@ -168,6 +168,19 @@ Antes del despliegue, drenar trabajos de chat/documentales/diagnóstico, respald
 | `question-workflow-required` | Se intentó cambiar una respuesta/asignación gestionada por una ruta legada |
 | `team-directory-invalid` | Esquema, archivo o revisión de directorio inválidos; corregir configuración y aumentar revisión cuando cambie |
 | `forbidden` | Verificar identidad, acceso previo, rol, área y responsable; no conceder grants mediante asignación |
+
+## Enriquecimiento inicial al importar (2026-12-03)
+
+Componentes nuevos sobre este mismo dominio: `vault-ingest.js` (bóveda de adjuntos Azure
+sobre `ContextFileService`, procedencia `origin`), `enrich-config.js` + `auto-enrich.js`
+(flag maestro, presets de etapas, topes e idempotencia por snapshot — UUID sintético
+determinista como `clientRequestId`), `usage-ledger.js` (ledger JSONL de tokens por
+origen envolviendo el perfil Hermes), `case-brief.js` (resumen ≤ 4 KB del caso como
+fuente `case.<id>.brief` del catálogo; metadato derivado que **no** consume revisión) y
+`artifact-html.js` (proyección HTML autocontenida del expediente). Allowlist de
+administración por env `V4_ADMIN_ALLOWLIST`. Manual y runbook:
+[enriquecimiento-inicial.md](../enriquecimiento-inicial.md); contrato y evidencia en
+`work/features/2026-12-03-v4-azure-import-enriquecimiento-inicial/`.
 | `question-history-full` / límites de adopción | No eliminar decisiones para forzar avance; revisar una política explícita de conservación con el equipo |
 | `timeout`, `context-limit`, `analysis-failed` | Revisar disponibilidad/presupuesto y fuentes; las respuestas humanas guardadas se conservan |
 

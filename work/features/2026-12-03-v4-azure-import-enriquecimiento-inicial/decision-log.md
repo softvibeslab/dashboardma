@@ -13,7 +13,9 @@
 
 | Pregunta | Estado |
 |---|---|
-| Q-04 (propuesta global vs por etapa), Q-05 (E6 ahora o después), Q-13 (OneDrive dónde), Q-15 (pptx/doc) | Abiertas, no bloquean E1–E4 |
+| Q-04 (propuesta global vs por etapa), Q-15 (pptx/doc) | Abiertas, no bloquean E1–E4 |
+| Q-05 (E6 ahora o después) | Resuelta por D-07 («ya arranca con todo»): E6 entregada el 2026-12-03 (commit `bf1ca37`) |
+| Q-13 (OneDrive dónde) | **Informe E5 listo** (`e5-informe-onedrive.md`): recomendación A — resolverlo en la iniciativa `2026-12-01-onboarding-v4-sharepoint-context` (mismo conector Graph delegado para SharePoint y OneDrive, destino = bóveda de esta feature); decide Estrella |
 | Q-06 | Propuesta de resolución en CP2 §2.5 (brief ≤ 4 KB); la cierra Estrella al aprobar CP2 |
 | Q-07 (umbral NFR-01) | Se fija con el smoke de staging (T20) |
 | Aprobaciones de Estrella: CP0, CP1, CP2 + ADR-011, historia LISTA | Pendientes — bloquean el inicio de código (T01) |
