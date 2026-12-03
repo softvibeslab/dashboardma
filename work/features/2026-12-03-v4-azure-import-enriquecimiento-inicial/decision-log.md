@@ -17,3 +17,5 @@
 | Q-06 | Propuesta de resolución en CP2 §2.5 (brief ≤ 4 KB); la cierra Estrella al aprobar CP2 |
 | Q-07 (umbral NFR-01) | Se fija con el smoke de staging (T20) |
 | Aprobaciones de Estrella: CP0, CP1, CP2 + ADR-011, historia LISTA | Pendientes — bloquean el inicio de código (T01) |
+
+| D-07 | 2026-12-03 | **Excepcion Ready:** el solicitante autoriza iniciar la implementación («ya arranca con todo») con la historia aún EN REVISION y las aprobaciones del PO pendientes. El desarrollo procede por entregas E1→E6 con TDD; CP5 NO se cierra sin la aprobación de Estrella (historia LISTA, CP1/CP2/ADR-011 y acta UAT ESC-09) | Solicitante (Rogelio Garcia) | Chat 2026-12-03 |
