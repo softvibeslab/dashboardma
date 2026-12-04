@@ -58,3 +58,30 @@ Datos: restaurar `/root/backups/v4-data-pre-82537e3….tar.gz`. La configuració
    pestañas; revocarlo y confirmar «Este enlace ya no está disponible».
 3. Importar un requerimiento nuevo de Azure y seguir el popup de progreso hasta «Abrir reporte».
 4. Decidir los pendientes de D-08.
+
+---
+
+## Actualización 2026-12-04 · release `9c7c93aa82e1f76d9081fb153b51268bfcf45a97` (integración con aportes de reuniones)
+
+**Rama:** `test/v4-integracion-reuniones-20261204` (merge `5e8eb02` de
+`feat/v4-meeting-contributions-20261203` sobre la base de producción + arreglos TRUST 5 `8d7c158`).
+**Aprobación:** PO tras UAT local en el puerto 4195: «esta bien subelo».
+
+- **Qué se agrega a producción:** aportes de reuniones (contexto, preguntas con responsable,
+  fechas e invitaciones, planeación y WBS, estimación, borrador Azure, versiones del reporte, vista
+  de invitados). Notificaciones en modo `disabled` y conexión Microsoft apagada hasta su
+  configuración privada; Azure sigue con la conexión actual (`V4_AZURE_CONNECTIONS_FILE` vacío).
+- **Se conserva todo lo anterior:** reporte de 7 pestañas con análisis en 8 secciones, tablero,
+  link del cliente, popup de progreso y reportes ya publicados (3567 legacy).
+- **Gates:** `check:v4`/`check:people` exit 0; V4 653/653 (concurrencia 3); People 30/30; TRUST 5
+  de la integración con FND-I1..I3 corregidos (T08 RED→GREEN).
+- **Receta:** archivo sha256 `8786d181…2f364ea6` verificado en el host; `private/` copiado de
+  `82537e3` y reapuntado; `config` OK → `build` → `check-config` OK → respaldo
+  `/root/backups/v4-data-pre-9c7c93a….tar.gz` (1.0 MB) → `up -d` → healthy; 0 errores en el log.
+- **Verificación:** smoke 7/7; `/`, `analysis-panel.js`, `guest/`, `planning-ui.js` 200;
+  `/compartido/<inválido>` 404; `/dashboard/enrich/3567/` 302 a login; progreso sin sesión 401;
+  `discoveryReport.auto` y `flag.enabled` siguen encendidos.
+- **Reversión:** `V4_RELEASE=82537e3…` con su `compose-cmd.txt` + `up -d --no-deps onboarding-v4`;
+  datos en `/root/backups/v4-data-pre-9c7c93a….tar.gz`.
+- **Pendiente:** contenedor People (contactos externos, D-11); configuración privada de
+  notificaciones, Microsoft y Azure multi-organización; decisión informada D-10.
