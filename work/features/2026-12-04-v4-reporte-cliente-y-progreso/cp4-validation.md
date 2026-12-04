@@ -70,3 +70,4 @@
 | TRUST 5 de la integración | **NO PASA** en la primera corrida: FND-I1 panel del cliente nunca se cargaba (el `render()` de reuniones no llamaba al cargador); FND-I2 reporte legacy no se podía compartir (404); FND-I3 tablero compartido entre organizaciones con el mismo work item |
 | T08 RED | `evidence/t08-red.txt`: `fail 3/3` por aserción (panel ausente en navegador, «No hay una versión publicada disponible», tableros iguales entre organizaciones) |
 | T08 GREEN | `evidence/t08-green.txt`: `30/30` (panel visible, link creado, sin ciclo de peticiones; legacy compartible; tableros distintos por caso/organización) |
+| Regresión final de la integración | `evidence/regression-integration.txt`: `check:v4`/`check:people` exit 0; V4 **653/653**; People **30/30** |
