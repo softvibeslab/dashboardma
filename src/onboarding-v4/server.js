@@ -174,10 +174,11 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  }})});
  const shareLimit=rateLimiter({limit:30,windowMs:60000});
  // Tokens Azure por link público (feature 2026-12-04-v4-formulario-tokens-azure, ADR-015).
- // Precedencia: tokens guardados > registro en archivo > token heredado. Se reconstruye al arrancar (sin red) y tras cada guardado.
+ // Precedencia (ADR-015): con al menos un token guardado, el registro sale SOLO de lo guardado + token heredado;
+ // si no hay nada guardado, se usa el registro en archivo y, sin él, el token heredado. Se reconstruye al arrancar (sin red) y tras cada guardado.
  const fileAzureConnections=azureConnections,tokenLimit=rateLimiter({limit:30,windowMs:60000});
  const rebuildAzure=()=>{azureConnections=azureCredentials?.connections(users)||fileAzureConnections;};
- const azureReady=azureCredentials?azureCredentials.load().then(rebuildAzure):Promise.resolve();
+ const azureReady=azureCredentials?azureCredentials.load().then(rebuildAzure).catch(()=>{azureConnections=fileAzureConnections;}):Promise.resolve();
  const receipt=(state,type,input,actor)=>{
   requestId(input.clientRequestId);const payloadHash=hash({type,input});
   const prev=(state.requestReceipts||[]).find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);

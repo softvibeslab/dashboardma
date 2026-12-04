@@ -33,15 +33,20 @@ export class AzureCredentials{
   this.organizations=organizations.map(o=>({...o,url:canonicalOrganization(o.organization)}));
   if(this.organizations.some(o=>!o.url||!/^[a-z0-9-]{1,60}$/.test(o.id)))throw Error('Organización Azure inválida.');
   this.legacy=legacy?.token?legacy:null;this.fetcher=fetcher;this.now=now;this.timeoutMs=timeoutMs;
-  this.links=[];this.stored={};this.tokens=new Map();this.unreadable=new Set();this.inflight=new Set();this.queue=Promise.resolve();
+  this.links=[];this.stored={};this.storageError=false;this.tokens=new Map();this.unreadable=new Set();this.inflight=new Set();this.queue=Promise.resolve();
  }
  get enabled(){return Boolean(this.key);}
  subkey(label){return createHmac('sha256',this.key).update('onboarding-v4/'+label).digest();}
  /** Lee lo guardado y descifra en memoria. Nunca llama a Azure (BR-05). */
  async load(){
   const read=async name=>{try{return JSON.parse(await readFile(path.join(this.dir,name),'utf8'));}catch(e){if(e.code==='ENOENT')return null;throw e;}};
-  this.links=(await read('links.json'))?.links||[];this.stored=(await read('credentials.json'))?.organizations||{};
-  this.tokens.clear();this.unreadable.clear();
+  // Archivos dañados o sin permiso: la función queda apagada y V4 sigue con el registro de archivo o el legacy (TRUST 5 F1).
+  this.tokens.clear();this.unreadable.clear();this.storageError=false;
+  try{
+   const links=await read('links.json'),stored=await read('credentials.json');
+   if(links&&!Array.isArray(links.links)||stored&&(typeof stored.organizations!=='object'||!stored.organizations||Array.isArray(stored.organizations)))throw Error('Formato inválido.');
+   this.links=links?.links||[];this.stored=stored?.organizations||{};
+  }catch{this.storageError=true;this.links=[];this.stored={};return;}
   for(const [id,entry] of Object.entries(this.stored)){const token=this.decrypt(id,entry);if(token)this.tokens.set(id,token);else this.unreadable.add(id);}
  }
  encrypt(id,token){const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',this.subkey('credentials'),iv);cipher.setAAD(Buffer.from(id));const data=Buffer.concat([cipher.update(token,'utf8'),cipher.final()]);return {iv:iv.toString('base64'),tag:cipher.getAuthTag().toString('base64'),data:data.toString('base64')};}
@@ -53,11 +58,11 @@ export class AzureCredentials{
   }
  }
  serial(fn){const run=this.queue.then(fn,fn);this.queue=run.catch(()=>{});return run;}
- requireEnabled(){if(!this.enabled)fail(503,'azure-credentials-disabled','La carga de tokens Azure no está disponible: falta la llave V4_SECRETS_KEY en la configuración privada.');}
+ requireEnabled(){if(this.enabled&&this.storageError)fail(503,'azure-credentials-unreadable','Los archivos de tokens Azure no se pueden leer. Revisa el volumen de V4 antes de crear links.');if(!this.enabled)fail(503,'azure-credentials-disabled','La carga de tokens Azure no está disponible: falta la llave V4_SECRETS_KEY en la configuración privada.');}
  linkStatus(link){if(link.status!=='active')return link.status;if(link.failedAttempts>=MAX_FAILED)return 'blocked';return Date.parse(link.expiresAt)<=this.now()?'expired':'active';}
  publicLink(link){return {id:link.id,organizations:link.organizations,status:this.linkStatus(link),expiresAt:link.expiresAt,createdAt:link.createdAt,createdByName:link.createdByName,usedAt:link.usedAt||null,failedAttempts:link.failedAttempts};}
  status(){
-  return {enabled:this.enabled,organizations:this.organizations.map(o=>{
+  return {enabled:this.enabled,storage:this.storageError?'unreadable':'ok',organizations:this.organizations.map(o=>{
    const entry=this.stored[o.id],base={id:o.id,label:o.label,url:o.url};
    if(entry)return this.tokens.has(o.id)?{...base,state:'connected',projects:entry.projects,validatedAt:entry.validatedAt}:{...base,state:'unreadable',projects:[],validatedAt:entry.validatedAt};
    if(this.legacy?.connectionId===o.id)return {...base,state:'legacy',projects:[this.legacy.project],validatedAt:null};
@@ -82,7 +87,7 @@ export class AzureCredentials{
   return this.serial(async()=>{const link=this.links.find(l=>l.id===id);if(!link)fail(404,'not-found','Link no encontrado.');if(link.status==='active'){link.status='revoked';link.revokedAt=new Date(this.now()).toISOString();link.revokedBy=actor.id;await this.persist();}return {link:this.publicLink(link)};});
  }
  live(code){
-  const link=this.enabled&&typeof code==='string'&&CODE.test(code)?this.links.find(l=>l.codeHash===sha(code)):null;
+  const link=this.enabled&&!this.storageError&&typeof code==='string'&&CODE.test(code)?this.links.find(l=>l.codeHash===sha(code)):null;
   if(!link||this.linkStatus(link)!=='active')fail(404,'link-unavailable','Este link ya no está disponible.');
   return link;
  }
@@ -126,12 +131,13 @@ export class AzureCredentials{
    }
    return await this.serial(async()=>{
     if(this.linkStatus(link)!=='active')fail(404,'link-unavailable','Este link ya no está disponible.');
+    const before=structuredClone({link,stored:this.stored}),tokensBefore=new Map(this.tokens);
     const at=new Date(this.now()).toISOString(),ipHash=createHmac('sha256',this.subkey('audit')).update(String(ip)).digest('hex').slice(0,16);
     for(const a of accepted){this.stored[a.id]={...this.encrypt(a.id,a.token),projects:a.projects,validatedAt:at,linkId:link.id};this.tokens.set(a.id,a.token);this.unreadable.delete(a.id);}
     if(accepted.length){link.status='used';link.usedAt=at;}
     else if(results.some(r=>r.counts))link.failedAttempts++;
     link.audit.push(...results.map(r=>({at,organization:r.id,result:r.status==='connected'?'connected':r.code,projects:r.projects?.length||0,ipHash})));
-    await this.persist();
+    try{await this.persist();}catch(e){Object.assign(link,before.link);this.stored=before.stored;this.tokens=tokensBefore;throw e;}
     return {results:results.map(({counts,...r})=>r),completed:accepted.length>0};
    });
   }finally{this.inflight.delete(link.id);}

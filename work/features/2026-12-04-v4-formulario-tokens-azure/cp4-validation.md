@@ -14,6 +14,12 @@
 | T03 | GREEN | mismo comando | 4/4: reinicio sin llamadas a Azure, lectores recalculados, llave distinta → `unreadable`, llave mal formada rechazada. `evidence/t03-green.txt` |
 | T04 | RED | `node --test test/v4-azure-token-browser.test.js` | 0/1: `Browser wait: #azure-admin:not([hidden]) [data-azure-org=mobilityappsinc]` (no existe la sección). `evidence/t04-red.txt` |
 | T04 | GREEN | `V4_SCREENSHOT_DIR=… node --test test/v4-azure-token-browser.test.js` | 1/1: admin crea link, página pública con instrucciones, campos `password`, guarda uno válido y reporta uno rechazado, campos borrados, 1440 y 390 px sin desborde, sin excepciones. Capturas en `evidence/screenshots/`. `evidence/t04-green.txt` |
+| T05 (TRUST 5 F1) | RED | `node --test --test-name-pattern=damaged test/v4-azure-token-boot.test.js` | `credentials.json` truncado y `links.json` inválido: `/api/cases` responde 500 (esperado 200). `evidence/t05-red.txt` |
+| T05 | GREEN | `node --test test/v4-azure-token-*.test.js` | 13/13: V4 responde, `storage: unreadable`, crear links 503, conexión heredada intacta. `evidence/t05-green.txt` |
+
+## Regresión
+
+- `node --test --test-concurrency=3 --test-reporter=tap test/v4*.test.js` → 679/679 antes de T05 (TRUST 5 también la corrió: 679/679, exit 0). Corrida final tras T05 abajo.
 
 ## Correcciones de expectativa
 

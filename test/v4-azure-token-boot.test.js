@@ -55,3 +55,18 @@ test('createV4ServerFromEnv wires the token form with the private key and the cu
  assert.equal(enabled.enabled,true);assert.deepEqual(enabled.organizations.map(o=>[o.id,o.state]),[['mobilityappsinc','missing'],['mobileappsamerica','legacy']]);
  const disabled=await (await fetch(await boot({}),{headers:{cookie:sessionCookie('admin')}})).json();assert.equal(disabled.enabled,false);
 });
+
+test('damaged credential files leave V4 running with the legacy connection (TRUST 5 F1)',async t=>{
+ const dir=await mkdtemp(path.join(tmpdir(),'v4-azure-token-'));await cleanup(t,dir);const key=randomBytes(32);
+ const first=await tokenServer(t,{dir,key});await connect(first);await first.close();
+ const {writeFile:write}=await import('node:fs/promises');
+ await write(path.join(first.dataDir,'azure-credentials','credentials.json'),'{"schema":"onboarding.v4.azure-credentials.v1","organi');
+ await write(path.join(first.dataDir,'azure-credentials','links.json'),'no es json');
+ const second=await tokenServer(t,{dir,key});
+ assert.equal((await second.as('ba','/cases')).status,200,'V4 sigue respondiendo');
+ assert.equal((await second.as('ba','/azure/connections')).status,200);
+ const status=await (await second.as('admin','/admin/azure-credentials')).json();
+ assert.equal(status.storage,'unreadable');assert.deepEqual(status.organizations.map(o=>o.state),['missing','legacy']);
+ // No se sobrescribe lo dañado: crear links queda bloqueado hasta revisar los archivos.
+ assert.equal((await second.as('admin','/admin/azure-credentials/links',{method:'POST',body:{clientRequestId:randomUUID(),hours:48,organizations:['mobilityappsinc']}})).status,503);
+});

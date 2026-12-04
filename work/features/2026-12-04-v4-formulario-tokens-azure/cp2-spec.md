@@ -26,3 +26,25 @@
 ## Datos
 
 `azure-credentials/credentials.json` y `azure-credentials/links.json` en el volumen (600, dir 700). Sin tokens en claro ni códigos en claro.
+
+## Criterios de aceptacion
+
+AC-01..AC-13 de la historia (§11), todos `Aceptado` por el PO. Trazabilidad AC → prueba en `cp4-validation.md`.
+
+## Requisitos no funcionales
+
+| NFR | Verificación |
+|---|---|
+| NFR-01 Token nunca en claro fuera del cifrado | `noTokens` en respuestas, conexiones, HTML y todos los archivos del volumen (`v4-azure-token-save`, `-browser`) |
+| NFR-02 `noindex`, `no-referrer`, `no-store`, CSP `'self'` | `v4-azure-token-links` (2) |
+| NFR-03 Azure caído o lento (20 s) no cambia lo vigente ni cuenta como intento | `timeoutMs=20000`; `v4-azure-token-save` (2), D-02 |
+| NFR-04 Teclado y 390 px sin desborde | `v4-azure-token-browser` |
+
+## Seguridad
+
+- Código de link de 256 bits; en disco solo `sha256`. Respuesta 404 idéntica para inexistente, usado, vencido, revocado o bloqueado.
+- 5 intentos fallidos bloquean el link; límite de 30 solicitudes/min por IP; un envío a la vez por link (409).
+- POST con `Origin` del sitio; rutas admin solo con allowlist.
+- AES-256-GCM, IV aleatorio, AAD = organización, subllave HMAC de `V4_SECRETS_KEY`; archivos 600, directorio 700, escritura atómica.
+- Archivos dañados o llave distinta: la función se apaga o marca `unreadable` y V4 sigue con el token heredado (TRUST 5 F1).
+- Auditoría por link: organización, resultado, número de proyectos, fecha y hash HMAC de la IP. Sin tokens.
