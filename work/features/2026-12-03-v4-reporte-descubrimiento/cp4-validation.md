@@ -28,6 +28,24 @@ solicitante con su caso real.
   (ediciones con aserción desde `work/features/2026-12-01-sfa-rutas-2026/dashboard/template.html`
   → `src/onboarding-v4/discovery-report-template.html`).
 
+## Bug de producción 2026-12-04: análisis cortado por presupuesto de salida del worker
+
+**Reproducción (caso real 795af1bf, regeneración 04:53Z):** las 3 secciones de análisis
+terminaron `provider-incomplete` con 0 tokens de salida (~50 s c/u, ledger origen
+`discovery-report`); la página se publicó con la base del caso y «Análisis Hermes: no
+disponible». **Causa:** el worker Hermes corta la salida en `max_output_tokens: 2000`
+(`scripts/onboarding-v4-hermes-worker.py:75`, validado también en el broker línea 111) y cada
+sección pedía un JSON mucho mayor. **Arreglo:** el análisis se pide en **8 secciones
+compactas** (resumen/negocio/preguntas/criterios/escenarios/datos/fases/wbs) con topes de
+lista e instrucción de caber en 1800 tokens; el servicio las fusiona por grupo
+(funcional/calidad/plan) sin cambiar el composer ni la plantilla.
+
+| Tarea | Fase | Comando | Salida observada |
+|---|---|---|---|
+| T05-test (contrato de 8 secciones compactas; el fake rechaza secciones desconocidas y exige sección ≤7000 chars y prompt ≤2600) | RED | `node --test test/v4-discovery-report.test.js` | `fail 1/8`: el servicio aún mandaba 3 secciones grandes (`funcional`) → `redactar skipped draft-failed`, resumen de Hermes ausente del DATA |
+| T05-impl | GREEN | ídem + browser | `8/8 pass` servicio + `1/1` navegador (9/9) — 8 prompts acotados, fusión por grupo, mismas aserciones de contenido |
+| Regresión V4 | GREEN | `npm run test:v4` | 5 timeouts SOLO en `v4-chat-browser` bajo carga paralela (patrón flaky documentado); aislada `7/7 pass`. Resto en verde (2026-12-04) |
+
 ## Decisiones registradas
 
 - **Decisión A del plan (aprobada con «si arranca»):** el link `dashboard/enrich/<id>/` lo sirve V4

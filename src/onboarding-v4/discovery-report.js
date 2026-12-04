@@ -90,7 +90,9 @@ export class DiscoveryReportService{
      try{
       const result=await this.profile.generate({runId:randomUUID(),actorId:actor.id,caseId,scope:{clientId:context.scope.clientId,projectId:context.scope.projectId},context,history:[],intent:'ask',text:JSON.stringify(request.prompt)});
       const parsed=parseAnalysisJson(result?.text);
-      if(parsed)analysis[request.seccion]=parsed;else failures.push(request.seccion);
+      // Secciones compactas (presupuesto de salida del worker) fusionadas por grupo.
+      if(parsed)analysis[request.group]=Object.assign(analysis[request.group]||{},parsed);
+      else failures.push(request.seccion);
      }catch(error){
       if(error.code==='profile-unavailable'){failures.push(request.seccion);break;}
       failures.push(request.seccion);

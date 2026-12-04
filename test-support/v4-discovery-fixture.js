@@ -42,6 +42,19 @@ export function caseWithAzure(){
  return state;
 }
 
+/** Respuestas por sección compacta (contrato real: worker Hermes corta la salida en 2000 tokens,
+ * así que el servicio pide 8 secciones chicas y las fusiona por grupo funcional/calidad/plan). */
+export const sectionResponses={
+ resumen:(({summary,statement,role,design,epics,excluded,todo})=>({summary,statement,role,design,epics,excluded,todo}))(syntheticAnalysis.funcional),
+ negocio:(({integrations,roles,rules,nfr,risks,flow})=>({integrations,roles,rules,nfr,risks,flow}))(syntheticAnalysis.funcional),
+ preguntas:(({questions,questionAreas,designScreens,layers,docFields})=>({questions,questionAreas,designScreens,layers,docFields}))(syntheticAnalysis.funcional),
+ criterios:(({ac,coverage})=>({ac,coverage}))(syntheticAnalysis.calidad),
+ escenarios:(({esc,tests})=>({esc,tests}))(syntheticAnalysis.calidad),
+ datos:(({ds})=>({ds}))(syntheticAnalysis.calidad),
+ fases:(({phases,phaseNames,planning,fase6Status,gate})=>({phases,phaseNames,planning,fase6Status,gate}))(syntheticAnalysis.plan),
+ wbs:(({wbs,tdd})=>({wbs,tdd}))(syntheticAnalysis.plan),
+};
+
 /** Lee el objeto DATA embebido en la página publicada. */
 export function readEmbeddedData(html){
  const m=html.match(/const DATA = (\{[\s\S]*?\});\n/);
