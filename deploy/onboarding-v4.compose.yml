@@ -10,6 +10,8 @@ services:
     container_name: dashboardma-onboarding-v4
     env_file:
       - ${V4_RUNTIME_ENV_FILE:?Private approved runtime file required}
+      # Optional private Azure tokens (V4_AZURE_PAT_*) referenced by the multi-org registry.
+      - ${V4_AZURE_PATS_ENV_FILE:-/dev/null}
     environment:
       V4_INHERIT_V3: 'false'
       V4_AUTH_MODE: sso
@@ -19,9 +21,12 @@ services:
       V4_PUBLIC_ORIGIN: ${V4_PUBLIC_ORIGIN:?Exact corporate origin required}
       V4_DATA_DIR: /app/data/onboarding-v4
       V4_IDENTITY_ROLES_FILE: /run/v4/roles.json
+      # Optional private multi-org Azure registry (scripts/v4-azure-registry.mjs); unset keeps legacy single org.
+      V4_AZURE_CONNECTIONS_FILE: ${V4_AZURE_CONNECTIONS_HOST_FILE:+/run/v4/azure-connections.json}
     volumes:
       - onboarding_v4_data:/app/data/onboarding-v4
       - ${V4_ROLES_FILE:?Private approved exact tenant and oid identities required}:/run/v4/roles.json:ro
+      - ${V4_AZURE_CONNECTIONS_HOST_FILE:-/dev/null}:/run/v4/azure-connections.json:ro
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=16m

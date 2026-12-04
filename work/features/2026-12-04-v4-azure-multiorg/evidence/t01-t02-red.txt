@@ -1,0 +1,47 @@
+✖ builds a valid multi-org registry with every project, all V4 readers and the legacy default (1.01025ms)
+✖ missing or rejected tokens and a missing default project fail without leaking the token (0.515417ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.210541
+
+✖ failing tests:
+
+test at test/v4-azure-registry.test.js:21:1
+✖ builds a valid multi-org registry with every project, all V4 readers and the legacy default (1.01025ms)
+  Error: pendiente
+      at buildAzureRegistry (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-azure-multiorg/scripts/v4-azure-registry.mjs:1:50)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-azure-multiorg/test/v4-azure-registry.test.js:23:23)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17)
+
+test at test/v4-azure-registry.test.js:42:1
+✖ missing or rejected tokens and a missing default project fail without leaking the token (0.515417ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  Error: pendiente
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-azure-multiorg/test/v4-azure-registry.test.js:44:2)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: pendiente
+        at buildAzureRegistry (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-azure-multiorg/scripts/v4-azure-registry.mjs:1:50)
+        at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-azure-multiorg/test/v4-azure-registry.test.js:44:23)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1201:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+        at Test.postRun (node:internal/test_runner/test:1330:19)
+        at Test.run (node:internal/test_runner/test:1258:12)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3),
+    operator: 'rejects',
+    diff: 'simple'
+  }
