@@ -1,6 +1,6 @@
 # Validación (CP4) — Reporte para el cliente, tablero y progreso del análisis
 
-**Status:** técnico en curso; pendiente regresión completa, TRUST 5, publicación y UAT ESC-09 con el PO.
+**Status:** técnico completo y en verde; pendiente TRUST 5, publicación y UAT ESC-09 con el PO.
 **Rama:** `feat/v4-discovery-share-20261204` (base `8ffcffd`; se integra `ee0a71a` antes de publicar).
 
 ## Evidencia RED → GREEN
@@ -33,4 +33,8 @@
 
 ## Regresión
 
-Pendiente: `npm run check:v4` y `npm run test:v4` tras integrar `ee0a71a`.
+| Corrida | Resultado |
+|---|---|
+| Suite completa sobre la base `8ffcffd` (primera corrida) | **Colgada** en `test/v4-discovery-page-browser.test.js`: el `t.after` borraba el perfil antes de cerrar Chrome; bajo carga el `rm` fallaba con `ENOTEMPTY`, el hook de cierre no corría y el proceso quedaba vivo. Reproducido con 4-6 corridas en paralelo; patrón heredado de la prueba existente. Corregido: cerrar Chrome, esperar su salida y borrar con reintentos; 4/4 corridas paralelas limpias |
+| `npm run check:v4` tras integrar `ee0a71a` (merge sin conflictos) | exit 0 (con `analysis-progress.js`, `discovery-shares.js` y `analysis-panel.js` agregados al gate) |
+| `node --test test/v4*.test.js` tras integrar `ee0a71a` | `evidence/regression-full.txt`: **`tests 552 / pass 552 / fail 0`** |
