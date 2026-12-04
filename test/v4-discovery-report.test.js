@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,rm,readFile,mkdir,writeFile} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
 import {CaseStore} from '../src/onboarding-v4/store.js';
 import {createCase,hash} from '../src/onboarding-v4/model.js';
 import {KnowledgeCatalog} from '../src/onboarding-v4/knowledge-catalog.js';
@@ -256,4 +256,189 @@ test('enrich_config_accepts_discovery_report_toggle_with_safe_default',async t=>
  // Un cliente viejo que no manda el campo no lo apaga por accidente.
  const older=await config.update({...actor('ba')},{expectedRevision:next.revision,flag:next.flag,caps:next.caps,presets:next.presets});
  assert.deepEqual(older.discoveryReport,{auto:true},'el valor vigente se conserva');
+});
+
+// ---------------------------------------------------------------------------------------------
+// Feature 2026-12-04-v4-reporte-cliente-y-progreso: tablero de responsables en el reporte
+// publicado (REQ-01) y link externo para el cliente (REQ-03, ADR-013).
+// ---------------------------------------------------------------------------------------------
+
+test('published_report_writes_case_board_manifest_and_enables_board',async t=>{
+ const f=await fixture(t);
+ await f.runEnrichment();
+ await f.reports.generate(f.id,actor('ba'),{clientRequestId:randomUUID()});
+ const entry=await f.finishReport();
+ assert.equal(entry.status,'published');
+ const manifest=JSON.parse(await readFile(path.join(f.dataDir,'assignment-boards','manifests','azure-3675.json'),'utf8'));
+ assert.equal(manifest.schema,'onboarding.v4.assignment-board-manifest.v1');
+ assert.equal(manifest.boardId,'azure-3675');
+ const item=key=>manifest.items.find(i=>i.key===key);
+ assert.equal(item('question:Q-01')?.area,'QA','pregunta con su área del análisis');
+ assert.equal(item('task:1.1')?.area,'AN','subtarea hoja del WBS');
+ assert.equal(item('task:1'),undefined,'solo subtareas hoja');
+ assert.equal(manifest.areas.find(a=>a.code==='AN').teamAreaId,'mobile','mapa de áreas de Equipo como en SFA');
+ assert.doesNotMatch(JSON.stringify(manifest),/@|actorId|owner/,'el manifiesto no lleva personas');
+ const data=readEmbeddedData(await readFile(path.join(f.dataDir,'published-reports','3675','index.html'),'utf8'));
+ assert.deepEqual(data.board,{id:'azure-3675',api:'/dashboard/onboarding-v4/api/assignment-boards/azure-3675'});
+ // El tablero existente lo acepta; sin acceso propio usa la lista por defecto (privada).
+ const {AssignmentBoards}=await import('../src/onboarding-v4/assignment-boards.js');
+ const boards=new AssignmentBoards({dataDir:f.dataDir,teamDirectory:new TeamDirectory({directory}),users});
+ assert.equal((await boards.view('azure-3675',actor('ba'))).canAssign,false,'sin lista: solo lectura');
+ await mkdir(path.join(f.dataDir,'assignment-boards','access'),{recursive:true});
+ await writeFile(path.join(f.dataDir,'assignment-boards','access','_default.json'),JSON.stringify({schema:'onboarding.v4.assignment-board-access.v1',boardId:'_default',assigners:['ba']}));
+ const view=await boards.view('azure-3675',actor('ba'));
+ assert.equal(view.canAssign,true,'la lista por defecto aplica a los tableros por reporte');
+ assert.ok(view.items.some(i=>i.key==='task:1.1'));
+ assert.equal((await boards.view('azure-3675',actor('qa'))).canAssign,false);
+});
+
+/** Servidor con un reporte publicado para el caso 4201 y la lista para compartir indicada. */
+async function publishedServer(t,{sharers=['ba']}={}){
+ const dataDir=await mkdtemp(path.join(os.tmpdir(),'v4-share-'));
+ if(sharers){await mkdir(path.join(dataDir,'discovery-shares'),{recursive:true});await writeFile(path.join(dataDir,'discovery-shares','access.json'),JSON.stringify({schema:'onboarding.v4.discovery-share-access.v1',sharers}));}
+ const profile={available:async()=>({available:true,capabilities:{diagnose:true}}),generate:async p=>generated(p)};
+ const server=createV4Server({dataDir,users,authMode:'local-review',chatProfile:profile,teamDirectory:directory});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const origin=`http://127.0.0.1:${server.address().port}`,base=origin+'/dashboard/onboarding-v4/api';
+ t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));await rm(dataDir,{recursive:true,force:true});});
+ const cookies={};
+ const login=async who=>{if(!cookies[who]){const r=await fetch(base+'/login',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({token:users.find(u=>u.id===who).token})});cookies[who]=r.headers.get('set-cookie').split(';')[0];}return cookies[who];};
+ const req=async(route,{method='GET',body,who='ba'}={})=>{
+  const headers={origin,'content-type':'application/json',...(who?{cookie:await login(who)}:{})};
+  const response=await fetch(base+route,{method,headers,...(body?{body:JSON.stringify(body)}:{})});
+  return {status:response.status,body:await response.json().catch(()=>null)};
+ };
+ const state=caseWithAzure();
+ const store=new CaseStore({dataDir});await store.write(state);
+ const publish=async()=>{
+  const started=await req(`/cases/${state.id}/discovery-report`,{method:'POST',body:{clientRequestId:randomUUID()}});
+  assert.equal(started.status,202,JSON.stringify(started.body));
+  for(let i=0;i<400;i++){const p=await req(`/cases/${state.id}/discovery-report`);if(!['queued','running'].includes(p.body.report?.status)){assert.equal(p.body.report.status,'published');return p.body.report;}await new Promise(r=>setTimeout(r,5));}
+  throw Error('report did not publish');
+ };
+ return {dataDir,origin,base,req,login,id:state.id,store,publish};
+}
+
+test('share_link_serves_frozen_client_copy_without_internal_data',async t=>{
+ const s=await publishedServer(t);
+ await s.publish();
+ // La página interna puede consultar el tablero (connect-src 'self').
+ const internal=await fetch(s.origin+'/dashboard/enrich/3675/',{headers:{cookie:await s.login('ba')}});
+ assert.match(internal.headers.get('content-security-policy')||'',/connect-src 'self'/);
+ const created=await s.req(`/cases/${s.id}/discovery-shares`,{method:'POST',body:{clientRequestId:randomUUID(),days:14}});
+ assert.equal(created.status,201,JSON.stringify(created.body));
+ const {share,url}=created.body;
+ assert.match(url,/^\/dashboard\/onboarding-v4\/compartido\/[A-Za-z0-9_-]{43}$/);
+ const token=url.split('/').pop();
+ const days=(Date.parse(share.expiresAt)-Date.parse(share.createdAt))/86400000;
+ assert.equal(days,14);
+ assert.equal(share.status,'active');
+ // El servidor guarda solo el hash del token.
+ const stored=await readFile(path.join(s.dataDir,'discovery-shares','shares.json'),'utf8');
+ assert.ok(!stored.includes(token),'el token no se guarda en claro');
+ assert.ok(stored.includes(createHash('sha256').update(token).digest('hex')),'se guarda su SHA-256');
+ // El cliente abre sin sesión.
+ const page=await fetch(s.origin+url);
+ assert.equal(page.status,200);
+ assert.equal(page.headers.get('cache-control'),'no-store');
+ assert.match(page.headers.get('x-robots-tag')||'',/noindex/);
+ assert.equal(page.headers.get('referrer-policy'),'no-referrer');
+ const csp=page.headers.get('content-security-policy')||'';
+ assert.match(csp,/default-src 'none'/);assert.doesNotMatch(csp,/connect-src/,'sin red en la vista del cliente');
+ const html=await page.text(),data=readEmbeddedData(html);
+ assert.ok(data.client?.expiresAt,'banda de versión para el cliente');
+ assert.equal(data.board,null);assert.equal(data.next,null);assert.equal(data.v4Case,null);
+ assert.deepEqual(data.story.questions,[],'sin bloqueantes internos');
+ assert.deepEqual(data.story.rules,[],'sin reglas, roles ni riesgos');assert.deepEqual(data.story.risks,[]);assert.deepEqual(data.story.roles,[]);
+ assert.ok(data.wbs.length&&data.wbs.every(w=>w.hours===''),'WBS sin horas');
+ assert.ok(data.fase6.planning.every(p=>!p['Horas totales (suma manual)']),'planeación sin horas');
+ assert.equal(data.story.solicitante,'MobilityApps');
+ assert.doesNotMatch(html,/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|onboarding-v4\/#case|dev\.azure\.com|Caso Onboarding V4|Analista sintético/,'sin correos, enlaces internos ni nombres de personas');
+ assert.doesNotMatch(JSON.stringify(data),/@/,'el DATA del cliente no lleva @');
+ assert.ok(data.story.ac.length&&data.phases.length,'criterios y fases para el cliente');
+ // Versión congelada: regenerar el reporte no cambia el link.
+ await s.store.serial(async()=>{const c=await s.store.read(s.id);c.functional.title='Título cambiado después de compartir';c.revision++;await s.store.write(c);});
+ await s.publish();
+ const again=await (await fetch(s.origin+url)).text();
+ assert.equal(again,html,'la copia del cliente no cambia');
+ // Lista sin token ni hash, con accesos.
+ const listed=await s.req(`/cases/${s.id}/discovery-shares`);
+ assert.equal(listed.status,200);
+ assert.equal(listed.body.canShare,true);
+ assert.equal(listed.body.shares.length,1);
+ assert.equal(listed.body.shares[0].accessCount,2);
+ assert.doesNotMatch(JSON.stringify(listed.body),new RegExp(token+'|tokenHash|@'));
+ // El caso registra la creación en su auditoría.
+ assert.ok((await s.store.read(s.id)).audit.some(a=>a.type==='discovery-share.created'));
+});
+
+test('expired_revoked_or_tampered_share_returns_generic_page',async t=>{
+ const s=await publishedServer(t);
+ await s.publish();
+ const make=async days=>(await s.req(`/cases/${s.id}/discovery-shares`,{method:'POST',body:{clientRequestId:randomUUID(),days}})).body;
+ const revoked=await make(14);
+ const r=await s.req(`/cases/${s.id}/discovery-shares/${revoked.share.id}/revoke`,{method:'POST',body:{clientRequestId:randomUUID()}});
+ assert.equal(r.status,200);assert.equal(r.body.share.status,'revoked');
+ const gone=await fetch(s.origin+revoked.url);
+ assert.equal(gone.status,410);
+ const genericGone=await gone.text();
+ assert.match(genericGone,/Este enlace ya no está disponible/);
+ assert.doesNotMatch(genericGone,/Exhibición|3675/,'sin datos del caso');
+ // Vencido: se envejece el registro en disco.
+ const old=await make(1);
+ const file=path.join(s.dataDir,'discovery-shares','shares.json'),doc=JSON.parse(await readFile(file,'utf8'));
+ doc.shares.find(x=>x.id===old.share.id).expiresAt=new Date(Date.now()-60000).toISOString();
+ await writeFile(file,JSON.stringify(doc));
+ const expired=await fetch(s.origin+old.url);
+ assert.equal(expired.status,410);
+ assert.equal(await expired.text(),genericGone,'misma página para vencido y revocado');
+ // Alterado o con formato inválido: 404 con la misma página.
+ const live=await make(14),token=live.url.split('/').pop(),tampered=(token[0]==='A'?'B':'A')+token.slice(1);
+ const t404=await fetch(s.origin+'/dashboard/onboarding-v4/compartido/'+tampered);
+ assert.equal(t404.status,404);
+ assert.match(await t404.text(),/Este enlace ya no está disponible/);
+ assert.equal((await fetch(s.origin+'/dashboard/onboarding-v4/compartido/%2e%2e%2fapi%2fcases')).status,404);
+ assert.equal((await fetch(s.origin+'/dashboard/onboarding-v4/compartido/corto')).status,404);
+ // Caso borrado: el link deja de funcionar.
+ await s.store.serial(async()=>{const c=await s.store.read(s.id);await s.store.remove(c);});
+ assert.equal(await s.store.read(s.id),null);
+ assert.equal((await fetch(s.origin+live.url)).status,410);
+});
+
+test('sharing_requires_allowlist_session_and_published_report',async t=>{
+ const s=await publishedServer(t);
+ // Sin reporte publicado: 409.
+ const early=await s.req(`/cases/${s.id}/discovery-shares`,{method:'POST',body:{clientRequestId:randomUUID(),days:14}});
+ assert.equal(early.status,409);
+ await s.publish();
+ // Fuera de la lista: 403 para crear y revocar; puede ver la lista.
+ const denied=await s.req(`/cases/${s.id}/discovery-shares`,{method:'POST',body:{clientRequestId:randomUUID(),days:14},who:'qa'});
+ assert.equal(denied.status,403);
+ const seen=await s.req(`/cases/${s.id}/discovery-shares`,{who:'qa'});
+ assert.equal(seen.status,200);assert.equal(seen.body.canShare,false);
+ const created=await s.req(`/cases/${s.id}/discovery-shares`,{method:'POST',body:{clientRequestId:randomUUID(),days:14}});
+ assert.equal((await s.req(`/cases/${s.id}/discovery-shares/${created.body.share.id}/revoke`,{method:'POST',body:{clientRequestId:randomUUID()},who:'qa'})).status,403);
+ // Sin sesión: 401.
+ assert.equal((await fetch(`${s.base}/cases/${s.id}/discovery-shares`)).status,401);
+ // Días fuera de rango: 400.
+ for(const days of [0,91,'14',1.5])assert.equal((await s.req(`/cases/${s.id}/discovery-shares`,{method:'POST',body:{clientRequestId:randomUUID(),days}})).status,400,String(days));
+ // Reintento idempotente: no crea otro link ni repite el token.
+ const id=randomUUID();
+ const first=await s.req(`/cases/${s.id}/discovery-shares`,{method:'POST',body:{clientRequestId:id,days:7}});
+ const replay=await s.req(`/cases/${s.id}/discovery-shares`,{method:'POST',body:{clientRequestId:id,days:7}});
+ assert.equal(first.status,201);assert.equal(replay.status,200);
+ assert.equal(replay.body.url,null);assert.equal(replay.body.share.id,first.body.share.id);
+ assert.equal((await s.req(`/cases/${s.id}/discovery-shares`)).body.shares.length,2);
+ // Sin lista configurada nadie comparte.
+ const none=await publishedServer(t,{sharers:null});
+ await none.publish();
+ assert.equal((await none.req(`/cases/${none.id}/discovery-shares`,{method:'POST',body:{clientRequestId:randomUUID(),days:14}})).status,403);
+});
+
+test('share_route_is_rate_limited_per_ip',async t=>{
+ const s=await publishedServer(t);
+ const statuses=[];
+ for(let i=0;i<31;i++)statuses.push((await fetch(s.origin+'/dashboard/onboarding-v4/compartido/'+'A'.repeat(43))).status);
+ assert.deepEqual(statuses.slice(0,30),Array(30).fill(404));
+ assert.equal(statuses[30],429);
 });

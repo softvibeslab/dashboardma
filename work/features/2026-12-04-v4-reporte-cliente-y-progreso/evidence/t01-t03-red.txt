@@ -1,0 +1,136 @@
+✖ analysis_progress_reflects_case_state (0.517209ms)
+✖ analysis_progress_route_requires_session_and_returns_progress (24.095ms)
+✔ discovery_report_generates_publishes_and_records_visible_stages (77.526291ms)
+✔ discovery_report_publishes_with_pending_summary_when_hermes_down (72.612041ms)
+✔ discovery_data_composes_every_field_the_template_needs (0.58375ms)
+✔ report_requires_editor_and_azure_source (2.273875ms)
+✔ published_report_is_served_behind_session_with_exact_ids (18.774ms)
+✔ http_flow_starts_report_shows_progress_and_auto_runs_after_enrichment (44.324167ms)
+✔ auto_publishes_once_after_azure_enrichment_when_toggle_is_on (57.594708ms)
+✔ enrich_config_accepts_discovery_report_toggle_with_safe_default (1.595333ms)
+✖ published_report_writes_case_board_manifest_and_enables_board (50.09575ms)
+✖ share_link_serves_frozen_client_copy_without_internal_data (13.343042ms)
+✖ expired_revoked_or_tampered_share_returns_generic_page (13.672792ms)
+✖ sharing_requires_allowlist_session_and_published_report (3.728959ms)
+✖ share_route_is_rate_limited_per_ip (8.436334ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 8
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 429.691417
+
+✖ failing tests:
+
+test at test/v4-analysis-progress.test.js:25:1
+✖ analysis_progress_reflects_case_state (0.517209ms)
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-reporte-cliente/src/onboarding-v4/analysis-progress.js' imported from /Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-reporte-cliente/test/v4-analysis-progress.test.js
+      at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+      at moduleResolve (node:internal/modules/esm/resolve:861:10)
+      at defaultResolve (node:internal/modules/esm/resolve:988:11)
+      at #cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+      at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+      at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+      at #resolve (node:internal/modules/esm/loader:679:17)
+      at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:599:35)
+      at node:internal/modules/esm/loader:628:32
+      at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+    code: 'ERR_MODULE_NOT_FOUND',
+    url: 'file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-reporte-cliente/src/onboarding-v4/analysis-progress.js'
+  }
+
+test at test/v4-analysis-progress.test.js:86:1
+✖ analysis_progress_route_requires_session_and_returns_progress (24.095ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-reporte-cliente/test/v4-analysis-progress.test.js:98:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-discovery-report.test.js:266:1
+✖ published_report_writes_case_board_manifest_and_enables_board (50.09575ms)
+  Error: ENOENT: no such file or directory, open '/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-discovery-tXsRK6/assignment-boards/manifests/azure-3675.json'
+      at async open (node:internal/fs/promises:640:25)
+      at async readFile (node:internal/fs/promises:1287:14)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-reporte-cliente/test/v4-discovery-report.test.js:272:28)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-discovery-tXsRK6/assignment-boards/manifests/azure-3675.json'
+  }
+
+test at test/v4-discovery-report.test.js:322:1
+✖ share_link_serves_frozen_client_copy_without_internal_data (13.343042ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /connect-src 'self'/. Input:
+  
+  "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-reporte-cliente/test/v4-discovery-report.test.js:327:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
+    expected: /connect-src 'self'/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/v4-discovery-report.test.js:374:1
+✖ expired_revoked_or_tampered_share_returns_generic_page (13.672792ms)
+  TypeError: Cannot read properties of undefined (reading 'id')
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-reporte-cliente/test/v4-discovery-report.test.js:379:71)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at test/v4-discovery-report.test.js:407:1
+✖ sharing_requires_allowlist_session_and_published_report (3.728959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 409
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-reporte-cliente/test/v4-discovery-report.test.js:411:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-discovery-report.test.js:437:1
+✖ share_route_is_rate_limited_per_ip (8.436334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 429
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-reporte-cliente/test/v4-discovery-report.test.js:442:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 429,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

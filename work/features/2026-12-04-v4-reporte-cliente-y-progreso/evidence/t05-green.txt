@@ -1,0 +1,14 @@
+# GREEN T05 · 2026-12-04T05:44:50Z · node --test test/v4-analysis-panel-ui.test.js
+✔ analysis_popup_shows_live_steps_and_current_document (0.49725ms)
+✔ analysis_popup_ends_with_link_retry_or_case_actions (2.2835ms)
+✔ analysis_chip_reopens_popup_from_case_header (0.133542ms)
+✔ client_share_panel_creates_lists_and_revokes_without_internal_fields (7.9825ms)
+✔ app_wires_popup_on_import_and_share_panel (2.423625ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47.682125

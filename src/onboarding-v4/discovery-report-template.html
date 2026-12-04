@@ -240,6 +240,8 @@ footer code { font-size: 11px; }
 
 <script>
 const DATA = /*__DATA__*/null;
+/* Copia para el cliente (ADR-013): sin pestañas internas, personas, horas ni tablero. */
+const CLIENT = DATA.client || null;
 
 /* ---------- helpers (all text via textContent) ---------- */
 function el(tag, attrs, ...kids) {
@@ -416,6 +418,7 @@ const TABS = [
   ['reglas', 'Reglas, roles y riesgos', S.rules.length],
   ['documento', 'Documento de requerimientos', null],
 ];
+if (CLIENT) for (const k of ['bloqueantes', 'reglas']) TABS.splice(TABS.findIndex(t => t[0] === k), 1);
 const tabsEl = document.getElementById('tabs');
 function selectTab(id) {
   for (const [k] of TABS) {
@@ -434,12 +437,12 @@ for (const [k, label, count] of TABS) {
   const p = document.getElementById('p-resumen');
   const v = DATA.verify;
   p.append(el('div', { class: 'grid g6' },
-    tile('Pendientes de verify-story', v.ran ? v.items.length : '—', null, v.ran ? v.result : 'No se ejecutó el verificador'),
-    tile('Preguntas bloqueantes abiertas', blockOpen.length, null, openQ.length + ' de ' + S.questions.length + ' preguntas siguen abiertas'),
+    CLIENT ? null : tile('Pendientes de verify-story', v.ran ? v.items.length : '—', null, v.ran ? v.result : 'No se ejecutó el verificador'),
+    CLIENT ? null : tile('Preguntas bloqueantes abiertas', blockOpen.length, null, openQ.length + ' de ' + S.questions.length + ' preguntas siguen abiertas'),
     tile('Criterios aceptados por el PO', acAccepted, S.ac.length, escAccepted + ' de ' + S.esc.length + ' escenarios aceptados'),
     tile('Subtareas validadas', validated, leaves.length, 'Las valida el líder de área y luego el PO'),
-    liveNode(() => personTile('Subtareas con persona', 'Toman la persona de su área (Onboarding V4)')),
-    tile('Horas planeadas', hoursTotal ? hoursTotal.toLocaleString('es') + ' h' : '0 h', null, withHours.length + ' de ' + leaves.length + ' subtareas con horas (manual)')
+    CLIENT ? null : liveNode(() => personTile('Subtareas con persona', 'Toman la persona de su área (Onboarding V4)')),
+    CLIENT ? null : tile('Horas planeadas', hoursTotal ? hoursTotal.toLocaleString('es') + ' h' : '0 h', null, withHours.length + ' de ' + leaves.length + ' subtareas con horas (manual)')
   ));
 
   // CP pipeline
@@ -510,7 +513,7 @@ for (const [k, label, count] of TABS) {
       table(S.integrations, [{ key: 'Elemento', label: 'Elemento' }, { key: 'Tipo', label: 'Tipo' }, { key: 'Responsable', label: 'Responsable' }]),
       el('h3', { style: 'margin-top:14px', text: 'Fuera de alcance' }), el('ul', { class: 'plain' }, S.excluded.map(e => el('li', { text: e }))))));
   // Orden pedido por el PO (2026-12-03): KPIs, alcance e integraciones, qué falta, ruta CP0→CP5.
-  p.append(scopeGrid, todoGrid, routeCard);
+  p.append(...(CLIENT ? [scopeGrid] : [scopeGrid, todoGrid, routeCard]));
   if (nextCard) p.append(nextCard);
 })();
 
@@ -652,12 +655,12 @@ for (const [k, label, count] of TABS) {
   const areaKeys = Object.keys(DATA.areas).sort((a, b) => leaves.filter(w => w.area === b).length - leaves.filter(w => w.area === a).length);
   const tip = document.getElementById('tip');
 
-  p.append(BOARD.status());
+  if (!CLIENT) p.append(BOARD.status());
   p.append(el('div', { class: 'grid g6' },
     tile('Subtareas validadas', validated, leaves.length, 'Estado: Pendiente → Validada / Ajustar / Descartada'),
-    liveNode(() => personTile('Con persona asignada', 'Toman la persona elegida para su área')),
-    tile('Con horas registradas', withHours.length, leaves.length, 'Horas manuales; luego calculadora de contexto'),
-    tile('Horas totales', hoursTotal.toLocaleString('es') + ' h', null, 'Suma de horas manuales registradas'),
+    CLIENT ? null : liveNode(() => personTile('Con persona asignada', 'Toman la persona elegida para su área')),
+    CLIENT ? null : tile('Con horas registradas', withHours.length, leaves.length, 'Horas manuales; luego calculadora de contexto'),
+    CLIENT ? null : tile('Horas totales', hoursTotal.toLocaleString('es') + ' h', null, 'Suma de horas manuales registradas'),
     tile('Tareas padre', DATA.wbs.length - leaves.length, null, 'Agrupan las ' + leaves.length + ' subtareas')));
 
   // Responsables por área: la persona elegida atiende todas las tareas y subtareas del área.
@@ -680,7 +683,7 @@ for (const [k, label, count] of TABS) {
       el('thead', null, el('tr', null, ['Área', 'Área de Equipo', 'Persona', 'Tareas', 'Subtareas', 'Último cambio'].map((h, i) => el('th', { class: i === 3 || i === 4 ? 'num' : null, text: h })))),
       el('tbody', null, rows))));
   }
-  p.append(el('div', { class: 'card' }, el('h2', { text: 'Responsables por área' }),
+  if (!CLIENT) p.append(el('div', { class: 'card' }, el('h2', { text: 'Responsables por área' }),
     el('div', { class: 'sub small', style: 'margin-bottom:8px', text: 'La persona elegida atiende todas las tareas y subtareas del área y, por defecto, sus preguntas en Bloqueantes. Se guarda en Onboarding V4 y la ven todos.' }),
     areaHolder));
   renderAreas();
@@ -759,27 +762,27 @@ for (const [k, label, count] of TABS) {
       { label: 'Tarea / subtarea', render: r => r.parent ? el('span', { class: 'indent', text: r.task }) : r.task },
       { label: 'Área', render: r => DATA.areas[r.area] },
       { label: 'Depende de', render: r => r.dep === '—' ? '' : r.dep },
-      { label: 'Persona', render: r => {
+      CLIENT ? null : { label: 'Persona', render: r => {
         if (!r.leaf) return '';
         if (!BOARD.view) return el('span', { class: 'sub', text: '—' });
         const o = BOARD.taskOwner(r.id);
         return o ? el('span', null, o.name, ' ', BOARD.flags(o)) : el('span', { class: 'sub', text: 'sin asignar' });
       } },
       { label: 'Validación', render: r => pill(poKind(r.validation), r.validation) },
-      { label: 'Horas', num: true, render: r => r.hours || (r.leaf ? '—' : '') },
-    ], { scroll: true, rowClass: r => r.leaf && r.parent ? null : 'parent', empty: 'Ninguna subtarea coincide con el filtro.' }));
+      CLIENT ? null : { label: 'Horas', num: true, render: r => r.hours || (r.leaf ? '—' : '') },
+    ].filter(Boolean), { scroll: true, rowClass: r => r.leaf && r.parent ? null : 'parent', empty: 'Ninguna subtarea coincide con el filtro.' }));
   }
   for (const c of [fPhase, fArea, fVal, fPerson]) c.addEventListener('change', renderWbs);
   fText.addEventListener('input', renderWbs);
   const wbsCard = el('div', { class: 'card' }, el('h2', { text: 'Desglose de tareas (WBS)' }),
-    el('div', { class: 'filters', style: 'margin-top:10px' }, fPhase, fArea, fVal, fPerson, fText, clearBtn, counter), holder);
+    el('div', { class: 'filters', style: 'margin-top:10px' }, fPhase, fArea, fVal, CLIENT ? null : fPerson, fText, clearBtn, counter), holder);
   p.append(wbsCard);
   personOptions();
   renderWbs();
   BOARD.on(() => { renderAreas(); personOptions(); renderWbs(); });
 
   const f6 = DATA.fase6;
-  p.append(el('div', null,
+  if (!CLIENT) p.append(el('div', null,
     el('div', { class: 'card' }, el('h2', { text: 'Planeación por fase' }),
       el('div', { class: 'sub small', style: 'margin-bottom:8px', text: 'Se llena cuando todas las subtareas de la fase están validadas, asignadas y con horas.' }),
       table(f6.planning, [{ key: 'Fase', label: 'Fase' },
@@ -845,7 +848,7 @@ for (const [k, label, count] of TABS) {
         el('dt', { text: 'REQ' }), el('dd', { text: ph['REQ cubiertos'] }),
         el('dt', { text: 'Salida' }), el('dd', { text: ph['Salida'] }),
         key ? [el('dt', { text: 'Subtareas' }), el('dd', { text: ls.length + ' · ' + byArea.map(([a, n]) => a + ' ' + n).join(', ') })] : null,
-        pr ? [el('dt', { text: 'Horas' }), el('dd', { text: /pendiente/i.test(pr['Horas totales (suma manual)']) ? 'Sin planear' : pr['Horas totales (suma manual)'] })] : null)));
+        pr && !CLIENT ? [el('dt', { text: 'Horas' }), el('dd', { text: /pendiente/i.test(pr['Horas totales (suma manual)']) ? 'Sin planear' : pr['Horas totales (suma manual)'] })] : null)));
   }
   p.append(el('div', { class: 'callout info', style: 'margin-bottom:12px' },
     TX.phasesNote || 'Fases propuestas; cada fase refina sus historias antes de implementar.'));
@@ -998,6 +1001,12 @@ document.getElementById('themeBtn').addEventListener('click', () => {
 const start = location.hash.slice(1);
 // ?print=doc: modo impresión del documento (lo usa build.py para generar su PDF).
 if (new URLSearchParams(location.search).get('print') === 'doc') document.body.dataset.print = 'doc';
+if (CLIENT) {
+  for (const k of ['bloqueantes', 'reglas']) document.getElementById('p-' + k).remove();
+  const until = new Date(CLIENT.expiresAt).toLocaleDateString('es-MX', { timeZone: 'UTC', day: '2-digit', month: '2-digit', year: 'numeric' });
+  tabsEl.before(el('div', { class: 'callout info', 'data-client-banner': '', style: 'margin-top:16px',
+    text: 'Versión para el cliente · válida hasta el ' + until + ' · contenido «Propuesto IA» pendiente de aprobación.' }));
+}
 selectTab(TABS.some(t => t[0] === start) ? start : 'resumen');
 BOARD.load();
 </script>

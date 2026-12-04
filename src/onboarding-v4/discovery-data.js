@@ -202,6 +202,52 @@ export function composeDiscoveryData(state,{analysis={},generatedAt=new Date()}=
  };
 }
 
+/**
+ * Tablero de responsables por reporte (feature 2026-12-04-v4-reporte-cliente-y-progreso, REQ-01).
+ * Mismo mapa de áreas internas → áreas de Equipo que el dashboard de SFA (build.py TEAM_AREAS).
+ */
+export const TEAM_AREAS={PM:'product',UX:'808175d3-c8ef-46eb-85f9-fa7587c44e38',IN:'devops',DA:'data',BE:'backend',FE:'frontend',AN:'mobile',QA:'qa',SE:'security'};
+export const boardIdFor=azureId=>`azure-${azureId}`;
+export function boardApi(azureId,basePath='/dashboard/onboarding-v4'){return `${basePath}/api/assignment-boards/${boardIdFor(azureId)}`;}
+const ITEM_ID=/^[A-Za-z0-9][A-Za-z0-9._-]{0,72}$/;
+
+/** Manifiesto (onboarding.v4.assignment-board-manifest.v1): preguntas y subtareas hoja; sin personas. */
+export function boardManifest(data,azureId){
+ const S=data.story,area=code=>TEAM_AREAS[code]?code:'PM',items=[],seen=new Set();
+ const add=(kind,id,code)=>{const key=`${kind}:${id}`;if(!ITEM_ID.test(id)||seen.has(key))return;seen.add(key);items.push({key,kind,area:area(code),label:id});};
+ for(const q of list(S.questions))add('question',text(q.ID),row(S.questionAreas?.[q.ID])?.area);
+ for(const w of list(data.wbs))if(w.leaf)add('task',text(w.id),w.area);
+ return {schema:'onboarding.v4.assignment-board-manifest.v1',boardId:boardIdFor(azureId),title:`${text(S.title).slice(0,180)||'Requerimiento'} · ${text(S.id)}`.slice(0,200),
+  areas:Object.entries(TEAM_AREAS).map(([code,teamAreaId])=>({code,label:AREAS[code],teamAreaId})),items};
+}
+
+/**
+ * Copia para el cliente (ADR-013): solo Resumen, Tareas sin personas ni horas, Criterios y
+ * pruebas, Fases y Documento. Sin preguntas internas, reglas/roles/riesgos, tablero, enlaces
+ * internos, ruta de gates ni nombres de personas.
+ */
+export function clientDiscoveryData(data,{createdAt,expiresAt}){
+ const d=structuredClone(data),S=d.story;
+ Object.assign(S,{questions:[],questionAreas:{},rules:[],roles:[],risks:[],nfr:[],integrations:[],solicitante:'MobilityApps',po:'Por confirmar'});
+ d.wbs=list(d.wbs).map(w=>({...w,hours:''}));
+ d.fase6={...d.fase6,planning:list(d.fase6?.planning).map(p=>({...p,'Horas totales (suma manual)':''})),gate:[]};
+ d.doc={...d.doc,raci:[]};
+ d.cps=[];d.todo=[];
+ d.verify={ran:false,items:[],result:'',ok:false};
+ Object.assign(d,{board:null,next:null,v4Case:null,docVersions:null,links:null});
+ d.sources=list(d.sources).filter(s=>/^Azure #|^Adjunto /.test(text(s))).map(s=>text(s).replace(/^Azure #(\d+).*$/,'Requerimiento #$1'));
+ d.texts={...d.texts,regenNote:'',genNote:'versión para el cliente · contenido «Propuesto IA» sin aprobar',verifyNote:''};
+ d.client={createdAt,expiresAt};
+ return d;
+}
+
+/** DATA embebido en una página publicada (mismo formato que escribe renderDiscoveryPage). */
+export function readPublishedData(html){
+ const m=text(html).match(/^const DATA = (\{.*\});$/m);
+ if(!m)return null;
+ try{return row(JSON.parse(m[1]));}catch{return null;}
+}
+
 let templateCache=null;
 function template(){
  if(!templateCache)templateCache=readFileSync(path.join(import.meta.dirname,'discovery-report-template.html'),'utf8');

@@ -1,0 +1,31 @@
+# RED T05 · 2026-12-04T05:43:33Z · node --test test/v4-analysis-panel-ui.test.js
+✖ analysis_popup_shows_live_steps_and_current_document (0.484791ms)
+✖ analysis_popup_ends_with_link_retry_or_case_actions (0.120042ms)
+✖ analysis_chip_reopens_popup_from_case_header (0.071375ms)
+✖ client_share_panel_creates_lists_and_revokes_without_internal_fields (0.075ms)
+✖ app_wires_popup_on_import_and_share_panel (3.370209ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40.109584
+✖ failing tests:
+✖ analysis_popup_shows_live_steps_and_current_document (0.484791ms)
+  AssertionError [ERR_ASSERTION]: sondeo cada 3 s (Q-08)
+    expected: 3000,
+✖ analysis_popup_ends_with_link_retry_or_case_actions (0.120042ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /href="\/dashboard\/enrich\/3675\/"/. Input:
+    expected: /href="\/dashboard\/enrich\/3675\/"/,
+✖ analysis_chip_reopens_popup_from_case_header (0.071375ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /data-action="analysis-progress"/. Input:
+    expected: /data-action="analysis-progress"/,
+✖ client_share_panel_creates_lists_and_revokes_without_internal_fields (0.075ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Primero genera y publica/. Input:
+    expected: /Primero genera y publica/,
+✖ app_wires_popup_on_import_and_share_panel (3.370209ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /from '\.\/analysis-panel\.js'/. Input:
+    'export function revisionPayload(view, data = {}, requestId = globalThis.crypto.randomUUID()) { return {clientRequestId:requestId, expectedRevision:view.case.revision, ...data}; }\n' +
+    'export function inferencePayload(view, purpose, includeSummary, executionId = globalThis.crypto.randomUUID(), context = {}) { return {expectedRevision:view.case.revision,executionId,purpose,includeSummary,...context}; }\n' +

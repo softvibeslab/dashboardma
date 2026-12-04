@@ -13,7 +13,7 @@ import path from 'node:path';
 import {mkdir,writeFile,rename,chmod} from 'node:fs/promises';
 import {randomUUID,createHash} from 'node:crypto';
 import {fail} from './model.js';
-import {composeDiscoveryData,renderDiscoveryPage,analysisRequests,parseAnalysisJson} from './discovery-data.js';
+import {composeDiscoveryData,renderDiscoveryPage,analysisRequests,parseAnalysisJson,boardManifest,boardIdFor,boardApi} from './discovery-data.js';
 
 const now=()=>new Date().toISOString();
 const STAGES=['recolectar','redactar','renderizar','publicar'];
@@ -28,8 +28,8 @@ function azureSource(state){
 
 export class DiscoveryReportService{
  #running=new Set();
- constructor({store,users=[],catalog=null,profile=null,publishRoot}){
-  this.store=store;this.users=users;this.catalog=catalog;this.profile=profile;this.publishRoot=publishRoot;
+ constructor({store,users=[],catalog=null,profile=null,publishRoot,boardsRoot=path.join(path.dirname(publishRoot),'assignment-boards'),basePath='/dashboard/onboarding-v4'}){
+  this.store=store;this.users=users;this.catalog=catalog;this.profile=profile;this.publishRoot=publishRoot;this.boardsRoot=boardsRoot;this.basePath=basePath;
  }
  async drain(){await Promise.allSettled([...this.#running]);}
  /** Disparo automático tras el enriquecimiento inicial (toggle en /admin, apagado por defecto). */
@@ -106,9 +106,13 @@ export class DiscoveryReportService{
    const fresh=await this.store.read(caseId);
    const data=composeDiscoveryData(fresh,{analysis});
    const azureId=azureSource(fresh).snapshot.root.id;
+   // Tablero de responsables del reporte (feature 2026-12-04, REQ-01): manifiesto sin personas.
+   data.board={id:boardIdFor(azureId),api:boardApi(azureId,this.basePath)};
    const html=renderDiscoveryPage(data);
    await this.#update(caseId,reportId,e=>this.#stage(e,'renderizar',{status:'completed',finishedAt:now()}));
    // publicar: escritura atómica; el servidor lo sirve tras la sesión corporativa.
+   // El manifiesto va antes que la página: la página publicada nunca apunta a un tablero inexistente.
+   await writeAtomic(path.join(this.boardsRoot,'manifests'),boardIdFor(azureId)+'.json',JSON.stringify(boardManifest(data,azureId),null,1));
    const dir=path.join(this.publishRoot,String(azureId));
    await mkdir(dir,{recursive:true,mode:0o700});
    const tmp=path.join(dir,`.index-${randomUUID()}.tmp`);
@@ -128,6 +132,12 @@ export class DiscoveryReportService{
 }
 
 const clonePublic=entry=>JSON.parse(JSON.stringify(entry));
+
+async function writeAtomic(dir,name,content){
+ await mkdir(dir,{recursive:true,mode:0o700});
+ const tmp=path.join(dir,`.${name}-${randomUUID()}.tmp`);
+ await writeFile(tmp,content,{mode:0o600});await rename(tmp,path.join(dir,name));
+}
 
 /** UUID determinista por job: el redisparo del mismo enriquecimiento no duplica reportes. */
 export function syntheticReportRequestId(jobId){

@@ -39,6 +39,8 @@ import {UsageLedger,withUsageTracking,usageReport} from './usage-ledger.js';
 import {BriefService} from './case-brief.js';
 import {artifactHtml} from './artifact-html.js';
 import {DiscoveryReportService} from './discovery-report.js';
+import {DiscoveryShares,SHARE_UNAVAILABLE_PAGE,rateLimiter} from './discovery-shares.js';
+import {analysisProgress} from './analysis-progress.js';
 import {buildStageProgress} from './stage-progress.js';
 import {projectCheckpoints,applyCheckpointAction,ecosystemArtifacts} from './checkpoint-domain.js';
 
@@ -128,7 +130,10 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const vaultIngest=new VaultIngestService({store,contextFiles,attachments,users});
  const autoEnrich=new AutoEnrichService({store,config:enrichConfig,vault:vaultIngest,ecosystem,questions,contextFiles});
  // Reporte de descubrimiento publicado por requerimiento Azure (feature 2026-12-03).
- const discoveryReports=new DiscoveryReportService({store,users,catalog,profile:track('discovery-report'),publishRoot:path.join(dataDir,'published-reports')});
+ const discoveryReports=new DiscoveryReportService({store,users,catalog,profile:track('discovery-report'),publishRoot:path.join(dataDir,'published-reports'),basePath});
+ // Links externos para el cliente (feature 2026-12-04, ADR-013): la única ruta de V4 sin sesión.
+ const discoveryShares=new DiscoveryShares({dataDir,store,users:identities,basePath});
+ const shareLimit=rateLimiter({limit:30,windowMs:60000});
  const receipt=(state,type,input,actor)=>{
   requestId(input.clientRequestId);const payloadHash=hash({type,input});
   const prev=(state.requestReceipts||[]).find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);
@@ -171,9 +176,23 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     }
     let html;try{html=await readFile(path.join(dataDir,'published-reports',published[1],'index.html'));}catch{fail(404,'not-found','No hay un reporte publicado para ese requerimiento.');}
     // La plantilla interactiva (paridad enrich/sfa) renderiza con su script inline; red y todo lo demás siguen cerrados.
-    res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
+    // connect-src 'self': el tablero de responsables del reporte consulta la API de V4 (feature 2026-12-04, REQ-01).
+    res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
     res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'});
     return res.end(html);
+   }
+   // Link externo del cliente (ADR-013): sin sesión, versión congelada, sin red ni indexación.
+   const shared=url.pathname.startsWith(basePath+'/compartido/')?url.pathname.slice(basePath.length+'/compartido/'.length):null;
+   if(shared!==null){
+    res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+    res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Robots-Tag','noindex, nofollow');
+    const headers={'content-type':'text/html; charset=utf-8','cache-control':'no-store'};
+    if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{...headers,allow:'GET, HEAD'});return res.end();}
+    const forwarded=String(req.headers['x-forwarded-for']||'').split(',').map(x=>x.trim()).filter(Boolean);
+    if(!shareLimit(forwarded.at(-1)||req.socket.remoteAddress||'unknown')){res.writeHead(429,{...headers,'retry-after':'60'});return res.end(SHARE_UNAVAILABLE_PAGE);}
+    const resolved=await discoveryShares.resolve(shared);
+    res.writeHead(resolved.status==='ok'?200:resolved.status==='gone'?410:404,headers);
+    return res.end(req.method==='HEAD'?undefined:resolved.status==='ok'?resolved.html:SHARE_UNAVAILABLE_PAGE);
    }
    if(url.pathname!==basePath&&!url.pathname.startsWith(basePath+'/'))return send(res,404,{error:{code:'not-found',message:'Ruta fuera de V4.'}});
    const route=url.pathname.slice(basePath.length)||'/';
@@ -325,6 +344,17 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
       if(req.method==='POST')return send(res,202,await discoveryReports.generate(id,actor,await parseBody(req)));
       fail(404,'not-found','Acción no disponible.');
      }
+     // Progreso del análisis al importar (feature 2026-12-04, REQ-02): solo estado guardado.
+     if(tail==='/analysis-progress'&&req.method==='GET'){const state=await get(id);return send(res,200,{progress:analysisProgress(state,await enrichConfig.read())});}
+     // Links externos para el cliente (REQ-03, ADR-013).
+     if(tail==='/discovery-shares'){
+      await get(id);
+      if(req.method==='GET')return send(res,200,await discoveryShares.list(id,actor));
+      if(req.method==='POST'){const created=await discoveryShares.create(id,actor,await parseBody(req));return send(res,created.replay?200:201,created);}
+      fail(404,'not-found','Acción no disponible.');
+     }
+     const revokeShare=tail.match(/^\/discovery-shares\/([^/]+)\/revoke$/);
+     if(revokeShare&&req.method==='POST'){await get(id);return send(res,200,await discoveryShares.revoke(id,revokeShare[1],actor,await parseBody(req)));}
      if(tail==='/ecosystem/artifacts'&&req.method==='GET'){const state=await get(id);await catalog.resolve(state,actor);const current=await view(state,actor);return send(res,200,ecosystemArtifacts(state,current));}
      // E6: proyección HTML autocontenida del expediente (patrón SFA build.py/template.html).
      if(tail==='/ecosystem/artifacts/html'&&req.method==='GET'){
@@ -510,7 +540,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/report.js':'report.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/analysis-panel.js':'analysis-panel.js','/report.js':'report.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);

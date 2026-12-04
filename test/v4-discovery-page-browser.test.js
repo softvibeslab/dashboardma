@@ -19,14 +19,14 @@ test('published_discovery_page_renders_all_tabs_in_a_real_browser',{timeout:1200
  const {composeDiscoveryData,renderDiscoveryPage}=await import('../src/onboarding-v4/discovery-data.js');
  const {syntheticAnalysis,caseWithAzure}=await import('../test-support/v4-discovery-fixture.js');
  const dir=await mkdtemp(path.join(tmpdir(),'v4-discovery-page-'));
- t.after(()=>rm(dir,{recursive:true,force:true}));
  const state=caseWithAzure();
  const analysis={funcional:syntheticAnalysis.funcional,calidad:syntheticAnalysis.calidad,plan:syntheticAnalysis.plan};
  const html=renderDiscoveryPage(composeDiscoveryData(state,{analysis}));
  const file=path.join(dir,'index.html');
  await writeFile(file,html);
  const browser=spawn(chromePath(),['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run',`--user-data-dir=${path.join(dir,'profile')}`,'--remote-debugging-pipe'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
- t.after(()=>browser.kill('SIGKILL'));
+ // Primero cerrar Chrome y esperar su salida; luego borrar el perfil (si no, ENOTEMPTY bajo carga y el proceso queda vivo).
+ t.after(async()=>{if(browser.exitCode===null&&browser.signalCode===null){const gone=new Promise(r=>browser.once('exit',r));browser.kill('SIGKILL');await gone;}await rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});});
  let sequence=0,buffer='';const pending=new Map(),exceptions=[];
  browser.stdio[4].on('data',chunk=>{buffer+=chunk;let end;while((end=buffer.indexOf('\0'))>=0){const response=JSON.parse(buffer.slice(0,end));buffer=buffer.slice(end+1);if(response.method==='Runtime.exceptionThrown')exceptions.push(response.params.exceptionDetails);pending.get(response.id)?.(response);pending.delete(response.id);}});
  const cdp=async(method,params={},sessionId)=>{const id=++sequence,promise=new Promise(resolve=>pending.set(id,resolve));browser.stdio[3].write(JSON.stringify({id,method,params,sessionId})+'\0');const response=await promise;if(response.error)throw Error(JSON.stringify(response.error));return response.result;};
@@ -55,4 +55,61 @@ test('published_discovery_page_renders_all_tabs_in_a_real_browser',{timeout:1200
  assert.ok((await evaluate('document.getElementById("p-tareas").textContent')).includes('Badge de exhibición en Home'),'WBS propuesto en Tareas');
  assert.ok((await evaluate('document.getElementById("p-documento").textContent')).includes('Especificación Funcional'),'documento de requerimientos');
  assert.deepEqual(exceptions,[],'sin excepciones de script en la página');
+});
+
+// Feature 2026-12-04-v4-reporte-cliente-y-progreso (ADR-013): la copia del cliente muestra solo
+// 5 pestañas, sin personas, horas ni tablero; la interna activa el tablero de responsables.
+async function openPage(t,html){
+ const dir=await mkdtemp(path.join(tmpdir(),'v4-discovery-page-'));
+ const file=path.join(dir,'index.html');await writeFile(file,html);
+ const browser=spawn(chromePath(),['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run',`--user-data-dir=${path.join(dir,'profile')}`,'--remote-debugging-pipe'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
+ // Primero cerrar Chrome y esperar su salida; luego borrar el perfil (si no, ENOTEMPTY bajo carga y el proceso queda vivo).
+ t.after(async()=>{if(browser.exitCode===null&&browser.signalCode===null){const gone=new Promise(r=>browser.once('exit',r));browser.kill('SIGKILL');await gone;}await rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100});});
+ let sequence=0,buffer='';const pending=new Map(),exceptions=[];
+ browser.stdio[4].on('data',chunk=>{buffer+=chunk;let end;while((end=buffer.indexOf('\0'))>=0){const response=JSON.parse(buffer.slice(0,end));buffer=buffer.slice(end+1);if(response.method==='Runtime.exceptionThrown')exceptions.push(response.params.exceptionDetails);pending.get(response.id)?.(response);pending.delete(response.id);}});
+ const cdp=async(method,params={},sessionId)=>{const id=++sequence,promise=new Promise(resolve=>pending.set(id,resolve));browser.stdio[3].write(JSON.stringify({id,method,params,sessionId})+'\0');const response=await promise;if(response.error)throw Error(JSON.stringify(response.error));return response.result;};
+ const {targetId}=await cdp('Target.createTarget',{url:'about:blank'});
+ const {sessionId}=await cdp('Target.attachToTarget',{targetId,flatten:true});
+ await cdp('Runtime.enable',{},sessionId);await cdp('Page.enable',{},sessionId);
+ await cdp('Page.navigate',{url:'file://'+file},sessionId);
+ const evaluate=async expr=>{const {result,exceptionDetails}=await cdp('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true},sessionId);assert.ok(!exceptionDetails,JSON.stringify(exceptionDetails??''));return result.value;};
+ for(let i=0;i<200;i++){if(await evaluate('document.querySelectorAll(".tab").length'))break;await new Promise(r=>setTimeout(r,25));}
+ return {evaluate,exceptions};
+}
+
+test('client_page_renders_five_tabs_without_people_or_hours',{timeout:120000},async t=>{
+ const {composeDiscoveryData,renderDiscoveryPage,clientDiscoveryData}=await import('../src/onboarding-v4/discovery-data.js');
+ const {syntheticAnalysis,caseWithAzure}=await import('../test-support/v4-discovery-fixture.js');
+ const data=composeDiscoveryData(caseWithAzure(),{analysis:{...syntheticAnalysis}});
+ data.board={id:'azure-3675',api:'/dashboard/onboarding-v4/api/assignment-boards/azure-3675'};
+ const client=clientDiscoveryData(data,{createdAt:'2026-12-04T10:00:00.000Z',expiresAt:'2026-12-18T10:00:00.000Z'});
+ const {evaluate,exceptions}=await openPage(t,renderDiscoveryPage(client));
+ assert.deepEqual(await evaluate('[...document.querySelectorAll(".tab")].map(x=>x.id)'),['t-resumen','t-tareas','t-calidad','t-fases','t-documento'],'5 pestañas para el cliente');
+ for(const id of ['p-bloqueantes','p-reglas'])assert.equal(await evaluate(`document.getElementById('${id}')`),null,'panel interno eliminado: '+id);
+ const banner=await evaluate('document.querySelector("[data-client-banner]")?.textContent||""');
+ assert.match(banner,/Versión para el cliente/);assert.match(banner,/18\/12\/2026|2026-12-18/);
+ for(const tab of ['tareas','calidad','fases','documento']){await evaluate(`document.getElementById('t-${tab}').click()`);assert.ok((await evaluate(`document.getElementById('p-${tab}').textContent`)).trim().length>40,'contenido: '+tab);}
+ const tareas=await evaluate('document.getElementById("p-tareas").textContent');
+ assert.ok(tareas.includes('Badge de exhibición en Home'),'WBS visible');
+ assert.doesNotMatch(tareas,/Responsables por área|Persona|No disponible|Horas/,'sin personas, tablero ni horas');
+ assert.equal(await evaluate('document.querySelectorAll("[data-board-status],[data-wbs-person],[data-board-areas]").length'),0);
+ const resumen=await evaluate('document.getElementById("p-resumen").textContent');
+ assert.doesNotMatch(resumen,/verify-story|Preguntas bloqueantes|con persona|Horas planeadas|Ruta del/,'Resumen sin tarjetas internas');
+ assert.ok(resumen.includes('Resumen ejecutivo sintético'));
+ assert.deepEqual(exceptions,[],'sin excepciones de script');
+});
+
+test('internal_page_turns_on_assignment_board_when_published_with_board',{timeout:120000},async t=>{
+ const {composeDiscoveryData,renderDiscoveryPage}=await import('../src/onboarding-v4/discovery-data.js');
+ const {syntheticAnalysis,caseWithAzure}=await import('../test-support/v4-discovery-fixture.js');
+ const data=composeDiscoveryData(caseWithAzure(),{analysis:{...syntheticAnalysis}});
+ data.board={id:'azure-3675',api:'/dashboard/onboarding-v4/api/assignment-boards/azure-3675'};
+ const {evaluate,exceptions}=await openPage(t,renderDiscoveryPage(data));
+ assert.equal(await evaluate('document.querySelectorAll(".tab").length'),7);
+ assert.equal(await evaluate('document.querySelector("[data-client-banner]")'),null,'sin banda de cliente en la página interna');
+ await evaluate(`document.getElementById('t-tareas').click()`);
+ // Desde file:// la API no responde: el tablero queda «No disponible» con «Reintentar», sin romper la página.
+ for(let i=0;i<100&&!(await evaluate('!!document.querySelector("#p-tareas [data-board-retry]")'));i++)await new Promise(r=>setTimeout(r,25));
+ assert.equal(await evaluate('!!document.querySelector("#p-tareas [data-board-retry]")'),true,'tablero activo con estado y reintento');
+ assert.deepEqual(exceptions,[]);
 });

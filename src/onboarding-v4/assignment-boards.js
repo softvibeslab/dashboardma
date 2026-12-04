@@ -36,8 +36,8 @@ function validManifest(m,boardId){
  for(const i of m.items){if(!plain(i)||!KEY.test(i.key||'')||!['question','task'].includes(i.kind)||!i.key.startsWith(i.kind+':')||!codes.has(i.area)||keys.has(i.key)||(i.label!==undefined&&typeof i.label!=='string'))invalidConfig();keys.add(i.key);}
  return m;
 }
-function validAccess(a,boardId){
- if(a===undefined)return {assigners:[]};
+function validAccess(a,boardId,{optional=false}={}){
+ if(a===undefined)return optional?undefined:{assigners:[]};
  if(!plain(a)||a.schema!==ACCESS||a.boardId!==boardId||!Array.isArray(a.assigners)||a.assigners.length>200||a.assigners.some(x=>typeof x!=='string'||!x||x.length>500))invalidConfig();
  return a;
 }
@@ -63,7 +63,10 @@ export class AssignmentBoards{
  async config(boardId){
   const manifest=await readJson(path.join(this.root,'manifests',boardId+'.json'),2*1024*1024);
   if(manifest===undefined)fail(404,'board-not-found','Tablero no encontrado.');
-  return {manifest:validManifest(manifest,boardId),access:validAccess(await readJson(path.join(this.root,'access',boardId+'.json'),256*1024),boardId)};
+  // Tableros por reporte (feature 2026-12-04): sin acceso propio usan la lista privada por defecto.
+  let access=validAccess(await readJson(path.join(this.root,'access',boardId+'.json'),256*1024),boardId,{optional:true});
+  if(access===undefined)access=validAccess(await readJson(path.join(this.root,'access','_default.json'),256*1024),'_default');
+  return {manifest:validManifest(manifest,boardId),access};
  }
  async state(boardId){
   const value=await readJson(path.join(this.root,boardId+'.json'),8*1024*1024,brokenState);
