@@ -69,7 +69,7 @@ const markdown=state=>{
 };
 
 /** An isolated, single-writer V4 application. Integrations are injected and never auto-run. */
-export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs,contextExtractor,contextUrlCapture,contextUrlDeniedHosts=[],adminAllowlist=[],guestAccessFile}={}){
+export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs,contextExtractor,contextUrlCapture,contextUrlDeniedHosts=[],adminAllowlist=[],guestAccessFile,guestAuditFile}={}){
  if(!/^\/[a-zA-Z0-9/_-]+$/.test(basePath))throw Error('V4_BASE_PATH inválido.');
  basePath=basePath.replace(/\/$/,'');
  if(!['sso','local-review'].includes(authMode))throw Error('V4_AUTH_MODE inválido.');
@@ -117,7 +117,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const guideLimiter=createRateLimiter({limit:10,windowMs:60000});
  // Superficie de invitado (feature 2026-12-04-guest-access-external-people): aislada de las APIs
  // internas; el token solo se canjea por hash y la sesión se re-verifica en cada request (AC-08).
- const guestAccess=new GuestAccess({filePath:guestAccessFile,sessionSecret:sessionSecret||randomBytes(32).toString('hex')});
+ const guestAccess=new GuestAccess({filePath:guestAccessFile,sessionSecret:sessionSecret||randomBytes(32).toString('hex'),auditFile:guestAuditFile||undefined});
  const guestService=new GuestService({caseStore:store,teamDirectory:directory,guestAccess});
  const guestLimiter=createRateLimiter({limit:10,windowMs:60000});
  const contextFiles=new ContextFileService({store,catalog,users,extractor:contextExtractor,urlCapture:contextUrlCapture||new ContextUrlCapture({deniedHosts:[...(publicOrigin?[new URL(publicOrigin).hostname]:[]),...contextUrlDeniedHosts]}),onChanged:async id=>chat.sourceChanged(id)});
@@ -532,9 +532,12 @@ export async function createV4ServerFromEnv(env=process.env){
  const chatProfile=config.chat.enabled?new HermesProfileClient({socketPath:config.chat.socketPath,key:config.chat.key}):undefined;
  const knowledgeCatalog=new KnowledgeCatalog(config.chat.catalogFile?{filePath:config.chat.catalogFile}:{});
  const teamDirectory=new TeamDirectory(config.teamDirectoryFile?{filePath:config.teamDirectoryFile}:{});await teamDirectory.load();
- // El acceso de invitados vive junto al directorio publicado por People (guest-access.json).
+ // El acceso de invitados vive junto al directorio publicado por People (guest-access.json),
+ // pero ese directorio se monta solo lectura en despliegue: la auditoría va al dataDir
+ // escribible (o a V4_GUEST_AUDIT_FILE).
  const guestAccessFile=config.teamDirectoryFile?path.join(path.dirname(config.teamDirectoryFile),'guest-access.json'):undefined;
- return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,contextExtractor:new ContextExtractorClient({socketPath:config.contextExtractorSocket}),contextUrlDeniedHosts:config.contextUrlDeniedHosts,adminAllowlist:config.adminAllowlist,guestAccessFile});
+ const guestAuditFile=config.guestAuditFile||(guestAccessFile?path.join(config.dataDir||path.join(root,'data/onboarding-v4'),'guest-audit.jsonl'):undefined);
+ return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,contextExtractor:new ContextExtractorClient({socketPath:config.contextExtractorSocket}),contextUrlDeniedHosts:config.contextUrlDeniedHosts,adminAllowlist:config.adminAllowlist,guestAccessFile,guestAuditFile});
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

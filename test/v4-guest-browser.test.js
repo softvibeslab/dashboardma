@@ -95,9 +95,17 @@ test('Equipo registers an external person with areas and link; the guest answers
   await fill('[data-guest-form="Q-area"] textarea[name="rationale"]','Validado con el cliente');
   await ev('document.querySelector(\'[data-guest-form="Q-area"]\').requestSubmit()');
   await wait('document.querySelector("#guestStatus").textContent.includes("Borrador guardado")');
-  const caseState=JSON.parse(await readFile(path.join(v4Data,'cases',state.id+'.json'),'utf8'));
+  let caseState=JSON.parse(await readFile(path.join(v4Data,'cases',state.id+'.json'),'utf8'));
   assert.equal(caseState.questionDetails['Q-area'].guestDraft.answer,'Filtros por catálogo y fecha');
   assert.equal(caseState.questionDetails['Q-area'].guestDraft.actorId,'guest:'+externalId);
+  // PR #2 review (cubic P2): tras guardar, el botón debe seguir habilitado y un segundo
+  // borrador debe poder guardarse sin recargar la página.
+  assert.equal(await ev('document.querySelector(\'[data-guest-form="Q-area"] button\').disabled'),false,'save button stays enabled after the first draft');
+  await fill('[data-guest-form="Q-area"] textarea[name="answer"]','Filtros por catálogo, fecha y estado');
+  await ev('document.querySelector(\'[data-guest-form="Q-area"]\').requestSubmit()');
+  await wait('JSON.stringify([...document.querySelectorAll("textarea")].map(t=>t.value)).includes("fecha y estado")&&document.querySelector("#guestStatus").textContent.includes("Borrador guardado")');
+  caseState=JSON.parse(await readFile(path.join(v4Data,'cases',state.id+'.json'),'utf8'));
+  assert.equal(caseState.questionDetails['Q-area'].guestDraft.answer,'Filtros por catálogo, fecha y estado','second draft persists without reloading');
   // Link inválido: una única página sin distinción de causa.
   await cdp('Network.clearBrowserCookies',{},sessionId);
   await cdp('Page.navigate',{url:'about:blank'},sessionId);
