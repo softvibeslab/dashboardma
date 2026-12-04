@@ -1,6 +1,6 @@
 # Validación (CP4)
 
-**Status:** in-progress (código, pruebas y UAT ESC-11 ejecutado con evidencia; pendiente visto bueno citable del PO)
+**Status:** complete — UAT ESC-11 y D-07 aprobados por el PO ("Apruebo el UAT ESC-11 y D-07 — Rogelio García, PO", chat, 2026-12-04)
 **Feature:** `guest-access-external-people`
 **Date:** 2026-12-04
 **Comandos del perfil:** `npm run test:v4`, `npm run test:people`, `npm run check:v4`, `npm run check:people`
@@ -115,7 +115,7 @@ ESC-11 del PO y el commit.**
   coordinador→invitada→confirmación interna en Chrome headless real, **16/16 pasos PASA**,
   15 capturas y runner reproducible en `evidence/` (`uat-esc11.md`, `uat-run.mjs`,
   `screenshots/`). 0 excepciones JS; sin defectos funcionales encontrados.
-- [ ] **Visto bueno citable del PO** sobre los resultados del UAT y sobre D-07 (link con token
-  en fragmento `…/onboarding-v4/guest#<token>`, visible en `screenshots/07-link-generado.png`).
-  El UAT ejecutado por el agente no sustituye la aprobación del PO.
+- [x] **Visto bueno citable del PO** sobre los resultados del UAT y sobre D-07 (link con token
+  en fragmento `…/onboarding-v4/guest#<token>`, visible en `screenshots/07-link-generado.png`):
+  "Apruebo el UAT ESC-11 y D-07 — Rogelio García, PO" (chat, 2026-12-04).
 - [x] **RSK-006 (hallazgo TRUST 5, severidad media, CONFIRMADO) → RESUELTO (D-11):** la spec aprobada (NFR-003, "≤10 canjes/min/IP") exigía límite por IP, así que se implementó la opción (a): bucket `remoteAddress + última entrada de X-Forwarded-For`, con evidencia RED→GREEN (T13). Residual de acceso directo documentado en threat model §6; risk register RSK-006 en `mitigated`.

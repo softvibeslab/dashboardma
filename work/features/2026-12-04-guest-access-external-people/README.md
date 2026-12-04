@@ -14,8 +14,8 @@ Capas activas: backend,frontend.
 | CP1 SRS | `cp1-srs.md` | Aprobado (PO, 2026-12-04) |
 | CP2 Spec | `cp2-spec.md` + `adr-001-external-actors-directory-v2.md` + `threat-model.md` | Aprobado (PO, 2026-12-04) |
 | CP3 Plan/implementación | `cp3-implementation-plan.md` | Completo (12 pares TDD RED→GREEN, código en src/, public/ y test/) |
-| CP4 Validación | `cp4-validation.md` + `evidence/uat-esc11.md` | Evidencia y UAT ESC-11 ejecutados (16/16 PASA, 15 capturas); pendiente visto bueno citable del PO |
-| CP5 Cierre | `cp5-closure.md` | Borrador — cierre técnico y memoria completos; el gate queda abierto hasta el visto bueno citable del PO (UAT + D-07) |
+| CP4 Validación | `cp4-validation.md` + `evidence/uat-esc11.md` | Completo — UAT ESC-11 16/16 PASA; aprobado por el PO (2026-12-04) |
+| CP5 Cierre | `cp5-closure.md` | Completo — UAT y D-07 aprobados ("Apruebo el UAT ESC-11 y D-07 — Rogelio García, PO", chat 2026-12-04); commit `a99f94e` |
 
 ## Recorrido CP0 -> CP5
 

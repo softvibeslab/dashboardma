@@ -1,6 +1,6 @@
 # Closure (CP5)
 
-**Status:** draft — cierre técnico completo; **pendiente el visto bueno citable del PO** sobre el UAT ESC-11 y D-07 (ver gate)
+**Status:** complete — UAT ESC-11 y D-07 aprobados por el PO ("Apruebo el UAT ESC-11 y D-07 — Rogelio García, PO", chat, 2026-12-04)
 **Feature:** `guest-access-external-people`
 **Owner:** Product (Rogelio García, PO)
 **Date:** 2026-12-04
@@ -80,7 +80,7 @@ revocación inmediata.
 - [x] Decisiones versionadas enlazadas (sección 3).
 - [x] Aprendizajes con acción (sección 4).
 - [x] Backlog siguiente registrado (sección 6).
-- [ ] **Visto bueno citable del PO sobre el UAT ESC-11 y D-07** — el UAT lo ejecutó el agente
-  por delegación del PO; la regla de historia lista §4 exige aprobación explícita del PO
-  (responder "sigue" o el silencio no constituye aprobación). Al recibirla, registrar la cita
-  textual y el canal aquí y en `decision-log.md`, y pasar Status a `complete`.
+- [x] **Visto bueno citable del PO sobre el UAT ESC-11 y D-07** — recibido: "Apruebo el UAT
+  ESC-11 y D-07 — Rogelio García, PO" (chat, 2026-12-04). Registrado también en
+  `decision-log.md`. El UAT lo ejecutó el agente por delegación del PO; la aprobación explícita
+  cierra el gate.

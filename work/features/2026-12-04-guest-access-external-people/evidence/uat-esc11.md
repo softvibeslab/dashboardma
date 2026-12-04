@@ -69,6 +69,7 @@
    ya emitida (cookie viva) está verificado por tests (T05c y T09: la cookie se re-verifica
    contra `guest-access.json` en cada request).
 
-## Pendiente para cerrar el escenario
+## Cierre del escenario
 
-- [ ] Visto bueno citable del PO sobre estos resultados y sobre D-07 (formato del link).
+- [x] Visto bueno citable del PO sobre estos resultados y sobre D-07 (formato del link):
+  "Apruebo el UAT ESC-11 y D-07 — Rogelio García, PO" (chat, 2026-12-04).
