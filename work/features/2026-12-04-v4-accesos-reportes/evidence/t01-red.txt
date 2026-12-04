@@ -1,0 +1,58 @@
+✖ organization-wide default: org accounts read, guests and other tenants do not, no session goes to login (134.415083ms)
+✖ restricted report: listed person, admins and coordinators read; everyone else gets 403 on alias and version URLs (73.728041ms)
+✖ without tenant or domains configured nobody qualifies as organization (safe default) (70.881125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 409.932167
+
+✖ failing tests:
+
+test at test/v4-report-access.test.js:9:1
+✖ organization-wide default: org accounts read, guests and other tenants do not, no session goes to login (134.415083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  403 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-accesos-reportes/test/v4-report-access.test.js:13:48)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 403,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-report-access.test.js:18:1
+✖ restricted report: listed person, admins and coordinators read; everyone else gets 403 on alias and version URLs (73.728041ms)
+  Error: pendiente
+      at ReportAccess.update (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-accesos-reportes/src/onboarding-v4/report-access.js:2:63)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-accesos-reportes/test/v4-report-access.test.js:20:98)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at test/v4-report-access.test.js:30:1
+✖ without tenant or domains configured nobody qualifies as organization (safe default) (70.881125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  403 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-accesos-reportes/test/v4-report-access.test.js:33:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 403,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

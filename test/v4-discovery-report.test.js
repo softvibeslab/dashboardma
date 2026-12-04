@@ -439,10 +439,12 @@ test('sharing_requires_allowlist_session_and_published_report',async t=>{
  assert.equal(first.status,201);assert.equal(replay.status,200);
  assert.equal(replay.body.url,null);assert.equal(replay.body.share.id,first.body.share.id);
  assert.equal((await s.req(`/cases/${s.id}/discovery-shares`)).body.shares.length,2);
- // Sin lista configurada nadie comparte.
+ // Sin lista configurada no comparte quien no es admin ni coordinador; los coordinadores sí
+ // (feature 2026-12-04-v4-accesos-reportes, decisión D-02 aprobada por el PO; ver D-07).
  const none=await publishedServer(t,{sharers:null});
  await none.publish();
- assert.equal((await none.req(`/cases/${none.id}/discovery-shares`,{method:'POST',body:{clientRequestId:randomUUID(),days:14}})).status,403);
+ assert.equal((await none.req(`/cases/${none.id}/discovery-shares`,{method:'POST',body:{clientRequestId:randomUUID(),days:14},who:'qa'})).status,403);
+ assert.equal((await none.req(`/cases/${none.id}/discovery-shares`,{method:'POST',body:{clientRequestId:randomUUID(),days:14}})).status,201);
 });
 
 test('share_route_is_rate_limited_per_ip',async t=>{

@@ -1,0 +1,4006 @@
+TAP version 13
+# Subtest: analysis_popup_shows_live_steps_and_current_document
+ok 1 - analysis_popup_shows_live_steps_and_current_document
+  ---
+  duration_ms: 0.66725
+  type: 'test'
+  ...
+# Subtest: analysis_popup_ends_with_link_retry_or_case_actions
+ok 2 - analysis_popup_ends_with_link_retry_or_case_actions
+  ---
+  duration_ms: 0.815625
+  type: 'test'
+  ...
+# Subtest: analysis_chip_reopens_popup_from_case_header
+ok 3 - analysis_chip_reopens_popup_from_case_header
+  ---
+  duration_ms: 0.178292
+  type: 'test'
+  ...
+# Subtest: client_share_panel_creates_lists_and_revokes_without_internal_fields
+ok 4 - client_share_panel_creates_lists_and_revokes_without_internal_fields
+  ---
+  duration_ms: 14.323625
+  type: 'test'
+  ...
+# Subtest: app_wires_popup_on_import_and_share_panel
+ok 5 - app_wires_popup_on_import_and_share_panel
+  ---
+  duration_ms: 4.136291
+  type: 'test'
+  ...
+# Subtest: analysis_progress_reflects_case_state
+ok 6 - analysis_progress_reflects_case_state
+  ---
+  duration_ms: 3.810167
+  type: 'test'
+  ...
+# Subtest: analysis_progress_route_requires_session_and_returns_progress
+ok 7 - analysis_progress_route_requires_session_and_returns_progress
+  ---
+  duration_ms: 33.945625
+  type: 'test'
+  ...
+# Subtest: signature_to_skill_parity
+ok 8 - signature_to_skill_parity
+  ---
+  duration_ms: 7.708
+  type: 'test'
+  ...
+# Subtest: chat_profile_skills_stay_within_budget_after_gap_analysis_update
+ok 9 - chat_profile_skills_stay_within_budget_after_gap_analysis_update
+  ---
+  duration_ms: 3.06375
+  type: 'test'
+  ...
+# Subtest: area-dependent assignees stay consistent in questions and proposal review
+ok 10 - area-dependent assignees stay consistent in questions and proposal review
+  ---
+  duration_ms: 7481.499375
+  type: 'test'
+  ...
+# Subtest: ecosystem_artifact_renders_self_contained_html_behind_session
+ok 11 - ecosystem_artifact_renders_self_contained_html_behind_session
+  ---
+  duration_ms: 70.316167
+  type: 'test'
+  ...
+# Subtest: board_assignment_is_shared_across_users
+ok 12 - board_assignment_is_shared_across_users
+  ---
+  duration_ms: 56.58375
+  type: 'test'
+  ...
+# Subtest: assignment_requires_listed_assigner
+ok 13 - assignment_requires_listed_assigner
+  ---
+  duration_ms: 21.412875
+  type: 'test'
+  ...
+# Subtest: board_without_access_file_is_read_only
+ok 14 - board_without_access_file_is_read_only
+  ---
+  duration_ms: 11.462875
+  type: 'test'
+  ...
+# Subtest: assignments_require_session_and_degrade_gracefully
+ok 15 - assignments_require_session_and_degrade_gracefully
+  ---
+  duration_ms: 8.83875
+  type: 'test'
+  ...
+# Subtest: question_owner_defaults_to_area_leader_and_is_editable
+ok 16 - question_owner_defaults_to_area_leader_and_is_editable
+  ---
+  duration_ms: 28.153833
+  type: 'test'
+  ...
+# Subtest: area_owner_assigns_every_task_of_the_area
+ok 17 - area_owner_assigns_every_task_of_the_area
+  ---
+  duration_ms: 22.458958
+  type: 'test'
+  ...
+# Subtest: changing_or_clearing_area_owner_reassigns_all_tasks
+ok 18 - changing_or_clearing_area_owner_reassigns_all_tasks
+  ---
+  duration_ms: 24.244625
+  type: 'test'
+  ...
+# Subtest: manual_question_owner_survives_area_leader_change
+ok 19 - manual_question_owner_survives_area_leader_change
+  ---
+  duration_ms: 30.8125
+  type: 'test'
+  ...
+# Subtest: assignment_rejects_unknown_person_or_item
+ok 20 - assignment_rejects_unknown_person_or_item
+  ---
+  duration_ms: 33.205333
+  type: 'test'
+  ...
+# Subtest: assignment_rejects_stale_revision
+ok 21 - assignment_rejects_stale_revision
+  ---
+  duration_ms: 14.385458
+  type: 'test'
+  ...
+# Subtest: assignment_is_idempotent_per_request
+ok 22 - assignment_is_idempotent_per_request
+  ---
+  duration_ms: 12.281
+  type: 'test'
+  ...
+# Subtest: assignment_changes_are_audited
+ok 23 - assignment_changes_are_audited
+  ---
+  duration_ms: 14.645875
+  type: 'test'
+  ...
+# Subtest: assignment_survives_directory_change_and_is_flagged
+ok 24 - assignment_survives_directory_change_and_is_flagged
+  ---
+  duration_ms: 17.206
+  type: 'test'
+  ...
+# Subtest: assignment_never_writes_directory_or_manifest
+ok 25 - assignment_never_writes_directory_or_manifest
+  ---
+  duration_ms: 25.480417
+  type: 'test'
+  ...
+# Subtest: board_response_is_private_and_without_emails
+ok 26 - board_response_is_private_and_without_emails
+  ---
+  duration_ms: 14.794833
+  type: 'test'
+  ...
+# Subtest: invalid_manifest_is_reported_not_guessed
+ok 27 - invalid_manifest_is_reported_not_guessed
+  ---
+  duration_ms: 7.50425
+  type: 'test'
+  ...
+# Subtest: corrupt_state_reports_integrity_error
+ok 28 - corrupt_state_reports_integrity_error
+  ---
+  duration_ms: 8.554708
+  type: 'test'
+  ...
+# Subtest: area_code_named_like_prototype_key_has_no_owner
+ok 29 - area_code_named_like_prototype_key_has_no_owner
+  ---
+  duration_ms: 20.731333
+  type: 'test'
+  ...
+# Subtest: idempotent_retry_survives_person_leaving_directory
+ok 30 - idempotent_retry_survives_person_leaving_directory
+  ---
+  duration_ms: 19.579041
+  type: 'test'
+  ...
+# Subtest: email_shaped_actor_ids_are_never_exposed
+ok 31 - email_shaped_actor_ids_are_never_exposed
+  ---
+  duration_ms: 41.318583
+  type: 'test'
+  ...
+# Subtest: board_view_is_fast_for_sfa_size
+ok 32 - board_view_is_fast_for_sfa_size
+  ---
+  duration_ms: 19.479084
+  type: 'test'
+  ...
+# Subtest: attachment cards offer scoped preview and download actions with the precise parent or child origin
+ok 33 - attachment cards offer scoped preview and download actions with the precise parent or child origin
+  ---
+  duration_ms: 2.237209
+  type: 'test'
+  ...
+# Subtest: extracted attachment text remains literal and is clearly separate from original preview
+ok 34 - extracted attachment text remains literal and is clearly separate from original preview
+  ---
+  duration_ms: 0.422042
+  type: 'test'
+  ...
+# Subtest: untrusted URLs and text mentions never become attachment actions or external links
+ok 35 - untrusted URLs and text mentions never become attachment actions or external links
+  ---
+  duration_ms: 0.882125
+  type: 'test'
+  ...
+# Subtest: child Azure origin requires the same bound project and exact work item URL
+ok 36 - child Azure origin requires the same bound project and exact work item URL
+  ---
+  duration_ms: 0.091666
+  type: 'test'
+  ...
+# Subtest: download filename uses the server UTF-8 name and sanitizes malformed fallback names
+ok 37 - download filename uses the server UTF-8 name and sanitizes malformed fallback names
+  ---
+  duration_ms: 0.518667
+  type: 'test'
+  ...
+# Subtest: V4 attachment viewer reads originals without changing drafts or AI coverage in Chromium
+ok 38 - V4 attachment viewer reads originals without changing drafts or AI coverage in Chromium
+  ---
+  duration_ms: 2321.715542
+  type: 'test'
+  ...
+# Subtest: attachment endpoint serves literal UTF-8 from root and child without changing source or case
+ok 39 - attachment endpoint serves literal UTF-8 from root and child without changing source or case
+  ---
+  duration_ms: 105.883709
+  type: 'test'
+  ...
+# Subtest: attachment previews verify supported binary types and Office downloads preserve original bytes
+ok 40 - attachment previews verify supported binary types and Office downloads preserve original bytes
+  ---
+  duration_ms: 130.725333
+  type: 'test'
+  ...
+# Subtest: attachment endpoint denies unauthenticated and unauthorized users and rechecks grants
+ok 41 - attachment endpoint denies unauthenticated and unauthorized users and rechecks grants
+  ---
+  duration_ms: 22.971334
+  type: 'test'
+  ...
+# Subtest: attachment endpoint rechecks access after fetching and does not expose bytes after revocation
+ok 42 - attachment endpoint rechecks access after fetching and does not expose bytes after revocation
+  ---
+  duration_ms: 22.69175
+  type: 'test'
+  ...
+# Subtest: attachment endpoint requires exact source, work item, attachment and immutable snapshot integrity
+ok 43 - attachment endpoint requires exact source, work item, attachment and immutable snapshot integrity
+  ---
+  duration_ms: 55.355625
+  type: 'test'
+  ...
+# Subtest: attachment retrieval rejects absent relation, external origin and unsafe path before fetching
+ok 44 - attachment retrieval rejects absent relation, external origin and unsafe path before fetching
+  ---
+  duration_ms: 99.958625
+  type: 'test'
+  ...
+# Subtest: attachment route rejects unsupported query parameters and invalid modes
+ok 45 - attachment route rejects unsupported query parameters and invalid modes
+  ---
+  duration_ms: 32.488625
+  type: 'test'
+  ...
+# Subtest: attachment preview rejects invalid UTF-8 and binary/type masquerading without altering originals
+ok 46 - attachment preview rejects invalid UTF-8 and binary/type masquerading without altering originals
+  ---
+  duration_ms: 54.064375
+  type: 'test'
+  ...
+# Subtest: attachment text limits apply independently to UTF-8 bytes and character count
+ok 47 - attachment text limits apply independently to UTF-8 bytes and character count
+  ---
+  duration_ms: 56.956167
+  type: 'test'
+  ...
+# Subtest: attachment byte limits are enforced with and without Content-Length, preserving exact 20 MiB download
+ok 48 - attachment byte limits are enforced with and without Content-Length, preserving exact 20 MiB download
+  ---
+  duration_ms: 156.30625
+  type: 'test'
+  ...
+# Subtest: attachment transport exposes actionable errors without raw upstream details
+ok 49 - attachment transport exposes actionable errors without raw upstream details
+  ---
+  duration_ms: 63.510375
+  type: 'test'
+  ...
+# Subtest: attachment filenames cannot inject headers or paths and active downloads cannot render inline
+ok 50 - attachment filenames cannot inject headers or paths and active downloads cannot render inline
+  ---
+  duration_ms: 11.401042
+  type: 'test'
+  ...
+# Subtest: attachment service enforces deadline even when the source does not settle
+ok 51 - attachment service enforces deadline even when the source does not settle
+  ---
+  duration_ms: 18.472916
+  type: 'test'
+  ...
+# Subtest: attachment service cancels an in-progress response when the browser abandons reading
+ok 52 - attachment service cancels an in-progress response when the browser abandons reading
+  ---
+  duration_ms: 14.685542
+  type: 'test'
+  ...
+# Subtest: attachment service rejects truncated streams without disclosing their partial bytes
+ok 53 - attachment service rejects truncated streams without disclosing their partial bytes
+  ---
+  duration_ms: 0.636958
+  type: 'test'
+  ...
+# Subtest: attachment service safely encodes a long Unicode download name without splitting a codepoint
+ok 54 - attachment service safely encodes a long Unicode download name without splitting a codepoint
+  ---
+  duration_ms: 1.638792
+  type: 'test'
+  ...
+# Subtest: attachment service rechecks a source removed during retrieval
+ok 55 - attachment service rechecks a source removed during retrieval
+  ---
+  duration_ms: 0.417958
+  type: 'test'
+  ...
+# Subtest: attachment service rejects an upstream redirect without returning its payload
+ok 56 - attachment service rejects an upstream redirect without returning its payload
+  ---
+  duration_ms: 0.290292
+  type: 'test'
+  ...
+# Subtest: import_with_flag_on_queues_initial_enrichment_idempotent
+ok 57 - import_with_flag_on_queues_initial_enrichment_idempotent
+  ---
+  duration_ms: 216.861833
+  type: 'test'
+  ...
+# Subtest: import_succeeds_when_hermes_down_job_failed_with_manual_retry
+ok 58 - import_succeeds_when_hermes_down_job_failed_with_manual_retry
+  ---
+  duration_ms: 169.016666
+  type: 'test'
+  ...
+# Subtest: caps_per_import_and_daily_skip_with_visible_reason
+ok 59 - caps_per_import_and_daily_skip_with_visible_reason
+  ---
+  duration_ms: 56.709791
+  type: 'test'
+  ...
+# Subtest: diagnose_only_preset_schedules_azure_imported_cause_without_full_job
+ok 60 - diagnose_only_preset_schedules_azure_imported_cause_without_full_job
+  ---
+  duration_ms: 25.796292
+  type: 'test'
+  ...
+# Subtest: question_service_accepts_and_dedupes_the_azure_imported_cause
+ok 61 - question_service_accepts_and_dedupes_the_azure_imported_cause
+  ---
+  duration_ms: 8.597375
+  type: 'test'
+  ...
+# Subtest: http_import_triggers_auto_enrichment_only_for_new_cases
+ok 62 - http_import_triggers_auto_enrichment_only_for_new_cases
+  ---
+  duration_ms: 228.923167
+  type: 'test'
+  ...
+# Subtest: Azure connections expose only authorized public destinations and immediately honor revocation
+ok 63 - Azure connections expose only authorized public destinations and immediately honor revocation
+  ---
+  duration_ms: 1.622709
+  type: 'test'
+  ...
+# Subtest: Azure targets require explicit selection or a pinned legacy default
+ok 64 - Azure targets require explicit selection or a pinned legacy default
+  ---
+  duration_ms: 0.137833
+  type: 'test'
+  ...
+# Subtest: Azure URL is parsed locally and conflicting or unauthorized targets are rejected
+ok 65 - Azure URL is parsed locally and conflicting or unauthorized targets are rejected
+  ---
+  duration_ms: 0.421083
+  type: 'test'
+  ...
+# Subtest: same work item ID is resolved independently in each organization and rechecked before reads
+ok 66 - same work item ID is resolved independently in each organization and rechecked before reads
+  ---
+  duration_ms: 0.64625
+  type: 'test'
+  ...
+# Subtest: configured connector reads only its registered organization and project
+ok 67 - configured connector reads only its registered organization and project
+  ---
+  duration_ms: 16.939584
+  type: 'test'
+  ...
+# Subtest: attachment retrieval selects the source connection and rechecks revoked access before releasing bytes
+ok 68 - attachment retrieval selects the source connection and rechecks revoked access before releasing bytes
+  ---
+  duration_ms: 2.893833
+  type: 'test'
+  ...
+# Subtest: scoped Azure preserves a missing work item as 404 without exposing upstream content
+ok 69 - scoped Azure preserves a missing work item as 404 without exposing upstream content
+  ---
+  duration_ms: 0.571167
+  type: 'test'
+  ...
+# Subtest: an explicit mismatched Azure target never falls back to legacy import validation
+ok 70 - an explicit mismatched Azure target never falls back to legacy import validation
+  ---
+  duration_ms: 0.3365
+  type: 'test'
+  ...
+# Subtest: HTTP import binds the full Azure target, preserves refresh target and enforces revoked grants
+ok 71 - HTTP import binds the full Azure target, preserves refresh target and enforces revoked grants
+  ---
+  duration_ms: 94.846584
+  type: 'test'
+  ...
+# Subtest: V4 readiness rejects a validly signed broker serving a different model
+ok 72 - V4 readiness rejects a validly signed broker serving a different model
+  ---
+  duration_ms: 1.0015
+  type: 'test'
+  ...
+# Subtest: V4 model-bound readiness still requires the admitted schema and runtime
+ok 73 - V4 model-bound readiness still requires the admitted schema and runtime
+  ---
+  duration_ms: 0.241916
+  type: 'test'
+  ...
+# Subtest: V2 and V3 transports preserve legacy readiness when no expected model is supplied
+ok 74 - V2 and V3 transports preserve legacy readiness when no expected model is supplied
+  ---
+  duration_ms: 0.124167
+  type: 'test'
+  ...
+# Subtest: Optional readiness model binding does not modify inference route payload or result binding
+ok 75 - Optional readiness model binding does not modify inference route payload or result binding
+  ---
+  duration_ms: 0.5095
+  type: 'test'
+  ...
+# V4 browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-team-browser-KHd50B
+# Subtest: V4 real-browser team flow: separate cases, functional editing, questions, independent review, handoff, conflict and mobile
+ok 76 - V4 real-browser team flow: separate cases, functional editing, questions, independent review, handoff, conflict and mobile
+  ---
+  duration_ms: 3620.16125
+  type: 'test'
+  ...
+# Subtest: PERT uses unrounded rational arithmetic and no automatic 5 percent
+ok 77 - PERT uses unrounded rational arithmetic and no automatic 5 percent
+  ---
+  duration_ms: 3.03275
+  type: 'test'
+  ...
+# Subtest: PERT rounds half up only for display and sums exact rows
+ok 78 - PERT rounds half up only for display and sums exact rows
+  ---
+  duration_ms: 0.17375
+  type: 'test'
+  ...
+# Subtest: PERT distinguishes missing values, explicit zero and manual dependency adjustment
+ok 79 - PERT distinguishes missing values, explicit zero and manual dependency adjustment
+  ---
+  duration_ms: 0.226417
+  type: 'test'
+  ...
+# Subtest: PERT rejects invalid decimals, order, factors and silent dependency assumptions
+ok 80 - PERT rejects invalid decimals, order, factors and silent dependency assumptions
+  ---
+  duration_ms: 0.43025
+  type: 'test'
+  ...
+# Subtest: requirement approval does not change base PERT arithmetic
+ok 81 - requirement approval does not change base PERT arithmetic
+  ---
+  duration_ms: 0.290166
+  type: 'test'
+  ...
+# Subtest: brief_stays_under_4kb_and_summarizes_sections_questions_sources
+ok 82 - brief_stays_under_4kb_and_summarizes_sections_questions_sources
+  ---
+  duration_ms: 5.688792
+  type: 'test'
+  ...
+# Subtest: brief_service_versions_only_on_change_with_audit
+ok 83 - brief_service_versions_only_on_change_with_audit
+  ---
+  duration_ms: 60.547958
+  type: 'test'
+  ...
+# Subtest: capture_prepends_brief_as_top_fixed_fragment_with_hash_in_manifest
+ok 84 - capture_prepends_brief_as_top_fixed_fragment_with_hash_in_manifest
+  ---
+  duration_ms: 25.056417
+  type: 'test'
+  ...
+# Subtest: ecosystem_onFinished_hook_regenerates_brief_when_initial_job_ends
+ok 85 - ecosystem_onFinished_hook_regenerates_brief_when_initial_job_ends
+  ---
+  duration_ms: 212.441917
+  type: 'test'
+  ...
+# Subtest: http_import_and_azure_refresh_regenerate_the_brief
+ok 86 - http_import_and_azure_refresh_regenerate_the_brief
+  ---
+  duration_ms: 171.0315
+  type: 'test'
+  ...
+# Subtest: case_delete_only_by_creator_and_hidden_everywhere
+ok 87 - case_delete_only_by_creator_and_hidden_everywhere
+  ---
+  duration_ms: 235.002958
+  type: 'test'
+  ...
+# Subtest: waitFor retries CDP navigation errors during reloads and still fails on real errors
+ok 88 - waitFor retries CDP navigation errors during reloads and still fails on real errors
+  ---
+  duration_ms: 9.153542
+  type: 'test'
+  ...
+# Subtest: V4 contextual chat Chrome interactions and draft preservation
+    # Subtest: opens accessible popup, preserves composer through main renders and fits mobile
+    ok 1 - opens accessible popup, preserves composer through main renders and fits mobile
+      ---
+      duration_ms: 62.360958
+      type: 'test'
+      ...
+    # Subtest: asks with saved context by default and never submits an unsaved draft implicitly
+    ok 2 - asks with saved context by default and never submits an unsaved draft implicitly
+      ---
+      duration_ms: 79.732834
+      type: 'test'
+      ...
+    # Subtest: generates reviewable changes and applies only selected operations while preserving local edits
+    ok 3 - generates reviewable changes and applies only selected operations while preserving local edits
+      ---
+      duration_ms: 129.529334
+      type: 'test'
+      ...
+    # Subtest: captures an explicitly included draft and keeps later edits out of that snapshot
+    ok 4 - captures an explicitly included draft and keeps later edits out of that snapshot
+      ---
+      duration_ms: 16.542625
+      type: 'test'
+      ...
+    # Subtest: late response remains in originating case and pending chat text survives navigation
+    ok 5 - late response remains in originating case and pending chat text survives navigation
+      ---
+      duration_ms: 1320.638667
+      type: 'test'
+      ...
+    # Subtest: stale apply gives an explicit error without losing composer or functional changes
+    ok 6 - stale apply gives an explicit error without losing composer or functional changes
+      ---
+      duration_ms: 160.014667
+      type: 'test'
+      ...
+    1..6
+ok 89 - V4 contextual chat Chrome interactions and draft preservation
+  ---
+  duration_ms: 3157.139375
+  type: 'test'
+  ...
+# Subtest: older capability probe cannot overwrite the newer chat load in either direction
+ok 90 - older capability probe cannot overwrite the newer chat load in either direction
+  ---
+  duration_ms: 748.01475
+  type: 'test'
+  ...
+# Subtest: completion produces a proposal without mutating the case, with server IDs and captured evidence
+ok 91 - completion produces a proposal without mutating the case, with server IDs and captured evidence
+  ---
+  duration_ms: 3.891917
+  type: 'test'
+  ...
+# Subtest: explicit selected apply persists once and replay rejects payload changes
+ok 92 - explicit selected apply persists once and replay rejects payload changes
+  ---
+  duration_ms: 2.3345
+  type: 'test'
+  ...
+# Subtest: missing explicit instruction, empty selection, foreign actor and stale proposal cannot write
+ok 93 - missing explicit instruction, empty selection, foreign actor and stale proposal cannot write
+  ---
+  duration_ms: 0.86725
+  type: 'test'
+  ...
+# Subtest: typed operations reject arbitrary paths, protected metadata and unverified references
+ok 94 - typed operations reject arbitrary paths, protected metadata and unverified references
+  ---
+  duration_ms: 0.441291
+  type: 'test'
+  ...
+# Subtest: Azure references must be captured as read evidence and proposed collections must fit final domain limits
+ok 95 - Azure references must be captured as read evidence and proposed collections must fit final domain limits
+  ---
+  duration_ms: 0.69925
+  type: 'test'
+  ...
+# Subtest: scenario dependencies must be selected and server-generated criterion IDs remain stable
+ok 96 - scenario dependencies must be selected and server-generated criterion IDs remain stable
+  ---
+  duration_ms: 1.618709
+  type: 'test'
+  ...
+# Subtest: editing existing rows preserves assignments and answers and reserves IDs for new questions
+ok 97 - editing existing rows preserves assignments and answers and reserves IDs for new questions
+  ---
+  duration_ms: 1.613958
+  type: 'test'
+  ...
+# Subtest: partial application consumes selection and external evidence remains outside Azure snapshots
+ok 98 - partial application consumes selection and external evidence remains outside Azure snapshots
+  ---
+  duration_ms: 0.882959
+  type: 'test'
+  ...
+# Subtest: V4 actual HTTP chat and documentary flow in Chrome
+ok 99 - V4 actual HTTP chat and documentary flow in Chrome
+  ---
+  duration_ms: 4710.005958
+  type: 'test'
+  ...
+# Subtest: chat history keeps at most six recent complete turns without changing saved messages
+ok 100 - chat history keeps at most six recent complete turns without changing saved messages
+  ---
+  duration_ms: 1.257125
+  type: 'test'
+  ...
+# Subtest: chat history counts UTF8 and JSON escaping and retains the exact newest turn
+ok 101 - chat history counts UTF8 and JSON escaping and retains the exact newest turn
+  ---
+  duration_ms: 0.413416
+  type: 'test'
+  ...
+# Subtest: chat history respects the exact serialized boundary without cutting a human instruction
+ok 102 - chat history respects the exact serialized boundary without cutting a human instruction
+  ---
+  duration_ms: 0.2335
+  type: 'test'
+  ...
+# Subtest: an oversized latest turn produces an empty inference window instead of an older or truncated conversation
+ok 103 - an oversized latest turn produces an empty inference window instead of an older or truncated conversation
+  ---
+  duration_ms: 0.13575
+  type: 'test'
+  ...
+# Subtest: chat history excludes unanswered failed turns before, between and after complete exchanges
+ok 104 - chat history excludes unanswered failed turns before, between and after complete exchanges
+  ---
+  duration_ms: 0.118
+  type: 'test'
+  ...
+# Subtest: HTTP chat continues after a 32000-byte answer while the complete answer remains readable
+    # Subtest: HTTP inference discloses its reduced conversation window without modifying the durable context capture
+    ok 1 - HTTP inference discloses its reduced conversation window without modifying the durable context capture
+      ---
+      duration_ms: 1.093
+      type: 'test'
+      ...
+    1..1
+ok 105 - HTTP chat continues after a 32000-byte answer while the complete answer remains readable
+  ---
+  duration_ms: 269.849208
+  type: 'test'
+  ...
+# Subtest: chat requires authentication and advertises actual profile without inference
+ok 106 - chat requires authentication and advertises actual profile without inference
+  ---
+  duration_ms: 76.348792
+  type: 'test'
+  ...
+# Subtest: manual case can converse and propose without mutating saved functional; explicit apply saves once
+ok 107 - manual case can converse and propose without mutating saved functional; explicit apply saves once
+  ---
+  duration_ms: 265.461
+  type: 'test'
+  ...
+# Subtest: chat messages and sessions are private even when two editors can view the same case
+ok 108 - chat messages and sessions are private even when two editors can view the same case
+  ---
+  duration_ms: 35.403583
+  type: 'test'
+  ...
+# Subtest: replayed message returns original run without duplicate inference, payload mismatch conflicts
+ok 109 - replayed message returns original run without duplicate inference, payload mismatch conflicts
+  ---
+  duration_ms: 105.746833
+  type: 'test'
+  ...
+# Subtest: stale functional proposal does not overwrite human edits and receipt is durable across restart
+ok 110 - stale functional proposal does not overwrite human edits and receipt is durable across restart
+  ---
+  duration_ms: 130.798541
+  type: 'test'
+  ...
+# Subtest: default context omits unsent drafts, errors are bounded and no blind retry occurs
+ok 111 - default context omits unsent drafts, errors are bounded and no blind retry occurs
+  ---
+  duration_ms: 67.125916
+  type: 'test'
+  ...
+# Subtest: invalid message fields are rejected before provider and profile unavailability is truthful
+ok 112 - invalid message fields are rejected before provider and profile unavailability is truthful
+  ---
+  duration_ms: 27.171
+  type: 'test'
+  ...
+# Subtest: cancelling a running turn keeps a terminal cancelled run and does not publish late output
+ok 113 - cancelling a running turn keeps a terminal cancelled run and does not publish late output
+  ---
+  duration_ms: 201.866542
+  type: 'test'
+  ...
+# Subtest: Hermes question chat keeps its conversation and controls visible in narrow and short viewports
+ok 114 - Hermes question chat keeps its conversation and controls visible in narrow and short viewports
+  ---
+  duration_ms: 3283.592334
+  type: 'test'
+  ...
+# Subtest: a valid team.my-areas proposal is validated against the directory and exposed to the chat
+ok 115 - a valid team.my-areas proposal is validated against the directory and exposed to the chat
+  ---
+  duration_ms: 318.683083
+  type: 'test'
+  ...
+# Subtest: invalid team.my-areas outputs fail closed: archived area, third-party shape, mixed operations, several without primary
+ok 116 - invalid team.my-areas outputs fail closed: archived area, third-party shape, mixed operations, several without primary
+  ---
+  duration_ms: 532.540209
+  type: 'test'
+  ...
+# Subtest: ask intent never produces a team areas proposal even if the model returns one
+ok 117 - ask intent never produces a team areas proposal even if the model returns one
+  ---
+  duration_ms: 113.32875
+  type: 'test'
+  ...
+# Subtest: profile client refuses unavailable or fixture profiles and never selects a default profile
+ok 118 - profile client refuses unavailable or fixture profiles and never selects a default profile
+  ---
+  duration_ms: 22.827083
+  type: 'test'
+  ...
+# Subtest: profile transport binds results to run actor case and context and sends only Unix authenticated requests
+ok 119 - profile transport binds results to run actor case and context and sends only Unix authenticated requests
+  ---
+  duration_ms: 7.44475
+  type: 'test'
+  ...
+# Subtest: runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay
+ok 120 - runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay
+  ---
+  duration_ms: 185.861958
+  type: 'test'
+  ...
+# Subtest: durable chat records are atomic, private and recoverable after reopening
+ok 121 - durable chat records are atomic, private and recoverable after reopening
+  ---
+  duration_ms: 20.537333
+  type: 'test'
+  ...
+# Subtest: single writer serializes concurrent updates and queue survives a failed operation
+ok 122 - single writer serializes concurrent updates and queue survives a failed operation
+  ---
+  duration_ms: 138.991542
+  type: 'test'
+  ...
+# Subtest: path traversal, symlinks and corrupt records never escape the private store
+ok 123 - path traversal, symlinks and corrupt records never escape the private store
+  ---
+  duration_ms: 20.223917
+  type: 'test'
+  ...
+# Subtest: chat draft selection excludes assignments, answers and server metadata before hashing
+ok 124 - chat draft selection excludes assignments, answers and server metadata before hashing
+  ---
+  duration_ms: 1.384417
+  type: 'test'
+  ...
+# Subtest: chat draft digest is canonical and measures the submitted snapshot
+ok 125 - chat draft digest is canonical and measures the submitted snapshot
+  ---
+  duration_ms: 4.056584
+  type: 'test'
+  ...
+# Subtest: report tab shows client share panel, creates a link and does not loop requests
+ok 126 - report tab shows client share panel, creates a link and does not loop requests
+  ---
+  duration_ms: 4151.582875
+  type: 'test'
+  ...
+# Subtest: V4 bounds large UTF8 summary sources through the real broker without changing original evidence
+ok 127 - V4 bounds large UTF8 summary sources through the real broker without changing original evidence
+  ---
+  duration_ms: 341.420792
+  type: 'test'
+  ...
+# Subtest: V4 bounds large UTF8 enrich sources through the real broker without changing original evidence
+ok 128 - V4 bounds large UTF8 enrich sources through the real broker without changing original evidence
+  ---
+  duration_ms: 423.897541
+  type: 'test'
+  ...
+# Subtest: V4 keeps small snapshots and documentary hashes unchanged
+ok 129 - V4 keeps small snapshots and documentary hashes unchanged
+  ---
+  duration_ms: 0.863625
+  type: 'test'
+  ...
+# Subtest: V4 rejects citations to omitted content and preserves stable attachment identifiers
+ok 130 - V4 rejects citations to omitted content and preserves stable attachment identifiers
+  ---
+  duration_ms: 107.745708
+  type: 'test'
+  ...
+# Subtest: V4 budgets seeds and reviewed summaries and keeps current proposals adoptable
+ok 131 - V4 budgets seeds and reviewed summaries and keeps current proposals adoptable
+  ---
+  duration_ms: 414.278292
+  type: 'test'
+  ...
+# Subtest: V4 refuses oversized reviewed derivatives without truncating human guidance or sending a request
+ok 132 - V4 refuses oversized reviewed derivatives without truncating human guidance or sending a request
+  ---
+  duration_ms: 48.060625
+  type: 'test'
+  ...
+# Subtest: page source context can omit Azure attachments when the compact workspace owns the only list
+ok 133 - page source context can omit Azure attachments when the compact workspace owns the only list
+  ---
+  duration_ms: 1.315041
+  type: 'test'
+  ...
+# Subtest: custom source rows exclude Azure fields/comments and offer explicit inclusion
+ok 134 - custom source rows exclude Azure fields/comments and offer explicit inclusion
+  ---
+  duration_ms: 0.53675
+  type: 'test'
+  ...
+# Subtest: selected sources offer removal without deleting originals; unread sources cannot be added
+ok 135 - selected sources offer removal without deleting originals; unread sources cannot be added
+  ---
+  duration_ms: 0.13675
+  type: 'test'
+  ...
+# Subtest: compact Azure helper lists exactly fourteen attachments and keeps original viewer bindings
+ok 136 - compact Azure helper lists exactly fourteen attachments and keeps original viewer bindings
+  ---
+  duration_ms: 0.366791
+  type: 'test'
+  ...
+# Subtest: diagnosis binding changes on selection and keeps operational jobs irrelevant
+ok 137 - diagnosis binding changes on selection and keeps operational jobs irrelevant
+  ---
+  duration_ms: 2.488208
+  type: 'test'
+  ...
+# Subtest: native v2 validates real reads and derives review points from exact targets
+ok 138 - native v2 validates real reads and derives review points from exact targets
+  ---
+  duration_ms: 4.339333
+  type: 'test'
+  ...
+# Subtest: v2 rejects unread references, fabricated targets and inactive areas
+ok 139 - v2 rejects unread references, fabricated targets and inactive areas
+  ---
+  duration_ms: 2.700083
+  type: 'test'
+  ...
+# Subtest: explicit partial consent and selection revision are enforced before inference
+ok 140 - explicit partial consent and selection revision are enforced before inference
+  ---
+  duration_ms: 0.942833
+  type: 'test'
+  ...
+# Subtest: excluding immutable evidence requires reconfirmation and reselecting does not revive it
+ok 141 - excluding immutable evidence requires reconfirmation and reselecting does not revive it
+  ---
+  duration_ms: 3.586542
+  type: 'test'
+  ...
+# Subtest: historical URL capture is explicitly selectable after failed refresh without silent fallback
+ok 142 - historical URL capture is explicitly selectable after failed refresh without silent fallback
+  ---
+  duration_ms: 0.356833
+  type: 'test'
+  ...
+# Subtest: context_sources_rename_replace_delete
+ok 143 - context_sources_rename_replace_delete
+  ---
+  duration_ms: 391.196916
+  type: 'test'
+  ...
+# Subtest: dense metadata retains readable request, Azure and added-file evidence within 14 KB
+ok 144 - dense metadata retains readable request, Azure and added-file evidence within 14 KB
+  ---
+  duration_ms: 35.570042
+  type: 'test'
+  ...
+# Subtest: dense captures report all omissions and keep bindings for omitted-source invalidation
+ok 145 - dense captures report all omissions and keep bindings for omitted-source invalidation
+  ---
+  duration_ms: 17.747375
+  type: 'test'
+  ...
+# Subtest: a complete 2000-character file is retained at 14 KB and 22 KB when final metadata leaves room
+ok 146 - a complete 2000-character file is retained at 14 KB and 22 KB when final metadata leaves room
+  ---
+  duration_ms: 4.550667
+  type: 'test'
+  ...
+# Subtest: graph materializes nullable public hashes before its digest without changing private capture
+ok 147 - graph materializes nullable public hashes before its digest without changing private capture
+  ---
+  duration_ms: 31.120667
+  type: 'test'
+  ...
+# Subtest: real extractor reads SQL UTF8 with stable line localizer and rejects invalid bytes
+ok 148 - real extractor reads SQL UTF8 with stable line localizer and rejects invalid bytes
+  ---
+  duration_ms: 204.575958
+  type: 'test'
+  ...
+# Subtest: HTML extraction includes readable body, ignores script/style and external resources
+ok 149 - HTML extraction includes readable body, ignores script/style and external resources
+  ---
+  duration_ms: 91.188375
+  type: 'test'
+  ...
+# Subtest: DOCX paragraphs/tables and XLSX cell/formula extraction are actual bounded parsers
+ok 150 - DOCX paragraphs/tables and XLSX cell/formula extraction are actual bounded parsers
+  ---
+  duration_ms: 252.721666
+  type: 'test'
+  ...
+# Subtest: original hash mismatch and ZIP traversal fail without extracted fragments
+ok 151 - original hash mismatch and ZIP traversal fail without extracted fragments
+  ---
+  duration_ms: 123.845042
+  type: 'test'
+  ...
+# Subtest: long text locators reflect their actual lines and CSV truncation is partial with cell counts
+ok 152 - long text locators reflect their actual lines and CSV truncation is partial with cell counts
+  ---
+  duration_ms: 189.309042
+  type: 'test'
+  ...
+# Subtest: Unix HTTP server binds without DNS and renamed macro-enabled Office is rejected
+ok 153 - Unix HTTP server binds without DNS and renamed macro-enabled Office is rejected
+  ---
+  duration_ms: 206.553125
+  type: 'test'
+  ...
+# Subtest: actual Tesseract reads synthetic PNG and scanned PDF with page and confidence provenance
+ok 154 - actual Tesseract reads synthetic PNG and scanned PDF with page and confidence provenance
+  ---
+  duration_ms: 1372.826833
+  type: 'test'
+  ...
+# Subtest: Unicode fragments stay within the downstream JavaScript character budget without truncating source
+ok 155 - Unicode fragments stay within the downstream JavaScript character budget without truncating source
+  ---
+  duration_ms: 89.366708
+  type: 'test'
+  ...
+# Subtest: upload stores immutable original, extracts asynchronously, exposes version and fragments
+ok 156 - upload stores immutable original, extracts asynchronously, exposes version and fragments
+  ---
+  duration_ms: 18.861709
+  type: 'test'
+  ...
+# Subtest: upload replay is stable; changed bytes with same request id conflict
+ok 157 - upload replay is stable; changed bytes with same request id conflict
+  ---
+  duration_ms: 9.665667
+  type: 'test'
+  ...
+# Subtest: file versions preserve prior originals and selected replacement; exclusion is reversible
+ok 158 - file versions preserve prior originals and selected replacement; exclusion is reversible
+  ---
+  duration_ms: 17.991709
+  type: 'test'
+  ...
+# Subtest: mutations require case access, editor role, revision and known fields before storing
+ok 159 - mutations require case access, editor role, revision and known fields before storing
+  ---
+  duration_ms: 2.799625
+  type: 'test'
+  ...
+# Subtest: oversized, empty and unsupported uploads reject without reserving a source
+ok 160 - oversized, empty and unsupported uploads reject without reserving a source
+  ---
+  duration_ms: 4.816791
+  type: 'test'
+  ...
+# Subtest: URL registration never fetches; explicit capture creates version and requires-access is truthful
+ok 161 - URL registration never fetches; explicit capture creates version and requires-access is truthful
+  ---
+  duration_ms: 8.222542
+  type: 'test'
+  ...
+# Subtest: capture stores content and refresh is versioned without network on reads
+ok 162 - capture stores content and refresh is versioned without network on reads
+  ---
+  duration_ms: 17.705916
+  type: 'test'
+  ...
+# Subtest: grant revoked during extraction prevents publication and unauthorized readers see nothing
+ok 163 - grant revoked during extraction prevents publication and unauthorized readers see nothing
+  ---
+  duration_ms: 10.989458
+  type: 'test'
+  ...
+# Subtest: original corruption is rejected before bytes are served
+ok 164 - original corruption is rejected before bytes are served
+  ---
+  duration_ms: 6.828125
+  type: 'test'
+  ...
+# Subtest: restart marks reserved jobs interrupted and only an explicit retry runs extraction
+ok 165 - restart marks reserved jobs interrupted and only an explicit retry runs extraction
+  ---
+  duration_ms: 13.848375
+  type: 'test'
+  ...
+# Subtest: source quota includes registered URLs and rejected upload does not leave a manifest
+ok 166 - source quota includes registered URLs and rejected upload does not leave a manifest
+  ---
+  duration_ms: 24.743125
+  type: 'test'
+  ...
+# Subtest: capture replay never refetches and prior capture can be selected explicitly
+ok 167 - capture replay never refetches and prior capture can be selected explicitly
+  ---
+  duration_ms: 16.941833
+  type: 'test'
+  ...
+# Subtest: omitted extractor units cannot be announced as complete reading
+ok 168 - omitted extractor units cannot be announced as complete reading
+  ---
+  duration_ms: 6.49475
+  type: 'test'
+  ...
+# Subtest: recovery removes only unreferenced own version folders and preserves originals and symlinks
+ok 169 - recovery removes only unreferenced own version folders and preserves originals and symlinks
+  ---
+  duration_ms: 8.992834
+  type: 'test'
+  ...
+# Subtest: failed extraction pins worker identity and retry rejects a different configuration without touching originals
+ok 170 - failed extraction pins worker identity and retry rejects a different configuration without touching originals
+  ---
+  duration_ms: 7.22
+  type: 'test'
+  ...
+# Subtest: unavailable worker has no reservation; first available retry reserves and validates output identity
+ok 171 - unavailable worker has no reservation; first available retry reserves and validates output identity
+  ---
+  duration_ms: 12.92525
+  type: 'test'
+  ...
+# Subtest: new excluded upload preserves effective context until explicit selection and is not retrieved
+ok 172 - new excluded upload preserves effective context until explicit selection and is not retrieved
+  ---
+  duration_ms: 11.67075
+  type: 'test'
+  ...
+# Subtest: new URL registration and repeated excluded captures preserve selection and effective hash
+ok 173 - new URL registration and repeated excluded captures preserve selection and effective hash
+  ---
+  duration_ms: 14.553167
+  type: 'test'
+  ...
+# Subtest: versions of excluded files stay excluded without changing another saved selection
+ok 174 - versions of excluded files stay excluded without changing another saved selection
+  ---
+  duration_ms: 16.184584
+  type: 'test'
+  ...
+# Subtest: selected URL refresh replaces only its source id and retains other saved choices in order
+ok 175 - selected URL refresh replaces only its source id and retains other saved choices in order
+  ---
+  duration_ms: 20.043625
+  type: 'test'
+  ...
+# Subtest: legacy absent selection is frozen before introducing a source while existing choices remain unchanged
+ok 176 - legacy absent selection is frozen before introducing a source while existing choices remain unchanged
+  ---
+  duration_ms: 19.020917
+  type: 'test'
+  ...
+# Subtest: graph contains exact provenance and paginated fragment inspector with all endpoints
+ok 177 - graph contains exact provenance and paginated fragment inspector with all endpoints
+  ---
+  duration_ms: 42.780292
+  type: 'test'
+  ...
+# Subtest: graph omits private proposal points for other authorized readers and reprojects without inference
+ok 178 - graph omits private proposal points for other authorized readers and reprojects without inference
+  ---
+  duration_ms: 34.877667
+  type: 'test'
+  ...
+# Subtest: context HTTP exposes selected sources and denies access before any file retrieval
+ok 179 - context HTTP exposes selected sources and denies access before any file retrieval
+  ---
+  duration_ms: 39.859292
+  type: 'test'
+  ...
+# Subtest: context HTTP keeps an upload outside Hermes until explicit selection and serves its original under existing permissions
+ok 180 - context HTTP keeps an upload outside Hermes until explicit selection and serves its original under existing permissions
+  ---
+  duration_ms: 30.539584
+  type: 'test'
+  ...
+# Subtest: HTTP context file and URL flow yields cited graph, proposal review points and one assigned question
+ok 181 - HTTP context file and URL flow yields cited graph, proposal review points and one assigned question
+  ---
+  duration_ms: 170.743916
+  type: 'test'
+  ...
+# Subtest: diagnosis recovery rereads under store serialization and preserves concurrent file recovery
+ok 182 - diagnosis recovery rereads under store serialization and preserves concurrent file recovery
+  ---
+  duration_ms: 2.110583
+  type: 'test'
+  ...
+# Subtest: case-only retrieval reads selected own fragments including matching final fragment
+ok 183 - case-only retrieval reads selected own fragments including matching final fragment
+  ---
+  duration_ms: 8.940291
+  type: 'test'
+  ...
+# Subtest: explicit exclusion prevents reading own sources and invalidates prior binding
+ok 184 - explicit exclusion prevents reading own sources and invalidates prior binding
+  ---
+  duration_ms: 5.044334
+  type: 'test'
+  ...
+# Subtest: revalidation rereads immutable evidence and refuses changed fragment content
+ok 185 - revalidation rereads immutable evidence and refuses changed fragment content
+  ---
+  duration_ms: 4.343167
+  type: 'test'
+  ...
+# Subtest: current recorded citations give bounded priority to original fragments during enrichment
+ok 186 - current recorded citations give bounded priority to original fragments during enrichment
+  ---
+  duration_ms: 10.905125
+  type: 'test'
+  ...
+# Subtest: context offers the mounted file and graph workspace for manual cases
+ok 187 - context offers the mounted file and graph workspace for manual cases
+  ---
+  duration_ms: 1.232166
+  type: 'test'
+  ...
+# Subtest: summary selection hides reviewed-summary inclusion until enrichment is chosen
+ok 188 - summary selection hides reviewed-summary inclusion until enrichment is chosen
+  ---
+  duration_ms: 0.151125
+  type: 'test'
+  ...
+# Subtest: documentary binding carries selection revision and explicit partial consent
+ok 189 - documentary binding carries selection revision and explicit partial consent
+  ---
+  duration_ms: 0.379542
+  type: 'test'
+  ...
+# Subtest: history provides explicit reopen for a proposal and explains obsolete execution
+ok 190 - history provides explicit reopen for a proposal and explains obsolete execution
+  ---
+  duration_ms: 0.400625
+  type: 'test'
+  ...
+# Subtest: selected registered and OCR partial sources require consent; excluded sources do not
+ok 191 - selected registered and OCR partial sources require consent; excluded sources do not
+  ---
+  duration_ms: 0.089792
+  type: 'test'
+  ...
+# Subtest: source inventory preserves explicit registered URL, immutable capture date and literal names
+ok 192 - source inventory preserves explicit registered URL, immutable capture date and literal names
+  ---
+  duration_ms: 0.412125
+  type: 'test'
+  ...
+# Subtest: OCR coverage reports only actual engine units and scale, never confidence about facts
+ok 193 - OCR coverage reports only actual engine units and scale, never confidence about facts
+  ---
+  duration_ms: 0.10575
+  type: 'test'
+  ...
+# Subtest: graph projects only server edges, explicit basis and equivalent textual list
+ok 194 - graph projects only server edges, explicit basis and equivalent textual list
+  ---
+  duration_ms: 0.281792
+  type: 'test'
+  ...
+# Subtest: point filters preserve explicit no-area and never derive areas from actor roles
+ok 195 - point filters preserve explicit no-area and never derive areas from actor roles
+  ---
+  duration_ms: 0.145459
+  type: 'test'
+  ...
+# Subtest: only the initiating tab same-case completed proposal opens once and receipt retains shared IDs
+ok 196 - only the initiating tab same-case completed proposal opens once and receipt retains shared IDs
+  ---
+  duration_ms: 0.176834
+  type: 'test'
+  ...
+# Subtest: upload batch stays in its originating case, stops on conflict and waits for fresh metadata
+ok 197 - upload batch stays in its originating case, stops on conflict and waits for fresh metadata
+  ---
+  duration_ms: 1386.322042
+  type: 'test'
+  ...
+# Subtest: public URL parser preserves document query and rejects credentials, private hosts, IP forms and schemes
+ok 198 - public URL parser preserves document query and rejects credentials, private hosts, IP forms and schemes
+  ---
+  duration_ms: 5.391542
+  type: 'test'
+  ...
+# Subtest: address policy rejects local, metadata, reserved and IPv4-in-IPv6 forms
+ok 199 - address policy rejects local, metadata, reserved and IPv4-in-IPv6 forms
+  ---
+  duration_ms: 0.483458
+  type: 'test'
+  ...
+# Subtest: IPv6 policy applies CIDRs independent of zero-padding and compressed spelling
+ok 200 - IPv6 policy applies CIDRs independent of zero-padding and compressed spelling
+  ---
+  duration_ms: 0.1235
+  type: 'test'
+  ...
+# Subtest: mixed public/private DNS is blocked before transport
+ok 201 - mixed public/private DNS is blocked before transport
+  ---
+  duration_ms: 0.493125
+  type: 'test'
+  ...
+# Subtest: CNAME to internal host is blocked before transport
+ok 202 - CNAME to internal host is blocked before transport
+  ---
+  duration_ms: 0.165125
+  type: 'test'
+  ...
+# Subtest: capture pins approved IP and does not send credentials; redirects revalidate before request
+ok 203 - capture pins approved IP and does not send credentials; redirects revalidate before request
+  ---
+  duration_ms: 0.218292
+  type: 'test'
+  ...
+# Subtest: requires-access on HTTP403 or login HTML, no invented captured content
+ok 204 - requires-access on HTTP403 or login HTML, no invented captured content
+  ---
+  duration_ms: 1.607417
+  type: 'test'
+  ...
+# Subtest: real bytes captured once with original/final URL and deadline enforced
+ok 205 - real bytes captured once with original/final URL and deadline enforced
+  ---
+  duration_ms: 23.224375
+  type: 'test'
+  ...
+# Subtest: Chrome uses live UI contracts for files, graph, deferred review, drafts and shared assignments
+ok 206 - Chrome uses live UI contracts for files, graph, deferred review, drafts and shared assignments
+  ---
+  duration_ms: 16229.660209
+  type: 'test'
+  ...
+# Delivery browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-delivery-browser-j5vOzY pages: 11
+# Subtest: delivery template renders saved history for readers and prints complete multipage content
+ok 207 - delivery template renders saved history for readers and prints complete multipage content
+  ---
+  duration_ms: 1503.230875
+  type: 'test'
+  ...
+# Subtest: delivery follows the three template blocks and displays the saved enriched story
+ok 208 - delivery follows the three template blocks and displays the saved enriched story
+  ---
+  duration_ms: 12.690125
+  type: 'test'
+  ...
+# Subtest: delivery identifies Azure and V4 separately and never turns project IDs into customer names
+ok 209 - delivery identifies Azure and V4 separately and never turns project IDs into customer names
+  ---
+  duration_ms: 0.913083
+  type: 'test'
+  ...
+# Subtest: the template keeps Historia inside the identification table and does not claim an absent initiative is registered
+ok 210 - the template keeps Historia inside the identification table and does not claim an absent initiative is registered
+  ---
+  duration_ms: 0.72925
+  type: 'test'
+  ...
+# Subtest: delivery preserves explicit non-applicability and exposes uncaptured technical fields honestly
+ok 211 - delivery preserves explicit non-applicability and exposes uncaptured technical fields honestly
+  ---
+  duration_ms: 0.44575
+  type: 'test'
+  ...
+# Subtest: current acceptance is visible to readers without handoff permission and never inferred from workflow alone
+ok 212 - current acceptance is visible to readers without handoff permission and never inferred from workflow alone
+  ---
+  duration_ms: 2.520292
+  type: 'test'
+  ...
+# Subtest: a later return decision supersedes an earlier matching acceptance
+ok 213 - a later return decision supersedes an earlier matching acceptance
+  ---
+  duration_ms: 1.000458
+  type: 'test'
+  ...
+# Subtest: documentary control shows real R/A assignments and acceptance evidence without manufactured signatures
+ok 214 - documentary control shows real R/A assignments and acceptance evidence without manufactured signatures
+  ---
+  duration_ms: 0.574625
+  type: 'test'
+  ...
+# Subtest: version control uses version audit events rather than the timestamp and actor archiving an old snapshot
+ok 215 - version control uses version audit events rather than the timestamp and actor archiving an old snapshot
+  ---
+  duration_ms: 0.641792
+  type: 'test'
+  ...
+# Subtest: delivery annexes retain scope, complete planned scenarios, questions and saved source references
+ok 216 - delivery annexes retain scope, complete planned scenarios, questions and saved source references
+  ---
+  duration_ms: 0.534667
+  type: 'test'
+  ...
+# Subtest: all document content stays escaped and executable links remain plain text
+ok 217 - all document content stays escaped and executable links remain plain text
+  ---
+  duration_ms: 0.605167
+  type: 'test'
+  ...
+# Subtest: Public V4 verification accepts compatible SSO config HTML assets and anonymous JSON 401 responses
+ok 218 - Public V4 verification accepts compatible SSO config HTML assets and anonymous JSON 401 responses
+  ---
+  duration_ms: 26.709542
+  type: 'test'
+  ...
+# Subtest: Generic Microsoft redirects never count as a deployed V4 and never expose redirect details
+ok 219 - Generic Microsoft redirects never count as a deployed V4 and never expose redirect details
+  ---
+  duration_ms: 1.840625
+  type: 'test'
+  ...
+# Subtest: Foreign JSON 401 errors do not satisfy the V4 authentication contract
+ok 220 - Foreign JSON 401 errors do not satisfy the V4 authentication contract
+  ---
+  duration_ms: 1.016458
+  type: 'test'
+  ...
+# Subtest: V4 diagnostics distinguish invalid config, missing V4 HTML, invalid assets and private auth failures
+ok 221 - V4 diagnostics distinguish invalid config, missing V4 HTML, invalid assets and private auth failures
+  ---
+  duration_ms: 0.884
+  type: 'test'
+  ...
+# Subtest: Malformed JSON, HTML disguised as CSS and network errors fail without exposing server content
+ok 222 - Malformed JSON, HTML disguised as CSS and network errors fail without exposing server content
+  ---
+  duration_ms: 1.674791
+  type: 'test'
+  ...
+# Subtest: V4 verification bounds response bodies and reports an aborted request without leaking errors
+ok 223 - V4 verification bounds response bodies and reports an aborted request without leaking errors
+  ---
+  duration_ms: 1.954583
+  type: 'test'
+  ...
+# Subtest: Custom V4 base paths are checked exactly and unsafe origins never trigger a request
+ok 224 - Custom V4 base paths are checked exactly and unsafe origins never trigger a request
+  ---
+  duration_ms: 1.439667
+  type: 'test'
+  ...
+# Subtest: enrichment never bypasses required diagnosis when a configured native profile lacks that capability
+ok 225 - enrichment never bypasses required diagnosis when a configured native profile lacks that capability
+  ---
+  duration_ms: 108.062125
+  type: 'test'
+  ...
+# Subtest: native transport accepts diagnosis with bound output and rejects chat-shaped output
+ok 226 - native transport accepts diagnosis with bound output and rejects chat-shaped output
+  ---
+  duration_ms: 20.486
+  type: 'test'
+  ...
+# Subtest: diagnosis broker validates its intent, executed source reads and unchanged budgets
+ok 227 - diagnosis broker validates its intent, executed source reads and unchanged budgets
+  ---
+  duration_ms: 98.450708
+  type: 'test'
+  ...
+# Subtest: profile explains diagnosis and separates human confirmations from model suggestions
+ok 228 - profile explains diagnosis and separates human confirmations from model suggestions
+  ---
+  duration_ms: 1.300792
+  type: 'test'
+  ...
+# Subtest: diagnosis validates evidence, hypotheses, unknown answers and exact output shape
+ok 229 - diagnosis validates evidence, hypotheses, unknown answers and exact output shape
+  ---
+  duration_ms: 5.58425
+  type: 'test'
+  ...
+# Subtest: native diagnosis captures only shareable context, omits answer drafts and never mutates questions
+ok 230 - native diagnosis captures only shareable context, omits answer drafts and never mutates questions
+  ---
+  duration_ms: 1.616333
+  type: 'test'
+  ...
+# Subtest: partial coverage and pending human questions cannot be called sufficient
+ok 231 - partial coverage and pending human questions cannot be called sufficient
+  ---
+  duration_ms: 2.0135
+  type: 'test'
+  ...
+# Subtest: diagnosis IDs are stable, changes invalidate, and another authorized actor can review
+ok 232 - diagnosis IDs are stable, changes invalidate, and another authorized actor can review
+  ---
+  duration_ms: 2.002791
+  type: 'test'
+  ...
+# Subtest: diagnosis results are rejected when profile cites a source without executed read evidence
+ok 233 - diagnosis results are rejected when profile cites a source without executed read evidence
+  ---
+  duration_ms: 0.59925
+  type: 'test'
+  ...
+# Subtest: diagnosis binds the snapshot captured before inference even if caller state changes meanwhile
+ok 234 - diagnosis binds the snapshot captured before inference even if caller state changes meanwhile
+  ---
+  duration_ms: 0.643375
+  type: 'test'
+  ...
+# Subtest: technical distinctions in question text are not collapsed into one candidate ID
+ok 235 - technical distinctions in question text are not collapsed into one candidate ID
+  ---
+  duration_ms: 0.082916
+  type: 'test'
+  ...
+# Subtest: a diagnosis without any authorized executed read is invalid even without citations
+ok 236 - a diagnosis without any authorized executed read is invalid even without citations
+  ---
+  duration_ms: 0.5775
+  type: 'test'
+  ...
+# Subtest: diagnosis preserves executed read coverage and never counts merely captured sources as read
+ok 237 - diagnosis preserves executed read coverage and never counts merely captured sources as read
+  ---
+  duration_ms: 1.045
+  type: 'test'
+  ...
+# Subtest: available but unread context cannot produce a sufficient diagnosis
+ok 238 - available but unread context cannot produce a sufficient diagnosis
+  ---
+  duration_ms: 0.877917
+  type: 'test'
+  ...
+# Subtest: case_view_marks_discovery_when_no_azure_source
+ok 239 - case_view_marks_discovery_when_no_azure_source
+  ---
+  duration_ms: 90.54475
+  type: 'test'
+  ...
+# Subtest: discovery_accept_requires_approval_quote
+ok 240 - discovery_accept_requires_approval_quote
+  ---
+  duration_ms: 28.29825
+  type: 'test'
+  ...
+# Subtest: azure_link_attaches_ticket_to_same_case_with_audit
+ok 241 - azure_link_attaches_ticket_to_same_case_with_audit
+  ---
+  duration_ms: 34.870709
+  type: 'test'
+  ...
+# Subtest: azure_link_keeps_acceptance_without_reconciliation
+ok 242 - azure_link_keeps_acceptance_without_reconciliation
+  ---
+  duration_ms: 43.410958
+  type: 'test'
+  ...
+# Subtest: functional_hash_ignores_only_discovery_link_sources
+ok 243 - functional_hash_ignores_only_discovery_link_sources
+  ---
+  duration_ms: 1.0235
+  type: 'test'
+  ...
+# Subtest: azure_link_is_idempotent_per_request
+ok 244 - azure_link_is_idempotent_per_request
+  ---
+  duration_ms: 55.471667
+  type: 'test'
+  ...
+# Subtest: azure_link_rejected_until_case_accepted
+ok 245 - azure_link_rejected_until_case_accepted
+  ---
+  duration_ms: 26.580417
+  type: 'test'
+  ...
+# Subtest: azure_link_rejects_ticket_linked_to_other_case
+ok 246 - azure_link_rejects_ticket_linked_to_other_case
+  ---
+  duration_ms: 30.378333
+  type: 'test'
+  ...
+# Subtest: azure_link_rejects_foreign_missing_or_unavailable
+ok 247 - azure_link_rejects_foreign_missing_or_unavailable
+  ---
+  duration_ms: 61.924083
+  type: 'test'
+  ...
+# Subtest: azure_link_forbidden_without_editor_role
+ok 248 - azure_link_forbidden_without_editor_role
+  ---
+  duration_ms: 18.413417
+  type: 'test'
+  ...
+# Subtest: azure_link_already_linked_case_is_rejected
+ok 249 - azure_link_already_linked_case_is_rejected
+  ---
+  duration_ms: 26.715041
+  type: 'test'
+  ...
+# Subtest: azure_link_concurrent_same_ticket_links_exactly_once
+ok 250 - azure_link_concurrent_same_ticket_links_exactly_once
+  ---
+  duration_ms: 46.277959
+  type: 'test'
+  ...
+# Subtest: import_azure_returns_case_linked_from_discovery
+ok 251 - import_azure_returns_case_linked_from_discovery
+  ---
+  duration_ms: 30.93725
+  type: 'test'
+  ...
+# Subtest: legacy duplicate import checks case access before returning another creators case
+ok 252 - legacy duplicate import checks case access before returning another creators case
+  ---
+  duration_ms: 12.420458
+  type: 'test'
+  ...
+# Subtest: legacy selection rejects partial and contradictory explicit destinations before remote calls
+ok 253 - legacy selection rejects partial and contradictory explicit destinations before remote calls
+  ---
+  duration_ms: 4.368792
+  type: 'test'
+  ...
+# Subtest: case-insensitive canonical Azure organization cannot link a legacy resource to a second case
+ok 254 - case-insensitive canonical Azure organization cannot link a legacy resource to a second case
+  ---
+  duration_ms: 18.696125
+  type: 'test'
+  ...
+# Subtest: legacy conflicting link does not disclose an inaccessible existing case
+ok 255 - legacy conflicting link does not disclose an inaccessible existing case
+  ---
+  duration_ms: 15.004792
+  type: 'test'
+  ...
+# Subtest: pre-registry import receipts remain replayable only for their original target
+ok 256 - pre-registry import receipts remain replayable only for their original target
+  ---
+  duration_ms: 18.639667
+  type: 'test'
+  ...
+# Subtest: discovery browser flow: badge and filter, pass to Azure, link, guide, quote, report, print by audience, permissions
+ok 257 - discovery browser flow: badge and filter, pass to Azure, link, guide, quote, report, print by audience, permissions
+  ---
+  duration_ms: 2415.102334
+  type: 'test'
+  ...
+# Subtest: published_discovery_page_renders_all_tabs_in_a_real_browser
+ok 258 - published_discovery_page_renders_all_tabs_in_a_real_browser
+  ---
+  duration_ms: 583.284583
+  type: 'test'
+  ...
+# Subtest: client_page_renders_five_tabs_without_people_or_hours
+ok 259 - client_page_renders_five_tabs_without_people_or_hours
+  ---
+  duration_ms: 577.685208
+  type: 'test'
+  ...
+# Subtest: internal_page_turns_on_assignment_board_when_published_with_board
+ok 260 - internal_page_turns_on_assignment_board_when_published_with_board
+  ---
+  duration_ms: 511.451709
+  type: 'test'
+  ...
+# Subtest: render_embeds_data_literally_whatever_the_text_contains
+ok 261 - render_embeds_data_literally_whatever_the_text_contains
+  ---
+  duration_ms: 4.295292
+  type: 'test'
+  ...
+# Subtest: client_copy_has_no_email_addresses_in_free_text
+ok 262 - client_copy_has_no_email_addresses_in_free_text
+  ---
+  duration_ms: 0.546458
+  type: 'test'
+  ...
+# Subtest: discovery_report_generates_publishes_and_records_visible_stages
+ok 263 - discovery_report_generates_publishes_and_records_visible_stages
+  ---
+  duration_ms: 201.195917
+  type: 'test'
+  ...
+# Subtest: discovery_report_publishes_with_pending_summary_when_hermes_down
+ok 264 - discovery_report_publishes_with_pending_summary_when_hermes_down
+  ---
+  duration_ms: 103.564375
+  type: 'test'
+  ...
+# Subtest: discovery_data_composes_every_field_the_template_needs
+ok 265 - discovery_data_composes_every_field_the_template_needs
+  ---
+  duration_ms: 0.789833
+  type: 'test'
+  ...
+# Subtest: report_requires_editor_and_supports_discovery_without_azure
+ok 266 - report_requires_editor_and_supports_discovery_without_azure
+  ---
+  duration_ms: 10.441833
+  type: 'test'
+  ...
+# Subtest: published_report_is_served_behind_session_with_exact_ids
+ok 267 - published_report_is_served_behind_session_with_exact_ids
+  ---
+  duration_ms: 31.76675
+  type: 'test'
+  ...
+# Subtest: http_flow_starts_report_shows_progress_and_auto_runs_after_enrichment
+ok 268 - http_flow_starts_report_shows_progress_and_auto_runs_after_enrichment
+  ---
+  duration_ms: 91.836709
+  type: 'test'
+  ...
+# Subtest: auto_publishes_once_after_azure_enrichment_when_toggle_is_on
+ok 269 - auto_publishes_once_after_azure_enrichment_when_toggle_is_on
+  ---
+  duration_ms: 99.188834
+  type: 'test'
+  ...
+# Subtest: enrich_config_accepts_discovery_report_toggle_with_safe_default
+ok 270 - enrich_config_accepts_discovery_report_toggle_with_safe_default
+  ---
+  duration_ms: 2.8075
+  type: 'test'
+  ...
+# Subtest: published_report_writes_case_board_manifest_and_enables_board
+ok 271 - published_report_writes_case_board_manifest_and_enables_board
+  ---
+  duration_ms: 147.739708
+  type: 'test'
+  ...
+# Subtest: share_link_serves_frozen_client_copy_without_internal_data
+ok 272 - share_link_serves_frozen_client_copy_without_internal_data
+  ---
+  duration_ms: 124.872
+  type: 'test'
+  ...
+# Subtest: expired_revoked_or_tampered_share_returns_generic_page
+ok 273 - expired_revoked_or_tampered_share_returns_generic_page
+  ---
+  duration_ms: 42.678584
+  type: 'test'
+  ...
+# Subtest: sharing_requires_allowlist_session_and_published_report
+ok 274 - sharing_requires_allowlist_session_and_published_report
+  ---
+  duration_ms: 69.431958
+  type: 'test'
+  ...
+# Subtest: share_route_is_rate_limited_per_ip
+ok 275 - share_route_is_rate_limited_per_ip
+  ---
+  duration_ms: 11.252333
+  type: 'test'
+  ...
+# Subtest: V4 real-browser draft recovery and concurrent editing
+    # Subtest: saving one form and rerendering preserve other answers and comments
+    ok 1 - saving one form and rerendering preserve other answers and comments
+      ---
+      duration_ms: 195.431875
+      type: 'test'
+      ...
+    # Subtest: typing after the submitted snapshot remains visible and unsaved after its acknowledgement
+    ok 2 - typing after the submitted snapshot remains visible and unsaved after its acknowledgement
+      ---
+      duration_ms: 162.225333
+      type: 'test'
+      ...
+    # Subtest: 409 merges non-overlapping edits and permits a deliberate retry against the compared revision
+    ok 3 - 409 merges non-overlapping edits and permits a deliberate retry against the compared revision
+      ---
+      duration_ms: 243.58625
+      type: 'test'
+      ...
+    # Subtest: overlapping conflict cannot advance without an explicit field choice
+    ok 4 - overlapping conflict cannot advance without an explicit field choice
+      ---
+      duration_ms: 167.078459
+      type: 'test'
+      ...
+    # Subtest: continuing to edit after a conflict recomputes the combination from the latest local draft
+    ok 5 - continuing to edit after a conflict recomputes the combination from the latest local draft
+      ---
+      duration_ms: 122.465458
+      type: 'test'
+      ...
+    # Subtest: a conflicting local question cannot replace another persons newer answer
+    ok 6 - a conflicting local question cannot replace another persons newer answer
+      ---
+      duration_ms: 182.428792
+      type: 'test'
+      ...
+    # Subtest: an editor cannot restore a superseded criterion reviewer while resolving a text conflict
+    ok 7 - an editor cannot restore a superseded criterion reviewer while resolving a text conflict
+      ---
+      duration_ms: 194.622917
+      type: 'test'
+      ...
+    # Subtest: saved functional edits retain pending comments with their original subject until explicit reanchoring
+    ok 8 - saved functional edits retain pending comments with their original subject until explicit reanchoring
+      ---
+      duration_ms: 161.848583
+      type: 'test'
+      ...
+    1..8
+ok 276 - V4 real-browser draft recovery and concurrent editing
+  ---
+  duration_ms: 2138.480292
+  type: 'test'
+  ...
+# Subtest: V4 three-way merge combines non-overlapping functional and declaration changes
+ok 277 - V4 three-way merge combines non-overlapping functional and declaration changes
+  ---
+  duration_ms: 0.894833
+  type: 'test'
+  ...
+# Subtest: V4 three-way merge exposes overlapping arrays and declarations and requires explicit choices
+ok 278 - V4 three-way merge exposes overlapping arrays and declarations and requires explicit choices
+  ---
+  duration_ms: 0.415709
+  type: 'test'
+  ...
+# Subtest: V4 merges compare human content and omit stale server metadata without deleting current answers
+ok 279 - V4 merges compare human content and omit stale server metadata without deleting current answers
+  ---
+  duration_ms: 0.146542
+  type: 'test'
+  ...
+# Subtest: V4 acknowledges only the submitted snapshot and keeps later human edits pending
+ok 280 - V4 acknowledges only the submitted snapshot and keeps later human edits pending
+  ---
+  duration_ms: 0.097
+  type: 'test'
+  ...
+# Subtest: Chrome verifies ecosystem progress, guided drafts, durable review, checkpoint forms and mobile dialogs
+ok 281 - Chrome verifies ecosystem progress, guided drafts, durable review, checkpoint forms and mobile dialogs
+  ---
+  duration_ms: 7035.47225
+  type: 'test'
+  ...
+# Subtest: checkpoint generation never approves and only the independent human can decide
+ok 282 - checkpoint generation never approves and only the independent human can decide
+  ---
+  duration_ms: 33.131417
+  type: 'test'
+  ...
+# Subtest: a checkpoint decision binds the exact visible artifact including newly opened questions
+ok 283 - a checkpoint decision binds the exact visible artifact including newly opened questions
+  ---
+  duration_ms: 15.228708
+  type: 'test'
+  ...
+# Subtest: CP1 traceability changes invalidate the artifact even when need and scope are identical
+ok 284 - CP1 traceability changes invalidate the artifact even when need and scope are identical
+  ---
+  duration_ms: 15.996208
+  type: 'test'
+  ...
+# Subtest: checkpoint approval cannot revive when a changed need returns to its previous text
+ok 285 - checkpoint approval cannot revive when a changed need returns to its previous text
+  ---
+  duration_ms: 16.736042
+  type: 'test'
+  ...
+# Subtest: technical plan requires approved CP2, exact revision and real reference-shaped data
+ok 286 - technical plan requires approved CP2, exact revision and real reference-shaped data
+  ---
+  duration_ms: 32.678291
+  type: 'test'
+  ...
+# Subtest: CP4 requires actual registered categories and a reviewer independent of evidence registration
+ok 287 - CP4 requires actual registered categories and a reviewer independent of evidence registration
+  ---
+  duration_ms: 67.765167
+  type: 'test'
+  ...
+# Subtest: future evidence timestamps are rejected even inside the next minute
+ok 288 - future evidence timestamps are rejected even inside the next minute
+  ---
+  duration_ms: 19.17875
+  type: 'test'
+  ...
+# Subtest: evidence references cannot preserve embedded credentials
+ok 289 - evidence references cannot preserve embedded credentials
+  ---
+  duration_ms: 19.99775
+  type: 'test'
+  ...
+# Subtest: evidence URLs reject authentication query parameters but keep ordinary result identifiers
+ok 290 - evidence URLs reject authentication query parameters but keep ordinary result identifiers
+  ---
+  duration_ms: 23.853167
+  type: 'test'
+  ...
+# Subtest: registered failed evidence blocks CP4 and source-relevant changes stale later checkpoints
+ok 291 - registered failed evidence blocks CP4 and source-relevant changes stale later checkpoints
+  ---
+  duration_ms: 33.945334
+  type: 'test'
+  ...
+# Subtest: story export includes all 24 sections and CP0 to CP5 without fabricating approval or test execution
+ok 292 - story export includes all 24 sections and CP0 to CP5 without fabricating approval or test execution
+  ---
+  duration_ms: 7.642708
+  type: 'test'
+  ...
+# Subtest: checkpoint receipts are idempotent and reject reused request ids with changed payload
+ok 293 - checkpoint receipts are idempotent and reject reused request ids with changed payload
+  ---
+  duration_ms: 8.117375
+  type: 'test'
+  ...
+# Subtest: checkpoint receipts share the action namespace in both directions
+ok 294 - checkpoint receipts share the action namespace in both directions
+  ---
+  duration_ms: 7.62875
+  type: 'test'
+  ...
+# Subtest: CP0 through CP5 require their actual gates and preserve the complete human decision chain
+ok 295 - CP0 through CP5 require their actual gates and preserve the complete human decision chain
+  ---
+  duration_ms: 42.485875
+  type: 'test'
+  ...
+# Subtest: export identifies missing traceability instead of treating a criterion without scenarios as covered
+ok 296 - export identifies missing traceability instead of treating a criterion without scenarios as covered
+  ---
+  duration_ms: 6.676041
+  type: 'test'
+  ...
+# Subtest: export preserves a justified not-applicable declaration instead of showing a false pending field
+ok 297 - export preserves a justified not-applicable declaration instead of showing a false pending field
+  ---
+  duration_ms: 6.758167
+  type: 'test'
+  ...
+# Subtest: HTTP enrichment projects private jobs, applies once and returns progress and checkpoint views
+ok 298 - HTTP enrichment projects private jobs, applies once and returns progress and checkpoint views
+  ---
+  duration_ms: 314.582917
+  type: 'test'
+  ...
+# Subtest: HTTP resume records the exact request and does not infer completed stages again
+ok 299 - HTTP resume records the exact request and does not infer completed stages again
+  ---
+  duration_ms: 336.704917
+  type: 'test'
+  ...
+# Subtest: only incorporated current details become case-shared sources with explicit epistemic labels
+ok 300 - only incorporated current details become case-shared sources with explicit epistemic labels
+  ---
+  duration_ms: 11.636458
+  type: 'test'
+  ...
+# Subtest: detail sources preserve access checks, newest version and source/methodology validity
+ok 301 - detail sources preserve access checks, newest version and source/methodology validity
+  ---
+  duration_ms: 7.616833
+  type: 'test'
+  ...
+# Subtest: changing an incorporated detail invalidates captured evidence even without changing a functional field
+ok 302 - changing an incorporated detail invalidates captured evidence even without changing a functional field
+  ---
+  duration_ms: 6.396708
+  type: 'test'
+  ...
+# Subtest: large detail text stays inside the existing context budget and retains hypothesis labels
+ok 303 - large detail text stays inside the existing context budget and retains hypothesis labels
+  ---
+  duration_ms: 15.047167
+  type: 'test'
+  ...
+# Subtest: confirmed questions depend on incorporated detail versions and become stale when it changes
+ok 304 - confirmed questions depend on incorporated detail versions and become stale when it changes
+  ---
+  duration_ms: 5.435
+  type: 'test'
+  ...
+# Subtest: an incorporated hypothesis cannot become supported just by being cited in new enrichment
+ok 305 - an incorporated hypothesis cannot become supported just by being cited in new enrichment
+  ---
+  duration_ms: 5.936125
+  type: 'test'
+  ...
+# Subtest: ecosystem methodology verifies the pinned canonical resources and independent metadata
+ok 306 - ecosystem methodology verifies the pinned canonical resources and independent metadata
+  ---
+  duration_ms: 9.31575
+  type: 'test'
+  ...
+# Subtest: methodology exposes all 24 canonical sections and eight bounded generation stages
+ok 307 - methodology exposes all 24 canonical sections and eight bounded generation stages
+  ---
+  duration_ms: 9.412125
+  type: 'test'
+  ...
+# Subtest: a modified source resource fails integrity before it can become instructions
+ok 308 - a modified source resource fails integrity before it can become instructions
+  ---
+  duration_ms: 20.8685
+  type: 'test'
+  ...
+# Subtest: editing both a resource and its manifest cannot impersonate the compiled revision
+ok 309 - editing both a resource and its manifest cannot impersonate the compiled revision
+  ---
+  duration_ms: 14.646791
+  type: 'test'
+  ...
+# Subtest: methodology rejects symbolic resources and arbitrary resource paths
+ok 310 - methodology rejects symbolic resources and arbitrary resource paths
+  ---
+  duration_ms: 14.9555
+  type: 'test'
+  ...
+# Subtest: CP3 to CP5 resources preserve evidence and approval requirements
+ok 311 - CP3 to CP5 resources preserve evidence and approval requirements
+  ---
+  duration_ms: 5.623334
+  type: 'test'
+  ...
+# Subtest: real-provider probe itself completes with an injected synthetic transport and mixed context
+ok 312 - real-provider probe itself completes with an injected synthetic transport and mixed context
+  ---
+  duration_ms: 149.35675
+  type: 'test'
+  ...
+# Subtest: failed synthetic probe preserves its payload and explicit resume skips completed stages
+ok 313 - failed synthetic probe preserves its payload and explicit resume skips completed stages
+  ---
+  duration_ms: 143.769042
+  type: 'test'
+  ...
+# Subtest: five stage percentages come from saved requirements and empty questions are unevaluated
+ok 314 - five stage percentages come from saved requirements and empty questions are unevaluated
+  ---
+  duration_ms: 45.596334
+  type: 'test'
+  ...
+# Subtest: context review is authenticated, bound, idempotent and invalidated when the source changes
+ok 315 - context review is authenticated, bound, idempotent and invalidated when the source changes
+  ---
+  duration_ms: 48.04775
+  type: 'test'
+  ...
+# Subtest: checkpoint acceptance needs independent human and exact artifact, never generated evidence
+ok 316 - checkpoint acceptance needs independent human and exact artifact, never generated evidence
+  ---
+  duration_ms: 50.375666
+  type: 'test'
+  ...
+# Subtest: progress excludes justified non-applicable requirements and floors completed applicable checks
+ok 317 - progress excludes justified non-applicable requirements and floors completed applicable checks
+  ---
+  duration_ms: 15.7375
+  type: 'test'
+  ...
+# Subtest: a manual context can complete without Azure and its review cannot revive after A-B-A
+ok 318 - a manual context can complete without Azure and its review cannot revive after A-B-A
+  ---
+  duration_ms: 8.051625
+  type: 'test'
+  ...
+# Subtest: partial selected sources require a reasoned review and selection A-B-A invalidates it
+ok 319 - partial selected sources require a reasoned review and selection A-B-A invalidates it
+  ---
+  duration_ms: 7.597292
+  type: 'test'
+  ...
+# Subtest: question progress distinguishes legacy text, confirmed decisions and invalidation
+ok 320 - question progress distinguishes legacy text, confirmed decisions and invalidation
+  ---
+  duration_ms: 13.426667
+  type: 'test'
+  ...
+# Subtest: existing confirmed questions do not conceal an outdated diagnosis
+ok 321 - existing confirmed questions do not conceal an outdated diagnosis
+  ---
+  duration_ms: 4.543541
+  type: 'test'
+  ...
+# Subtest: existing confirmed questions do not conceal a new blocking proposal
+ok 322 - existing confirmed questions do not conceal a new blocking proposal
+  ---
+  duration_ms: 4.695542
+  type: 'test'
+  ...
+# Subtest: adopted details require current source, methodology and functional bindings just like the shared projection
+ok 323 - adopted details require current source, methodology and functional bindings just like the shared projection
+  ---
+  duration_ms: 22.318709
+  type: 'test'
+  ...
+# Subtest: saved acceptance cannot give review or delivery a complete gate while new functional requirements are missing
+ok 324 - saved acceptance cannot give review or delivery a complete gate while new functional requirements are missing
+  ---
+  duration_ms: 4.635584
+  type: 'test'
+  ...
+# Subtest: a real current handoff increases delivery completion and becomes pending when the functional changes
+ok 325 - a real current handoff increases delivery completion and becomes pending when the functional changes
+  ---
+  duration_ms: 8.592792
+  type: 'test'
+  ...
+# Subtest: open criterion observations stay visible and a real resolution clears them
+ok 326 - open criterion observations stay visible and a real resolution clears them
+  ---
+  duration_ms: 5.295291
+  type: 'test'
+  ...
+# Subtest: no question inventory or diagnosis reports unevaluated instead of a fabricated 100 percent
+ok 327 - no question inventory or diagnosis reports unevaluated instead of a fabricated 100 percent
+  ---
+  duration_ms: 4.158417
+  type: 'test'
+  ...
+# Subtest: critical guidance follows declared dependencies and never invents an order between independent questions
+ok 328 - critical guidance follows declared dependencies and never invents an order between independent questions
+  ---
+  duration_ms: 5.526708
+  type: 'test'
+  ...
+# Subtest: eight bounded stages produce a complete reviewable proposal without saving functional fields
+ok 329 - eight bounded stages produce a complete reviewable proposal without saving functional fields
+  ---
+  duration_ms: 66.08225
+  type: 'test'
+  ...
+# Subtest: exact human selection applies fields, details and area questions once and retains scenario dependency
+ok 330 - exact human selection applies fields, details and area questions once and retains scenario dependency
+  ---
+  duration_ms: 60.288541
+  type: 'test'
+  ...
+# Subtest: scenario selection requires its criterion and does not partially save on failure
+ok 331 - scenario selection requires its criterion and does not partially save on failure
+  ---
+  duration_ms: 45.835459
+  type: 'test'
+  ...
+# Subtest: failed stage requires explicit resume and never repeats completed stages
+ok 332 - failed stage requires explicit resume and never repeats completed stages
+  ---
+  duration_ms: 50.33525
+  type: 'test'
+  ...
+# Subtest: changed human functional or selected source makes old proposal obsolete without overwriting
+ok 333 - changed human functional or selected source makes old proposal obsolete without overwriting
+  ---
+  duration_ms: 45.727
+  type: 'test'
+  ...
+# Subtest: unread citations and out-of-stage operations fail without admitting fabricated content
+ok 334 - unread citations and out-of-stage operations fail without admitting fabricated content
+  ---
+  duration_ms: 16.927084
+  type: 'test'
+  ...
+# Subtest: shared readers cannot access private jobs or apply another actors proposal
+ok 335 - shared readers cannot access private jobs or apply another actors proposal
+  ---
+  duration_ms: 43.608209
+  type: 'test'
+  ...
+# Subtest: restart interrupts jobs durably and explicit resume retains completed results
+ok 336 - restart interrupts jobs durably and explicit resume retains completed results
+  ---
+  duration_ms: 3.309791
+  type: 'test'
+  ...
+# Subtest: profile failure and invalid input do not reserve a job or perform inference
+ok 337 - profile failure and invalid input do not reserve a job or perform inference
+  ---
+  duration_ms: 2.451
+  type: 'test'
+  ...
+# Subtest: details-only incorporation invalidates existing functional acceptance and discloses hypotheses
+ok 338 - details-only incorporation invalidates existing functional acceptance and discloses hypotheses
+  ---
+  duration_ms: 43.994708
+  type: 'test'
+  ...
+# Subtest: private artifact is literal reviewable markdown with versioned methodology and no context bodies
+ok 339 - private artifact is literal reviewable markdown with versioned methodology and no context bodies
+  ---
+  duration_ms: 41.106666
+  type: 'test'
+  ...
+# Subtest: canonical method bundle fits all eight native input budgets
+ok 340 - canonical method bundle fits all eight native input budgets
+  ---
+  duration_ms: 99.072542
+  type: 'test'
+  ...
+# Subtest: details with an already managed question still invalidate functional approval
+ok 341 - details with an already managed question still invalidate functional approval
+  ---
+  duration_ms: 132.672
+  type: 'test'
+  ...
+# Subtest: three failed attempts stop resuming and keep successful stages
+ok 342 - three failed attempts stop resuming and keep successful stages
+  ---
+  duration_ms: 24.180209
+  type: 'test'
+  ...
+# Subtest: edits during inference reject the captured result and stop remaining stages
+ok 343 - edits during inference reject the captured result and stop remaining stages
+  ---
+  duration_ms: 9.877083
+  type: 'test'
+  ...
+# Subtest: stage-local operation keys cannot collide while assembling scenario references
+ok 344 - stage-local operation keys cannot collide while assembling scenario references
+  ---
+  duration_ms: 40.492417
+  type: 'test'
+  ...
+# Subtest: missing diagnosis capability blocks admission before spending earlier stage calls
+ok 345 - missing diagnosis capability blocks admission before spending earlier stage calls
+  ---
+  duration_ms: 1.785959
+  type: 'test'
+  ...
+# Subtest: ecosystem stage control renders server percentage, requirements and direct next action
+ok 346 - ecosystem stage control renders server percentage, requirements and direct next action
+  ---
+  duration_ms: 0.772458
+  type: 'test'
+  ...
+# Subtest: ecosystem percentage remains unevaluated when server has no evaluable requirements
+ok 347 - ecosystem percentage remains unevaluated when server has no evaluable requirements
+  ---
+  duration_ms: 0.123083
+  type: 'test'
+  ...
+# Subtest: ecosystem content escapes source text and checkpoint approval follows server capability
+ok 348 - ecosystem content escapes source text and checkpoint approval follows server capability
+  ---
+  duration_ms: 0.272833
+  type: 'test'
+  ...
+# Subtest: proposal review exposes exact selections, prior values, evidence and pending sources
+ok 349 - proposal review exposes exact selections, prior values, evidence and pending sources
+  ---
+  duration_ms: 0.276708
+  type: 'test'
+  ...
+# Subtest: Hermes activity follows ecosystem stages and explains application only after a receipt
+ok 350 - Hermes activity follows ecosystem stages and explains application only after a receipt
+  ---
+  duration_ms: 1.195625
+  type: 'test'
+  ...
+# Subtest: Hermes explains ecosystem-only details from persisted receipt without claiming functional edits
+ok 351 - Hermes explains ecosystem-only details from persisted receipt without claiming functional edits
+  ---
+  duration_ms: 0.261209
+  type: 'test'
+  ...
+# Subtest: observed ecosystem request resolves an uncertain start without retaining a false unknown status
+ok 352 - observed ecosystem request resolves an uncertain start without retaining a false unknown status
+  ---
+  duration_ms: 0.16725
+  type: 'test'
+  ...
+# Subtest: accepted ecosystem detail distinguishes a stale version from its evidence basis
+ok 353 - accepted ecosystem detail distinguishes a stale version from its evidence basis
+  ---
+  duration_ms: 0.112792
+  type: 'test'
+  ...
+# Subtest: Hermes recognizes a confirmed resume after its POST response was lost
+ok 354 - Hermes recognizes a confirmed resume after its POST response was lost
+  ---
+  duration_ms: 0.169875
+  type: 'test'
+  ...
+# Subtest: edit/delete browser flow: rename, change link, delete source, edit title, creator-only delete, deleted link
+ok 355 - edit/delete browser flow: rename, change link, delete source, edit title, creator-only delete, deleted link
+  ---
+  duration_ms: 2622.216833
+  type: 'test'
+  ...
+# Subtest: renderContextFiles shows display name, hides retired sources and offers the ⋯ menu to editors (AC-01, AC-02)
+ok 356 - renderContextFiles shows display name, hides retired sources and offers the ⋯ menu to editors (AC-01, AC-02)
+  ---
+  duration_ms: 0.97875
+  type: 'test'
+  ...
+# Subtest: refLabel marks citations of retired sources as «fuente eliminada» (AC-05)
+ok 357 - refLabel marks citations of retired sources as «fuente eliminada» (AC-05)
+  ---
+  duration_ms: 0.087292
+  type: 'test'
+  ...
+# Subtest: renderQueue offers a ⋯ actions button per row (AC-07..AC-09)
+ok 358 - renderQueue offers a ⋯ actions button per row (AC-07..AC-09)
+  ---
+  duration_ms: 0.332583
+  type: 'test'
+  ...
+# Subtest: enrich_config_crud_versioned_with_audit
+ok 359 - enrich_config_crud_versioned_with_audit
+  ---
+  duration_ms: 36.827834
+  type: 'test'
+  ...
+# Subtest: admin_endpoints_403_outside_allowlist
+ok 360 - admin_endpoints_403_outside_allowlist
+  ---
+  duration_ms: 7.629875
+  type: 'test'
+  ...
+# V4 generation browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-generation-browser-7fe2sC
+# Subtest: V4 Chrome generates bounded summary and enrichment only after confirmation and preserves the human draft
+ok 361 - V4 Chrome generates bounded summary and enrichment only after confirmation and preserves the human draft
+  ---
+  duration_ms: 3194.431375
+  type: 'test'
+  ...
+# Subtest: a snapshot read just before generation finishes does not become a false interrupted response
+ok 362 - a snapshot read just before generation finishes does not become a false interrupted response
+  ---
+  duration_ms: 106.21575
+  type: 'test'
+  ...
+# Subtest: v2 external directory is explicit and preserves legacy identity fingerprint
+ok 363 - v2 external directory is explicit and preserves legacy identity fingerprint
+  ---
+  duration_ms: 2.043208
+  type: 'test'
+  ...
+# Subtest: guest tokens are hashed one-time-visible and reveal only assigned questions
+ok 364 - guest tokens are hashed one-time-visible and reveal only assigned questions
+  ---
+  duration_ms: 35.139625
+  type: 'test'
+  ...
+# Subtest: guest drafts stay private and submission is attributed pending review with version guards
+ok 365 - guest drafts stay private and submission is attributed pending review with version guards
+  ---
+  duration_ms: 36.72
+  type: 'test'
+  ...
+# Subtest: revocation, rotation, disabling and reassignment cut access on the next request
+ok 366 - revocation, rotation, disabling and reassignment cut access on the next request
+  ---
+  duration_ms: 34.444375
+  type: 'test'
+  ...
+# Subtest: coordination only grants named active external people and preserves functional version
+ok 367 - coordination only grants named active external people and preserves functional version
+  ---
+  duration_ms: 1.167584
+  type: 'test'
+  ...
+# Subtest: rotated and expired invitations invalidate previously exchanged sessions
+ok 368 - rotated and expired invitations invalidate previously exchanged sessions
+  ---
+  duration_ms: 75.935667
+  type: 'test'
+  ...
+# Subtest: invitation revocation UUID cannot be reused to revoke a different link
+ok 369 - invitation revocation UUID cannot be reused to revoke a different link
+  ---
+  duration_ms: 101.825708
+  type: 'test'
+  ...
+# Subtest: internal owner reviews a guest contribution into draft before confirming
+ok 370 - internal owner reviews a guest contribution into draft before confirming
+  ---
+  duration_ms: 37.861
+  type: 'test'
+  ...
+# Subtest: guest HTTP session has a restricted cookie and cannot enter the internal API
+ok 371 - guest HTTP session has a restricted cookie and cannot enter the internal API
+  ---
+  duration_ms: 146.788042
+  type: 'test'
+  ...
+# Subtest: guide browser flow: login panel, priority, go-to, hide, Azure assistant with link, importar, ambiguity, existing, foreign, non-editor, mobile
+ok 372 - guide browser flow: login panel, priority, go-to, hide, Azure assistant with link, importar, ambiguity, existing, foreign, non-editor, mobile
+  ---
+  duration_ms: 2170.449709
+  type: 'test'
+  ...
+# Subtest: guide_state_lists_only_actor_pending_in_priority_order
+ok 373 - guide_state_lists_only_actor_pending_in_priority_order
+  ---
+  duration_ms: 73.483666
+  type: 'test'
+  ...
+# Subtest: guide_azure_lookup_parses_id_and_links_and_rejects_foreign
+ok 374 - guide_azure_lookup_parses_id_and_links_and_rejects_foreign
+  ---
+  duration_ms: 33.192959
+  type: 'test'
+  ...
+# Subtest: guide_import_is_idempotent_and_resumes_existing
+ok 375 - guide_import_is_idempotent_and_resumes_existing
+  ---
+  duration_ms: 51.808291
+  type: 'test'
+  ...
+# Subtest: guide_azure_lookup_rate_limits_per_actor
+ok 376 - guide_azure_lookup_rate_limits_per_actor
+  ---
+  duration_ms: 80.570625
+  type: 'test'
+  ...
+# Subtest: guide_suggestions_follow_priority_and_limits (BR-01)
+ok 377 - guide_suggestions_follow_priority_and_limits (BR-01)
+  ---
+  duration_ms: 7.516792
+  type: 'test'
+  ...
+# Subtest: parseAzureInput reads ids, both link formats of the configured project, titles; rejects foreign and invalid (BR-03)
+ok 378 - parseAzureInput reads ids, both link formats of the configured project, titles; rejects foreign and invalid (BR-03)
+  ---
+  duration_ms: 0.911459
+  type: 'test'
+  ...
+# Subtest: isImportCommand recognizes explicit confirmations only (BR-04)
+ok 379 - isImportCommand recognizes explicit confirmations only (BR-04)
+  ---
+  duration_ms: 0.178542
+  type: 'test'
+  ...
+# Subtest: createRateLimiter allows 10 per minute per actor (BR-07)
+ok 380 - createRateLimiter allows 10 per minute per actor (BR-07)
+  ---
+  duration_ms: 0.120041
+  type: 'test'
+  ...
+# Subtest: browser isImportCommand matches the server rule (BR-04)
+ok 381 - browser isImportCommand matches the server rule (BR-04)
+  ---
+  duration_ms: 0.798834
+  type: 'test'
+  ...
+# Subtest: Hermes activity tracks accepted async work until its persisted terminal state
+ok 382 - Hermes activity tracks accepted async work until its persisted terminal state
+  ---
+  duration_ms: 1.153167
+  type: 'test'
+  ...
+# Subtest: Hermes activity explains only persisted changed fields and newly added questions
+ok 383 - Hermes activity explains only persisted changed fields and newly added questions
+  ---
+  duration_ms: 0.325541
+  type: 'test'
+  ...
+# Subtest: Hermes activity isolates cases, ignores old results, and resets on identity changes
+ok 384 - Hermes activity isolates cases, ignores old results, and resets on identity changes
+  ---
+  duration_ms: 0.235417
+  type: 'test'
+  ...
+# Subtest: Hermes activity distinguishes unknown network outcome, failure, cancelled and recovery
+ok 385 - Hermes activity distinguishes unknown network outcome, failure, cancelled and recovery
+  ---
+  duration_ms: 0.274166
+  type: 'test'
+  ...
+# Subtest: one diagnostic graph job is not duplicated by the two projections
+ok 386 - one diagnostic graph job is not duplicated by the two projections
+  ---
+  duration_ms: 0.151458
+  type: 'test'
+  ...
+# Subtest: a polling failure reports uncertainty and an observed result resolves it
+ok 387 - a polling failure reports uncertainty and an observed result resolves it
+  ---
+  duration_ms: 0.110083
+  type: 'test'
+  ...
+# Subtest: late responses from a previous identity cannot repopulate activity
+ok 388 - late responses from a previous identity cannot repopulate activity
+  ---
+  duration_ms: 0.090541
+  type: 'test'
+  ...
+# Subtest: an older in-flight read cannot turn a finished task back into running
+ok 389 - an older in-flight read cannot turn a finished task back into running
+  ---
+  duration_ms: 0.076375
+  type: 'test'
+  ...
+# Subtest: Hermes finalization disables further tools on the measured Responses wire
+ok 390 - Hermes finalization disables further tools on the measured Responses wire
+  ---
+  duration_ms: 120.503583
+  type: 'test'
+  ...
+# Subtest: dedicated profile loads its own SOUL and eight versioned skills without private memory
+ok 391 - dedicated profile loads its own SOUL and eight versioned skills without private memory
+  ---
+  duration_ms: 4.988083
+  type: 'test'
+  ...
+# Subtest: V4 HTTP Azure import refresh and request replay preserve separate human cases
+ok 392 - V4 HTTP Azure import refresh and request replay preserve separate human cases
+  ---
+  duration_ms: 132.689834
+  type: 'test'
+  ...
+# Subtest: V4 HTTP duplicate-ticket imports reserve request IDs against later payload changes
+ok 393 - V4 HTTP duplicate-ticket imports reserve request IDs against later payload changes
+  ---
+  duration_ms: 29.984333
+  type: 'test'
+  ...
+# Subtest: V4 HTTP completes AI ledger and explicitly adopts selected fields with idempotent replay
+ok 394 - V4 HTTP completes AI ledger and explicitly adopts selected fields with idempotent replay
+  ---
+  duration_ms: 100.487416
+  type: 'test'
+  ...
+# Subtest: V4 HTTP source-bound seed and reviewed summary flow through real documentary adapters
+ok 395 - V4 HTTP source-bound seed and reviewed summary flow through real documentary adapters
+  ---
+  duration_ms: 103.173209
+  type: 'test'
+  ...
+# Subtest: V4 HTTP late AI output is obsolete after an edit and cannot cross into another case
+ok 396 - V4 HTTP late AI output is obsolete after an edit and cannot cross into another case
+  ---
+  duration_ms: 77.281583
+  type: 'test'
+  ...
+# Subtest: V4 HTTP execution identifiers cannot be reused for a different case
+ok 397 - V4 HTTP execution identifiers cannot be reused for a different case
+  ---
+  duration_ms: 52.697334
+  type: 'test'
+  ...
+# Subtest: V4 HTTP preserves actionable generation failure codes without raw provider errors
+ok 398 - V4 HTTP preserves actionable generation failure codes without raw provider errors
+  ---
+  duration_ms: 159.906
+  type: 'test'
+  ...
+# Subtest: V4 HTTP isolates sessions, routes, input origins and private exports
+ok 399 - V4 HTTP isolates sessions, routes, input origins and private exports
+  ---
+  duration_ms: 49.982041
+  type: 'test'
+  ...
+# Subtest: V4 HTTP creates independent durable cases with idempotent creation and contextual filters
+ok 400 - V4 HTTP creates independent durable cases with idempotent creation and contextual filters
+  ---
+  duration_ms: 40.92625
+  type: 'test'
+  ...
+# Subtest: V4 HTTP enforces independent reviews and immutable accepted handoff; old acceptance cannot revive
+ok 401 - V4 HTTP enforces independent reviews and immutable accepted handoff; old acceptance cannot revive
+  ---
+  duration_ms: 97.759958
+  type: 'test'
+  ...
+# Subtest: V4 HTTP serializes conflicting writes and keeps comments non-authoritative
+ok 402 - V4 HTTP serializes conflicting writes and keeps comments non-authoritative
+  ---
+  duration_ms: 56.330042
+  type: 'test'
+  ...
+# Subtest: V4 HTTP SSO consumes exact signed identities without local fallback
+ok 403 - V4 HTTP SSO consumes exact signed identities without local fallback
+  ---
+  duration_ms: 5.014583
+  type: 'test'
+  ...
+# Subtest: V4 HTTP GET does not infer or read Azure and absent integrations remain explicit
+ok 404 - V4 HTTP GET does not infer or read Azure and absent integrations remain explicit
+  ---
+  duration_ms: 28.751333
+  type: 'test'
+  ...
+# Subtest: V4 functional export preserves scenarios, declarations and acceptance evidence
+ok 405 - V4 functional export preserves scenarios, declarations and acceptance evidence
+  ---
+  duration_ms: 30.08925
+  type: 'test'
+  ...
+# Subtest: V4 HTTP binds idempotency to decoded question targets
+ok 406 - V4 HTTP binds idempotency to decoded question targets
+  ---
+  duration_ms: 35.847208
+  type: 'test'
+  ...
+# Subtest: legacy published report (before versions) can still be shared
+ok 407 - legacy published report (before versions) can still be shared
+  ---
+  duration_ms: 16.757167
+  type: 'test'
+  ...
+# Subtest: same work item in two Azure organizations never shares an assignment board
+ok 408 - same work item in two Azure organizations never shares an assignment board
+  ---
+  duration_ms: 33.535875
+  type: 'test'
+  ...
+# Subtest: V4 reports unconfigured integrations and keeps manual cases usable without inventing AI
+ok 409 - V4 reports unconfigured integrations and keeps manual cases usable without inventing AI
+  ---
+  duration_ms: 1.24075
+  type: 'test'
+  ...
+# Subtest: V4 reads only the admitted Azure scope and never follows an untrusted item URL
+ok 410 - V4 reads only the admitted Azure scope and never follows an untrusted item URL
+  ---
+  duration_ms: 0.346667
+  type: 'test'
+  ...
+# Subtest: V4 imports immutable source DTOs with canonical hashes and only extracted source references
+ok 411 - V4 imports immutable source DTOs with canonical hashes and only extracted source references
+  ---
+  duration_ms: 0.658209
+  type: 'test'
+  ...
+# Subtest: V4 refresh keeps source evidence and proposal validity when only Azure capture timestamps change
+ok 412 - V4 refresh keeps source evidence and proposal validity when only Azure capture timestamps change
+  ---
+  duration_ms: 4.986375
+  type: 'test'
+  ...
+# Subtest: V4 refresh still records real revisions, comments, attachment metadata and arbitrary business timestamps
+ok 413 - V4 refresh still records real revisions, comments, attachment metadata and arbitrary business timestamps
+  ---
+  duration_ms: 1.318542
+  type: 'test'
+  ...
+# Subtest: V4 preview is read only, strips metadata-only content and checks source integrity
+ok 414 - V4 preview is read only, strips metadata-only content and checks source integrity
+  ---
+  duration_ms: 0.27575
+  type: 'test'
+  ...
+# Subtest: V4 generates scoped proposals and never applies output or approves human content
+ok 415 - V4 generates scoped proposals and never applies output or approves human content
+  ---
+  duration_ms: 0.630625
+  type: 'test'
+  ...
+# Subtest: V4 namespaces broker execution IDs by case and actor while preserving local IDs and payload evidence
+ok 416 - V4 namespaces broker execution IDs by case and actor while preserving local IDs and payload evidence
+  ---
+  duration_ms: 0.795375
+  type: 'test'
+  ...
+# Subtest: V4 never consumes a V3 broker journal entry for the same local execution UUID
+ok 417 - V4 never consumes a V3 broker journal entry for the same local execution UUID
+  ---
+  duration_ms: 55.274917
+  type: 'test'
+  ...
+# Subtest: V4 rejects invented citations, wrong actors and stale request revisions before output adoption
+ok 418 - V4 rejects invented citations, wrong actors and stale request revisions before output adoption
+  ---
+  duration_ms: 0.598375
+  type: 'test'
+  ...
+# Subtest: V4 adoption accepts only selected generated fields and rejects tampering cross-case or stale functional content
+ok 419 - V4 adoption accepts only selected generated fields and rejects tampering cross-case or stale functional content
+  ---
+  duration_ms: 0.708125
+  type: 'test'
+  ...
+# Subtest: V4 projects source-bound seeds and includes a summary only after an explicit review
+ok 420 - V4 projects source-bound seeds and includes a summary only after an explicit review
+  ---
+  duration_ms: 0.970292
+  type: 'test'
+  ...
+# Subtest: V4 preserves state after provider failure and validates citations after bounding oversized sources
+ok 421 - V4 preserves state after provider failure and validates citations after bounding oversized sources
+  ---
+  duration_ms: 3.496
+  type: 'test'
+  ...
+# Subtest: V4 integration DTOs persist through the real model without bypassing authorship or functional versions
+ok 422 - V4 integration DTOs persist through the real model without bypassing authorship or functional versions
+  ---
+  duration_ms: 1.498375
+  type: 'test'
+  ...
+# Subtest: searches current project before authorized complementary sources and excludes foreign graphs
+ok 423 - searches current project before authorized complementary sources and excludes foreign graphs
+  ---
+  duration_ms: 5.898625
+  type: 'test'
+  ...
+# Subtest: editor role does not bypass missing project grants or contradictory bindings
+ok 424 - editor role does not bypass missing project grants or contradictory bindings
+  ---
+  duration_ms: 0.903416
+  type: 'test'
+  ...
+# Subtest: unmapped manual cases use authorized human fields and do not widen to all projects
+ok 425 - unmapped manual cases use authorized human fields and do not widen to all projects
+  ---
+  duration_ms: 1.139375
+  type: 'test'
+  ...
+# Subtest: draft inclusion is explicit, hash bound, never persists and rejects authority fields
+ok 426 - draft inclusion is explicit, hash bound, never persists and rejects authority fields
+  ---
+  duration_ms: 2.379291
+  type: 'test'
+  ...
+# Subtest: source version or revoked grant invalidates captured context while irrelevant catalog changes do not
+ok 427 - source version or revoked grant invalidates captured context while irrelevant catalog changes do not
+  ---
+  duration_ms: 8.049375
+  type: 'test'
+  ...
+# Subtest: missing extractors and unread attachments are coverage rather than invented source text
+ok 428 - missing extractors and unread attachments are coverage rather than invented source text
+  ---
+  duration_ms: 0.758959
+  type: 'test'
+  ...
+# Subtest: catalog validates duplicate bindings, source grants and approval metadata
+ok 429 - catalog validates duplicate bindings, source grants and approval metadata
+  ---
+  duration_ms: 0.320583
+  type: 'test'
+  ...
+# Subtest: bounded selection declares partial coverage and retains relevant late information
+ok 430 - bounded selection declares partial coverage and retains relevant late information
+  ---
+  duration_ms: 4.9575
+  type: 'test'
+  ...
+# Subtest: CTX browser saves prospect profile, preserves conflict draft and renders Microsoft disabled on desktop and mobile
+ok 431 - CTX browser saves prospect profile, preserves conflict draft and renders Microsoft disabled on desktop and mobile
+  ---
+  duration_ms: 1131.146667
+  type: 'test'
+  ...
+# Subtest: DOC absent configuration stays disabled and never invokes provider
+ok 432 - DOC absent configuration stays disabled and never invokes provider
+  ---
+  duration_ms: 10.745958
+  type: 'test'
+  ...
+# Subtest: DOC verifies matching identity, encrypts private credentials, rejects callback replay and leaks no secrets
+ok 433 - DOC verifies matching identity, encrypts private credentials, rejects callback replay and leaks no secrets
+  ---
+  duration_ms: 11.0005
+  type: 'test'
+  ...
+# Subtest: DOC account mismatch never stores connection or downloads
+ok 434 - DOC account mismatch never stores connection or downloads
+  ---
+  duration_ms: 5.377375
+  type: 'test'
+  ...
+# Subtest: DOC awaiting connection resumes to existing extractor and union selection exactly once
+ok 435 - DOC awaiting connection resumes to existing extractor and union selection exactly once
+  ---
+  duration_ms: 23.49725
+  type: 'test'
+  ...
+# Subtest: DOC partial requires promotion and disconnect cancels unresolved intentions
+ok 436 - DOC partial requires promotion and disconnect cancels unresolved intentions
+  ---
+  duration_ms: 19.645791
+  type: 'test'
+  ...
+# Subtest: DOC login document is access failure with no extracted fragments
+ok 437 - DOC login document is access failure with no extracted fragments
+  ---
+  duration_ms: 10.927083
+  type: 'test'
+  ...
+# Subtest: DOC retirement while provider is downloading wins over late completion
+ok 438 - DOC retirement while provider is downloading wins over late completion
+  ---
+  duration_ms: 13.231125
+  type: 'test'
+  ...
+# Subtest: DOC disconnected pending intent cannot resume silently
+ok 439 - DOC disconnected pending intent cannot resume silently
+  ---
+  duration_ms: 10.140417
+  type: 'test'
+  ...
+# Subtest: DOC route surface and UI expose disabled status without credentials
+ok 440 - DOC route surface and UI expose disabled status without credentials
+  ---
+  duration_ms: 1.338792
+  type: 'test'
+  ...
+# Subtest: DOC disconnect replay cannot cancel a later authorized connection
+ok 441 - DOC disconnect replay cannot cancel a later authorized connection
+  ---
+  duration_ms: 11.609333
+  type: 'test'
+  ...
+# Subtest: DOC expired provider session exposes reconnection and resumes only after verified callback
+ok 442 - DOC expired provider session exposes reconnection and resumes only after verified callback
+  ---
+  duration_ms: 26.689833
+  type: 'test'
+  ...
+# Subtest: DOC private source cannot fall back to unauthenticated public capture
+ok 443 - DOC private source cannot fall back to unauthenticated public capture
+  ---
+  duration_ms: 23.070542
+  type: 'test'
+  ...
+# Subtest: CTX findings links an existing managed question, replays safely, and resolves only a confirmed answer
+ok 444 - CTX findings links an existing managed question, replays safely, and resolves only a confirmed answer
+  ---
+  duration_ms: 7.57875
+  type: 'test'
+  ...
+# Subtest: CTX finding reviews enforce role, targets, fresh diagnosis and reference integrity
+ok 445 - CTX finding reviews enforce role, targets, fresh diagnosis and reference integrity
+  ---
+  duration_ms: 2.512083
+  type: 'test'
+  ...
+# Subtest: CTX graph contains only explicit criterion scenario and finding relations
+ok 446 - CTX graph contains only explicit criterion scenario and finding relations
+  ---
+  duration_ms: 2.809791
+  type: 'test'
+  ...
+# Subtest: CTX routes delegate profile findings and explicit partial promotion
+ok 447 - CTX routes delegate profile findings and explicit partial promotion
+  ---
+  duration_ms: 0.951542
+  type: 'test'
+  ...
+# Subtest: CTX UI escapes declared labels and distinguishes stale or absent analysis
+ok 448 - CTX UI escapes declared labels and distinguishes stale or absent analysis
+  ---
+  duration_ms: 0.576458
+  type: 'test'
+  ...
+# Subtest: CTX source UI shows pending candidate separately and asks before partial promotion
+ok 449 - CTX source UI shows pending candidate separately and asks before partial promotion
+  ---
+  duration_ms: 3.258167
+  type: 'test'
+  ...
+# Subtest: CTX profile renderer respects existing CSP without inline style attributes
+ok 450 - CTX profile renderer respects existing CSP without inline style attributes
+  ---
+  duration_ms: 0.153125
+  type: 'test'
+  ...
+# Subtest: CTX profile supports a prospect without Azure and invalidates accepted content without changing its ACL
+ok 451 - CTX profile supports a prospect without Azure and invalidates accepted content without changing its ACL
+  ---
+  duration_ms: 4.735542
+  type: 'test'
+  ...
+# Subtest: CTX profile preserves hashes of legacy cases, idempotent requests, and semantic no-op saves
+ok 452 - CTX profile preserves hashes of legacy cases, idempotent requests, and semantic no-op saves
+  ---
+  duration_ms: 0.863917
+  type: 'test'
+  ...
+# Subtest: CTX profile rejects injected authority, unavailable references, and unconfigured editors
+ok 453 - CTX profile rejects injected authority, unavailable references, and unconfigured editors
+  ---
+  duration_ms: 0.82475
+  type: 'test'
+  ...
+# Subtest: CTX catalog includes declared product context as citable evidence without granting another project
+ok 454 - CTX catalog includes declared product context as citable evidence without granting another project
+  ---
+  duration_ms: 4.845208
+  type: 'test'
+  ...
+# Subtest: CTX coverage and brief do not count a queued upload as extracted or read by Hermes
+ok 455 - CTX coverage and brief do not count a queued upload as extracted or read by Hermes
+  ---
+  duration_ms: 28.221042
+  type: 'test'
+  ...
+# Subtest: CTX failed replacement preserves effective source, and a partial replacement needs explicit promotion
+ok 456 - CTX failed replacement preserves effective source, and a partial replacement needs explicit promotion
+  ---
+  duration_ms: 31.488041
+  type: 'test'
+  ...
+# Subtest: CTX superseded candidate cannot be selected before its verified promotion
+ok 457 - CTX superseded candidate cannot be selected before its verified promotion
+  ---
+  duration_ms: 57.852958
+  type: 'test'
+  ...
+# Subtest: integrated planning and immutable report versions preserve drafts and fit 1440/390 viewports
+ok 458 - integrated planning and immutable report versions preserve drafts and fit 1440/390 viewports
+  ---
+  duration_ms: 5018.379875
+  type: 'test'
+  ...
+# Subtest: targeted reword proposal preserves decision history and requires reconfirmation
+ok 459 - targeted reword proposal preserves decision history and requires reconfirmation
+  ---
+  duration_ms: 9.744667
+  type: 'test'
+  ...
+# Subtest: targeted reword cannot add questions or edit another destination
+ok 460 - targeted reword cannot add questions or edit another destination
+  ---
+  duration_ms: 0.678375
+  type: 'test'
+  ...
+# Subtest: coordination saves dates without changing the functional binding or confirmation
+ok 461 - coordination saves dates without changing the functional binding or confirmation
+  ---
+  duration_ms: 15.45525
+  type: 'test'
+  ...
+# Subtest: question inbox exposes individual pending dates and stable due ordering
+ok 462 - question inbox exposes individual pending dates and stable due ordering
+  ---
+  duration_ms: 0.663625
+  type: 'test'
+  ...
+# Subtest: inbox exposes independent reduced channel states without provider receipts
+ok 463 - inbox exposes independent reduced channel states without provider receipts
+  ---
+  duration_ms: 0.626292
+  type: 'test'
+  ...
+# Subtest: coordination rejects calendar overflow dates instead of silently moving the deadline
+ok 464 - coordination rejects calendar overflow dates instead of silently moving the deadline
+  ---
+  duration_ms: 0.4645
+  type: 'test'
+  ...
+# Subtest: inbox includes external proposals on informative undated questions without changing legacy status
+ok 465 - inbox includes external proposals on informative undated questions without changing legacy status
+  ---
+  duration_ms: 0.255917
+  type: 'test'
+  ...
+# Subtest: manual collaboration works without Hermes and preserves legacy answer status
+ok 466 - manual collaboration works without Hermes and preserves legacy answer status
+  ---
+  duration_ms: 89.863208
+  type: 'test'
+  ...
+# Subtest: reviewing proposals confirms local replacement and stale collaboration refreshes without losing edits
+ok 467 - reviewing proposals confirms local replacement and stale collaboration refreshes without losing edits
+  ---
+  duration_ms: 1369.490542
+  type: 'test'
+  ...
+# Subtest: question workspace offers scoped reword document review dates and independent delivery status
+ok 468 - question workspace offers scoped reword document review dates and independent delivery status
+  ---
+  duration_ms: 20.662791
+  type: 'test'
+  ...
+# Subtest: deadline filters keep only matching questions
+ok 469 - deadline filters keep only matching questions
+  ---
+  duration_ms: 0.855875
+  type: 'test'
+  ...
+# Subtest: collaboration selector offers active directory contacts and invitation only for saved assignments
+ok 470 - collaboration selector offers active directory contacts and invitation only for saved assignments
+  ---
+  duration_ms: 0.877917
+  type: 'test'
+  ...
+# Subtest: review filter and editor dismissal remain available independently of answer ownership
+ok 471 - review filter and editor dismissal remain available independently of answer ownership
+  ---
+  duration_ms: 0.978083
+  type: 'test'
+  ...
+# Subtest: manual workspace preserves the legacy answer action until explicitly managed
+ok 472 - manual workspace preserves the legacy answer action until explicitly managed
+  ---
+  duration_ms: 0.742166
+  type: 'test'
+  ...
+# Subtest: guest browser scopes questions saves drafts submits review and preserves edits on conflict
+ok 473 - guest browser scopes questions saves drafts submits review and preserves edits on conflict
+  ---
+  duration_ms: 1078.930625
+  type: 'test'
+  ...
+# Subtest: approved meeting routes expose planning and report versions with authenticated HTML
+ok 474 - approved meeting routes expose planning and report versions with authenticated HTML
+  ---
+  duration_ms: 59.750333
+  type: 'test'
+  ...
+# Subtest: v4 creates independent authenticated drafts and validates strict payloads
+ok 475 - v4 creates independent authenticated drafts and validates strict payloads
+  ---
+  duration_ms: 3.267375
+  type: 'test'
+  ...
+# Subtest: v4 requires assigned owners and lets only the exact question owner answer
+ok 476 - v4 requires assigned owners and lets only the exact question owner answer
+  ---
+  duration_ms: 2.092875
+  type: 'test'
+  ...
+# Subtest: v4 accepts functional scope independently before technical work and enforces assigned reviewers
+ok 477 - v4 accepts functional scope independently before technical work and enforces assigned reviewers
+  ---
+  duration_ms: 2.267625
+  type: 'test'
+  ...
+# Subtest: v4 binds criterion reviews to exact versions and never revives A B A decisions
+ok 478 - v4 binds criterion reviews to exact versions and never revives A B A decisions
+  ---
+  duration_ms: 2.05425
+  type: 'test'
+  ...
+# Subtest: v4 comments preserve exact subject versions without invalidating acceptance
+ok 479 - v4 comments preserve exact subject versions without invalidating acceptance
+  ---
+  duration_ms: 1.920292
+  type: 'test'
+  ...
+# Subtest: v4 rejects stale writes and forged server fields with exact idempotent replay
+ok 480 - v4 rejects stale writes and forged server fields with exact idempotent replay
+  ---
+  duration_ms: 0.712042
+  type: 'test'
+  ...
+# Subtest: v4 rejects invalid criteria references, fake executed QA and unsafe IDs
+ok 481 - v4 rejects invalid criteria references, fake executed QA and unsafe IDs
+  ---
+  duration_ms: 1.776334
+  type: 'test'
+  ...
+# Subtest: v4 source refresh preserves human scope and blocks until explicit reconciliation
+ok 482 - v4 source refresh preserves human scope and blocks until explicit reconciliation
+  ---
+  duration_ms: 1.798666
+  type: 'test'
+  ...
+# Subtest: v4 capabilities derive from configured actor and exact assignments without leaking private identity fields
+ok 483 - v4 capabilities derive from configured actor and exact assignments without leaking private identity fields
+  ---
+  duration_ms: 0.809
+  type: 'test'
+  ...
+# Subtest: v4 no-op source imports remain idempotent after later case activity
+ok 484 - v4 no-op source imports remain idempotent after later case activity
+  ---
+  duration_ms: 0.477791
+  type: 'test'
+  ...
+# Subtest: v4 criterion epochs support valid IDs that coincide with object property names
+ok 485 - v4 criterion epochs support valid IDs that coincide with object property names
+  ---
+  duration_ms: 0.3765
+  type: 'test'
+  ...
+# Subtest: v4 initial import preserves the exact pre-import history subject
+ok 486 - v4 initial import preserves the exact pre-import history subject
+  ---
+  duration_ms: 0.394
+  type: 'test'
+  ...
+# Subtest: v4 advances only affected criterion versions when their source binding changes
+ok 487 - v4 advances only affected criterion versions when their source binding changes
+  ---
+  duration_ms: 1.08175
+  type: 'test'
+  ...
+# Subtest: v4 records server answer authorship when an editor saves their own answer in the functional form
+ok 488 - v4 records server answer authorship when an editor saves their own answer in the functional form
+  ---
+  duration_ms: 0.469833
+  type: 'test'
+  ...
+# Subtest: my-areas browser flow (v4): configure own areas popup, select-on-login without areas, defer, identity menu, unlinked notice
+ok 489 - my-areas browser flow (v4): configure own areas popup, select-on-login without areas, defer, identity menu, unlinked notice
+  ---
+  duration_ms: 4332.312208
+  type: 'test'
+  ...
+# Subtest: onboarding decision (v4): select when no areas, confirm once when has areas, unlinked/disabled informative
+ok 490 - onboarding decision (v4): select when no areas, confirm once when has areas, unlinked/disabled informative
+  ---
+  duration_ms: 0.444709
+  type: 'test'
+  ...
+# Subtest: applyConfiguration keeps catalog order, preserves a still-selected primary, auto-primary with one
+ok 491 - applyConfiguration keeps catalog order, preserves a still-selected primary, auto-primary with one
+  ---
+  duration_ms: 0.448
+  type: 'test'
+  ...
+# Subtest: selection rules: at least one area, primary required among several, auto with one
+ok 492 - selection rules: at least one area, primary required among several, auto with one
+  ---
+  duration_ms: 0.175334
+  type: 'test'
+  ...
+# Subtest: payloads match the People self contract
+ok 493 - payloads match the People self contract
+  ---
+  duration_ms: 0.517084
+  type: 'test'
+  ...
+# Subtest: planning browser completes WBS review, manual hours and precise DEV subtotal at desktop/mobile
+ok 494 - planning browser completes WBS review, manual hours and precise DEV subtotal at desktop/mobile
+  ---
+  duration_ms: 991.525125
+  type: 'test'
+  ...
+# Subtest: planning requires reviewed WBS, hours then manual dates without invented calendar
+ok 495 - planning requires reviewed WBS, hours then manual dates without invented calendar
+  ---
+  duration_ms: 32.279208
+  type: 'test'
+  ...
+# Subtest: planning rejects cycles, missing references, unauthorized owner and invalid date
+ok 496 - planning rejects cycles, missing references, unauthorized owner and invalid date
+  ---
+  duration_ms: 13.333708
+  type: 'test'
+  ...
+# Subtest: planning changes invalidate review and replay is idempotent
+ok 497 - planning changes invalidate review and replay is idempotent
+  ---
+  duration_ms: 6.535708
+  type: 'test'
+  ...
+# Subtest: planning stores exact PERT subtotal independently from manual dates
+ok 498 - planning stores exact PERT subtotal independently from manual dates
+  ---
+  duration_ms: 7.411834
+  type: 'test'
+  ...
+# Subtest: local Azure delivery requires accepted handoff and never claims remote publication
+ok 499 - local Azure delivery requires accepted handoff and never claims remote publication
+  ---
+  duration_ms: 5.540667
+  type: 'test'
+  ...
+# Subtest: accepted local Azure preview freezes reviewed tasks and replays without external writes
+ok 500 - accepted local Azure preview freezes reviewed tasks and replays without external writes
+  ---
+  duration_ms: 17.014833
+  type: 'test'
+  ...
+# Subtest: planning honors Azure connection revocation on reads and actions
+ok 501 - planning honors Azure connection revocation on reads and actions
+  ---
+  duration_ms: 2.719083
+  type: 'test'
+  ...
+# Subtest: documentary buttons call native profile for manual requirement and retain reviewed output shape
+ok 502 - documentary buttons call native profile for manual requirement and retain reviewed output shape
+  ---
+  duration_ms: 7.062542
+  type: 'test'
+  ...
+# Subtest: profile documentary evidence remains external and selection changes only proposed fields
+ok 503 - profile documentary evidence remains external and selection changes only proposed fields
+  ---
+  duration_ms: 1.998167
+  type: 'test'
+  ...
+# Subtest: native documentary proposal becomes stale after human edit and unavailable profile never falls back
+ok 504 - native documentary proposal becomes stale after human edit and unavailable profile never falls back
+  ---
+  duration_ms: 1.964
+  type: 'test'
+  ...
+# Subtest: point batch creates one managed identity and exact replay never duplicates it
+ok 505 - point batch creates one managed identity and exact replay never duplicates it
+  ---
+  duration_ms: 9.861333
+  type: 'test'
+  ...
+# Subtest: all-duplicate adoption preserves managed question but consumes proposal version
+ok 506 - all-duplicate adoption preserves managed question but consumes proposal version
+  ---
+  duration_ms: 2.359916
+  type: 'test'
+  ...
+# Subtest: adoption rejects foreign actor, manipulated selection and canonical points atomically
+ok 507 - adoption rejects foreign actor, manipulated selection and canonical points atomically
+  ---
+  duration_ms: 2.038625
+  type: 'test'
+  ...
+# Subtest: Hermes budgets the actual serialized context across history and tool rounds
+ok 508 - Hermes budgets the actual serialized context across history and tool rounds
+  ---
+  duration_ms: 161.399875
+  type: 'test'
+  ...
+# Subtest: question context is exposed by the authorized read tool with bounded provenance
+ok 509 - question context is exposed by the authorized read tool with bounded provenance
+  ---
+  duration_ms: 49.638292
+  type: 'test'
+  ...
+# Subtest: message contract accepts scoped ask or propose without a functional draft
+ok 510 - message contract accepts scoped ask or propose without a functional draft
+  ---
+  duration_ms: 1.220834
+  type: 'test'
+  ...
+# Subtest: question chat validates the target before inference and rejects other sections or unsaved drafts
+ok 511 - question chat validates the target before inference and rejects other sections or unsaved drafts
+  ---
+  duration_ms: 23.163542
+  type: 'test'
+  ...
+# Subtest: question chat uses only the same shared question history and never writes an answer
+ok 512 - question chat uses only the same shared question history and never writes an answer
+  ---
+  duration_ms: 232.477708
+  type: 'test'
+  ...
+# Subtest: copy availability is recalculated after reassignment or source edits without hiding history
+ok 513 - copy availability is recalculated after reassignment or source edits without hiding history
+  ---
+  duration_ms: 70.553125
+  type: 'test'
+  ...
+# Subtest: old private or stale question context is excluded even if the questionId matches
+ok 514 - old private or stale question context is excluded even if the questionId matches
+  ---
+  duration_ms: 187.315167
+  type: 'test'
+  ...
+# Subtest: question citations require executed reads and invalid traces never create a copyable answer
+ok 515 - question citations require executed reads and invalid traces never create a copyable answer
+  ---
+  duration_ms: 59.760417
+  type: 'test'
+  ...
+# Subtest: a late answer is obsolete after its question changes and cannot update the case
+ok 516 - a late answer is obsolete after its question changes and cannot update the case
+  ---
+  duration_ms: 60.714292
+  type: 'test'
+  ...
+# Subtest: document results match questions with verified citations and never confirm answers
+ok 517 - document results match questions with verified citations and never confirm answers
+  ---
+  duration_ms: 18.756333
+  type: 'test'
+  ...
+# Subtest: unread citations fail without creating proposals
+ok 518 - unread citations fail without creating proposals
+  ---
+  duration_ms: 9.180875
+  type: 'test'
+  ...
+# Subtest: late document result becomes obsolete when selected question changes
+ok 519 - late document result becomes obsolete when selected question changes
+  ---
+  duration_ms: 9.805042
+  type: 'test'
+  ...
+# Subtest: team directory keeps organizational membership distinct from roles, validates and filters candidates
+ok 520 - team directory keeps organizational membership distinct from roles, validates and filters candidates
+  ---
+  duration_ms: 4.083833
+  type: 'test'
+  ...
+# Subtest: private directory reads current revisions and rejects symbolic files
+ok 521 - private directory reads current revisions and rejects symbolic files
+  ---
+  duration_ms: 5.215958
+  type: 'test'
+  ...
+# Subtest: area assignment creates a queue without granting access and claim has one eligible owner
+ok 522 - area assignment creates a queue without granting access and claim has one eligible owner
+  ---
+  duration_ms: 2.190458
+  type: 'test'
+  ...
+# Subtest: human draft is private, does not become an answer and does not change functional binding
+ok 523 - human draft is private, does not become an answer and does not change functional binding
+  ---
+  duration_ms: 1.187083
+  type: 'test'
+  ...
+# Subtest: only explicit owner confirmation resolves a managed blocker and records provenance
+ok 524 - only explicit owner confirmation resolves a managed blocker and records provenance
+  ---
+  duration_ms: 1.166
+  type: 'test'
+  ...
+# Subtest: legacy responses retain legacy gate until explicitly managed without inventing a confirmation
+ok 525 - legacy responses retain legacy gate until explicitly managed without inventing a confirmation
+  ---
+  duration_ms: 0.695709
+  type: 'test'
+  ...
+# Subtest: first draft activates the managed gate and supersedes prior approval; subsequent drafts preserve its binding
+ok 526 - first draft activates the managed gate and supersedes prior approval; subsequent drafts preserve its binding
+  ---
+  duration_ms: 1.682292
+  type: 'test'
+  ...
+# Subtest: managed response and owner cannot be forged through legacy functional or answer endpoints
+ok 527 - managed response and owner cannot be forged through legacy functional or answer endpoints
+  ---
+  duration_ms: 0.562625
+  type: 'test'
+  ...
+# Subtest: question changes invalidate confirmation permanently while unrelated fields do not
+ok 528 - question changes invalidate confirmation permanently while unrelated fields do not
+  ---
+  duration_ms: 1.361458
+  type: 'test'
+  ...
+# Subtest: adoption reuses normalized duplicate IDs and manages inherited answers without overwriting them
+ok 529 - adoption reuses normalized duplicate IDs and manages inherited answers without overwriting them
+  ---
+  duration_ms: 1.694542
+  type: 'test'
+  ...
+# Subtest: adopting a duplicate managed question preserves its confirmed decision and metadata
+ok 530 - adopting a duplicate managed question preserves its confirmed decision and metadata
+  ---
+  duration_ms: 0.671041
+  type: 'test'
+  ...
+# Subtest: team directory rejects revision rollback and different contents under the same revision
+ok 531 - team directory rejects revision rollback and different contents under the same revision
+  ---
+  duration_ms: 3.342
+  type: 'test'
+  ...
+# Subtest: specific field evidence invalidates only affected confirmations and excludes questions aggregate
+ok 532 - specific field evidence invalidates only affected confirmations and excludes questions aggregate
+  ---
+  duration_ms: 0.934958
+  type: 'test'
+  ...
+# Subtest: area-first sorting keeps global blockers visible and does not infer membership from qa role
+ok 533 - area-first sorting keeps global blockers visible and does not infer membership from qa role
+  ---
+  duration_ms: 0.528834
+  type: 'test'
+  ...
+# Subtest: shared question adoption rejects external refs and tracks suggestion-only local evidence
+ok 534 - shared question adoption rejects external refs and tracks suggestion-only local evidence
+  ---
+  duration_ms: 1.18625
+  type: 'test'
+  ...
+# Subtest: source content changes invalidate only relevant confirmations and A B A cannot revive them
+ok 535 - source content changes invalidate only relevant confirmations and A B A cannot revive them
+  ---
+  duration_ms: 1.694292
+  type: 'test'
+  ...
+# Subtest: editor may update unrelated functional content while a managed question waits in an area queue
+ok 536 - editor may update unrelated functional content while a managed question waits in an area queue
+  ---
+  duration_ms: 0.468417
+  type: 'test'
+  ...
+# Subtest: valid legacy IDs matching inherited object names remain distinct question records
+ok 537 - valid legacy IDs matching inherited object names remain distinct question records
+  ---
+  duration_ms: 0.408875
+  type: 'test'
+  ...
+# Subtest: removing a cited comment in a newer source invalidates the confirmation
+ok 538 - removing a cited comment in a newer source invalidates the confirmation
+  ---
+  duration_ms: 0.804417
+  type: 'test'
+  ...
+# Subtest: dual outbox deduplicates concurrent evaluation and never retries uncertain channels
+ok 539 - dual outbox deduplicates concurrent evaluation and never retries uncertain channels
+  ---
+  duration_ms: 18.801583
+  type: 'test'
+  ...
+# Subtest: disabled and unapproved policies send nothing; missing authorized destinations are pending configuration
+ok 540 - disabled and unapproved policies send nothing; missing authorized destinations are pending configuration
+  ---
+  duration_ms: 6.217
+  type: 'test'
+  ...
+# Subtest: changed assignment cancels queued reminders and safe failure never repeats the successful channel
+ok 541 - changed assignment cancels queued reminders and safe failure never repeats the successful channel
+  ---
+  duration_ms: 4.360084
+  type: 'test'
+  ...
+# Subtest: dry run remains visibly simulated and restart marks sending unknown
+ok 542 - dry run remains visibly simulated and restart marks sending unknown
+  ---
+  duration_ms: 5.385458
+  type: 'test'
+  ...
+# Subtest: confirmed questions cancel both queued channels and safe retries do not repeat success
+ok 543 - confirmed questions cancel both queued channels and safe retries do not repeat success
+  ---
+  duration_ms: 14.40825
+  type: 'test'
+  ...
+# Subtest: functional question changes require the actor to be eligible before mutation
+ok 544 - functional question changes require the actor to be eligible before mutation
+  ---
+  duration_ms: 117.872333
+  type: 'test'
+  ...
+# Subtest: functional deletion and append cannot bypass question scope
+ok 545 - functional deletion and append cannot bypass question scope
+  ---
+  duration_ms: 88.667875
+  type: 'test'
+  ...
+# Subtest: saving other functional fields keeps unchanged managed questions and ignores answer metadata
+ok 546 - saving other functional fields keeps unchanged managed questions and ignores answer metadata
+  ---
+  duration_ms: 114.042583
+  type: 'test'
+  ...
+# Subtest: an eligible editor may revise question text while owner and confirmed answer remain intact
+ok 547 - an eligible editor may revise question text while owner and confirmed answer remain intact
+  ---
+  duration_ms: 82.834042
+  type: 'test'
+  ...
+# Subtest: question editing rechecks current catalog access instead of treating a prior edit as a grant
+ok 548 - question editing rechecks current catalog access instead of treating a prior edit as a grant
+  ---
+  duration_ms: 111.27825
+  type: 'test'
+  ...
+# Subtest: profile-disabled legacy functional editing retains its existing behavior
+ok 549 - profile-disabled legacy functional editing retains its existing behavior
+  ---
+  duration_ms: 39.684208
+  type: 'test'
+  ...
+# Subtest: question workspace orders the current area first without deriving it from roles
+ok 550 - question workspace orders the current area first without deriving it from roles
+  ---
+  duration_ms: 12.350791
+  type: 'test'
+  ...
+# Subtest: suggestion is distinct from human response and does not confirm or autofill it
+ok 551 - suggestion is distinct from human response and does not confirm or autofill it
+  ---
+  duration_ms: 0.436875
+  type: 'test'
+  ...
+# Subtest: diagnosis explains incomplete coverage and preserves question proposals for explicit adoption
+ok 552 - diagnosis explains incomplete coverage and preserves question proposals for explicit adoption
+  ---
+  duration_ms: 0.287458
+  type: 'test'
+  ...
+# Subtest: rendering escapes source/user content and unknown suggestions are honest
+ok 553 - rendering escapes source/user content and unknown suggestions are honest
+  ---
+  duration_ms: 0.322708
+  type: 'test'
+  ...
+# Subtest: manual local rows remain editable and do not expose server actions before being saved
+ok 554 - manual local rows remain editable and do not expose server actions before being saved
+  ---
+  duration_ms: 0.386416
+  type: 'test'
+  ...
+# Subtest: managed questions retain text editing without bypassing assignment or answer actions
+ok 555 - managed questions retain text editing without bypassing assignment or answer actions
+  ---
+  duration_ms: 1.235125
+  type: 'test'
+  ...
+# Subtest: unread sources and server analysis permissions remain explicit
+ok 556 - unread sources and server analysis permissions remain explicit
+  ---
+  duration_ms: 0.161416
+  type: 'test'
+  ...
+# Subtest: legacy answers disclose first adoption and saved drafts are not confirmations
+ok 557 - legacy answers disclose first adoption and saved drafts are not confirmations
+  ---
+  duration_ms: 0.237583
+  type: 'test'
+  ...
+# Subtest: new manual questions offer only previously eligible assignees with display-name fallback
+ok 558 - new manual questions offer only previously eligible assignees with display-name fallback
+  ---
+  duration_ms: 0.395959
+  type: 'test'
+  ...
+# Subtest: question edit permission overrides generic editor controls without removing assigned response actions
+ok 559 - question edit permission overrides generic editor controls without removing assigned response actions
+  ---
+  duration_ms: 0.340958
+  type: 'test'
+  ...
+# Subtest: area assignees include only eligible members including secondary memberships
+ok 560 - area assignees include only eligible members including secondary memberships
+  ---
+  duration_ms: 1.096834
+  type: 'test'
+  ...
+# Subtest: individual assignment without an area preserves every eligible actor
+ok 561 - individual assignment without an area preserves every eligible actor
+  ---
+  duration_ms: 0.263875
+  type: 'test'
+  ...
+# Subtest: area without eligible members offers the area inbox and explains the empty selector
+ok 562 - area without eligible members offers the area inbox and explains the empty selector
+  ---
+  duration_ms: 0.227709
+  type: 'test'
+  ...
+# Subtest: saved incompatible owner is disclosed outside candidates and cannot be silently removed on load
+ok 563 - saved incompatible owner is disclosed outside candidates and cannot be silently removed on load
+  ---
+  duration_ms: 0.394833
+  type: 'test'
+  ...
+# Subtest: V4 question workspace browser flow with explicit protocol fixtures
+ok 564 - V4 question workspace browser flow with explicit protocol fixtures
+  ---
+  duration_ms: 5321.394042
+  type: 'test'
+  ...
+# Subtest: diagnosis is reviewable without functional mutation and explicit area membership drives UI
+ok 565 - diagnosis is reviewable without functional mutation and explicit area membership drives UI
+  ---
+  duration_ms: 175.457
+  type: 'test'
+  ...
+# Subtest: adopt, claim, save draft and confirm keeps AI distinct and reanalysis follows confirmation
+ok 566 - adopt, claim, save draft and confirm keeps AI distinct and reanalysis follows confirmation
+  ---
+  duration_ms: 263.669334
+  type: 'test'
+  ...
+# Subtest: assignment cannot manufacture access and only one eligible area member claims
+ok 567 - assignment cannot manufacture access and only one eligible area member claims
+  ---
+  duration_ms: 101.341916
+  type: 'test'
+  ...
+# Subtest: confirmation receipt replays once and wrong actor or stale version cannot replace it
+ok 568 - confirmation receipt replays once and wrong actor or stale version cannot replace it
+  ---
+  duration_ms: 177.027625
+  type: 'test'
+  ...
+# Subtest: failed diagnosis keeps safe durable state and never adopts a partial model response
+ok 569 - failed diagnosis keeps safe durable state and never adopts a partial model response
+  ---
+  duration_ms: 46.347584
+  type: 'test'
+  ...
+# Subtest: enrichment first obtains diagnosis then invokes documentary purpose on the same profile
+ok 570 - enrichment first obtains diagnosis then invokes documentary purpose on the same profile
+  ---
+  duration_ms: 80.682208
+  type: 'test'
+  ...
+# Subtest: question chat is bound to its question and cannot copy general/private history
+ok 571 - question chat is bound to its question and cannot copy general/private history
+  ---
+  duration_ms: 303.883
+  type: 'test'
+  ...
+# Subtest: analysis ignores an obsolete response and coalesces concurrent requests without adoption
+ok 572 - analysis ignores an obsolete response and coalesces concurrent requests without adoption
+  ---
+  duration_ms: 74.66475
+  type: 'test'
+  ...
+# Subtest: legacy functional assignment cannot manufacture eligibility in the new workspace
+ok 573 - legacy functional assignment cannot manufacture eligibility in the new workspace
+  ---
+  duration_ms: 31.022625
+  type: 'test'
+  ...
+# Subtest: diagnosis durable replay survives a temporarily unavailable profile
+ok 574 - diagnosis durable replay survives a temporarily unavailable profile
+  ---
+  duration_ms: 54.290584
+  type: 'test'
+  ...
+# Subtest: identical analysis requests from different authorized actors keep separate audit jobs
+ok 575 - identical analysis requests from different authorized actors keep separate audit jobs
+  ---
+  duration_ms: 56.656875
+  type: 'test'
+  ...
+# Subtest: replaying an applied proposal never retries its failed automatic reanalysis
+ok 576 - replaying an applied proposal never retries its failed automatic reanalysis
+  ---
+  duration_ms: 93.469791
+  type: 'test'
+  ...
+# Subtest: saving a managed answer draft during a documentary run does not obsolete unchanged functional context
+ok 577 - saving a managed answer draft during a documentary run does not obsolete unchanged functional context
+  ---
+  duration_ms: 122.730959
+  type: 'test'
+  ...
+# Subtest: renamed source shows its visible name in records and new graphs without changing any hash
+ok 578 - renamed source shows its visible name in records and new graphs without changing any hash
+  ---
+  duration_ms: 7.025667
+  type: 'test'
+  ...
+# Subtest: context projection lists the renamed source with its visible name
+ok 579 - context projection lists the renamed source with its visible name
+  ---
+  duration_ms: 33.691458
+  type: 'test'
+  ...
+# Subtest: panel list and detail are for admins and coordinators only and never expose emails
+ok 580 - panel list and detail are for admins and coordinators only and never expose emails
+  ---
+  duration_ms: 122.254333
+  type: 'test'
+  ...
+# Subtest: changing a policy applies immediately, records history and rejects stale revisions and unknown people
+ok 581 - changing a policy applies immediately, records history and rejects stale revisions and unknown people
+  ---
+  duration_ms: 85.775792
+  type: 'test'
+  ...
+# Subtest: admins and coordinators create, list and revoke external links from the panel
+ok 582 - admins and coordinators create, list and revoke external links from the panel
+  ---
+  duration_ms: 81.292042
+  type: 'test'
+  ...
+# Subtest: a listed sharer outside a restricted report cannot create an external link for it
+ok 583 - a listed sharer outside a restricted report cannot create an external link for it
+  ---
+  duration_ms: 80.291834
+  type: 'test'
+  ...
+# Subtest: report access page: restrict, share, revoke, responsive; link only for managers; org reader sees report without errors
+ok 584 - report access page: restrict, share, revoke, responsive; link only for managers; org reader sees report without errors
+  ---
+  duration_ms: 2240.271667
+  type: 'test'
+  ...
+# Subtest: runtime reads V4_ORG_TENANT_ID and V4_ORG_EMAIL_DOMAINS
+ok 585 - runtime reads V4_ORG_TENANT_ID and V4_ORG_EMAIL_DOMAINS
+  ---
+  duration_ms: 0.903166
+  type: 'test'
+  ...
+# Subtest: server from env lets organization accounts read when configured
+ok 586 - server from env lets organization accounts read when configured
+  ---
+  duration_ms: 75.693584
+  type: 'test'
+  ...
+# Subtest: server from env without organization config keeps reports to V4 identities
+ok 587 - server from env without organization config keeps reports to V4 identities
+  ---
+  duration_ms: 48.998458
+  type: 'test'
+  ...
+# Subtest: organization-wide default: org accounts read, guests and other tenants do not, no session goes to login
+ok 588 - organization-wide default: org accounts read, guests and other tenants do not, no session goes to login
+  ---
+  duration_ms: 126.01775
+  type: 'test'
+  ...
+# Subtest: restricted report: listed person, admins and coordinators read; everyone else gets 403 on alias and version URLs
+ok 589 - restricted report: listed person, admins and coordinators read; everyone else gets 403 on alias and version URLs
+  ---
+  duration_ms: 122.585
+  type: 'test'
+  ...
+# Subtest: without tenant or domains configured nobody qualifies as organization (safe default)
+ok 590 - without tenant or domains configured nobody qualifies as organization (safe default)
+  ---
+  duration_ms: 122.5075
+  type: 'test'
+  ...
+# Subtest: unknown policy modes deny instead of opening to the organization
+ok 591 - unknown policy modes deny instead of opening to the organization
+  ---
+  duration_ms: 82.191708
+  type: 'test'
+  ...
+# Subtest: report history distinguishes failed attempts, immutable versions and unsafe URLs
+ok 592 - report history distinguishes failed attempts, immutable versions and unsafe URLs
+  ---
+  duration_ms: 0.666834
+  type: 'test'
+  ...
+# Subtest: discovery report without Azure publishes immutable case versions
+ok 593 - discovery report without Azure publishes immutable case versions
+  ---
+  duration_ms: 28.996459
+  type: 'test'
+  ...
+# Subtest: report API and HTML enforce per-case access and replay actor binding
+ok 594 - report API and HTML enforce per-case access and replay actor binding
+  ---
+  duration_ms: 11.305666
+  type: 'test'
+  ...
+# Subtest: report body and summary use one admitted snapshot
+ok 595 - report body and summary use one admitted snapshot
+  ---
+  duration_ms: 9.627083
+  type: 'test'
+  ...
+# Subtest: numeric aliases pin their original Azure tuple across organizations
+ok 596 - numeric aliases pin their original Azure tuple across organizations
+  ---
+  duration_ms: 20.465334
+  type: 'test'
+  ...
+# Subtest: published files never survive deleted-case access and reject path traversal
+ok 597 - published files never survive deleted-case access and reject path traversal
+  ---
+  duration_ms: 9.398625
+  type: 'test'
+  ...
+# Subtest: auto report never substitutes an unrelated editor
+ok 598 - auto report never substitutes an unrelated editor
+  ---
+  duration_ms: 2.444916
+  type: 'test'
+  ...
+# Subtest: V4 runtime stays isolated unless inheritance is explicitly enabled
+ok 599 - V4 runtime stays isolated unless inheritance is explicitly enabled
+  ---
+  duration_ms: 1.011375
+  type: 'test'
+  ...
+# Subtest: V4 opt-in inherits only the named integration settings in existing adapter shapes
+ok 600 - V4 opt-in inherits only the named integration settings in existing adapter shapes
+  ---
+  duration_ms: 0.304375
+  type: 'test'
+  ...
+# Subtest: V4 explicit empty values override every inherited key and disable integrations
+ok 601 - V4 explicit empty values override every inherited key and disable integrations
+  ---
+  duration_ms: 0.11725
+  type: 'test'
+  ...
+# Subtest: V4 own values win individually and report only settings actually inherited
+ok 602 - V4 own values win individually and report only settings actually inherited
+  ---
+  duration_ms: 0.112458
+  type: 'test'
+  ...
+# Subtest: V4 never inherits V3 storage routes ports local mode or synthetic review identities
+ok 603 - V4 never inherits V3 storage routes ports local mode or synthetic review identities
+  ---
+  duration_ms: 0.19575
+  type: 'test'
+  ...
+# Subtest: V4 synthetic startup remains disconnected even when V3 inheritance is requested
+ok 604 - V4 synthetic startup remains disconnected even when V3 inheritance is requested
+  ---
+  duration_ms: 0.115
+  type: 'test'
+  ...
+# Subtest: V4 reads an explicit allowlist without enumerating env or consulting inherited properties
+ok 605 - V4 reads an explicit allowlist without enumerating env or consulting inherited properties
+  ---
+  duration_ms: 0.150875
+  type: 'test'
+  ...
+# Subtest: V4 explicit runtime inheritance uses existing signed identities and keeps V3 state intact
+ok 606 - V4 explicit runtime inheritance uses existing signed identities and keeps V3 state intact
+  ---
+  duration_ms: 67.283916
+  type: 'test'
+  ...
+# Subtest: V4 runtime inheritance fails closed without a configured corporate identity file
+ok 607 - V4 runtime inheritance fails closed without a configured corporate identity file
+  ---
+  duration_ms: 0.558125
+  type: 'test'
+  ...
+# Subtest: V4 configuration preflight rejects identities the running server would reject and redacts secrets
+ok 608 - V4 configuration preflight rejects identities the running server would reject and redacts secrets
+  ---
+  duration_ms: 99.438167
+  type: 'test'
+  ...
+# Subtest: shared question context filters external material before any connector read
+ok 609 - shared question context filters external material before any connector read
+  ---
+  duration_ms: 5.173333
+  type: 'test'
+  ...
+# Subtest: stage_context_carries_full_story_without_omitting_azure_sources
+ok 610 - stage_context_carries_full_story_without_omitting_azure_sources
+  ---
+  duration_ms: 18.520292
+  type: 'test'
+  ...
+# Subtest: azure_rich_text_sources_arrive_as_readable_plain_text
+ok 611 - azure_rich_text_sources_arrive_as_readable_plain_text
+  ---
+  duration_ms: 0.359708
+  type: 'test'
+  ...
+# Subtest: v4 stores independent case files atomically and preserves them across new store instances
+ok 612 - v4 stores independent case files atomically and preserves them across new store instances
+  ---
+  duration_ms: 7.465458
+  type: 'test'
+  ...
+# Subtest: v4 serial writer survives rejection and prevents lost updates
+ok 613 - v4 serial writer survives rejection and prevents lost updates
+  ---
+  duration_ms: 25.156333
+  type: 'test'
+  ...
+# Subtest: v4 store rejects paths, symlinks, corrupted identity and capacity overflow without touching other data
+ok 614 - v4 store rejects paths, symlinks, corrupted identity and capacity overflow without touching other data
+  ---
+  duration_ms: 2641.235958
+  type: 'test'
+  ...
+# Subtest: story_section_definitions_match_harness_template_sections
+ok 615 - story_section_definitions_match_harness_template_sections
+  ---
+  duration_ms: 2.693584
+  type: 'test'
+  ...
+# Subtest: directory accepts explicit archive state and rejects non-boolean active values
+ok 616 - directory accepts explicit archive state and rejects non-boolean active values
+  ---
+  duration_ms: 0.895
+  type: 'test'
+  ...
+# Subtest: directory content hash normalizes legacy active values and ordering but binds archive state
+ok 617 - directory content hash normalizes legacy active values and ordering but binds archive state
+  ---
+  duration_ms: 0.671083
+  type: 'test'
+  ...
+# Subtest: same directory instance sees atomic replacements and rejects archive edits without a new revision
+ok 618 - same directory instance sees atomic replacements and rejects archive edits without a new revision
+  ---
+  duration_ms: 5.355791
+  type: 'test'
+  ...
+# Subtest: archived areas reject new question classifications without removing historical membership
+ok 619 - archived areas reject new question classifications without removing historical membership
+  ---
+  duration_ms: 3.863208
+  type: 'test'
+  ...
+# Subtest: existing archived questions can retain their area, be claimed, drafted and confirmed by eligible members
+ok 620 - existing archived questions can retain their area, be claimed, drafted and confirmed by eligible members
+  ---
+  duration_ms: 2.6595
+  type: 'test'
+  ...
+# Subtest: question selector offers active areas plus the current archived area and preserves its label
+ok 621 - question selector offers active areas plus the current archived area and preserves its label
+  ---
+  duration_ms: 11.232625
+  type: 'test'
+  ...
+# Subtest: diagnosis sends only active areas and rejects model classifications into archived areas
+ok 622 - diagnosis sends only active areas and rejects model classifications into archived areas
+  ---
+  duration_ms: 4.67675
+  type: 'test'
+  ...
+# Subtest: direct diagnosis output validation rejects archived classifications even with the complete directory
+ok 623 - direct diagnosis output validation rejects archived classifications even with the complete directory
+  ---
+  duration_ms: 0.142458
+  type: 'test'
+  ...
+# Subtest: team directory status uses exact SSO identity, reveals only revision/hash, and consumes atomic updates
+ok 624 - team directory status uses exact SSO identity, reveals only revision/hash, and consumes atomic updates
+  ---
+  duration_ms: 31.41825
+  type: 'test'
+  ...
+# Subtest: V4 inherited source projection strips active markup and decodes readable paragraphs without mutating input
+ok 625 - V4 inherited source projection strips active markup and decodes readable paragraphs without mutating input
+  ---
+  duration_ms: 0.914334
+  type: 'test'
+  ...
+# Subtest: V4 canonical source link accepts only the server-bound Azure project and item URL
+ok 626 - V4 canonical source link accepts only the server-bound Azure project and item URL
+  ---
+  duration_ms: 0.136
+  type: 'test'
+  ...
+# Subtest: V4 Contexto is the default first step and distinguishes read source, partial comments and unread attachments
+ok 627 - V4 Contexto is the default first step and distinguishes read source, partial comments and unread attachments
+  ---
+  duration_ms: 12.645334
+  type: 'test'
+  ...
+# Subtest: V4 summary presents cited groups and attachment limits instead of raw JSON as primary content
+ok 628 - V4 summary presents cited groups and attachment limits instead of raw JSON as primary content
+  ---
+  duration_ms: 0.133292
+  type: 'test'
+  ...
+# Subtest: V4 reviewed summary and saved guidance are bound to current documentary source and latest summary
+ok 629 - V4 reviewed summary and saved guidance are bound to current documentary source and latest summary
+  ---
+  duration_ms: 0.136334
+  type: 'test'
+  ...
+# Subtest: V4 instruction is an explicit editable guidance action and inclusion requires exact reviewed summary
+ok 630 - V4 instruction is an explicit editable guidance action and inclusion requires exact reviewed summary
+  ---
+  duration_ms: 0.532833
+  type: 'test'
+  ...
+# Subtest: V4 proposal incorporation becomes unavailable when saved guidance changes after generation
+ok 631 - V4 proposal incorporation becomes unavailable when saved guidance changes after generation
+  ---
+  duration_ms: 0.435708
+  type: 'test'
+  ...
+# Subtest: V4 enrichment proposal becomes unavailable if its included reviewed summary is superseded
+ok 632 - V4 enrichment proposal becomes unavailable if its included reviewed summary is superseded
+  ---
+  duration_ms: 0.096583
+  type: 'test'
+  ...
+# Subtest: V4 queue renders actionable independent cases and escapes source text
+ok 633 - V4 queue renders actionable independent cases and escapes source text
+  ---
+  duration_ms: 0.866125
+  type: 'test'
+  ...
+# Subtest: V4 empty queue is honest and offers creation without seeded examples
+ok 634 - V4 empty queue is honest and offers creation without seeded examples
+  ---
+  duration_ms: 0.113041
+  type: 'test'
+  ...
+# Subtest: V4 question owner can answer without editor privilege
+ok 635 - V4 question owner can answer without editor privilege
+  ---
+  duration_ms: 0.61825
+  type: 'test'
+  ...
+# Subtest: V4 review and handoff actions require server permissions
+ok 636 - V4 review and handoff actions require server permissions
+  ---
+  duration_ms: 0.831667
+  type: 'test'
+  ...
+# Subtest: V4 mutation envelope uses reviewed revision and never grants roles
+ok 637 - V4 mutation envelope uses reviewed revision and never grants roles
+  ---
+  duration_ms: 0.419125
+  type: 'test'
+  ...
+# Subtest: V4 version comparison reports changed human fields, safe URLs reject executable schemes
+ok 638 - V4 version comparison reports changed human fields, safe URLs reject executable schemes
+  ---
+  duration_ms: 0.1355
+  type: 'test'
+  ...
+# Subtest: V4 inference uses execution ID without an extra mutation receipt field
+ok 639 - V4 inference uses execution ID without an extra mutation receipt field
+  ---
+  duration_ms: 0.073875
+  type: 'test'
+  ...
+# Subtest: V4 manual case has no inference action even with a configured adapter
+ok 640 - V4 manual case has no inference action even with a configured adapter
+  ---
+  duration_ms: 0.553041
+  type: 'test'
+  ...
+# Subtest: V4 criterion discussion stays current after an unrelated functional edit
+ok 641 - V4 criterion discussion stays current after an unrelated functional edit
+  ---
+  duration_ms: 0.196417
+  type: 'test'
+  ...
+# Subtest: V4 editor without coordination cannot change a question assignee from the form
+ok 642 - V4 editor without coordination cannot change a question assignee from the form
+  ---
+  duration_ms: 0.187959
+  type: 'test'
+  ...
+# Subtest: V4 failed generation explains safe codes and keeps unknown details private
+ok 643 - V4 failed generation explains safe codes and keeps unknown details private
+  ---
+  duration_ms: 0.161166
+  type: 'test'
+  ...
+# Subtest: V4 preview and proposals disclose partial context with escaped source references
+ok 644 - V4 preview and proposals disclose partial context with escaped source references
+  ---
+  duration_ms: 0.371959
+  type: 'test'
+  ...
+# Subtest: runs_record_tokens_duration_stage_origin
+ok 645 - runs_record_tokens_duration_stage_origin
+  ---
+  duration_ms: 35.075084
+  type: 'test'
+  ...
+# Subtest: usage_api_aggregates_per_import_and_daily_caps
+ok 646 - usage_api_aggregates_per_import_and_daily_caps
+  ---
+  duration_ms: 70.177375
+  type: 'test'
+  ...
+# Subtest: vault ingest stores binary attachments as immutable context files with provenance and queues extraction
+ok 647 - vault ingest stores binary attachments as immutable context files with provenance and queues extraction
+  ---
+  duration_ms: 28.354834
+  type: 'test'
+  ...
+# Subtest: vault ingest is idempotent per attachment across repeated runs
+ok 648 - vault ingest is idempotent per attachment across repeated runs
+  ---
+  duration_ms: 14.662041
+  type: 'test'
+  ...
+# Subtest: a failing download is recorded with its reason and does not stop the remaining attachments
+ok 649 - a failing download is recorded with its reason and does not stop the remaining attachments
+  ---
+  duration_ms: 12.6485
+  type: 'test'
+  ...
+# Subtest: ingest requires an editor identity and an azure source on the case
+ok 650 - ingest requires an editor identity and an azure source on the case
+  ---
+  duration_ms: 2.899541
+  type: 'test'
+  ...
+1..650
+# tests 665
+# suites 0
+# pass 665
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44552.399542

@@ -22,6 +22,8 @@ export function resolveV4Runtime(env = {}) {
     contextUrlDeniedHosts: own('V4_CONTEXT_URL_DENIED_HOSTS', '').split(',').map(h=>h.trim()).filter(Boolean),
     // Allowlist de administración (E2): `tid:oid` de SSO o id de identidad V4, separados por coma.
     adminAllowlist: own('V4_ADMIN_ALLOWLIST', '').split(',').map(v=>v.trim()).filter(Boolean),
+    // Lectores de la organización (ADR-014): tenant corporativo y dominios de correo; sin ellos, solo identidades V4.
+    orgAccess: {tenantId: own('V4_ORG_TENANT_ID', '').trim(), domains: own('V4_ORG_EMAIL_DOMAINS', '').split(',').map(d=>d.trim().toLowerCase().replace(/^@/,'')).filter(Boolean)},
     authMode: own('V4_AUTH_MODE', 'sso'),
     sessionSecret: own('SESSION_SECRET', ''),
     publicOrigin: select('PUBLIC_ORIGIN'),

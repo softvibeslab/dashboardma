@@ -1,0 +1,54 @@
+✔ panel list and detail are for admins and coordinators only and never expose emails (123.415584ms)
+✔ changing a policy applies immediately, records history and rejects stale revisions and unknown people (90.444625ms)
+✔ admins and coordinators create, list and revoke external links from the panel (85.740625ms)
+✖ a listed sharer outside a restricted report cannot create an external link for it (77.749667ms)
+✔ organization-wide default: org accounts read, guests and other tenants do not, no session goes to login (118.4955ms)
+✔ restricted report: listed person, admins and coordinators read; everyone else gets 403 on alias and version URLs (99.155625ms)
+✔ without tenant or domains configured nobody qualifies as organization (safe default) (69.469417ms)
+✖ unknown policy modes deny instead of opening to the organization (72.612833ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 486.022417
+
+✖ failing tests:
+
+test at test/v4-report-access-api.test.js:62:1
+✖ a listed sharer outside a restricted report cannot create an external link for it (77.749667ms)
+  AssertionError [ERR_ASSERTION]: ba no ve el reporte restringido y no puede sacarlo por link
+  
+  201 !== 403
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-accesos-reportes/test/v4-report-access-api.test.js:69:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-report-access.test.js:37:1
+✖ unknown policy modes deny instead of opening to the organization (72.612833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-accesos-reportes/test/v4-report-access.test.js:42:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,11 @@
+✔ runtime reads V4_ORG_TENANT_ID and V4_ORG_EMAIL_DOMAINS (0.922584ms)
+✔ server from env lets organization accounts read when configured (80.2985ms)
+✔ server from env without organization config keeps reports to V4 identities (55.905125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 227.782667

@@ -1,6 +1,6 @@
 # Historia Enriquecida: Accesos a reportes publicados y panel para gestionarlos
 
-**Readiness:** EN REVISION
+**Readiness:** LISTA
 **ID:** HU-V4-REPORT-ACCESS
 **Solicitante:** responsable del producto
 **Product Owner (aprueba):** responsable del producto
@@ -78,7 +78,7 @@ cambios quedan en el historial del panel.
 
 ## 7. Flujos
 
-1. **Abrir reporte (organización):** la persona abre `/dashboard/enrich/<n>/` → sin sesión, va al login → con sesión de la organización y política «Toda la organización» → ve el reporte.
+1. **Abrir reporte (organización):** la persona abre `/dashboard/enrich/{n}/` → sin sesión, va al login → con sesión de la organización y política «Toda la organización» → ve el reporte.
 2. **Restringir:** un administrador abre «Accesos a reportes», elige el reporte, cambia a «Solo personas autorizadas», agrega personas y guarda; queda en el historial.
 3. **Abrir reporte restringido:** persona fuera de la lista → página «No tienes acceso a este reporte» (403), sin revelar contenido.
 4. **Compartir con externo:** desde el detalle del reporte en el panel, «Crear link» con días de vigencia (1–90) → se muestra una sola vez → aparece en la lista con «Revocar».
@@ -98,7 +98,16 @@ cambios quedan en el historial del panel.
 
 ## 9. Diseno
 
-**Estado:** No existe. Wireframe textual Propuesto IA:
+**Estado del diseno:** Aprobado
+**Fuente del diseno:** wireframe propuesto en este documento (Propuesto IA), aprobado por el PO con la v1
+
+| Pantalla / componente | Existe en el diseno | Estados cubiertos (carga, vacio, error, exito) | Observaciones |
+|---|---|---|---|
+| Lista «Accesos a reportes» | Si | carga, vacío, error, éxito | — |
+| Detalle de acceso (panel lateral) | Si | carga, error de concurrencia, éxito | Reusa el bloque de links existente |
+| Página 403 del reporte | Si | error | Sin contenido del reporte |
+
+Wireframe:
 
 - **Entrada:** botón «Accesos a reportes» en la cabecera de V4, visible solo para administradores y coordinadores.
 - **Lista:** buscador; columnas Requerimiento, N.º Azure, Última versión, Publicado, Acceso (chip «Toda la organización» / «Solo autorizados (n)»), Links activos.
@@ -110,44 +119,44 @@ cambios quedan en el historial del panel.
 
 - Archivo privado nuevo en el volumen de datos: `report-access/policies.json` (schema `onboarding.v4.report-access.v1`): por `caseId` → `{mode:'org'|'restricted', actorIds:[], revision, updatedAt, updatedBy}` e historial; permisos de archivo 600.
 - Configuración privada nueva: dominios corporativos (`V4_ORG_EMAIL_DOMAINS`) y tenant (`V4_ORG_TENANT_ID`, o el `AZURE_TENANT_ID` ya existente). Nada de esto se versiona en Git con valores reales.
-- API nueva (solo admins/coordinadores): `GET /api/report-access`, `GET /api/report-access/<caseId>`, `POST /api/report-access/<caseId>` (con `expectedRevision`); reusa `/api/cases/<id>/discovery-shares`.
+- API nueva (solo admins/coordinadores): `GET /api/report-access`, `GET /api/report-access/{caseId}`, `POST /api/report-access/{caseId}` (con `expectedRevision`); reusa `/api/cases/{id}/discovery-shares`.
 - La API nunca devuelve correos (NFR-06 vigente).
 
 ## 11. Criterios De Aceptacion
 
 | ID | Origen | Criterio (Dado / Cuando / Entonces) | Tipo | Estado PO | Comentario PO |
 |---|---|---|---|---|---|
-| AC-01 | Proporcionado | Dado un reporte publicado sin política explícita, cuando lo abre una cuenta de la organización sin alta en V4, entonces ve el reporte (200) | positivo | Pendiente | |
-| AC-02 | Propuesto IA | Dado un reporte con política «Toda la organización», cuando lo abre una sesión del tenant con correo de dominio no corporativo (invitado), entonces recibe 403 sin contenido del reporte | negativo | Pendiente | |
-| AC-03 | Propuesto IA | Dado un reporte, cuando se abre sin sesión, entonces redirige al login corporativo | negativo | Pendiente | |
-| AC-04 | Proporcionado | Dado un reporte «Solo personas autorizadas», cuando lo abre una persona de la lista, entonces lo ve; cuando lo abre una cuenta de la organización fuera de la lista, entonces recibe 403 | positivo/negativo | Pendiente | |
-| AC-05 | Propuesto IA | Dado un reporte restringido, cuando lo abre un administrador de V4 o un coordinador que no está en la lista, entonces lo ve | borde | Pendiente | |
-| AC-06 | Proporcionado | Dado un administrador o coordinador, cuando abre «Accesos a reportes», entonces ve todos los reportes publicados con su política y número de links activos; una persona sin esos roles no ve la entrada y la API le responde 403 | positivo/negativo | Pendiente | |
-| AC-07 | Proporcionado | Dado el detalle de un reporte, cuando cambia a «Solo personas autorizadas», agrega/quita personas y guarda, entonces la política se aplica de inmediato y el historial muestra quién, cuándo, antes y después | positivo | Pendiente | |
-| AC-08 | Propuesto IA | Dado que dos personas editan el mismo acceso, cuando la segunda guarda con una revisión vieja, entonces recibe «Otra persona cambió este acceso» y no se pierde el cambio de la primera | borde | Pendiente | |
-| AC-09 | Proporcionado | Dado el detalle de un reporte en el panel, cuando un administrador o coordinador crea un link externo, entonces se muestra una sola vez, abre la versión congelada para cliente y puede revocarse desde el mismo panel | positivo | Pendiente | |
-| AC-10 | Propuesto IA | Dado un reporte restringido con alias numérico, cuando se abre por `/dashboard/enrich/<n>/` o por cualquier URL de versión, entonces aplica la misma política | borde | Pendiente | |
-| AC-11 | Propuesto IA | Dado un lector de la organización sin alta en V4, cuando ve el reporte, entonces el tablero aparece como solo lectura o «no disponible» y no hay errores de script | borde | Pendiente | |
-| AC-12 | Propuesto IA | Dado cualquier respuesta de la API del panel, entonces no contiene correos | negativo | Pendiente | |
+| AC-01 | Proporcionado | Dado un reporte publicado sin política explícita, cuando lo abre una cuenta de la organización sin alta en V4, entonces ve el reporte (200) | positivo | Aceptado | |
+| AC-02 | Propuesto IA | Dado un reporte con política «Toda la organización», cuando lo abre una sesión del tenant con correo de dominio no corporativo (invitado), entonces recibe 403 sin contenido del reporte | negativo | Aceptado | |
+| AC-03 | Propuesto IA | Dado un reporte, cuando se abre sin sesión, entonces redirige al login corporativo | negativo | Aceptado | |
+| AC-04 | Proporcionado | Dado un reporte «Solo personas autorizadas», cuando lo abre una persona de la lista, entonces lo ve; cuando lo abre una cuenta de la organización fuera de la lista, entonces recibe 403 | positivo/negativo | Aceptado | |
+| AC-05 | Propuesto IA | Dado un reporte restringido, cuando lo abre un administrador de V4 o un coordinador que no está en la lista, entonces lo ve | borde | Aceptado | |
+| AC-06 | Proporcionado | Dado un administrador o coordinador, cuando abre «Accesos a reportes», entonces ve todos los reportes publicados con su política y número de links activos; una persona sin esos roles no ve la entrada y la API le responde 403 | positivo/negativo | Aceptado | |
+| AC-07 | Proporcionado | Dado el detalle de un reporte, cuando cambia a «Solo personas autorizadas», agrega/quita personas y guarda, entonces la política se aplica de inmediato y el historial muestra quién, cuándo, antes y después | positivo | Aceptado | |
+| AC-08 | Propuesto IA | Dado que dos personas editan el mismo acceso, cuando la segunda guarda con una revisión vieja, entonces recibe «Otra persona cambió este acceso» y no se pierde el cambio de la primera | borde | Aceptado | |
+| AC-09 | Proporcionado | Dado el detalle de un reporte en el panel, cuando un administrador o coordinador crea un link externo, entonces se muestra una sola vez, abre la versión congelada para cliente y puede revocarse desde el mismo panel | positivo | Aceptado | |
+| AC-10 | Propuesto IA | Dado un reporte restringido con alias numérico, cuando se abre por `/dashboard/enrich/{n}/` o por cualquier URL de versión, entonces aplica la misma política | borde | Aceptado | |
+| AC-11 | Propuesto IA | Dado un lector de la organización sin alta en V4, cuando ve el reporte, entonces el tablero aparece como solo lectura o «no disponible» y no hay errores de script | borde | Aceptado | |
+| AC-12 | Propuesto IA | Dado cualquier respuesta de la API del panel, entonces no contiene correos | negativo | Aceptado | |
 
 ## 12. Escenarios De Prueba (Funcionales Y De Usuario)
 
 | ID | AC cubiertos | Tipo | Precondicion | Pasos | Resultado esperado | Datos | Nivel de prueba | Origen | Estado PO |
 |---|---|---|---|---|---|---|---|---|---|
-| ESC-01 | AC-01, AC-03 | positivo | Reporte R1 publicado, sin política | 1. Abrir sin sesión 2. Iniciar sesión como `org-sin-v4` 3. Abrir R1 | 302 al login; luego 200 con el título del reporte | DS-01, DS-02 | integration | Propuesto IA | Pendiente |
-| ESC-02 | AC-02 | negativo | R1 | Abrir como `invitado` | 403, el cuerpo no contiene el título de R1 | DS-01, DS-02 | integration | Propuesto IA | Pendiente |
-| ESC-03 | AC-04, AC-05, AC-10 | positivo/negativo | R2 restringido a `autorizada` | Abrir R2 por alias y por URL de versión como `autorizada`, `org-sin-v4`, `coord`, `admin` | 200, 403, 200, 200 en ambas URL | DS-01, DS-02, DS-03 | integration | Propuesto IA | Pendiente |
-| ESC-04 | AC-06, AC-12 | positivo/negativo | R1, R2 | `GET /api/report-access` como `admin` y como `editor-v4` | admin: 2 filas, sin `@`; editor: 403 | DS-01..03 | integration | Propuesto IA | Pendiente |
-| ESC-05 | AC-07, AC-08 | positivo/borde | R1 revisión 0 | 1. `coord` restringe R1 a `autorizada` 2. `admin` guarda con revisión 0 | 1: 200 e historial con antes/después 2: 409 | DS-01..03 | integration | Propuesto IA | Pendiente |
-| ESC-06 | AC-06, AC-07, AC-09, AC-11 | UAT | Ambiente local con DS-01..03 | 1. Entrar como `coord` 2. Abrir «Accesos a reportes» 3. Restringir R1 4. Crear link de 7 días 5. Abrirlo en ventana privada 6. Revocarlo 7. Entrar como `org-sin-v4` y abrir R2 | Todo visible y coherente; link revocado da 404; R2 visible con tablero no editable | DS-01..03 | e2e + UAT manual | Propuesto IA | Pendiente |
+| ESC-01 | AC-01, AC-03 | positivo | Reporte R1 publicado, sin política | 1. Abrir sin sesión 2. Iniciar sesión como `org-sin-v4` 3. Abrir R1 | 302 al login; luego 200 con el título del reporte | DS-01, DS-02 | integration | Propuesto IA | Aceptado |
+| ESC-02 | AC-02 | negativo | R1 | Abrir como `invitado` | 403, el cuerpo no contiene el título de R1 | DS-01, DS-02 | integration | Propuesto IA | Aceptado |
+| ESC-03 | AC-04, AC-05, AC-10 | positivo/negativo | R2 restringido a `autorizada` | Abrir R2 por alias y por URL de versión como `autorizada`, `org-sin-v4`, `coord`, `admin` | 200, 403, 200, 200 en ambas URL | DS-01, DS-02, DS-03 | integration | Propuesto IA | Aceptado |
+| ESC-04 | AC-06, AC-12 | positivo/negativo | R1, R2 | `GET /api/report-access` como `admin` y como `editor-v4` | admin: 2 filas, sin `@`; editor: 403 | DS-01..03 | integration | Propuesto IA | Aceptado |
+| ESC-05 | AC-07, AC-08 | positivo/borde | R1 revisión 0 | 1. `coord` restringe R1 a `autorizada` 2. `admin` guarda con revisión 0 | 1: 200 e historial con antes/después 2: 409 | DS-01..03 | integration | Propuesto IA | Aceptado |
+| ESC-06 | AC-06, AC-07, AC-09, AC-11 | UAT | Ambiente local con DS-01..03 | 1. Entrar como `coord` 2. Abrir «Accesos a reportes» 3. Restringir R1 4. Crear link de 7 días 5. Abrirlo en ventana privada 6. Revocarlo 7. Entrar como `org-sin-v4` y abrir R2 | Todo visible y coherente; link revocado da 410 (ADR-013); R2 visible con tablero no editable | DS-01..03 | e2e + UAT manual | Propuesto IA | Aceptado |
 
 ## 13. Datos De Prueba
 
 | ID | Descripcion | Origen | Registros | Por que aplica (regla / AC) | Validado PO | Comentario PO |
 |---|---|---|---|---|---|---|
-| DS-01 | Reportes publicados | Simulado IA | 2 | BR-01, BR-04; AC-01, AC-04, AC-10 | Pendiente | |
-| DS-02 | Sesiones corporativas | Simulado IA | 6 | BR-02, BR-03; AC-01..05 | Pendiente | |
-| DS-03 | Políticas | Simulado IA | 1 | BR-03, BR-05; AC-04, AC-07, AC-08 | Pendiente | |
+| DS-01 | Reportes publicados | Simulado IA | 2 | BR-01, BR-04; AC-01, AC-04, AC-10 | Si | |
+| DS-02 | Sesiones corporativas | Simulado IA | 6 | BR-02, BR-03; AC-01..05 | Si | |
+| DS-03 | Políticas | Simulado IA | 1 | BR-03, BR-05; AC-04, AC-07, AC-08 | Si | |
 
 ### DS-01 - Reportes publicados
 
@@ -211,13 +220,13 @@ cambios quedan en el historial del panel.
 
 | ID | Tipo | Categoria | Pregunta o supuesto | Recomendacion IA | Impacto si se decide mal | Bloquea | Para quien | Respuesta / decision | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| Q-01 | Pregunta | Permisos | ¿Quién cuenta como «login de Azure»? | Solo cuentas de la organización | Sobreexposición a invitados | Si | PO | «Solo cuentas de la org, pero acá igual que se pueda generar un link para compartir de forma segura con externos» | Respondida |
-| Q-02 | Pregunta | Permisos | ¿Quién administra el panel? | Solo admins de V4 | Cambios por más personas | Si | PO | «Admins y coordinadores» | Respondida |
-| Q-03 | Pregunta | Alcance | ¿Opciones por reporte? | Toda la org o solo autorizados | Complejidad | Si | PO | «Toda la org o solo autorizados» | Respondida |
-| Q-04 | Supuesto | Seguridad | Para excluir invitados del tenant se exige además dominio corporativo del correo (lista privada), sin tocar el login compartido | Aceptar; alternativa más fuerte (claim `acct` de Entra) cambia el login de todos los dashboards | Un invitado con correo corporativo entraría | Si | PO | | Abierta |
-| Q-05 | Supuesto | Alcance | El link externo del panel lo pueden crear admins y coordinadores (hoy solo la lista privada `sharers`) | Aceptar, es lo que pide Q-01 «acá» | Más personas pueden compartir fuera | Si | PO | | Abierta |
-| Q-06 | Supuesto | Alcance | En un reporte restringido, admins y coordinadores siempre lo ven aunque no estén en la lista | Aceptar; evita reportes huérfanos | Un coordinador ve algo que se quiso ocultar | No | PO | | Abierta |
-| Q-07 | Supuesto | Alcance | Lectores sin alta en V4 ven el tablero solo lectura/no disponible | Aceptar | Expectativa de editar | No | PO | | Abierta |
+| Q-01 | Pregunta | Permisos | ¿Quién cuenta como «login de Azure»? | Solo cuentas de la organización | Sobreexposición a invitados | Si | PO | «Solo cuentas de la org, pero acá igual que se pueda generar un link para compartir de forma segura con externos» | Validado |
+| Q-02 | Pregunta | Permisos | ¿Quién administra el panel? | Solo admins de V4 | Cambios por más personas | Si | PO | «Admins y coordinadores» | Validado |
+| Q-03 | Pregunta | Alcance | ¿Opciones por reporte? | Toda la org o solo autorizados | Complejidad | Si | PO | «Toda la org o solo autorizados» | Validado |
+| Q-04 | Supuesto | Seguridad | Para excluir invitados del tenant se exige además dominio corporativo del correo (lista privada), sin tocar el login compartido | Aceptar; alternativa más fuerte (claim `acct` de Entra) cambia el login de todos los dashboards | Un invitado con correo corporativo entraría | Si | PO | Aceptado como recomendado al aprobar v1 («apruebo la historia de accesos v1») | Validado |
+| Q-05 | Supuesto | Alcance | El link externo del panel lo pueden crear admins y coordinadores (hoy solo la lista privada `sharers`) | Aceptar, es lo que pide Q-01 «acá» | Más personas pueden compartir fuera | Si | PO | Aceptado como recomendado al aprobar v1 («apruebo la historia de accesos v1») | Validado |
+| Q-06 | Supuesto | Alcance | En un reporte restringido, admins y coordinadores siempre lo ven aunque no estén en la lista | Aceptar; evita reportes huérfanos | Un coordinador ve algo que se quiso ocultar | No | PO | Aceptado como recomendado al aprobar v1 («apruebo la historia de accesos v1») | Validado |
+| Q-07 | Supuesto | Alcance | Lectores sin alta en V4 ven el tablero solo lectura/no disponible | Aceptar | Expectativa de editar | No | PO | Aceptado como recomendado al aprobar v1 («apruebo la historia de accesos v1») | Validado |
 
 ## 18. Dependencias Y Riesgos
 
@@ -248,10 +257,10 @@ cambios quedan en el historial del panel.
 
 ## 22. Aprobacion Del Product Owner
 
-**Decision del PO:** Pendiente
-**Aprobado por (nombre y rol):** `<nombre y rol>`
-**Fecha de aprobacion:** `<yyyy-mm-dd>`
-**Evidencia de aprobacion (cita y canal):** `<"texto exacto" - canal>`
+**Decision del PO:** Aprobada
+**Aprobado por (nombre y rol):** responsable del producto (PO)
+**Fecha de aprobacion:** 2026-12-04
+**Evidencia de aprobacion (cita y canal):** "apruebo la historia de accesos v1" - sesión Claude Code 2026-12-04, después de presentar Q-04..Q-07 con recomendación y pedir esa frase si estaba de acuerdo con todo
 **Version aprobada:** v1
 
 ## 23. Revisiones
@@ -259,6 +268,8 @@ cambios quedan en el historial del panel.
 | Version | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | v1 | 2026-12-04 | Creacion | Solicitud del PO en sesión Claude Code |
+| v1 | 2026-12-04 | Aprobación del PO; Readiness LISTA | Cita en sección 22 |
+| v1 | 2026-12-04 | ESC-06: link revocado da 410, no 404 | Alineación con ADR-013 vigente (D-06 de la feature); sin cambio de alcance |
 
 ## 24. Estimacion Para Cotizacion
 

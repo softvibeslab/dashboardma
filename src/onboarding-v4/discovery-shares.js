@@ -22,11 +22,13 @@ const sha256=value=>createHash('sha256').update(value).digest('hex');
 const plain=v=>v&&typeof v==='object'&&!Array.isArray(v);
 
 export class DiscoveryShares{
- constructor({dataDir,store,users=[],basePath='/dashboard/onboarding-v4',now=()=>Date.now(),readReport=null}){
+ constructor({dataDir,store,users=[],basePath='/dashboard/onboarding-v4',now=()=>Date.now(),readReport=null,canShare=()=>false}){
   this.root=path.join(dataDir,'discovery-shares');this.publishRoot=path.join(dataDir,'published-reports');
   this.store=store;this.users=users;this.basePath=basePath;this.now=now;this.queue=Promise.resolve();
   // readReport(caseId,reportId,actor) → html de esa versión exacta (verifica hash y permiso de Azure).
   this.readReport=readReport;
+  // canShare(actor): además de la lista privada, admins V4 y coordinadores (feature 2026-12-04-v4-accesos-reportes, D-02).
+  this.canShare=canShare;
  }
  serial(fn){const run=this.queue.then(fn);this.queue=run.then(()=>{},()=>{});return run;}
  async #readJson(file){
@@ -34,6 +36,7 @@ export class DiscoveryShares{
   if(stat.isSymbolicLink()||!stat.isFile()||stat.size>8*1024*1024)fail(500,'share-integrity','No se pudo leer el registro de links.');
   try{return JSON.parse(await readFile(file,'utf8'));}catch{fail(500,'share-integrity','No se pudo leer el registro de links.');}
  }
+ async allowed(actor){return Boolean(this.canShare(actor))||(await this.sharers()).includes(actor.id);}
  async sharers(){
   const value=await this.#readJson(path.join(this.root,'access.json'));
   if(value===undefined)return [];
@@ -67,15 +70,15 @@ export class DiscoveryShares{
  }
  async list(caseId,actor){
   if(!(await this.store.read(caseId)))fail(404,'not-found','Expediente no encontrado.');
-  const doc=await this.#doc(),sharers=await this.sharers();
-  return {canShare:sharers.includes(actor.id),shares:doc.shares.filter(s=>s.caseId===caseId).map(s=>this.#public(s)).reverse()};
+  const doc=await this.#doc(),canShare=await this.allowed(actor);
+  return {canShare,shares:doc.shares.filter(s=>s.caseId===caseId).map(s=>this.#public(s)).reverse()};
  }
  async create(caseId,actor,input){
   if(!plain(input)||Object.keys(input).some(k=>!['clientRequestId','days'].includes(k)))fail(400,'invalid-input','Envía clientRequestId y days.');
   if(typeof input.clientRequestId!=='string'||!REQUEST.test(input.clientRequestId))fail(400,'invalid-input','clientRequestId inválido.');
   const days=input.days===undefined?14:input.days;
   if(!Number.isSafeInteger(days)||days<1||days>90)fail(400,'invalid-input','La vigencia debe estar entre 1 y 90 días.');
-  if(!(await this.sharers()).includes(actor.id))fail(403,'forbidden','No tienes permiso para compartir este reporte.');
+  if(!(await this.allowed(actor)))fail(403,'forbidden','No tienes permiso para compartir este reporte.');
   const created=await this.serial(async()=>{
    const doc=await this.#doc();
    const prior=doc.receipts.find(r=>r.actorId===actor.id&&r.clientRequestId===input.clientRequestId&&r.type==='create');
@@ -106,7 +109,7 @@ export class DiscoveryShares{
  async revoke(caseId,shareId,actor,input){
   if(!plain(input)||typeof input.clientRequestId!=='string'||!REQUEST.test(input.clientRequestId))fail(400,'invalid-input','clientRequestId inválido.');
   if(typeof shareId!=='string'||!SHARE_ID.test(shareId))fail(404,'not-found','Link no encontrado.');
-  if(!(await this.sharers()).includes(actor.id))fail(403,'forbidden','No tienes permiso para revocar este link.');
+  if(!(await this.allowed(actor)))fail(403,'forbidden','No tienes permiso para revocar este link.');
   const result=await this.serial(async()=>{
    const doc=await this.#doc(),record=doc.shares.find(s=>s.id===shareId&&s.caseId===caseId);
    if(!record)fail(404,'not-found','Link no encontrado.');

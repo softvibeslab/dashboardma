@@ -102,10 +102,11 @@ export class DiscoveryReportService{
   const state=matching[0],source=state?.sourceSnapshots?.findLast(x=>x.snapshot?.root?.id===Number(azureId));if(!state||!source)fail(404,'not-found','Reporte no encontrado.');
   return {caseId:state.id,organization:source.snapshot.organization||'',project:source.snapshot.project||'',workItemId:Number(azureId)};
  }
- async readPublished({caseId,reportId,azureId}={},actor){
+ // authorize(state) reemplaza la autorización por caso: la política de lectura del reporte publicado (ADR-014).
+ async readPublished({caseId,reportId,azureId}={},actor,{authorize}={}){
   let numeric;
   if(azureId!==undefined){numeric=await this.resolveNumeric(azureId);caseId=numeric.caseId;}
-  const state=await this.state(caseId);await this.authorize(state,actor);
+  const state=await this.state(caseId);if(authorize)await authorize(state);else await this.authorize(state,actor);
   if(numeric&&!state.sourceSnapshots?.some(x=>tuple({organization:x.snapshot?.organization,project:x.snapshot?.project,workItemId:x.snapshot?.root?.id})===tuple(numeric)))fail(409,'report-ambiguous','El vínculo del reporte requiere conciliación.');
   if(reportId!==undefined&&!UUID.test(reportId))fail(404,'report-not-found','Versión no encontrada.');
   const reports=state.discoveryReports||[],report=reportId?reports.find(r=>r.id===reportId):reports.findLast(r=>r.status==='published');

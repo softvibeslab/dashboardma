@@ -161,3 +161,6 @@ input[type=radio]{width:17px;height:17px;accent-color:var(--green);flex-shrink:0
 .sidebar .identity-toggle{border-color:#2c4468;color:#fff}
 .sidebar .identity-toggle small{color:#9fb0c8}
 @media(max-width:720px){.sidebar{border-bottom:1px solid #2c4468}}
+
+/* Enlace «Accesos a reportes» en la navegación (feature 2026-12-04-v4-accesos-reportes). */
+a.nav-item{text-decoration:none}

@@ -1,0 +1,16 @@
+✔ panel list and detail are for admins and coordinators only and never expose emails (129.360958ms)
+✔ changing a policy applies immediately, records history and rejects stale revisions and unknown people (99.167792ms)
+✔ admins and coordinators create, list and revoke external links from the panel (91.491042ms)
+✔ a listed sharer outside a restricted report cannot create an external link for it (79.476584ms)
+✔ organization-wide default: org accounts read, guests and other tenants do not, no session goes to login (127.074ms)
+✔ restricted report: listed person, admins and coordinators read; everyone else gets 403 on alias and version URLs (106.2055ms)
+✔ without tenant or domains configured nobody qualifies as organization (safe default) (74.525208ms)
+✔ unknown policy modes deny instead of opening to the organization (77.056292ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 525.609583
