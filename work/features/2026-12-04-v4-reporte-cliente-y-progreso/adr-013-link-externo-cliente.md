@@ -17,7 +17,7 @@ primera ruta de V4 sin sesión y el reporte contiene datos reales del cliente.
 2. **Token:** 32 bytes aleatorios en base64url. El servidor guarda solo el SHA-256 y busca por
    hash. La URL completa se devuelve una sola vez, al crear.
 3. **Versión congelada:** al crear el link se lee el DATA del reporte publicado, se le quitan los
-   datos internos y se escribe una copia HTML propia (`discovery-shares/<shareId>.html`).
+   datos internos y se escribe una copia HTML propia (`discovery-shares/copies/<shareId>.html`).
    Regenerar el reporte no la cambia.
 4. **Contenido del cliente:** Resumen, Tareas (sin personas ni horas), Criterios y pruebas, Fases
    y Documento. Se quitan Bloqueantes, Reglas/roles/riesgos, el tablero, los enlaces internos, la

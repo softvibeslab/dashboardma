@@ -1,6 +1,6 @@
 # Validación (CP4) — Reporte para el cliente, tablero y progreso del análisis
 
-**Status:** técnico completo y en verde; pendiente TRUST 5, publicación y UAT ESC-09 con el PO.
+**Status:** técnico completo; TRUST 5 con hallazgos corregidos y regresión en verde; pendiente publicación y UAT ESC-09 con el PO.
 **Rama:** `feat/v4-discovery-share-20261204` (base `8ffcffd`; se integra `ee0a71a` antes de publicar).
 
 ## Evidencia RED → GREEN
@@ -12,6 +12,8 @@
 | T01-T04 | GREEN | los tres archivos de arriba | `evidence/t01-t04-green.txt`: `tests 18 / pass 18 / fail 0`. Manifiesto del tablero escrito antes de `index.html`; `DATA.board` y CSP `connect-src 'self'`; progreso con los estados none/disabled/paused/running/failed/enriched/done; link externo con copia congelada sin correos, personas, horas ni preguntas internas; vencido, revocado y alterado dan página genérica (410/404); 401 sin sesión, 403 fuera de la lista, 409 sin reporte; 429 tras 30 solicitudes por minuto; navegador real: copia del cliente con 5 pestañas y banda de vigencia, página interna con el tablero |
 | T05 | RED | `node --test test/v4-analysis-panel-ui.test.js` (módulo `analysis-panel.js` con exportaciones vacías) | `evidence/t05-red.txt`: `tests 5 / fail 5` por aserción (sondeo ≠ 3000 ms, sin pasos, sin indicador, sin panel, `app.js` sin conectar) |
 | T05 | GREEN | ídem | `evidence/t05-green.txt`: `tests 5 / pass 5`. Popup con pasos reales, documento en curso escapado, avance «n de N», «Abrir reporte» + «Copiar link» al publicar, «Reintentar el reporte» o «Ir al caso» según la falla, pausa por tope y apagado explicados; indicador «Análisis: n de N» en el encabezado; panel «Compartir con el cliente» con vigencia 1-90 (14 por defecto), link visible una sola vez, lista con estado, vencimiento, accesos y «Revocar» |
+| T07 (TRUST 5 FND-1..3) | RED | `node --test test/v4-discovery-render-safety.test.js` | `evidence/t07-red.txt`: `fail 2/2` por aserción: un título con `$'` y `</script><img onerror>` agrega scripts e HTML a la página; la copia del cliente conserva correos del texto libre |
+| T07 | GREEN | ídem + `v4-discovery-report` + `v4-discovery-page-browser` | `evidence/t07-green.txt`: `18/18`. Reemplazo en una pasada con función (sin patrones `$` ni re-escaneo de marcadores); payload con `<`, U+2028 y U+2029 escapados (DATA legible en una línea, el link se puede crear); doble render (link) intacto; correos → «[correo omitido]» solo en la copia del cliente |
 
 ## Correcciones de expectativa (regla TDD 4)
 
@@ -31,10 +33,29 @@
 - Reabrir el popup tras «Reintentar» podía detener el sondeo por el evento `close` del diálogo
   anterior; cada apertura usa su propio testigo.
 
+## TRUST 5 (primera corrida: NO PASA → corregido)
+
+- **FND-1 (alto, confirmado en Chrome):** `String.replace` con texto interpretaba `$'`, `$&`… y
+  permitía inyectar HTML/script por título, ticket o salida de Hermes; venía de `8ffcffd` y el
+  link del cliente y `connect-src` lo agravaban. Corregido en T07.
+- **FND-2 (medio):** U+2028/U+2029 impedían leer el DATA y crear el link (409 permanente).
+  Corregido en T07.
+- **FND-3 (medio):** NFR-03 incumplido por correos en texto libre. Corregido en T07 (D-07).
+- **Bajos corregidos:** doble envío del formulario de compartir (botón deshabilitado durante la
+  solicitud); copia HTML huérfana si falla el guardado del registro (se borra).
+- **Bajos registrados sin implementar:** D-08. Límite por IP: verificado en el servidor, el proxy Traefik v3.6 no declara `forwardedHeaders` (
+  ni `trustedIPs`), así que descarta el `X-Forwarded-For` del cliente, así que el último valor es la IP real.
+- **Gobernanza (`verify-governance --strict`):** el repo del producto no trae `core/` ni
+  `templates/` del marco (igual que la feature hermana 2026-12-03). `Excepcion gobernanza:` no hay
+  `cp1-srs` porque el expediente de historia cumple ese papel (Excepción Ready en `cp0-intake.md`);
+  el plan se llama `cp3-plan.md` como en las features V4 previas; los AC/NFR viven en la historia
+  y `cp2-spec.md` los cita por id.
+
 ## Regresión
 
 | Corrida | Resultado |
 |---|---|
 | Suite completa sobre la base `8ffcffd` (primera corrida) | **Colgada** en `test/v4-discovery-page-browser.test.js`: el `t.after` borraba el perfil antes de cerrar Chrome; bajo carga el `rm` fallaba con `ENOTEMPTY`, el hook de cierre no corría y el proceso quedaba vivo. Reproducido con 4-6 corridas en paralelo; patrón heredado de la prueba existente. Corregido: cerrar Chrome, esperar su salida y borrar con reintentos; 4/4 corridas paralelas limpias |
 | `npm run check:v4` tras integrar `ee0a71a` (merge sin conflictos) | exit 0 (con `analysis-progress.js`, `discovery-shares.js` y `analysis-panel.js` agregados al gate) |
-| `node --test test/v4*.test.js` tras integrar `ee0a71a` | `evidence/regression-full.txt`: **`tests 552 / pass 552 / fail 0`** |
+| `node --test test/v4*.test.js` tras integrar `ee0a71a` | `tests 552 / pass 552 / fail 0` |
+| `npm run check:v4` + `node --test test/v4*.test.js` tras arreglos TRUST 5 (T07) | `evidence/regression-full.txt`: exit 0 y **`tests 554 / pass 554 / fail 0`** |

@@ -1,0 +1,11 @@
+# RED T07 (TRUST 5 FND-1..3) · 2026-12-04T06:42:59Z · node --test test/v4-discovery-render-safety.test.js
+✖ render_embeds_data_literally_whatever_the_text_contains (3.880375ms)
+✖ client_copy_has_no_email_addresses_in_free_text (0.441708ms)
+ℹ tests 2
+ℹ pass 0
+ℹ fail 2
+✖ failing tests:
+✖ render_embeds_data_literally_whatever_the_text_contains (3.880375ms)
+  AssertionError [ERR_ASSERTION]: no aparecen scripts nuevos
+✖ client_copy_has_no_email_addresses_in_free_text (0.441708ms)
+  AssertionError [ERR_ASSERTION]: 0 correos (NFR-03)

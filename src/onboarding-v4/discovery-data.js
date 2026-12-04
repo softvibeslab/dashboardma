@@ -236,7 +236,16 @@ export function clientDiscoveryData(data,{createdAt,expiresAt}){
  d.sources=list(d.sources).filter(s=>/^Azure #|^Adjunto /.test(text(s))).map(s=>text(s).replace(/^Azure #(\d+).*$/,'Requerimiento #$1'));
  d.texts={...d.texts,regenNote:'',genNote:'versión para el cliente · contenido «Propuesto IA» sin aprobar',verifyNote:''};
  d.client={createdAt,expiresAt};
- return d;
+ return redactEmails(d);
+}
+
+// NFR-03: la copia del cliente no lleva correos, tampoco en texto libre (TRUST 5 FND-3).
+const EMAIL=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+function redactEmails(value){
+ if(typeof value==='string')return value.replace(EMAIL,'[correo omitido]');
+ if(Array.isArray(value))return value.map(redactEmails);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[redactEmails(k),redactEmails(v)]));
+ return value;
 }
 
 /** DATA embebido en una página publicada (mismo formato que escribe renderDiscoveryPage). */
@@ -252,14 +261,20 @@ function template(){
  return templateCache;
 }
 const escapeHtml=v=>text(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const escapeCssString=v=>text(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+const escapeCssString=v=>text(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/[\r\n\u2028\u2029<]/g,' ');
 
-/** Página publicada: plantilla + DATA embebido (mismo mecanismo que build.py del dashboard sfa). */
+/** Página publicada: plantilla + DATA embebido (mismo mecanismo que build.py del dashboard sfa).
+ * Una sola pasada con función de reemplazo: ningún texto del caso se interpreta como patrón `$`
+ * ni se vuelve a escanear como marcador (TRUST 5 FND-1). `<`, U+2028 y U+2029 van escapados para
+ * que el DATA no cierre el script y quede en una sola línea legible (FND-2). */
 export function renderDiscoveryPage(data){
- const payload=JSON.stringify(data).replaceAll('</','<\\/');
- return template()
-  .replace('__TITLE__',escapeHtml(`Reporte de descubrimiento — ${data.story.title}`))
-  .replace('__DOC_HEADER__',escapeCssString(data.doc.header))
-  .replace('__DOC_VERSION__',escapeCssString(data.story.revisions.at(-1)?.Version||'v1'))
-  .replace('/*__DATA__*/null',payload);
+ const payload=JSON.stringify(data).replace(/[<\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+ const values={
+  '__TITLE__':escapeHtml(`Reporte de descubrimiento — ${data.story.title}`),
+  '__DOC_HEADER__':escapeCssString(data.doc.header),
+  '__DOC_VERSION__':escapeCssString(data.story.revisions.at(-1)?.Version||'v1'),
+  '/*__DATA__*/null':payload,
+ };
+ const seen=new Set();
+ return template().replace(/__TITLE__|__DOC_HEADER__|__DOC_VERSION__|\/\*__DATA__\*\/null/g,m=>{if(seen.has(m))return m;seen.add(m);return values[m];});
 }

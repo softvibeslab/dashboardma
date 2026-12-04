@@ -87,11 +87,12 @@ export class DiscoveryShares{
    const token=randomBytes(32).toString('base64url'),id=randomUUID();
    const html=renderDiscoveryPage(clientDiscoveryData(data,{createdAt,expiresAt}));
    await mkdir(path.join(this.root,'copies'),{recursive:true,mode:0o700});
-   await writeFile(path.join(this.root,'copies',id+'.html'),html,{mode:0o600,flag:'wx'});
+   const copy=path.join(this.root,'copies',id+'.html');
+   await writeFile(copy,html,{mode:0o600,flag:'wx'});
    const record={id,caseId,azureId:report.azureId,reportId:report.id,tokenHash:sha256(token),createdAt,createdBy:actor.id,expiresAt,days,revokedAt:null,revokedBy:null,accessCount:0,lastAccessAt:null,accessLog:[]};
    doc.shares.push(record);
    doc.receipts=[...doc.receipts,{type:'create',actorId:actor.id,clientRequestId:input.clientRequestId,shareId:id}].slice(-500);
-   await this.#save(doc);
+   try{await this.#save(doc);}catch(e){await rm(copy,{force:true}).catch(()=>{});throw e;}
    return {share:this.#public(record),url:`${this.basePath}/compartido/${token}`,replay:false};
   });
   if(!created.replay)await this.#audit(caseId,{type:'discovery-share.created',actor:actor.id,shareId:created.share.id,expiresAt:created.share.expiresAt});
