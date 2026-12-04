@@ -1,6 +1,6 @@
 # Validation (CP4)
 
-**Status:** validada — acta UAT del PO registrada (2026-12-04). Pendiente humano: ratificación de CP1/CP2.
+**Status:** validada — acta UAT del PO registrada (2026-12-04).
 **Feature:** onboarding-v4-guia-inicio
 **Date:** 2026-12-02
 

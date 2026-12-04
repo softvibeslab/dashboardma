@@ -1,6 +1,6 @@
 # Closure (CP5)
 
-**Status:** lista para cierre: publicada (incluye «Configurar áreas»), con acta UAT del PO (2026-12-04) y TRUST 5 corrido de nuevo. Para declararla cerrada falta un solo paso humano: la ratificación de CP1/CP2 por el PO
+**Status:** cerrada (2026-12-04): publicada, con acta UAT del PO, TRUST 5 y CP1/CP2 ratificados
 **Feature:** onboarding-v4-mis-areas
 **Date:** 2026-12-01
 
@@ -50,7 +50,7 @@ Se corrió de nuevo, en un contexto aislado, sobre HEAD `87d3bfe`, que contiene 
 | Readable | Pasa |
 | Unified | Pasa |
 | Secured | Pasa. M1 aceptado por el PO con cita; B1 y B2 en el backlog |
-| Trackable | Pasa, salvo la ratificación de CP1/CP2 por el PO |
+| Trackable | Pasa (CP1/CP2 ratificados el 2026-12-04) |
 
 No hubo hallazgos de código de severidad alta ni media.
 
@@ -81,7 +81,7 @@ Además, la UAT automatizada encontró y corrigió un defecto propio: el menú d
 ## Para cerrar formalmente
 
 1. ~~Acta UAT del PO~~: **hecha** (2026-12-04, «acta OK», en `cp4-validation.md`).
-2. Ratificación explícita de CP1/CP2 por el PO: **pendiente**.
+2. ~~Ratificación de CP1/CP2~~: **hecha** (2026-12-04, «ratifico CP1 y CP2»).
 3. Revisión de seguridad: se hizo una revisión independiente previa a publicar. El hallazgo medio M1 quedó resuelto con el plan a (decisión del PO); B1 y B2 siguen en el backlog. La revisión humana queda opcional, a criterio del PO.
 4. ~~Commit y publicación~~: **hecho**. Commits `a01ffe1` y `7d097f4` en la rama `feat/v4-mis-areas-20261201`, publicados el 2026-12-02 (ver `publication.md`). «Configurar áreas» `72ec3b1` se publicó con la guía ese mismo día.
 

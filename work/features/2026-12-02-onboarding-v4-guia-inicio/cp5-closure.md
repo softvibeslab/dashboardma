@@ -1,6 +1,6 @@
 # Closure (CP5)
 
-**Status:** lista para cierre: publicada, con acta UAT del PO y TRUST 5 corrido. Para declararla cerrada falta un solo paso humano: la ratificación de CP1/CP2 por el PO
+**Status:** cerrada (2026-12-04): publicada, con acta UAT del PO, TRUST 5 y CP1/CP2 ratificados
 **Feature:** onboarding-v4-guia-inicio
 **Date:** 2026-12-04
 
@@ -41,7 +41,7 @@ Producción el 2026-12-04: `8ffcffd`, publicada por otra sesión, que contiene `
 | Readable | Pasa |
 | Unified | Pasa. Reutiliza `azureScope`, la importación idempotente y `showNewCase()` |
 | Secured | Pasa. La búsqueda en Azure exige rol `editor`, acepta solo campos permitidos, tiene límite por persona y rechaza links ajenos. No se encontraron secretos ni datos reales |
-| Trackable | Pasa, salvo la ratificación de CP1/CP2 por el PO |
+| Trackable | Pasa (CP1/CP2 ratificados el 2026-12-04) |
 
 No hubo hallazgos de código de severidad alta ni media.
 
@@ -50,7 +50,7 @@ No hubo hallazgos de código de severidad alta ni media.
 1. ~~Acta UAT del PO~~: **hecha** (2026-12-04).
 2. ~~TRUST 5~~: **hecho** (2026-12-04).
 3. ~~Publicación~~: **hecha** (2026-12-02).
-4. Ratificación explícita de CP1/CP2 por el PO: **pendiente**.
+4. ~~Ratificación de CP1/CP2~~: **hecha** (2026-12-04, «ratifico CP1 y CP2»).
 
 ## Aprendizajes
 

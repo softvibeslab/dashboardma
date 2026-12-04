@@ -1,6 +1,6 @@
 # SRS (CP1)
 
-**Status:** draft
+**Status:** aprobado (ratificado por el PO el 2026-12-04)
 **Feature:** onboarding-v4-mis-areas
 **Owner:** responsable del producto
 **Date:** 2026-12-01
@@ -73,10 +73,9 @@ por UI o vía el agente, sin tocar el modelo de un solo escritor (People) ni los
 
 ## 8. Human Approval
 
-- [ ] Problema y necesidades validados con accountable — **pendiente de ratificación
-  explícita del PO sobre este documento**. Referencia: la historia LISTA ya aprobada cubre
+- [x] Problema y necesidades validados con accountable: ratificado por el PO el 2026-12-04. Referencia: la historia LISTA ya aprobada cubre
   el mismo alcance (sección 22 del expediente).
-- Approved by: pendiente — Date: —
+- Approved by: PO (solicitante, responsable del producto) — Date: 2026-12-04 — Cita: «ratifico CP1 y CP2» — PO (solicitante, responsable del producto), conversación con el agente (Claude Code), 2026-12-04. Ratificación posterior a la implementación: CP3 a CP5 avanzaron con la historia LISTA, que cubre el mismo alcance.
 
 ## Gate CP1 -> CP2
 
@@ -84,4 +83,4 @@ por UI o vía el agente, sin tocar el modelo de un solo escritor (People) ni los
 - [x] Necesidades funcionales y no funcionales listadas.
 - [x] Riesgos visibles.
 - [x] Matriz de trazabilidad iniciada.
-- [ ] Aprobacion humana registrada (pendiente de ratificación del PO).
+- [x] Aprobacion humana registrada (ratificación del PO, 2026-12-04).

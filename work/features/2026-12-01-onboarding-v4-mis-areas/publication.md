@@ -75,6 +75,6 @@ No restaurar volúmenes salvo pérdida de datos confirmada.
 
 ## Pendientes humanos
 
-- Acta UAT del PO con su sesión real.
-- Ratificación formal de CP1/CP2.
+- ~~Acta UAT del PO~~: hecha el 2026-12-04.
+- ~~Ratificación formal de CP1/CP2~~: hecha el 2026-12-04.
 - Backlog de seguridad bajo: B1 (sin límite de frecuencia) y B2 (control optimista al aplicar desde el chat).

@@ -1,6 +1,6 @@
 # Spec (CP2)
 
-**Status:** draft
+**Status:** aprobada (ratificada por el PO el 2026-12-04)
 **Feature:** onboarding-v4-mis-areas
 **Product:** dashboardma — onboarding V4
 **Owner:** responsable del producto
@@ -118,5 +118,4 @@ nombradas en §19. Mapa AC → REQ:
 - [x] Seccion de seguridad completada.
 - [x] Criterios de aceptacion testeables, cada uno con su prueba nombrada.
 - [x] Plan de pruebas inicial enlazado a requisitos.
-- [ ] Aprobacion humana del accountable (pendiente de ratificación del PO sobre este
-      documento; la historia LISTA ya aprobada cubre el mismo alcance).
+- [x] Aprobacion humana del accountable. Cita: «ratifico CP1 y CP2» — PO (solicitante, responsable del producto), conversación con el agente (Claude Code), 2026-12-04. Ratificación posterior a la implementación: CP3 a CP5 avanzaron con la historia LISTA, que cubre el mismo alcance.
