@@ -1,0 +1,43 @@
+{
+  "viewports": [
+    {
+      "name": "planning-app-desktop",
+      "width": 1440,
+      "innerWidth": 1440,
+      "scrollY": 829,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "overflow": []
+    },
+    {
+      "name": "planning-app-mobile",
+      "width": 390,
+      "innerWidth": 390,
+      "scrollY": 1079,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "overflow": []
+    },
+    {
+      "name": "reports-app-desktop",
+      "width": 1440,
+      "innerWidth": 1440,
+      "scrollY": 381,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "overflow": []
+    },
+    {
+      "name": "reports-app-mobile",
+      "width": 390,
+      "innerWidth": 390,
+      "scrollY": 586,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "overflow": []
+    }
+  ],
+  "exceptions": [],
+  "consoleErrors": [],
+  "externalRequests": []
+}

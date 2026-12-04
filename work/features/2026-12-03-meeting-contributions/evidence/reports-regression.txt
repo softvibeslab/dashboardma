@@ -1,0 +1,16 @@
+✔ discovery_report_generates_publishes_and_records_visible_stages (111.75825ms)
+✔ discovery_report_publishes_with_pending_summary_when_hermes_down (53.086333ms)
+✔ report_requires_editor_and_supports_discovery_without_azure (5.787083ms)
+✔ published_report_is_served_behind_session_with_exact_ids (21.197167ms)
+✔ http_flow_starts_report_shows_progress_and_auto_runs_after_enrichment (39.364583ms)
+✔ auto_publishes_once_after_azure_enrichment_when_toggle_is_on (56.429917ms)
+✔ enrich_config_accepts_discovery_report_toggle_with_safe_default (1.759417ms)
+✔ approved meeting routes expose planning and report versions with authenticated HTML (53.452958ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 401.136333

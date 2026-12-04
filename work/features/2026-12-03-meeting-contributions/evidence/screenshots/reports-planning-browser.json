@@ -1,0 +1,58 @@
+{
+  "test": "actual createV4Server + app.js mounts",
+  "syntheticData": true,
+  "isolatedChromeProfile": true,
+  "interactions": [
+    "save WBS",
+    "accept WBS",
+    "save manual hours",
+    "calculate DEV PERT + 10%",
+    "save manual dates",
+    "preserve unrelated dirty WBS after callback rerender",
+    "discard local changes",
+    "publish two reports without Azure",
+    "select and read historical immutable report",
+    "logout then report returns 401"
+  ],
+  "viewports": [
+    {
+      "name": "planning-app-desktop",
+      "width": 1440,
+      "innerWidth": 1440,
+      "scrollY": 829,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "overflow": []
+    },
+    {
+      "name": "planning-app-mobile",
+      "width": 390,
+      "innerWidth": 390,
+      "scrollY": 1079,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "overflow": []
+    },
+    {
+      "name": "reports-app-desktop",
+      "width": 1440,
+      "innerWidth": 1440,
+      "scrollY": 381,
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "overflow": []
+    },
+    {
+      "name": "reports-app-mobile",
+      "width": 390,
+      "innerWidth": 390,
+      "scrollY": 586,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "overflow": []
+    }
+  ],
+  "exceptions": [],
+  "consoleErrors": [],
+  "externalRequests": []
+}

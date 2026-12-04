@@ -1,3 +1,5 @@
+import {QuestionDocumentResponses,documentProposalCurrent} from './question-document-responses.js';
+import {contextSourceRecords,getContextSelection} from './context-state.js';
 import {randomUUID} from 'node:crypto';
 import {hash,fail} from './model.js';
 import {assertContextReady,contextDependencyHash} from './context-state.js';
@@ -9,7 +11,7 @@ const active=new Set(['queued','in-progress']);
 const now=()=>new Date().toISOString();
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const safeError=e=>({code:['timeout','invalid-output','context-limit','diagnosis-stale','forbidden','profile-unavailable'].includes(e?.code)?e.code:'analysis-failed',message:e?.code==='timeout'?'Hermes alcanzó el tiempo disponible. Puedes volver a analizar.':e?.code==='context-limit'?'El contexto excede el límite del análisis.':'No se pudo completar el diagnóstico. Las respuestas guardadas se conservan.'});
-const publicJob=job=>Object.fromEntries(['id','status','cause','createdAt','finishedAt','error'].filter(k=>job[k]!==undefined).map(k=>[k,job[k]]));
+const publicJob=job=>Object.fromEntries(['id','kind','status','cause','createdAt','finishedAt','error','results'].filter(k=>job[k]!==undefined).map(k=>[k,job[k]]));
 function request(input){if(!uuid.test(input?.clientRequestId||''))fail(400,'request-id','Identificador de solicitud inválido.');if(!Number.isSafeInteger(input.expectedRevision)||input.expectedRevision<0)fail(400,'revision','Revisión inválida.');}
 function sameRevision(state,input){if(state.revision!==input.expectedRevision)fail(409,'stale-revision','La ficha cambió. Conserva tu borrador y revisa la versión actual.',state.revision);}
 function receipt(state,actor,type,input){request(input);const payloadHash=hash({type,input});const prior=(state.requestReceipts||[]).find(x=>x.actor===actor.id&&x.clientRequestId===input.clientRequestId);if(prior&&(prior.type!==type||prior.payloadHash!==payloadHash))fail(409,'request-conflict','Esta solicitud ya se utilizó con otro contenido.');return {prior,payloadHash};}
@@ -19,7 +21,7 @@ export class QuestionService{
  constructor({caseStore,catalog,profile,users,teamDirectory,view,briefs}){
   this.store=caseStore;this.catalog=catalog;this.profile=profile;this.users=users;this.view=view;this.briefs=briefs;
   this.directory=teamDirectory instanceof TeamDirectory?teamDirectory:new TeamDirectory(teamDirectory?{directory:teamDirectory}:{});
-  this.diagnosis=createDiagnosisService({profile,catalog,teamDirectory:this.directory});this.running=new Map();this.automatic=new Map();this.ready=this.recover();
+  this.diagnosis=createDiagnosisService({profile,catalog,teamDirectory:this.directory});this.running=new Map();this.automatic=new Map();this.ready=this.recover();this.documents=new QuestionDocumentResponses({questionService:this});
  }
  async recover(){for(const listed of await this.store.list())await this.store.serial(async()=>{const state=await this.store.read(listed.id);if(!state)return;let changed=false;for(const job of state.contextJobs||[])if(active.has(job.status)){job.status='interrupted';job.finishedAt=now();job.error={code:'interrupted-no-retry',message:'El análisis fue interrumpido; no se repitió automáticamente.'};changed=true;}if(changed)await this.store.write(state);});}
  async state(id){const state=await this.store.read(id);if(!state)fail(404,'not-found','Requerimiento no encontrado.');return state;}
@@ -28,11 +30,12 @@ export class QuestionService{
  async supported(){try{const h=await this.profile?.available();return Boolean(h?.available&&h.capabilities?.diagnose);}catch{return false;}}
  async current(state,actor){for(const record of (state.contextAnalyses||[]).slice().reverse())try{await this.diagnosis.assertCurrent(state,actor,record);return record;}catch(e){if(!['diagnosis-stale','proposal-stale','scope-changed'].includes(e.code))throw e;}return null;}
  async project(state,actor){
-  if(!this.profile)return {questionWorkspace:{enabled:false}};
   const directory=await this.directory.load(),eligibleActorIds=await this.eligible(state),allowed=eligibleActorIds.includes(actor.id),projection=allowed?projectQuestionWorkspace(state,actor,{users:this.users,directory,eligibleActorIds}):{questions:[],counts:{total:0}};
+  for(const q of projection.questions||[]){q.responseProposals=(state.questionDetails?.[q.id]?.responseProposals||[]).map(p=>({id:p.id,kind:p.kind,status:p.status,current:documentProposalCurrent(state,q.id,p),answer:p.answer,rationale:p.rationale,explanation:p.explanation,matchStatus:p.matchStatus,citations:p.citations,createdAt:p.createdAt,contributorName:p.contributorName,contributorId:p.contributorId}));q.notifications=Object.fromEntries(['email','teams'].map(channel=>{const row=(state.questionNotificationOutbox||[]).findLast(r=>r.questionId===q.id&&r.channel===channel);return [channel,{status:row?.status||'pending-config',lastAttemptAt:row?.attemptedAt||null}];}));}
+  const selected=new Set(getContextSelection(state).selectedSourceIds),documentSources=allowed?contextSourceRecords(state).filter(s=>selected.has(s.id)&&s.active!==false&&!s.retired&&['ready','partial'].includes(s.status)&&(['file','url'].includes(s.kind)||s.id.includes(':attachment-'))).map(s=>({id:s.id,name:s.displayName||s.name||s.id,status:s.status})):[];
   const membership=areaProfile(directory,actor.id),record=state.contextAnalyses?.at(-1);let analysis=this.diagnosis.project(record,state);
   if(analysis?.current)try{await this.diagnosis.assertCurrent(state,actor,record);}catch{analysis={...analysis,current:false};}
-  return {team:{areas:directory.areas,currentAreaId:membership.primaryAreaId,actorAreaIds:membership.areaIds,eligibleActors:this.users.filter(u=>eligibleActorIds.includes(u.id)).map(u=>({id:u.id,displayName:u.name||u.displayName||u.id,areaIds:areaProfile(directory,u.id).areaIds}))},questionWorkspace:{...projection,enabled:Boolean(this.profile),canAnalyze:allowed&&Boolean(this.profile),canAdopt:allowed&&actor.roles.includes('editor'),canEditQuestions:allowed&&actor.roles.includes('editor'),analysis:allowed?analysis:null,jobs:allowed?(state.contextJobs||[]).slice(-10).map(publicJob):[]}};
+  return {team:{areas:directory.areas,currentAreaId:membership.primaryAreaId,actorAreaIds:membership.areaIds,eligibleActors:this.users.filter(u=>eligibleActorIds.includes(u.id)).map(u=>({id:u.id,displayName:u.name||u.displayName||u.id,areaIds:areaProfile(directory,u.id).areaIds}))},questionWorkspace:{...projection,documentSources,enabled:true,canAnalyze:allowed&&Boolean(this.profile),canAdopt:allowed&&actor.roles.includes('editor'),canEditQuestions:allowed&&actor.roles.includes('editor'),analysis:allowed?analysis:null,jobs:allowed?(state.contextJobs||[]).slice(-10).map(publicJob):[]}};
  }
  async runDiagnostic(caseId,actor,{clientRequestId,expectedRevision,cause='manual',internal=false,allowPartial=true,reuseCurrent=false}={}){
   await this.ready;

@@ -1,0 +1,21 @@
+✔ targeted reword proposal preserves decision history and requires reconfirmation (6.327875ms)
+✔ targeted reword cannot add questions or edit another destination (0.7005ms)
+✔ coordination saves dates without changing the functional binding or confirmation (9.354208ms)
+✔ question inbox exposes individual pending dates and stable due ordering (0.326166ms)
+✔ inbox exposes independent reduced channel states without provider receipts (0.161125ms)
+✔ coordination rejects calendar overflow dates instead of silently moving the deadline (0.170417ms)
+✔ inbox includes external proposals on informative undated questions without changing legacy status (0.116583ms)
+✔ manual collaboration works without Hermes and preserves legacy answer status (32.706666ms)
+✔ reviewing proposals confirms local replacement and stale collaboration refreshes without losing edits (1464.904542ms)
+✔ question workspace offers scoped reword document review dates and independent delivery status (12.434667ms)
+✔ deadline filters keep only matching questions (0.714791ms)
+✔ collaboration selector offers active directory contacts and invitation only for saved assignments (0.481208ms)
+✔ review filter and editor dismissal remain available independently of answer ownership (0.549ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1542.01375

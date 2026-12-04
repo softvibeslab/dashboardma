@@ -108,6 +108,16 @@ export class PeopleStore{
     if(s.people.some(p=>p.areas.includes(id)))fail('Área asignada: desactívala en lugar de eliminarla.',409);
     if(this.projection&&await this.projection.protectsArea(id))fail('Área publicada en V4: archívala para conservar sus referencias.',409);
     s.areas=s.areas.filter(a=>a.id!==id);
+   }else if(input.type==='external.save'){
+    only(d,['name','email','organization','areas','primaryAreaId','enabled']);
+    const name=text(d.name,160),email=text(d.email,320).toLowerCase(),organization=text(d.organization,200);
+    if(!name||!/^[-.!#$%&'*+/=?^_`{|}~A-Za-z0-9]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)||typeof d.enabled!=='boolean')fail('Nombre, correo y estado de la persona externa requeridos.');
+    before=s.people.find(p=>p.id===id&&p.id.startsWith('external:'))||null;if(id&&!before)fail('Persona externa no encontrada.',404);
+    if(directory.users.some(u=>String(u.email||'').trim().toLowerCase()===email)||s.people.some(p=>p.id!==id&&p.id.startsWith('external:')&&p.email===email))fail('El correo ya existe en el directorio.',409);
+    const areas=list(d.areas,PeopleStore.selectableAreas(s,before)),primaryAreaId=primary(areas,d.primaryAreaId,before?.primaryAreaId);
+    id=before?.id||'external:'+randomUUID();after={id,name,email,organization,areas,primaryAreaId,enabled:d.enabled};if(before)s.people[s.people.indexOf(before)]=after;else s.people.push(after);
+   }else if(input.type==='external.disable'){
+    if(d!==undefined)fail('La desactivación no acepta datos adicionales.');before=s.people.find(p=>p.id===id&&p.id.startsWith('external:'));if(!before)fail('Persona externa no encontrada.',404);after={...before,enabled:false};s.people[s.people.indexOf(before)]=after;
    }else if(input.type==='person.save'||input.type==='person.areas'){
     const areasOnly=input.type==='person.areas';only(d,areasOnly?['areas','primaryAreaId']:['areas','responsibilities','enabled','notes','primaryAreaId']);
     before=s.people.find(p=>p.id===id)||null;const user=directory.users.find(u=>u.id===id);
@@ -117,7 +127,7 @@ export class PeopleStore{
     after={id,areas:[],responsibilities:[],enabled:true,notes:'',...before,areas,primaryAreaId};
     if(!areasOnly){if(typeof d.enabled!=='boolean')fail('Habilitación inválida.');after.responsibilities=list(d.responsibilities,['qa','product','business']);after.enabled=d.enabled;after.notes=text(d.notes||'',2000);}
     if(before)s.people[s.people.indexOf(before)]=after;else s.people.push(after);
-   }else fail('Acción no permitida. Las identidades solo proceden de Azure.');
+   }else fail('Acción no permitida.');
    s.revision++;s.history.push({id:randomUUID(),type:input.type,recordId:id,before,after,actor:{id:actor.id,name:actor.name,email:actor.email},at:new Date().toISOString(),revision:s.revision});
    const temporary=this.file+'.'+randomUUID()+'.pending';
    try{await writeFile(temporary,JSON.stringify(s,null,2),{mode:0o600,flag:'wx'});await rename(temporary,this.file);}finally{await rm(temporary,{force:true});}

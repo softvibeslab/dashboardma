@@ -106,12 +106,15 @@ test('discovery_report_publishes_with_pending_summary_when_hermes_down',async t=
  assert.ok(/Resumen ejecutivo[\s\S]{0,400}pendiente/i.test(html),'resumen marcado pendiente');
 });
 
-test('report_requires_editor_and_azure_source',async t=>{
+test('report_requires_editor_and_supports_discovery_without_azure',async t=>{
  const f=await fixture(t);
  await assert.rejects(f.reports.generate(f.id,actor('qa'),{clientRequestId:randomUUID()}),/403|edit/i);
  const bare=createCase({id:randomUUID(),title:'Sin Azure',actor:actor('ba'),clientRequestId:randomUUID(),payloadHash:'synthetic'});
  await f.store.write(bare);
- await assert.rejects(f.reports.generate(bare.id,actor('ba'),{clientRequestId:randomUUID()}),/source-required|Azure/);
+ // CP2 meeting-contributions R1 explicitly removes the Azure prerequisite.
+ const started=await f.reports.generate(bare.id,actor('ba'),{clientRequestId:randomUUID()});
+ assert.equal(started.report.azureId,null);await f.reports.drain();
+ assert.equal((await f.store.read(bare.id)).discoveryReports[0].status,'published');
 });
 
 test('published_report_is_served_behind_session_with_exact_ids',async t=>{
@@ -126,6 +129,9 @@ test('published_report_is_served_behind_session_with_exact_ids',async t=>{
  const cookie=login.headers.get('set-cookie').split(';')[0];
  // Sin sesión no hay reporte: los datos del cliente nunca quedan públicos.
  assert.equal((await fetch(origin+'/dashboard/enrich/3675/')).status,401);
+ // CP2 R1: a legacy file must resolve to an authorized case; an orphan is not public.
+ assert.equal((await fetch(origin+'/dashboard/enrich/3675/',{headers:{cookie}})).status,404);
+ await new CaseStore({dataDir}).write(caseWithAzure());
  const ok=await fetch(origin+'/dashboard/enrich/3675/',{headers:{cookie}});
  assert.equal(ok.status,200);
  assert.ok((ok.headers.get('content-type')||'').startsWith('text/html'));
@@ -152,15 +158,16 @@ test('http_flow_starts_report_shows_progress_and_auto_runs_after_enrichment',asy
  const created=await req('/cases',{method:'POST',body:{clientRequestId:randomUUID(),title:'Exhibición HTTP'}});
  assert.equal(created.status,201);
  const id=created.body.case.id;
- // Sin fuente Azure el endpoint lo dice claro.
+ // CP2 R1: a document-only case can publish before being linked to Azure.
  const premature=await req(`/cases/${id}/discovery-report`,{method:'POST',body:{clientRequestId:randomUUID()}});
- assert.equal(premature.status,409);
+ assert.equal(premature.status,202);
+ for(let i=0;i<400;i++){const p=await req(`/cases/${id}/discovery-report`);if(p.body.report?.status!=='running')break;await new Promise(r=>setTimeout(r,5));}
  const state=await req(`/cases/${id}`);
  const snapshot={organization:'https://dev.azure.com/MobileappsAmerica',project:'agileNestCorp',root:{id:4201,rev:1,fields:{'System.TeamProject':'agileNestCorp','System.Title':'Exhibición HTTP','System.Description':'Descripción del requerimiento.'},attachments:[],relations:[]},children:[]};
  // La fuente Azure se inyecta directo al store (el import real ya está probado aparte).
  const {CaseStore}=await import('../src/onboarding-v4/store.js');
  const store=new CaseStore({dataDir});
- await store.serial(async()=>{const s=await store.read(id);s.sourceSnapshots=[{id:`AZ-4201-r1-${hash(snapshot).slice(0,12)}`,kind:'azure',version:1,sourceHash:hash(snapshot),retrievedAt:new Date().toISOString(),snapshot,sourceRefs:[]}];s.revision++;await store.write(s);});
+ await store.serial(async()=>{const s=await store.read(id);s.sourceSnapshots=[{id:`AZ-4201-r1-${hash(snapshot).slice(0,12)}`,kind:'azure',version:1,sourceHash:hash(snapshot),retrievedAt:new Date().toISOString(),snapshot,sourceRefs:[]}];s.assignments.functionalApproverId='qa';s.revision++;await store.write(s);});
  const started=await req(`/cases/${id}/discovery-report`,{method:'POST',body:{clientRequestId:randomUUID()}});
  assert.equal(started.status,202,JSON.stringify(started.body));
  assert.equal(started.body.report.status,'running');
@@ -172,7 +179,7 @@ test('http_flow_starts_report_shows_progress_and_auto_runs_after_enrichment',asy
  // El popup usa esta URL: servida tras sesión en este mismo server.
  const page=await fetch(origin+'/dashboard/enrich/4201/',{headers:{cookie:cookies.ba}});
  assert.equal(page.status,200);
- // Viewer no puede generar, sí puede consultar.
+ // Explicitly assigned viewer cannot generate, but can read this case.
  const denied=await req(`/cases/${id}/discovery-report`,{method:'POST',body:{clientRequestId:randomUUID()},who:'qa'});
  assert.equal(denied.status,403);
  const seen=await req(`/cases/${id}/discovery-report`,{who:'qa'});

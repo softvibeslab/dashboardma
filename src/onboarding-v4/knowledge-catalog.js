@@ -3,6 +3,7 @@ import {readFile,lstat} from 'node:fs/promises';
 import {hash,functionalHash,fail} from './model.js';
 import {CHAT_FIELDS,validateDraft} from './chat-contract.js';
 import {azureContextSourceRecords,contextSourceRecords,getContextSelection,contextDependencyHash,assertContextReady} from './context-state.js';
+import {contextProfileBinding,contextProfileHash} from './context-profile-contract.js';
 import {ecosystemDetailSources} from './ecosystem-details.js';
 
 const SCHEMA='onboarding.v4.knowledge-catalog.v1';
@@ -76,6 +77,7 @@ function caseSources(state){
   const value=state.functional[field];if(value===undefined)continue;
   result.push({id:`case.${state.id}.${field}`,kind:'case-field',scope:'case',projectId:null,version:state.functionalVersion,contentHash:hash(value),locator:`functional.${field}`,coverage:'complete',text:typeof value==='string'?value:JSON.stringify(value),field});
  }
+ if(state.contextProfile)result.push({id:`case.${state.id}.context-profile`,kind:'case-field',scope:'case',projectId:null,version:state.contextProfile.version,contentHash:contextProfileHash(state),locator:'contextProfile',coverage:'complete',text:'Contexto declarado por el equipo; las capacidades del producto requieren evidencia en las fuentes base.\n'+JSON.stringify(contextProfileBinding(state))});
  // Brief del caso (E4 · REQ-014): fragmento fijo citable; su huella queda en el manifiesto.
  if(state.brief?.text&&state.brief.hash===hash(state.brief.text))result.push({id:`case.${state.id}.brief`,kind:'case-brief',scope:'case',projectId:null,version:state.brief.version||0,contentHash:state.brief.hash,locator:'brief',coverage:'complete',text:state.brief.text});
  result.push(...azureContextSourceRecords(state),...ecosystemDetailSources(state));

@@ -1,6 +1,6 @@
 # CP3 · Ejecución por entregas
 
-**Estado:** preparado; implementación pendiente del gate CP2
+**Estado:** implementado e integrado; gate de historia LISTA ejecutado antes del código. Validación local completa en CP4.
 
 ## Repo Paths
 
@@ -41,3 +41,18 @@ integrar los puntos compartidos de `server.js` y `app.js` secuencialmente. E3 y 
 por sus dependencias para no implementar supuestos no decididos. Tras cada par se registra
 RED y GREEN reales. Al integrar: suite completa, UX desktop/móvil, TRUST 5 y gobernanza.
 La publicación y UAT corporativo se verifican después; una prueba local no los sustituye.
+
+## Estado por entrega después de D-04
+
+| Entrega | Implementación local | Pendiente externo |
+|---|---|---|
+| E1 contexto/fuentes | Perfil, hashes, cobertura, versiones candidatas y revisión de contradicciones; conexión documental condicionada | Provider Microsoft y configuración corporativa |
+| E2 preguntas | Reformulación, documentos, vencimientos, bandeja y outbox por canal | Adaptadores/cuentas para correo y Teams |
+| E3 colaboradores | People externo v2, invitaciones, sesiones y propuestas limitadas por pregunta | UAT con coordinador y contacto autorizado |
+| E4 reportes | Reporte sin Azure, versiones inmutables y alias legacy autorizado | Publicación de rama/UAT |
+| E5 planeación | WBS revisada, horas, PERT +10%, ajustes explícitos, fechas/sprint manuales | Fórmula de calendario y regla5% |
+| E6 Azure | Registro multiorganización, búsqueda/importación/refresh y borrador A1 | Registro privado real; contrato A2 antes de escribir tareas |
+
+T11 se descompone en subtotal DEV verificado (implementado) y calendario/regla5% diferidos
+por CP2. T12 se ejecuta hasta borrador local A1; A2 permanece deshabilitado con error explícito.
+No se marcan esas dependencias como funcionalidades productivas verificadas.

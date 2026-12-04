@@ -1,4 +1,5 @@
 import {hash} from './model.js';
+import {contextCoverageSummary} from './context-coverage.js';
 
 /**
  * Brief del caso (feature 2026-12-03-v4-azure-import-enriquecimiento-inicial,
@@ -40,7 +41,7 @@ export function composeBrief(state){
   const reason=item.outcome==='failed'?item.errorCode||'error':INGEST_REASON[item.outcome]??null;
   if(reason)notRead[reason]=(notRead[reason]||0)+1;
  }
- const readable=(state.contextFiles||[]).filter(f=>!f.deletedAt).length+(state.sourceSnapshots||[]).length;
+ const coverage=contextCoverageSummary(state),readable=coverage.extractedComplete+coverage.extractedPartial;
  const nextAction=blocking.length?`Responder ${blocking.length} pregunta(s) bloqueante(s) del equipo.`
   :gaps.length?`Completar las secciones pendientes: ${gaps.slice(0,5).map(f=>SECTION_LABELS[f]).join(', ')}${gaps.length>5?'…':''}.`
   :state.workflowState==='accepted'?'Funcional aceptado: preparar el relevo a desarrollo.'
@@ -49,19 +50,20 @@ export function composeBrief(state){
   `Resumen del caso · ${clip(functional.title||'Sin título',160)}`,
   // Sin la revisión del caso: el brief solo cambia cuando cambia el contenido que resume.
   `Estado: ${state.workflowState||'draft'} · Versión funcional ${state.functionalVersion||0}`,
+  state.contextProfile?`Contexto declarado: ${state.contextProfile.relationship} · ${state.contextProfile.engagement} · ${state.contextProfile.purpose} · ${clip(state.contextProfile.productLabel,120)}`:null,
   functional.need?`Necesidad: ${clip(functional.need,400)}`:null,
   `Secciones completas (${populated.length}): ${populated.map(f=>SECTION_LABELS[f]).join(', ')||'ninguna'}`,
   `Secciones pendientes (${gaps.length}): ${gaps.map(f=>SECTION_LABELS[f]).join(', ')||'ninguna'}`,
   `Preguntas abiertas: ${open.length} (${blocking.length} bloqueantes)`,
   ...blocking.slice(0,3).map(q=>`- Bloqueante ${q.id}: ${clip(q.text,180)}`),
-  `Fuentes legibles: ${readable}`+(Object.keys(notRead).length?` · No leídas: ${Object.entries(notRead).map(([reason,count])=>`${reason}×${count}`).join(', ')}`:''),
+  `Fuentes seleccionadas: ${coverage.selected} · Texto extraído: ${readable} (${coverage.extractedPartial} parciales) · Analizadas: ${coverage.analyzedComplete} completas, ${coverage.analyzedPartial} parciales`+(Object.keys(notRead).length?` · No leídas: ${Object.entries(notRead).map(([reason,count])=>`${reason}×${count}`).join(', ')}`:''),
   `Siguiente paso: ${nextAction}`
  ].filter(Boolean);
  let text=lines.join('\n');
  if(bytes(text)>TEXT_BUDGET)text=text.slice(0,TEXT_BUDGET-12)+'\n…(recortado)';
  const brief={schema:SCHEMA,generatedAt:now(),title:clip(functional.title||'Sin título',160),workflowState:state.workflowState||'draft',functionalVersion:state.functionalVersion||0,
   sections:{populated,gaps},questions:{open:open.length,blocking:blocking.length},
-  sources:{readable,notRead},nextAction:clip(nextAction,200),text,hash:hash(text)};
+  sources:{readable,notRead,coverage},nextAction:clip(nextAction,200),text,hash:hash(text)};
  // Tope duro: si el envoltorio excede 4 KB, el texto cede espacio y lo declara.
  while(bytes(brief)>MAX_BYTES&&brief.text.length>80){
   brief.text=brief.text.slice(0,Math.max(60,brief.text.length-400))+'\n…(recortado)';

@@ -1,6 +1,6 @@
 # Historia Enriquecida: Aportaciones de reuniones al enriquecimiento y reportes
 
-**Readiness:** EN REVISION
+**Readiness:** LISTA
 **ID:** HU-V4-MEETING-CONTRIBUTIONS
 **Solicitante:** responsable del producto
 **Product Owner (aprueba):** responsable del producto
@@ -95,7 +95,7 @@ Acceso denegado, fuente parcial, revisión obsoleta y servicio no disponible tie
 
 ## 9. Diseno
 
-**Estado del diseno:** Borrador
+**Estado del diseno:** Aprobado
 **Fuente del diseno:** ../features/2026-12-03-meeting-contributions/design/index.html
 
 | Pantalla | Existe en diseño | Estados | Observaciones |
@@ -115,44 +115,44 @@ Graph, avisos externos, invitados y escritura Azure tienen dependencias propias 
 
 | ID | Origen | Criterio (Dado / Cuando / Entonces) | Tipo | Estado PO | Comentario PO |
 |---|---|---|---|---|---|
-| AC-01 | Proporcionado | Dada la base publicada, al consolidarla, se conservan cambios locales y pasan sus verificaciones existentes | regresión | Pendiente | Plan autorizado; formalización |
-| AC-02 | Propuesto IA | Dado un caso de adaptación, al enriquecer, su propósito y contexto autorizado están disponibles sin presuponer construcción nueva | positivo | Pendiente | - |
-| AC-03 | Propuesto IA | Dado un documento inaccesible o parcial, al agregarlo, la cobertura distingue ese estado y no declara lectura completa | negativo | Pendiente | - |
-| AC-04 | Propuesto IA | Dadas fuentes contradictorias, al revisar, se muestran ambas y la decisión humana queda asociada a su versión | positivo | Pendiente | - |
-| AC-05 | Propuesto IA | Dada una pregunta con respuesta, al reformular, se comparan textos y se aplica solo por confirmación conservando historia | positivo | Pendiente | - |
-| AC-06 | Propuesto IA | Dado un documento con aclaraciones, al analizarlo, las respuestas se proponen para preguntas identificadas sin confirmarse automáticamente | positivo | Pendiente | - |
-| AC-07 | Propuesto IA | Dada una pregunta con fecha y responsable, al consultar pendientes se clasifica por vencimiento; avisos siguen el canal acordado | borde | Pendiente | Canal pendiente |
-| AC-08 | Propuesto IA | Dado un invitado, al consultar o responder, solo puede acceder a preguntas personalmente asignadas y su contexto autorizado | negativo | Pendiente | Contrato invitado pendiente |
-| AC-09 | Propuesto IA | Dado un expediente sin Azure, al publicar reporte autorizado, obtiene identidad y enlace propios sin crear ticket | positivo | Pendiente | - |
-| AC-10 | Propuesto IA | Dado un reporte publicado, al publicar otra versión, se conserva la anterior y se verifica acceso al caso en ambas | regresión | Pendiente | - |
-| AC-11 | Propuesto IA | Dada una WBS, al preparar entrega, se incluyen solo tareas revisadas con responsable y horas registradas | negativo | Pendiente | - |
-| AC-12 | Propuesto IA | Dados los ejemplos de ambas calculadoras, al ejecutar sus reglas se reproducen sus resultados; reintentar publicación confirmada no duplica tareas | borde | Pendiente | Insumos y destino pendientes |
+| AC-01 | Proporcionado | Dada la base publicada, al consolidarla, se conservan cambios locales y pasan sus verificaciones existentes | regresión | Aceptado | Plan autorizado; formalización |
+| AC-02 | Propuesto IA | Dado un caso de adaptación, al enriquecer, su propósito y contexto autorizado están disponibles sin presuponer construcción nueva | positivo | Aceptado | - |
+| AC-03 | Propuesto IA | Dado un documento inaccesible o parcial, al agregarlo, la cobertura distingue ese estado y no declara lectura completa | negativo | Aceptado | - |
+| AC-04 | Propuesto IA | Dadas fuentes contradictorias, al revisar, se muestran ambas y la decisión humana queda asociada a su versión | positivo | Aceptado | - |
+| AC-05 | Propuesto IA | Dada una pregunta con respuesta, al reformular, se comparan textos y se aplica solo por confirmación conservando historia | positivo | Aceptado | - |
+| AC-06 | Propuesto IA | Dado un documento con aclaraciones, al analizarlo, las respuestas se proponen para preguntas identificadas sin confirmarse automáticamente | positivo | Aceptado | - |
+| AC-07 | Propuesto IA | Dada una pregunta con fecha y responsable, al consultar pendientes se clasifica por vencimiento; avisos siguen el canal acordado | borde | Aceptado | Canal pendiente |
+| AC-08 | Propuesto IA | Dado un invitado, al consultar o responder, solo puede acceder a preguntas personalmente asignadas y su contexto autorizado | negativo | Aceptado | Contrato invitado pendiente |
+| AC-09 | Propuesto IA | Dado un expediente sin Azure, al publicar reporte autorizado, obtiene identidad y enlace propios sin crear ticket | positivo | Aceptado | - |
+| AC-10 | Propuesto IA | Dado un reporte publicado, al publicar otra versión, se conserva la anterior y se verifica acceso al caso en ambas | regresión | Aceptado | - |
+| AC-11 | Propuesto IA | Dada una WBS, al preparar entrega, se incluyen solo tareas revisadas con responsable y horas registradas | negativo | Aceptado | - |
+| AC-12 | Propuesto IA | Dados los ejemplos de ambas calculadoras, al ejecutar sus reglas se reproducen sus resultados; reintentar publicación confirmada no duplica tareas | borde | Aceptado | Insumos y destino pendientes |
 
 ## 12. Escenarios De Prueba (Funcionales Y De Usuario)
 
 | ID | AC cubiertos | Tipo | Precondicion | Pasos | Resultado esperado | Datos | Nivel de prueba | Origen | Estado PO |
 |---|---|---|---|---|---|---|---|---|---|
-| ESC-01 | AC-01 | regresión | Base aaa9605 | Ejecutar check y suite | 536/536 de base; checkout intacto | DS-01 | integration | Propuesto IA | Pendiente |
-| ESC-02 | AC-02 | positivo | Caso de adaptación | Guardar propósito; generar propuesta | Contexto correcto sin acceso ampliado | DS-01 | integration | Propuesto IA | Pendiente |
-| ESC-03 | AC-03 | negativo | URL de acceso restringido | Capturar enlace; ver fuentes | Acceso requerido; sin lectura inventada | DS-02 | integration | Propuesto IA | Pendiente |
-| ESC-04 | AC-04 | positivo | Dos reglas enfrentadas | Analizar; resolver; cambiar fuente | Referencias y revisión de impacto | DS-02 | integration | Propuesto IA | Pendiente |
-| ESC-05 | AC-05 | positivo | Q-01 respondida | Solicitar reformulación; comparar; aplicar | Respuesta preservada; vigencia revisada | DS-03 | e2e | Propuesto IA | Pendiente |
-| ESC-06 | AC-06 | positivo | Aclaración adjunta | Analizar; aceptar una correspondencia | Solo la selección se incorpora | DS-03 | integration | Propuesto IA | Pendiente |
-| ESC-07 | AC-07 | borde | Preguntas con fechas | Consultar bandeja; ejecutar aviso acordado | Clasificación por fecha y sin duplicados | DS-03 | integration | Propuesto IA | Pendiente |
-| ESC-08 | AC-08 | negativo | Invitado con una pregunta | Ver su pregunta; intentar otro caso | Propia accesible; ajena denegada | DS-03 | integration | Propuesto IA | Pendiente |
-| ESC-09 | AC-09 | positivo | Prospecto sin ticket | Generar y abrir reporte | Enlace sin Azure y acceso por caso | DS-01 | e2e | Propuesto IA | Pendiente |
-| ESC-10 | AC-10 | regresión | Versión 1 publicada | Publicar v2; abrir v1 como otro actor | Histórico conserva contenido; acceso denegado | DS-01 | integration | Propuesto IA | Pendiente |
-| ESC-11 | AC-11 | negativo | Tarea pendiente y validada | Preparar entrega | Solo tarea validada con persona/horas | DS-04 | integration | Propuesto IA | Pendiente |
-| ESC-12 | AC-12 | borde | Calculadoras originales disponibles | Reproducir ejemplos; publicar dos veces | Resultado original y una sola publicación | DS-04 | UAT manual | Propuesto IA | Pendiente |
+| ESC-01 | AC-01 | regresión | Base aaa9605 | Ejecutar check y suite | 536/536 de base; checkout intacto | DS-01 | integration | Propuesto IA | Aceptado |
+| ESC-02 | AC-02 | positivo | Caso de adaptación | Guardar propósito; generar propuesta | Contexto correcto sin acceso ampliado | DS-01 | integration | Propuesto IA | Aceptado |
+| ESC-03 | AC-03 | negativo | URL de acceso restringido | Capturar enlace; ver fuentes | Acceso requerido; sin lectura inventada | DS-02 | integration | Propuesto IA | Aceptado |
+| ESC-04 | AC-04 | positivo | Dos reglas enfrentadas | Analizar; resolver; cambiar fuente | Referencias y revisión de impacto | DS-02 | integration | Propuesto IA | Aceptado |
+| ESC-05 | AC-05 | positivo | Q-01 respondida | Solicitar reformulación; comparar; aplicar | Respuesta preservada; vigencia revisada | DS-03 | e2e | Propuesto IA | Aceptado |
+| ESC-06 | AC-06 | positivo | Aclaración adjunta | Analizar; aceptar una correspondencia | Solo la selección se incorpora | DS-03 | integration | Propuesto IA | Aceptado |
+| ESC-07 | AC-07 | borde | Preguntas con fechas | Consultar bandeja; ejecutar aviso acordado | Clasificación por fecha y sin duplicados | DS-03 | integration | Propuesto IA | Aceptado |
+| ESC-08 | AC-08 | negativo | Invitado con una pregunta | Ver su pregunta; intentar otro caso | Propia accesible; ajena denegada | DS-03 | integration | Propuesto IA | Aceptado |
+| ESC-09 | AC-09 | positivo | Prospecto sin ticket | Generar y abrir reporte | Enlace sin Azure y acceso por caso | DS-01 | e2e | Propuesto IA | Aceptado |
+| ESC-10 | AC-10 | regresión | Versión 1 publicada | Publicar v2; abrir v1 como otro actor | Histórico conserva contenido; acceso denegado | DS-01 | integration | Propuesto IA | Aceptado |
+| ESC-11 | AC-11 | negativo | Tarea pendiente y validada | Preparar entrega | Solo tarea validada con persona/horas | DS-04 | integration | Propuesto IA | Aceptado |
+| ESC-12 | AC-12 | borde | Calculadoras originales disponibles | Reproducir ejemplos; publicar dos veces | Resultado original y una sola publicación | DS-04 | UAT manual | Propuesto IA | Aceptado |
 
 ## 13. Datos De Prueba
 
 | ID | Descripcion | Origen | Registros | Por que aplica (regla / AC) | Validado PO | Comentario PO |
 |---|---|---|---|---|---|---|
-| DS-01 | Caso ejemplo sin Azure, adaptación; editor ba y revisor reviewer de fixture vigente | Simulado IA | 1 caso y 2 actores | AC-01, AC-02, AC-09, AC-10 | Pendiente | - |
-| DS-02 | Documento A exige autorización; B permite operación libre; URL de login sin documento | Simulado IA | 2 textos y 1 URL simulada | AC-03, AC-04 | Pendiente | - |
-| DS-03 | Q-01 asignada a Persona B; Q-02 a Persona C; fechas relativas a reloj inyectado; documento de aclaración | Simulado IA | 2 preguntas | AC-05..AC-08 | Pendiente | - |
-| DS-04 | Tarea T-01 pendiente y T-02 validada con 4 horas manuales; resultados de calculadoras por incorporar | Simulado IA | 2 tareas | AC-11, AC-12 | Pendiente | AC-12 no tiene resultados originales aún |
+| DS-01 | Caso ejemplo sin Azure, adaptación; editor ba y revisor reviewer de fixture vigente | Simulado IA | 1 caso y 2 actores | AC-01, AC-02, AC-09, AC-10 | Si | - |
+| DS-02 | Documento A exige autorización; B permite operación libre; URL de login sin documento | Simulado IA | 2 textos y 1 URL simulada | AC-03, AC-04 | Si | - |
+| DS-03 | Q-01 asignada a Persona B; Q-02 a Persona C; fechas relativas a reloj inyectado; documento de aclaración | Simulado IA | 2 preguntas | AC-05..AC-08 | Si | - |
+| DS-04 | Tarea T-01 pendiente y T-02 validada con 4 horas manuales; resultados de calculadoras por incorporar | Simulado IA | 2 tareas | AC-11, AC-12 | Si | AC-12 no tiene resultados originales aún |
 
 ## 14. Mapa De Cobertura
 
@@ -181,16 +181,16 @@ Los errores no imprimen credenciales ni contenido de otro expediente.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Q-01 | Pregunta | Avisos | Canal de recordatorio | Correo + Teams + bandeja | Integración incorrecta | No | PO | «1 y 3», formulario Codex 2026-12-03 | Respondida |
 | Q-02 | Pregunta | Azure | Alcance de organizaciones | Lista autorizada explícita | Acceso a destino incorrecto | No | PO | «Varias organizaciones autorizadas», formulario Codex 2026-12-03 | Respondida |
-| Q-03 | Pregunta | Estimación | Cronograma general y regla dependencias 5% | Usar originales | Fórmulas inventadas | Si | PO | docs/estrella indicada; DEV PERT encontrada, segundo PDF es ficha de contexto | Abierta |
-| Q-04 | Pregunta | Graph | Aprobar contrato delegado del mismo tenant | Reutilizar historia SharePoint | Permisos y sesión | Si | PO | Propuesto en contrato | Abierta |
-| Q-05 | Pregunta | Invitados | Aprobar acceso limitado propuesto | Solo asignación personal | Exposición de datos | Si | PO | Propuesto en contrato | Abierta |
-| Q-06 | Pregunta | Contrato | Aprobar CP2, escenarios y datos propuestos | Aprobar por entrega; excluir dependencias no resueltas | Falta contrato citable | Si | PO | Pendiente de presentar paquete terminado | Abierta |
+| Q-03 | Diferida | Estimación | Cronograma general y regla dependencias 5% | Usar originales; subtotal comprobado y ajuste manual explícito entretanto | Fórmulas inventadas | No | PO | Frontera pendiente aprobada con «que sigue apruebo todo»; no bloquea entregas locales; bloquea cálculo automático no documentado | Diferida |
+| Q-04 | Pregunta | Graph | Aprobar contrato delegado del mismo tenant | Reutilizar historia SharePoint | Permisos y sesión | No | PO | Contrato aprobado: «que sigue apruebo todo»; activación con configuración real pendiente | Respondida |
+| Q-05 | Pregunta | Invitados | Aprobar acceso limitado propuesto | Solo asignación personal | Exposición de datos | No | PO | Aprobado: «que sigue apruebo todo» | Respondida |
+| Q-06 | Pregunta | Contrato | Aprobar CP2, escenarios y datos propuestos | Implementar por entregas | Falta contrato citable | No | PO | «que sigue apruebo todo», conversación Codex 2026-12-03 | Respondida |
 
 ## 18. Dependencias Y Riesgos
 
 Q-01 solo bloquea avisos externos; Q-02 ampliación/escritura Azure; Q-03 calculadoras;
 Q-04 Graph; Q-05 invitados. Separar historias por entrega al aprobar alcance parcial.
-Q-06 bloquea código productivo nuevo. E0 no depende de estas decisiones.
+Q-06 está resuelta; habilita código tras el gate. Q-03 es dependencia diferida del cálculo no documentado; el subtotal DEV y planning manual sí están especificados.
 
 ## 19. Estrategia De Pruebas TDD
 
@@ -209,11 +209,11 @@ en entregas; no se compromete calendario sin calculadoras y decisiones de alcanc
 
 ## 22. Aprobacion Del Product Owner
 
-**Decision del PO:** Pendiente
-**Aprobado por (nombre y rol):** -
-**Fecha de aprobacion:** -
-**Evidencia de aprobacion (cita y canal):** «hazlo», conversación Codex 2026-12-03, aprueba el plan previo; aprobación específica de esta versión contractual pendiente.
-**Version aprobada:** plan conversacional; historia v1 pendiente
+**Decision del PO:** Aprobada
+**Aprobado por (nombre y rol):** Solicitante, responsable del producto
+**Fecha de aprobacion:** 2026-12-03
+**Evidencia de aprobacion (cita y canal):** «que sigue apruebo todo», solicitante, conversación Codex 2026-12-03, después de presentar CP2, diseños, escenarios, datos y fronteras de integración.
+**Version aprobada:** v1 y sus contratos por entregas; las reglas externas no documentadas conservan la frontera pendiente aprobada.
 
 ## 23. Revisiones
 
@@ -225,3 +225,7 @@ en entregas; no se compromete calendario sin calculadoras y decisiones de alcanc
 
 No aplica: se solicitó implementación, no cotización. Las horas de producto se calcularán
 con las dos herramientas existentes cuando estén disponibles. No se fabrican resultados.
+
+## Aprobación de ejecución registrada
+
+El solicitante aprobó explícitamente todo el paquete después de su presentación. Se aceptan los diseños, AC, escenarios y datos sintéticos propuestos. Las integraciones se desarrollan con adaptadores deterministas y permanecen deshabilitadas hasta configurar conexiones reales. La falta de regla del 5% y cronograma general no se resuelve por inferencia: se implementa el subtotal DEV verificado y el planning manual, dejando el cálculo no documentado como dependencia operativa. No se declara completado AC-12 hasta cumplir su evidencia.

@@ -1,0 +1,22 @@
+✔ HTTP import binds the full Azure target, preserves refresh target and enforces revoked grants (67.244959ms)
+✔ case_view_marks_discovery_when_no_azure_source (61.179625ms)
+✔ discovery_accept_requires_approval_quote (17.165625ms)
+✔ azure_link_attaches_ticket_to_same_case_with_audit (20.2895ms)
+✔ azure_link_keeps_acceptance_without_reconciliation (25.796209ms)
+✔ functional_hash_ignores_only_discovery_link_sources (0.752ms)
+✔ azure_link_is_idempotent_per_request (28.414291ms)
+✔ azure_link_rejected_until_case_accepted (17.025416ms)
+✔ azure_link_rejects_ticket_linked_to_other_case (36.264583ms)
+✔ azure_link_rejects_foreign_missing_or_unavailable (28.306625ms)
+✔ azure_link_forbidden_without_editor_role (14.368584ms)
+✔ azure_link_already_linked_case_is_rejected (24.24825ms)
+✔ azure_link_concurrent_same_ticket_links_exactly_once (35.664625ms)
+✔ import_azure_returns_case_linked_from_discovery (19.5045ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 396.302458

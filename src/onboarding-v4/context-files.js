@@ -7,6 +7,7 @@ import {syncQuestionChanges} from './question-state.js';
 import {contextSourceRecords,getContextSelection,ensureContextState,applyContextSelection,replaceContextSelectionSource} from './context-state.js';
 import {ContextExtractor,contextMediaType,CONTEXT_MAX_BYTES} from './context-extractor.js';
 import {ContextUrlCapture,validateContextUrl} from './context-url.js';
+import {contextCoverageSummary} from './context-coverage.js';
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -92,8 +93,9 @@ export class ContextFileService{
    if(!entity){entity={id:randomUUID(),caseId:id,name,...(origin?{origin:clone(origin)}:{}),createdBy:actor.id,createdAt:now(),activeVersion:version,versions:[]};state.contextFiles.push(entity);}
    const sourceId=`FILE-${entity.id}-v${version}`,job=this.makeJob(state,actor,{kind:'extract',fileId:entity.id,version,inputHash:hash({originalHash,name})});
    await this.writeOriginal(id,entity.id,version,bytes);
-   entity.versions.push({version,sourceId,originalHash,sizeBytes:bytes.length,mediaType,createdBy:actor.id,createdAt:now(),extractionJobId:job.id,status:'queued',extractedHash:null,extractor:null,fragmentCount:0,coverage:emptyCoverage(),errorCode:null,storedName:name});entity.activeVersion=version;
-   replaceContextSelectionSource(state,old?.sourceId,sourceId,actor);return {fileId:entity.id,version,jobId:job.id};
+   entity.versions.push({version,sourceId,candidate:Boolean(old),originalHash,sizeBytes:bytes.length,mediaType,createdBy:actor.id,createdAt:now(),extractionJobId:job.id,status:'queued',extractedHash:null,extractor:null,fragmentCount:0,coverage:emptyCoverage(),errorCode:null,storedName:name});if(old){entity.pendingVersion=version;}else entity.activeVersion=version;
+   // Replacement becomes effective only after complete extraction or explicit partial promotion.
+   return {fileId:entity.id,version,jobId:job.id};
   });if(!r.replayed)this.schedule(r.state,r.result,actor);return this.response(r.state,r.result);
  }
  async registerUrl(id,actor,input){
@@ -102,11 +104,11 @@ export class ContextFileService{
  }
  startCapture(state,actor,entity){
   const urlId=entity.id,old=`URL-${entity.id}-v${entity.activeVersion}`,version=entity.captures.length+1,sourceId=`URL-${entity.id}-v${version}`,job=this.makeJob(state,actor,{kind:'capture',urlId,version,inputHash:hash({url:entity.originalUrl,version})});
-  entity.captures.push({version,sourceId,originalUrl:entity.originalUrl,finalUrl:null,redirectChain:[],requestedBy:actor.id,requestedAt:now(),capturedAt:null,captureJobId:job.id,status:'queued',httpStatus:null,mediaType:null,sizeBytes:0,originalHash:null,extractedHash:null,extractor:null,fragmentCount:0,coverage:emptyCoverage(),errorCode:null});entity.activeVersion=version;replaceContextSelectionSource(state,old,sourceId,actor);return {urlId,version,jobId:job.id,sourceId};
+  entity.captures.push({version,sourceId,candidate:entity.activeVersion>0,originalUrl:entity.originalUrl,finalUrl:null,redirectChain:[],requestedBy:actor.id,requestedAt:now(),capturedAt:null,captureJobId:job.id,status:'queued',httpStatus:null,mediaType:null,sizeBytes:0,originalHash:null,extractedHash:null,extractor:null,fragmentCount:0,coverage:emptyCoverage(),errorCode:null});if(entity.activeVersion>0)entity.pendingVersion=version;else{entity.activeVersion=version;replaceContextSelectionSource(state,old,sourceId,actor);}return {urlId,version,jobId:job.id,sourceId};
  }
  async captureUrl(id,actor,urlId,input){
   exact(input,['expectedRevision','clientRequestId']);const r=await this.mutate(id,actor,input,'context-url-capture',{urlId},state=>{
-   const entity=state.contextUrls.find(u=>u.id===urlId&&!u.deletedAt);if(!entity)fail(404,'context-not-found','Enlace no encontrado en este expediente.');this.quota(state,{newVersion:true,bytes:CONTEXT_MAX_BYTES});
+   const entity=state.contextUrls.find(u=>u.id===urlId&&!u.deletedAt);if(!entity)fail(404,'context-not-found','Enlace no encontrado en este expediente.');if(entity.captures.some(c=>c.provider==='microsoft-drive'))fail(409,'document-connection-required','Importa de nuevo desde Documentos Microsoft para conservar la conexión autenticada.');this.quota(state,{newVersion:true,bytes:CONTEXT_MAX_BYTES});
    const {sourceId,...result}=this.startCapture(state,actor,entity);return result;
   });if(!r.replayed)this.schedule(r.state,r.result,actor);return this.response(r.state,r.result);
  }
@@ -115,8 +117,9 @@ export class ContextFileService{
  /** Retiro lógico: fuera de selección; trabajos en curso cancelados sin publicar; evidencia conservada. */
  retireEntity(state,actor,kind,entity){
   const at=now(),prefix=`${kind==='file'?'FILE':'URL'}-${entity.id}-v`,cancelled=[];
-  entity.deletedAt=at;entity.deletedBy=actor.id;
+  entity.deletedAt=at;entity.deletedBy=actor.id;entity.pendingVersion=null;
   for(const job of state.contextFileJobs)if((kind==='file'?job.fileId:job.urlId)===entity.id&&busy(job)){job.status='cancelled';job.finishedAt=at;job.errorCode='source-deleted';cancelled.push(job.id);}
+  for(const intent of state.contextImportIntents||[])if(intent.sourceId.startsWith(prefix)&&!['applied','failed','cancelled'].includes(intent.state))intent.state='cancelled';
   for(const record of entity.versions||entity.captures||[])if(['queued','extracting','capturing','running'].includes(record.status))record.status='cancelled';
   const selection=getContextSelection(state);if(selection.selectedSourceIds.some(id=>id.startsWith(prefix)))applyContextSelection(state,selection.selectedSourceIds.filter(id=>!id.startsWith(prefix)),actor);
   return cancelled;
@@ -136,7 +139,7 @@ export class ContextFileService{
  async replaceUrl(id,actor,urlId,input){
   exact(input,['expectedRevision','clientRequestId','url']);const url=validateContextUrl(input.url,{deniedHosts:this.urlCapture.deniedHosts||[]}).href;
   const r=await this.mutate(id,actor,input,'context-url-replace',{urlId},state=>{
-   const old=this.activeEntity(state,'url',urlId),wasSelected=getContextSelection(state).selectedSourceIds.some(s=>s.startsWith(`URL-${old.id}-v`));
+   const old=this.activeEntity(state,'url',urlId);if(old.captures.some(c=>c.provider==='microsoft-drive'))fail(409,'document-connection-required','Importa el enlace desde Documentos Microsoft.');const wasSelected=getContextSelection(state).selectedSourceIds.some(s=>s.startsWith(`URL-${old.id}-v`));
    const cancelledJobs=this.retireEntity(state,actor,'url',old);old.replacedAt=now();
    this.quota(state,{newSource:true,newVersion:true,bytes:CONTEXT_MAX_BYTES});
    const entity={id:randomUUID(),caseId:id,name:old.name,...(old.displayName?{displayName:old.displayName}:{}),originalUrl:url,replaces:old.id,createdBy:actor.id,createdAt:now(),activeVersion:0,captures:[]};
@@ -156,6 +159,12 @@ export class ContextFileService{
    if(this.pending.size>=20)fail(429,'context-busy','La cola de extracción está llena.');const job=this.makeJob(state,actor,{kind:'extract',fileId,version,inputHash:hash({originalHash:record.originalHash,name:record.storedName||entity.name})});job.extractorIdentity=clone(identity);record.extractor=clone(identity);record.extractionJobId=job.id;record.status='queued';record.errorCode=null;return {fileId,version,jobId:job.id};
   });if(!r.replayed)this.schedule(r.state,r.result,actor);return {caseRevision:r.state.revision,job:publicJob(r.state.contextFileJobs.find(j=>j.id===r.result.jobId))};
  }
+ completeImportIntent(state,actor,entity,record,{acceptPartial=false}={}){const intent=(state.contextImportIntents||[]).find(i=>i.sourceId===record.sourceId&&['waiting','awaiting-partial-confirmation'].includes(i.state));if(!intent||entity.deletedAt)return;if(record.status==='ready'||record.status==='partial'&&acceptPartial){const selection=getContextSelection(state);if(!selection.selectedSourceIds.includes(record.sourceId))applyContextSelection(state,[...selection.selectedSourceIds,record.sourceId],actor);intent.state='applied';}else if(record.status==='partial'){intent.state='awaiting-partial-confirmation';entity.pendingVersion=record.version;}else if(['failed','unsupported'].includes(record.status))intent.state='failed';}
+ promoteVersion(state,actor,entity,record){const old=(entity.versions||entity.captures||[]).find(v=>v.version===entity.activeVersion);entity.activeVersion=record.version;entity.pendingVersion=null;record.candidate=false;replaceContextSelectionSource(state,old?.sourceId,record.sourceId,actor);this.completeImportIntent(state,actor,entity,record,{acceptPartial:true});}
+ async promote(id,actor,kind,entityId,input){
+  exact(input,['expectedRevision','clientRequestId','version','acceptPartial']);if(input.acceptPartial!==true||!Number.isSafeInteger(input.version))fail(400,'context-input','Confirma explícitamente la cobertura parcial.');
+  const r=await this.mutate(id,actor,input,'context-source-promote',{kind,entityId},state=>{const entity=this.activeEntity(state,kind,entityId),record=(entity.versions||entity.captures).find(v=>v.version===input.version);if(entity.pendingVersion!==input.version||record?.status!=='partial'||!record.extractedHash||!record.fragmentCount)fail(409,'context-promote','La versión parcial ya no está pendiente o no tiene texto verificable.');this.promoteVersion(state,actor,entity,record);return {...(kind==='file'?{fileId:entityId}:{urlId:entityId}),sourceId:record.sourceId};});return {...this.response(r.state,r.result),sourceId:r.result.sourceId};
+ }
  async select(id,actor,input){exact(input,['expectedRevision','clientRequestId','selectedSourceIds']);const r=await this.mutate(id,actor,input,'context-selection',null,state=>{applyContextSelection(state,input.selectedSourceIds,actor);return {};});return {caseRevision:r.state.revision,selection:getContextSelection(r.state)};}
  locate(state,job){const entity=job.fileId?state.contextFiles.find(f=>f.id===job.fileId):state.contextUrls.find(u=>u.id===job.urlId);return {entity,record:(entity?.versions||entity?.captures||[]).find(v=>v.version===job.version)};}
  schedule(state,result,actor){
@@ -163,7 +172,7 @@ export class ContextFileService{
   const work=this.queue.then(()=>this.run(state.id,jobId,actor,controller.signal)).catch(()=>{}).finally(()=>this.pending.delete(jobId));this.queue=work;
  }
  async updateJob(id,jobId,actor,change,{authorize=true}={}){
-  return this.store.serial(async()=>{const before=authorize?await this.get(id,actor,{edit:true}):await this.store.read(id);if(!before)return null;const state=ensureContextState(clone(before)),job=state.contextFileJobs.find(j=>j.id===jobId);if(!job)return null;const {entity,record}=this.locate(state,job);if(!record||entity?.deletedAt)return null;await change(state,job,entity,record);await this.commit(before,state,'context-job',actor);return state;});
+  return this.store.serial(async()=>{const before=authorize?await this.get(id,actor,{edit:true}):await this.store.read(id);if(!before)return null;const state=ensureContextState(clone(before)),job=state.contextFileJobs.find(j=>j.id===jobId);if(!job)return null;const {entity,record}=this.locate(state,job);if(!record||entity?.deletedAt||job.status==='cancelled')return null;await change(state,job,entity,record);await this.commit(before,state,'context-job',actor);return state;});
  }
  async run(id,jobId,originalActor,signal){
   const configured=this.users.find(u=>u.id===originalActor.id),actor=configured?{...originalActor,roles:configured.roles}:originalActor;
@@ -190,11 +199,12 @@ export class ContextFileService{
     const raw=validated.fragments,extractedHash=hash(raw),fragments=raw.map((f,i)=>({...f,id:`${r.sourceId}-f${i+1}`,sourceId:r.sourceId,version:r.version,originalHash:r.originalHash,extractedHash,ordinal:i+1,textHash:hash(f.text)}));
     const dir=await this.directory(id,e.id,r.version),file=path.join(dir,'fragments.json'),temp=file+'.'+randomUUID()+'.pending';try{await writeFile(temp,JSON.stringify({schema:'onboarding.v4.context-fragments.v1',fragments}),{mode:0o600,flag:'wx'});await rename(temp,file);}finally{await rm(temp,{force:true}).catch(()=>{});}
     Object.assign(r,{status:validated.status,mediaType:r.mediaType||validated.mediaType,extractedHash,extractor:validated.extractor,fragmentCount:fragments.length,coverage:validated.coverage,errorCode:validated.errorCode||null});
+    if(validated.status==='ready'&&e.pendingVersion===r.version)this.promoteVersion(_s,actor,e,r);this.completeImportIntent(_s,actor,e,r);
     Object.assign(j,{status:validated.status==='ready'?'completed':validated.status,stage:'finished',finishedAt:now(),processedUnits:validated.coverage.processedUnits,totalUnits:validated.coverage.discoveredUnits,errorCode:r.errorCode});
    });await this.notifyChanged(id);
   }catch(e){
    const code=typeof e.code==='string'&&/^[a-z][a-z0-9-]{0,80}$/.test(e.code)?e.code:'context-processing-failed';
-   await this.updateJob(id,jobId,actor,(_s,j,_e,r)=>{r.status=e.status===415?'unsupported':'failed';r.errorCode=code;Object.assign(j,{status:r.status,stage:'finished',finishedAt:now(),errorCode:code});},{authorize:false}).catch(()=>{});
+   await this.updateJob(id,jobId,actor,(_s,j,_e,r)=>{r.status=e.status===415?'unsupported':'failed';r.errorCode=code;this.completeImportIntent(_s,actor,_e,r);Object.assign(j,{status:r.status,stage:'finished',finishedAt:now(),errorCode:code});},{authorize:false}).catch(()=>{});
   }
  }
  validateExtraction(value){
@@ -243,11 +253,11 @@ export class ContextFileService{
   if(currentRecord?.originalHash!==record.originalHash)fail(409,'context-integrity','La versión cambió durante la lectura.');return {body,contentType,fileName:name,disposition:disposition(name,mode)};
  }
  async project(id,actor){
-  await this.ready;const state=await this.get(id,actor),selection=getContextSelection(state),sources=contextSourceRecords(state).map(s=>({id:s.id,kind:s.kind,name:s.displayName||s.name,version:s.version,contentHash:s.contentHash,status:s.status,selected:selection.selectedSourceIds.includes(s.id),selectable:!s.retired,retired:Boolean(s.retired),coverage:typeof s.coverage==='string'?{partial:s.coverage!=='complete',limitations:s.coverage==='not-read'?['Fuente sin texto extraído.']:[]}:s.coverage}));
+  await this.ready;const state=await this.get(id,actor),selection=getContextSelection(state),sources=contextSourceRecords(state).map(s=>({id:s.id,kind:s.kind,name:s.displayName||s.name,version:s.version,contentHash:s.contentHash,status:s.status,selected:selection.selectedSourceIds.includes(s.id),selectable:!s.retired&&!s.pending,active:s.active!==false,pending:Boolean(s.pending),retired:Boolean(s.retired),coverage:typeof s.coverage==='string'?{partial:s.coverage!=='complete',limitations:s.coverage==='not-read'?['Fuente sin texto extraído.']:[]}:s.coverage}));
   const base=CHAT_FIELDS.filter(key=>state.functional[key]!==undefined).map(key=>({id:`case.${id}.${key}`,kind:'case-field',name:key,version:state.functionalVersion,contentHash:hash(state.functional[key]),status:'ready',selected:true,selectable:false,coverage:{partial:false,limitations:[]}}));
   const analysisJobs=(state.contextJobs||[]).map(j=>publicJob({...j,kind:'analyze',fileId:null,urlId:null,version:null,diagnosisJobId:j.id,requestedBy:j.actorId,status:j.status==='in-progress'?'running':j.status,stage:j.status==='queued'?'queued':j.status==='in-progress'?'analyzing':'finished'}));
   const currentGraph=state.contextGraphs?.at(-1);
-  return {caseRevision:state.revision,selection,files:(state.contextFiles||[]).map(publicEntity),urls:(state.contextUrls||[]).map(publicEntity),sources:[...base,...sources],jobs:[...(state.contextFileJobs||[]).map(publicJob),...analysisJobs],currentGraphId:currentGraph?.id||null,coverage:{partial:sources.some(s=>s.selected&&s.status!=='ready'),limitations:[]}};
+  return {caseRevision:state.revision,selection,coverageSummary:contextCoverageSummary(state),files:(state.contextFiles||[]).map(publicEntity),urls:(state.contextUrls||[]).map(publicEntity),sources:[...base,...sources],jobs:[...(state.contextFileJobs||[]).map(publicJob),...analysisJobs],currentGraphId:currentGraph?.id||null,coverage:{partial:sources.some(s=>s.selected&&s.status!=='ready'),limitations:[]}};
  }
  async job(id,actor,jobId){await this.ready;const state=await this.get(id,actor),job=(state.contextFileJobs||[]).find(j=>j.id===jobId);if(!job)fail(404,'context-job-not-found','Trabajo no encontrado.');return {job:publicJob(job),caseRevision:state.revision};}
  async recover(){

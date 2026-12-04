@@ -1,0 +1,11 @@
+✔ document results match questions with verified citations and never confirm answers (14.863083ms)
+✔ unread citations fail without creating proposals (8.392167ms)
+✔ late document result becomes obsolete when selected question changes (9.14075ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.059333

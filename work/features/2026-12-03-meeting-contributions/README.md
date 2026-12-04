@@ -1,31 +1,19 @@
-# Aportaciones de reuniones · Paquete de revisión
+# Aportaciones de reuniones · Implementación
 
-**Plan autorizado:** «hazlo», conversación Codex del 2026-12-03.
-**Estado:** E0 ejecutado; contrato técnico CP2 y diseño concretos en revisión.
+**Aprobación:** «que sigue apruebo todo», conversación Codex, D-04.
+**Estado:** entrega local implementada y validada: V4 632/632 y People 30/30. Activación productiva pendiente.
 
-- [Abrir diseño y navegación del paquete](design/index.html).
-- [Historia, criterios, escenarios y datos](../../stories/2026-12-03-meeting-contributions.md).
-- [CP2](cp2-spec.md), [plan de ejecución](cp3-implementation-plan.md), [decisiones](decision-log.md).
-- [Contexto y fuentes](contracts/context-sources.md).
-- [Preguntas y colaboración](contracts/questions-collaboration.md).
-- [Reportes y planning](contracts/reports-planning.md).
-- [Calculadoras: revisión de fuentes](contracts/calculators.md).
-- [Verificación ejecutada](cp4-validation.md): base 536/536, check correcto y smoke público 7/7.
+- [Contrato aprobado](cp2-spec.md) y [historia LISTA](../../stories/2026-12-03-meeting-contributions.md).
+- [Evidencia de implementación](cp4-validation.md) y [estado de cierre](cp5-closure.md).
+- [Continuación en Cursor y activaciones](runtime-runbook.md).
+- [Diseños y recorridos aprobados](design/index.html).
+- [Decisiones de contexto](adr-context-bindings.md) y [decisiones de integraciones](adr-integrations.md).
+- [Calculadoras y evidencia documental](contracts/calculators.md).
 
-Trabajo aislado en `feat/v4-meeting-contributions-20261203`, base `aaa9605`.
-Los cambios del checkout principal se conservaron. No se modificó código productivo ni se
-publicaron las ampliaciones. Las capturas que produjo la suite de base se conservan como
-evidencia de esta ejecución; los archivos históricos se restauran al contenido de la base.
+Rama `feat/v4-meeting-contributions-20261203`, base `aaa9605`, en el worktree aislado
+`.runtime/v4-meeting-contributions`. El checkout principal conserva sus cambios.
 
-## Alcance listo para decisión
-
-Las entregas locales pueden aprobarse independientemente de las conexiones de producción.
-Responder al canal, alcance Azure o ubicación de archivos no constituye aprobación del CP2:
-el estado y cita de esa aprobación se registrarán explícitamente cuando exista.
-
-## Insumos de estimación
-
-La carpeta indicada por el solicitante contiene una calculadora DEV PERT y una ficha de
-contexto. Se comprobó la aritmética de las 49 filas DEV: PERT + 10% unitarias sin redondeos
-intermedios. El 5% de dependencias y la calculadora de cronograma general siguen pendientes
-de confirmar. Ver el contrato de calculadoras para evidencia y ejemplos sintéticos.
+Las conexiones reales de Microsoft, correo/Teams y los destinos Azure requieren configuración
+privada. El cálculo automático de calendario y la regla de dependencias 5% no se inventan:
+se implementó el subtotal DEV verificado y planificación manual. La escritura Azure permanece
+en A1 (borrador local); A2 requiere su contrato de campos/identidades antes de activarse.

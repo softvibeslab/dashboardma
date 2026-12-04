@@ -1,0 +1,44 @@
+✖ HTTP import binds the full Azure target, preserves refresh target and enforces revoked grants (57.227542ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.797791
+
+✖ failing tests:
+
+test at test/v4-azure-multiorg-http.test.js:5:1
+✖ HTTP import binds the full Azure target, preserves refresh target and enforces revoked grants (57.227542ms)
+  AssertionError [ERR_ASSERTION]: selector only exposes destinations permitted by both registries
+  + actual - expected
+
+  + [
+  +   {
+  +     id: 'one',
+  +     label: 'one',
+  +     organization: 'https://dev.azure.com/one',
+  +     projects: [
+  +       {
+  +         canRead: true,
+  +         canWrite: false,
+  +         project: 'Demo'
+  +       }
+  +     ]
+  +   }
+  + ]
+  - []
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-azure-multiorg-http.test.js:19:248)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { id: 'one', label: 'one', organization: 'https://dev.azure.com/one', projects: [Array] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

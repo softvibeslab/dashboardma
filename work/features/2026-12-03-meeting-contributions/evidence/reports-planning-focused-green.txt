@@ -1,0 +1,36 @@
+✔ PERT uses unrounded rational arithmetic and no automatic 5 percent (2.071875ms)
+✔ PERT rounds half up only for display and sums exact rows (0.114625ms)
+✔ PERT distinguishes missing values, explicit zero and manual dependency adjustment (0.108542ms)
+✔ PERT rejects invalid decimals, order, factors and silent dependency assumptions (0.256583ms)
+✔ requirement approval does not change base PERT arithmetic (0.13575ms)
+✔ discovery_report_generates_publishes_and_records_visible_stages (108.018084ms)
+✔ discovery_report_publishes_with_pending_summary_when_hermes_down (82.302625ms)
+✔ report_requires_editor_and_supports_discovery_without_azure (7.346875ms)
+✔ published_report_is_served_behind_session_with_exact_ids (28.312792ms)
+✔ http_flow_starts_report_shows_progress_and_auto_runs_after_enrichment (56.268791ms)
+✔ auto_publishes_once_after_azure_enrichment_when_toggle_is_on (149.4905ms)
+✔ enrich_config_accepts_discovery_report_toggle_with_safe_default (3.018708ms)
+✔ approved meeting routes expose planning and report versions with authenticated HTML (47.665666ms)
+✔ planning browser completes WBS review, manual hours and precise DEV subtotal at desktop/mobile (709.652833ms)
+✔ planning requires reviewed WBS, hours then manual dates without invented calendar (21.580125ms)
+✔ planning rejects cycles, missing references, unauthorized owner and invalid date (7.222875ms)
+✔ planning changes invalidate review and replay is idempotent (5.293208ms)
+✔ planning stores exact PERT subtotal independently from manual dates (5.917416ms)
+✔ local Azure delivery requires accepted handoff and never claims remote publication (5.36425ms)
+✔ accepted local Azure preview freezes reviewed tasks and replays without external writes (15.960083ms)
+✔ planning honors Azure connection revocation on reads and actions (6.210541ms)
+✔ report history distinguishes failed attempts, immutable versions and unsafe URLs (0.579625ms)
+✔ discovery report without Azure publishes immutable case versions (24.984208ms)
+✔ report API and HTML enforce per-case access and replay actor binding (9.207708ms)
+✔ report body and summary use one admitted snapshot (10.316625ms)
+✔ numeric aliases pin their original Azure tuple across organizations (29.155791ms)
+✔ published files never survive deleted-case access and reject path traversal (16.426333ms)
+✔ auto report never substitutes an unrelated editor (4.127583ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 761.195125

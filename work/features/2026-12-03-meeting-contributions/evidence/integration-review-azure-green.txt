@@ -1,0 +1,30 @@
+✔ configured connector reads only its registered organization and project (12.262625ms)
+✔ attachment retrieval selects the source connection and rechecks revoked access before releasing bytes (2.407125ms)
+✔ scoped Azure preserves a missing work item as 404 without exposing upstream content (0.223583ms)
+✔ an explicit mismatched Azure target never falls back to legacy import validation (0.283291ms)
+✔ HTTP import binds the full Azure target, preserves refresh target and enforces revoked grants (80.726125ms)
+✔ case_view_marks_discovery_when_no_azure_source (69.767209ms)
+✔ discovery_accept_requires_approval_quote (21.63075ms)
+✔ azure_link_attaches_ticket_to_same_case_with_audit (22.422667ms)
+✔ azure_link_keeps_acceptance_without_reconciliation (25.278417ms)
+✔ functional_hash_ignores_only_discovery_link_sources (0.622417ms)
+✔ azure_link_is_idempotent_per_request (28.79775ms)
+✔ azure_link_rejected_until_case_accepted (14.778375ms)
+✔ azure_link_rejects_ticket_linked_to_other_case (17.376334ms)
+✔ azure_link_rejects_foreign_missing_or_unavailable (23.425458ms)
+✔ azure_link_forbidden_without_editor_role (11.185375ms)
+✔ azure_link_already_linked_case_is_rejected (16.906125ms)
+✔ azure_link_concurrent_same_ticket_links_exactly_once (25.960292ms)
+✔ import_azure_returns_case_linked_from_discovery (21.171958ms)
+✔ legacy duplicate import checks case access before returning another creators case (7.369166ms)
+✔ legacy selection rejects partial and contradictory explicit destinations before remote calls (2.150334ms)
+✔ case-insensitive canonical Azure organization cannot link a legacy resource to a second case (10.535666ms)
+✔ legacy conflicting link does not disclose an inaccessible existing case (9.89375ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 414.351833

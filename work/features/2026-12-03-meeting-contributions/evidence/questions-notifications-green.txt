@@ -1,0 +1,12 @@
+✔ dual outbox deduplicates concurrent evaluation and never retries uncertain channels (12.972209ms)
+✔ disabled and unapproved policies send nothing; missing authorized destinations are pending configuration (4.95075ms)
+✔ changed assignment cancels queued reminders and safe failure never repeats the successful channel (2.7655ms)
+✔ dry run remains visibly simulated and restart marks sending unknown (3.636458ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.201875

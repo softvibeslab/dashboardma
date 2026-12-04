@@ -17,6 +17,7 @@ export function resolveV4Runtime(env = {}) {
   return {
     usersFile: select('IDENTITY_ROLES_FILE'),
     teamDirectoryFile: own('V4_TEAM_DIRECTORY_FILE', ''),
+    azureConnectionsFile: own('V4_AZURE_CONNECTIONS_FILE', ''),
     contextExtractorSocket: own('V4_CONTEXT_EXTRACTOR_SOCKET', ''),
     contextUrlDeniedHosts: own('V4_CONTEXT_URL_DENIED_HOSTS', '').split(',').map(h=>h.trim()).filter(Boolean),
     // Allowlist de administración (E2): `tid:oid` de SSO o id de identidad V4, separados por coma.

@@ -30,14 +30,15 @@ async function fixture(t,{generate}={}){
  return {state,caseStore,service,session,calls,captures,send,read,finish};
 }
 
-test('message contract accepts a question target only for ask without a functional draft',()=>{
+test('message contract accepts scoped ask or propose without a functional draft',()=>{
  assert.equal(validateMessageInput(input(0,{questionId:'Q-one'})).questionId,'Q-one');
- for(const extra of [{questionId:'Q-one',intent:'propose'},{questionId:'Q-one',draft:{}},{questionId:'Q-one',draft:null},{questionId:''},{questionId:22},{questionId:'../other'}])assert.throws(()=>validateMessageInput(input(0,extra)),e=>e.code==='invalid-input');
+ assert.equal(validateMessageInput(input(0,{questionId:'Q-one',intent:'propose'})).intent,'propose');
+ for(const extra of [{questionId:'Q-one',intent:'propose',section:'need'},{questionId:'Q-one',draft:{}},{questionId:'Q-one',draft:null},{questionId:''},{questionId:22},{questionId:'../other'}])assert.throws(()=>validateMessageInput(input(0,extra)),e=>e.code==='invalid-input');
 });
 
-test('question chat validates the target before inference and rejects mutation intent or unsaved drafts',async t=>{
+test('question chat validates the target before inference and rejects other sections or unsaved drafts',async t=>{
  const f=await fixture(t);
- for(const extra of [{questionId:'Q-missing'},{questionId:'Q-one',intent:'propose'},{questionId:'Q-one',draft:{}},{questionId:'Q-one',draft:null}])await assert.rejects(()=>f.send(extra),e=>['question-not-found','invalid-input'].includes(e.code));
+ for(const extra of [{questionId:'Q-missing'},{questionId:'Q-one',intent:'propose',section:'need'},{questionId:'Q-one',draft:{}},{questionId:'Q-one',draft:null}])await assert.rejects(()=>f.send(extra),e=>['question-not-found','invalid-input'].includes(e.code));
  assert.equal(f.calls.length,0);assert.equal((await f.service.store.list('runs')).length,0);
 });
 

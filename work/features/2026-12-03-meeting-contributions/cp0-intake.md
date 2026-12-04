@@ -1,6 +1,6 @@
 # CP0 · Aportaciones de reuniones al enriquecimiento V4 y reportes
 
-**Status:** plan autorizado; contrato detallado en revisión
+**Status:** CP2 aprobado por D-04; implementación en curso
 **Fecha:** 2026-12-03
 **Carril:** Contrato CP0–CP5
 **Historia:** work/stories/2026-12-03-meeting-contributions.md

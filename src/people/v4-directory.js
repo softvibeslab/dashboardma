@@ -67,11 +67,13 @@ export class PeopleV4Directory{
     memberships.push({actorId:binding.actorId,primaryAreaId:p.primaryAreaId,areaIds:[...p.areas].sort(compare)});
    }
    memberships.sort((a,b)=>compare(a.actorId,b.actorId));
-   const next=validateTeamDirectory({schema:'onboarding.v4.team-directory.v1',revision:previous?.revision??Math.max(0,this.lastRevision),areas,memberships});
+   const externalPeople=state.people.filter(p=>p.id.startsWith('external:')).map(p=>({id:p.id,displayName:p.name,organization:p.organization,enabled:p.enabled,areaIds:[...p.areas].sort(compare)})).sort((a,b)=>compare(a.id,b.id));
+   const v2=externalPeople.length||previous?.schema==='onboarding.v4.team-directory.v2';
+   const next=validateTeamDirectory({schema:v2?'onboarding.v4.team-directory.v2':'onboarding.v4.team-directory.v1',revision:previous?.revision??Math.max(0,this.lastRevision),areas,memberships,...(v2?{externalPeople}:{})});
    const nextHash=teamDirectoryHash(next);
    if(!previous||contentHash!==nextHash){next.revision=Math.max(previous?.revision??0,this.lastRevision)+1;validateTeamDirectory(next);await this.write(next);}
    this.lastRevision=next.revision;for(const area of next.areas)this.knownAreaIds.add(area.id);
-   return {status:'published',revision:next.revision,contentHash:nextHash,linkedPersonIds,unlinkedCount:directory.users.length-linkedPersonIds.length};
+   return {status:'published',revision:next.revision,contentHash:nextHash,linkedPersonIds:[...linkedPersonIds,...externalPeople.map(p=>p.id)],unlinkedCount:directory.users.length-linkedPersonIds.length};
   }catch{
    return {status:'pending',revision:previous?.revision??null,contentHash,linkedPersonIds,unlinkedCount:Math.max(0,(directory?.users?.length??0)-linkedPersonIds.length),message:'Guardado en Personas; pendiente de publicar en V4. Revisa el vínculo o la disponibilidad y vuelve a intentar.'};
   }

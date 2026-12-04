@@ -1,3 +1,4 @@
+import {targetSelector,targetSelection} from './azure-target-ui.js';
 // Guía «Tu siguiente paso» (historia work/stories/2026-12-02-onboarding-v4-guia-inicio.md).
 // Reglas deterministas del servidor (/api/guide/*); el modelo de IA no decide ni ejecuta.
 // Importar usa el endpoint existente /api/cases/import-azure con confirmación explícita.
@@ -13,7 +14,7 @@ export function isImportCommand(text){
 }
 
 export function createGuide({request,openCase,openAreas,createCase,getActor=()=>({})}){
- let state=null,expanded=false,results=[],busy=false;const log=[];
+ let state=null,expanded=false,results=[],busy=false;const log=[];let connections=[],selected={};
  const panel=()=>{let el=document.getElementById('guide-panel');if(!el){el=document.createElement('aside');el.id='guide-panel';el.className='guide-panel';el.hidden=true;el.setAttribute('role','complementary');el.setAttribute('aria-label','Tu siguiente paso');document.body.append(el);}return el;};
  const mountButton=()=>{
   const bar=document.querySelector('.topbar');if(!bar||bar.querySelector('[data-guide-open]'))return;
@@ -24,7 +25,7 @@ export function createGuide({request,openCase,openAreas,createCase,getActor=()=>
  const say=(role,html)=>{log.push({role,html});if(log.length>30)log.shift();};
  const firstName=()=>String(state?.actor?.name||getActor().displayName||getActor().name||'').split(' ')[0];
  const suggestionCard=s=>`<div class="guide-suggestion ${s.type==='question'?'block':''}" data-guide-suggestion="${esc(s.type)}"><span class="guide-icon" aria-hidden="true">${ICONS[s.type]||'•'}</span><span class="guide-text"><b>${esc(s.text)}</b>${s.caseId?`<small>${esc(s.caseTitle)}</small>`:''}</span><button type="button" class="button small ${s.type==='question'?'primary':''}" data-guide-go data-case="${esc(s.caseId||'')}" data-guide-tab="${esc(s.tab||'')}" data-type="${esc(s.type)}">Ir</button></div>`;
- const ticketCard=item=>`<div class="guide-ticket" data-guide-ticket="${esc(item.id)}"><b>${esc(item.title)}</b><small>#${esc(item.id)} · ${esc(item.project)}${item.existingCaseId?' · ya está en V4':''}</small><div class="button-row">${item.existingCaseId?`<button type="button" class="button small primary" data-guide-open-case="${esc(item.existingCaseId)}">Ya lo tienes: abrir</button>`:item.importAllowed?`<button type="button" class="button small primary" data-guide-import="${esc(item.id)}">${results.length>1?'Importar este':'Importar este requerimiento'}</button>`:'<span class="hint">Este ticket no está permitido para importar.</span>'}${results.length===1?'<button type="button" class="button small" data-guide="again">Buscar otro</button>':''}</div></div>`;
+ const ticketCard=item=>`<div class="guide-ticket" data-guide-ticket="${esc(item.id)}"><b>${esc(item.title)}</b><small>#${esc(item.id)} · ${esc(item.project)} · ${esc(item.target?.organization||'')}${item.existingCaseId?' · ya está en V4':''}</small><div class="button-row">${item.existingCaseId?`<button type="button" class="button small primary" data-guide-open-case="${esc(item.existingCaseId)}">Ya lo tienes: abrir</button>`:item.importAllowed?`<button type="button" class="button small primary" data-guide-import="${esc(item.id)}">${results.length>1?'Importar este':'Importar este requerimiento'}</button>`:'<span class="hint">Este ticket no está permitido para importar.</span>'}${results.length===1?'<button type="button" class="button small" data-guide="again">Buscar otro</button>':''}</div></div>`;
  const render=()=>{
   const el=panel();if(!state){el.innerHTML='<p class="hint" role="status">Preparando tu siguiente paso…</p>';return;}
   const visible=state.suggestions.slice(0,expanded?5:3),more=state.counts.total>3&&!expanded;
@@ -36,16 +37,16 @@ export function createGuide({request,openCase,openAreas,createCase,getActor=()=>
    <div class="button-row guide-actions">${canAzure?'<button type="button" class="button small" data-guide="azure">Traer de Azure</button><button type="button" class="button small" data-guide="create">Crear requerimiento</button>':''}<button type="button" class="button small quiet" data-guide="hide">Ocultar por ahora</button></div>
    ${!canAzure&&state.idle?'<p class="callout warning">Para importar desde Azure necesitas permiso de edición. Pide apoyo a coordinación.</p>':''}
    ${canAzure&&(log.length||state.idle)?`<div class="guide-log" data-guide-log aria-live="polite">${log.map(m=>`<div class="guide-msg ${m.role}">${m.html}</div>`).join('')}${results.length?`<div class="guide-results">${results.map(ticketCard).join('')}</div>`:''}</div>
-   <form class="guide-form" data-guide-form><label class="screen-reader" for="guide-input">Número o link del ticket</label><input id="guide-input" data-guide-input autocomplete="off" placeholder="Número o link del ticket, o «importar»" ${busy?'disabled':''}><button class="button small primary" ${busy?'disabled':''}>Enviar</button></form>`:''}`;
+   <form class="guide-form" data-guide-form>${targetSelector(connections,selected,'data-guide-target')}<label class="screen-reader" for="guide-input">Número o link del ticket</label><input id="guide-input" data-guide-input autocomplete="off" placeholder="Número o link del ticket, o «importar»" ${busy?'disabled':''}><button class="button small primary" ${busy?'disabled':''}>Enviar</button></form>`:''}`;
  };
  const startAzure=()=>{if(!log.length)say('bot','¿Traemos un requerimiento de Azure? Escribe el <b>número del ticket</b> o pega su <b>link</b>.');render();panel().querySelector('[data-guide-input]')?.focus();};
  const load=async()=>{try{state=await request('/guide/state');}catch(err){state={suggestions:[],counts:{total:0},idle:true,canImport:false,error:err.message};}setCount();if(state.idle&&state.canImport&&!log.length)say('bot','¿Traemos un requerimiento de Azure? Escribe el <b>número del ticket</b> o pega su <b>link</b>.');render();};
- const open=async()=>{panel().hidden=false;await load();};
+ const open=async()=>{panel().hidden=false;try{connections=(await request('/azure/connections')).connections||[];}catch{}await load();};
  const close=()=>{panel().hidden=true;};
  const lookup=async text=>{
-  say('me',esc(text));results=[];busy=true;render();
+  selected=targetSelection(panel().querySelector('[data-guide-target]')?.value);say('me',esc(text));results=[];busy=true;render();
   try{
-   const found=await request('/guide/azure/lookup',{method:'POST',body:{input:text}});
+   const found=await request('/guide/azure/lookup',{method:'POST',body:{input:text,...selected}});
    results=found.items||[];
    if(!results.length)say('bot','No encontré ese ticket en el proyecto permitido. Revisa el número.');
    else if(results.length===1)say('bot',results[0].existingCaseId?'Ese requerimiento ya está en V4:':'Encontré este requerimiento. Pulsa «Importar» o escribe <b>importar</b>.');
@@ -57,7 +58,7 @@ export function createGuide({request,openCase,openAreas,createCase,getActor=()=>
   const item=results.find(r=>String(r.id)===String(id));if(!item)return;
   busy=true;say('bot',`Importando #${esc(item.id)}…`);render();
   try{
-   const view=await request('/cases/import-azure',{method:'POST',body:{clientRequestId:crypto.randomUUID(),workItemId:Number(item.id)}});
+   const view=await request('/cases/import-azure',{method:'POST',body:{clientRequestId:crypto.randomUUID(),workItemId:Number(item.id),...(item.target?{connectionId:item.target.connectionId,project:item.target.project}:{})}});
    results=[];
    const next=view.nextActions?.[0]||'Revisa el Contexto y completa la ficha funcional.';
    say('bot',`Listo: importé <b>#${esc(item.id)} · ${esc(item.title)}</b> y abrí su expediente.`);

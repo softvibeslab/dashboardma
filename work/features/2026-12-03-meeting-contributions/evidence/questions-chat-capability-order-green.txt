@@ -1,0 +1,27 @@
+▶ V4 contextual chat Chrome interactions and draft preservation
+  ✔ opens accessible popup, preserves composer through main renders and fits mobile (57.060959ms)
+  ✔ asks with saved context by default and never submits an unsaved draft implicitly (77.065333ms)
+  ✔ generates reviewable changes and applies only selected operations while preserving local edits (124.335542ms)
+  ✔ captures an explicitly included draft and keeps later edits out of that snapshot (11.157375ms)
+  ✔ late response remains in originating case and pending chat text survives navigation (1309.968125ms)
+  ✔ stale apply gives an explicit error without losing composer or functional changes (93.490667ms)
+✔ V4 contextual chat Chrome interactions and draft preservation (3691.127916ms)
+✔ older capability probe cannot overwrite the newer chat load in either direction (1780.08875ms)
+✔ chat requires authentication and advertises actual profile without inference (55.184958ms)
+✔ manual case can converse and propose without mutating saved functional; explicit apply saves once (213.2255ms)
+✔ chat messages and sessions are private even when two editors can view the same case (34.527292ms)
+✔ replayed message returns original run without duplicate inference, payload mismatch conflicts (80.799167ms)
+✔ stale functional proposal does not overwrite human edits and receipt is durable across restart (100.197041ms)
+✔ default context omits unsent drafts, errors are bounded and no blind retry occurs (129.609833ms)
+✔ invalid message fields are rejected before provider and profile unavailability is truthful (16.059708ms)
+✔ cancelling a running turn keeps a terminal cancelled run and does not publish late output (245.082583ms)
+✔ Hermes question chat keeps its conversation and controls visible in narrow and short viewports (4192.314ms)
+✔ V4 question workspace browser flow with explicit protocol fixtures (6202.056583ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6372.183708

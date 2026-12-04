@@ -1,6 +1,6 @@
 # CP2 · Contrato de aportaciones de reuniones
 
-**Estado:** EN REVISION — plan aprobado; contrato concreto pendiente
+**Estado:** APROBADO — «que sigue apruebo todo», conversación Codex 2026-12-03
 **Version:** v1
 **Historia:** work/stories/2026-12-03-meeting-contributions.md
 
@@ -51,4 +51,4 @@ sus decisiones bloqueantes. E0 es verificación de la base existente y ya puede 
 
 El mensaje «hazlo» aprueba el plan previo y permite preparar y ejecutar E0. Este documento
 introduce contratos de API, estados y decisiones de acceso que no se habían presentado.
-Su aprobación se registra en `decision-log.md` antes de modificar código productivo.
+Aprobación posterior registrada en `decision-log.md`: «que sigue apruebo todo». Habilita los contratos y diseños presentados, conservando las dependencias de configuración/fórmulas explícitas.
