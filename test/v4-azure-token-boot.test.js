@@ -70,3 +70,29 @@ test('damaged credential files leave V4 running with the legacy connection (TRUS
  // No se sobrescribe lo dañado: crear links queda bloqueado hasta revisar los archivos.
  assert.equal((await second.as('admin','/admin/azure-credentials/links',{method:'POST',body:{clientRequestId:randomUUID(),hours:48,organizations:['mobilityappsinc']}})).status,503);
 });
+
+test('a failed write leaves memory and disk consistent; malformed link entries mark storage unreadable (TRUST 5 N1-N3)',async t=>{
+ const dir=await mkdtemp(path.join(tmpdir(),'v4-azure-token-'));await cleanup(t,dir);const key=randomBytes(32);
+ const f=await tokenServer(t,{dir,key});const persist=f.credentials.persist.bind(f.credentials);
+ const create=id=>f.as('admin','/admin/azure-credentials/links',{method:'POST',body:{clientRequestId:id,hours:48,organizations:['mobilityappsinc']}});
+ // N1 (creación): si falla la escritura no queda link fantasma y el reintento con el mismo id funciona.
+ const id=randomUUID();f.credentials.persist=async()=>{throw Error('disk full');};
+ assert.equal((await create(id)).status,500);f.credentials.persist=persist;
+ assert.equal((await (await f.as('admin','/admin/azure-credentials')).json()).links.length,0);
+ const {link,url}=await (await create(id)).json();assert.ok(link?.id);
+ // N1 (revocación): si falla la escritura el link sigue vigente en memoria y en disco.
+ f.credentials.persist=async()=>{throw Error('disk full');};
+ assert.equal((await f.as('admin',`/admin/azure-credentials/links/${link.id}/revoke`,{method:'POST',body:{clientRequestId:randomUUID()}})).status,500);
+ assert.equal((await (await f.as('admin','/admin/azure-credentials')).json()).links[0].status,'active');
+ // N2: un guardado que no se pudo escribir no deja el link marcado como usado.
+ const code=url.match(/azure-token\/([A-Za-z0-9_-]{43})$/)[1];
+ assert.equal((await f.pub(code,{method:'POST',body:{tokens:{mobilityappsinc:TOKENS.valid}}})).status,500);f.credentials.persist=persist;
+ const after=(await (await f.as('admin','/admin/azure-credentials')).json());
+ assert.equal(after.links[0].status,'active');assert.equal(after.links[0].usedAt,null);assert.equal(after.organizations[0].state,'missing');
+ await f.close();
+ // N3: entradas mal formadas en links.json → almacenamiento ilegible, sin 500 en el panel.
+ const {writeFile:write}=await import('node:fs/promises');await write(path.join(f.dataDir,'azure-credentials','links.json'),'{"links":[null]}');
+ const g=await tokenServer(t,{dir,key});const r=await g.as('admin','/admin/azure-credentials');
+ assert.equal(r.status,200);assert.equal((await r.json()).storage,'unreadable');
+ assert.equal((await g.pub(code)).status,404);
+});

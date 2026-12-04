@@ -1,0 +1,22 @@
+✔ restart rebuilds the connection without calling Azure and recalculates readers for new identities (116.21775ms)
+✔ a different key marks stored tokens unreadable without breaking V4 (22.656ms)
+✔ runtime reads V4_SECRETS_KEY as 32 base64 bytes and refuses a malformed key (1.159291ms)
+✔ createV4ServerFromEnv wires the token form with the private key and the current token as legacy (8.260791ms)
+✔ damaged credential files leave V4 running with the legacy connection (TRUST 5 F1) (14.457334ms)
+✔ a failed write leaves memory and disk consistent; malformed link entries mark storage unreadable (TRUST 5 N1-N3) (21.366375ms)
+✔ admin creates a token link; the public page explains, validates, saves and is responsive (2246.540291ms)
+✔ only V4 admins create, list and revoke token links; the link is shown once (59.508916ms)
+✔ public page shows instructions for a live link and the same unavailable answer otherwise (40.168709ms)
+✔ without V4_SECRETS_KEY the feature is unavailable and nothing is stored (5.38025ms)
+✔ a valid token connects the organization without restart, keeps legacy cases and consumes the link (127.432833ms)
+✔ rejected tokens explain the concrete error, store nothing and keep the link; five failures block it (32.455875ms)
+✔ an invalid replacement keeps the current token; a valid one replaces it (BR-09) (26.1035ms)
+✔ concurrent submissions on the same link are refused while one is in flight (66.179042ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2507.643083

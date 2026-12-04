@@ -16,10 +16,12 @@
 | T04 | GREEN | `V4_SCREENSHOT_DIR=… node --test test/v4-azure-token-browser.test.js` | 1/1: admin crea link, página pública con instrucciones, campos `password`, guarda uno válido y reporta uno rechazado, campos borrados, 1440 y 390 px sin desborde, sin excepciones. Capturas en `evidence/screenshots/`. `evidence/t04-green.txt` |
 | T05 (TRUST 5 F1) | RED | `node --test --test-name-pattern=damaged test/v4-azure-token-boot.test.js` | `credentials.json` truncado y `links.json` inválido: `/api/cases` responde 500 (esperado 200). `evidence/t05-red.txt` |
 | T05 | GREEN | `node --test test/v4-azure-token-*.test.js` | 13/13: V4 responde, `storage: unreadable`, crear links 503, conexión heredada intacta. `evidence/t05-green.txt` |
+| T06 (TRUST 5 N1-N3) | RED | `node --test --test-name-pattern="failed write" test/v4-azure-token-boot.test.js` | Creación con escritura fallida dejaba un link fantasma en memoria: 1 link listado (esperado 0). `evidence/t06-red.txt` |
+| T06 | GREEN | `node --test test/v4-azure-token-*.test.js` | 14/14: creación, revocación y guardado con escritura fallida dejan memoria = disco; `links.json` con entradas mal formadas → `storage: unreadable` sin 500. `evidence/t06-green.txt` |
 
 ## Regresión
 
-- `node --test --test-concurrency=3 --test-reporter=tap test/v4*.test.js` → 679/679 antes de T05 (TRUST 5 también la corrió: 679/679, exit 0). Corrida final tras T05 abajo.
+- `node --test --test-concurrency=3 --test-reporter=tap test/v4*.test.js` → 679/679 antes de T05 (TRUST 5 también la corrió: 679/679, exit 0). Tras T05: 679/680; el único fallo fue `v4-delivery-template-browser` («Inspected target navigated or closed», Chrome en concurrencia) y pasó 2/2 aislado. Corrida final tras T06 abajo.
 
 ## Correcciones de expectativa
 

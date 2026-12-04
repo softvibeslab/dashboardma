@@ -44,7 +44,9 @@ export class AzureCredentials{
   this.tokens.clear();this.unreadable.clear();this.storageError=false;
   try{
    const links=await read('links.json'),stored=await read('credentials.json');
-   if(links&&!Array.isArray(links.links)||stored&&(typeof stored.organizations!=='object'||!stored.organizations||Array.isArray(stored.organizations)))throw Error('Formato inválido.');
+   const isLink=l=>l&&typeof l==='object'&&typeof l.id==='string'&&typeof l.codeHash==='string'&&Array.isArray(l.organizations)&&typeof l.status==='string'&&typeof l.expiresAt==='string'&&Number.isInteger(l.failedAttempts)&&Array.isArray(l.audit);
+   const isEntry=e=>e&&typeof e==='object'&&['iv','tag','data'].every(k=>typeof e[k]==='string')&&Array.isArray(e.projects)&&e.projects.every(p=>typeof p==='string');
+   if(links&&(!Array.isArray(links.links)||!links.links.every(isLink))||stored&&(typeof stored.organizations!=='object'||!stored.organizations||Array.isArray(stored.organizations)||!Object.values(stored.organizations).every(isEntry)))throw Error('Formato inválido.');
    this.links=links?.links||[];this.stored=stored?.organizations||{};
   }catch{this.storageError=true;this.links=[];this.stored={};return;}
   for(const [id,entry] of Object.entries(this.stored)){const token=this.decrypt(id,entry);if(token)this.tokens.set(id,token);else this.unreadable.add(id);}
@@ -56,6 +58,12 @@ export class AzureCredentials{
   for(const [name,body] of [['links.json',{schema:'onboarding.v4.azure-token-links.v1',links:this.links}],['credentials.json',{schema:'onboarding.v4.azure-credentials.v1',organizations:this.stored}]]){
    const file=path.join(this.dir,name),tmp=`${file}.${randomUUID()}.tmp`;await writeFile(tmp,JSON.stringify(body,null,1),{mode:0o600});await rename(tmp,file);
   }
+ }
+ /** Cambia el estado en memoria y lo escribe; si la escritura falla, la memoria vuelve a lo que hay en disco (TRUST 5 N1, N2). */
+ async transact(fn){
+  const snapshot={links:structuredClone(this.links),stored:structuredClone(this.stored),tokens:new Map(this.tokens),unreadable:new Set(this.unreadable)};
+  try{const result=await fn();await this.persist();return result;}
+  catch(e){Object.assign(this,snapshot);throw e;}
  }
  serial(fn){const run=this.queue.then(fn,fn);this.queue=run.catch(()=>{});return run;}
  requireEnabled(){if(this.enabled&&this.storageError)fail(503,'azure-credentials-unreadable','Los archivos de tokens Azure no se pueden leer. Revisa el volumen de V4 antes de crear links.');if(!this.enabled)fail(503,'azure-credentials-disabled','La carga de tokens Azure no está disponible: falta la llave V4_SECRETS_KEY en la configuración privada.');}
@@ -75,16 +83,16 @@ export class AzureCredentials{
   if(!Number.isInteger(hours)||hours<1||hours>168)fail(400,'invalid-link','La vigencia debe estar entre 1 y 168 horas.');
   if(!Array.isArray(orgs)||!orgs.length||new Set(orgs).size!==orgs.length||orgs.some(id=>!this.organizations.some(o=>o.id===id)))fail(400,'invalid-link','Elige al menos una organización válida.');
   if(typeof input.clientRequestId!=='string'||!/^[A-Za-z0-9-]{8,100}$/.test(input.clientRequestId))fail(400,'request-id','Falta el identificador de la solicitud.');
-  return this.serial(async()=>{
+  return this.serial(()=>this.transact(async()=>{
    if(this.links.some(l=>l.createdBy===actor.id&&l.clientRequestId===input.clientRequestId))fail(409,'request-conflict','Este link ya se creó; el código solo se muestra una vez. Revócalo y crea otro.');
    const code=randomBytes(32).toString('base64url'),at=new Date(this.now());
    const link={id:randomUUID(),codeHash:sha(code),organizations:this.organizations.filter(o=>orgs.includes(o.id)).map(o=>o.id),status:'active',createdAt:at.toISOString(),expiresAt:new Date(at.getTime()+hours*3600000).toISOString(),createdBy:actor.id,createdByName:actor.displayName||actor.name||actor.id,clientRequestId:input.clientRequestId,failedAttempts:0,audit:[]};
-   this.links.push(link);await this.persist();return {link:this.publicLink(link),code};
-  });
+   this.links.push(link);return {link:this.publicLink(link),code};
+  }));
  }
  async revokeLink(id,actor){
   this.requireEnabled();
-  return this.serial(async()=>{const link=this.links.find(l=>l.id===id);if(!link)fail(404,'not-found','Link no encontrado.');if(link.status==='active'){link.status='revoked';link.revokedAt=new Date(this.now()).toISOString();link.revokedBy=actor.id;await this.persist();}return {link:this.publicLink(link)};});
+  return this.serial(()=>this.transact(async()=>{const link=this.links.find(l=>l.id===id);if(!link)fail(404,'not-found','Link no encontrado.');if(link.status==='active'){link.status='revoked';link.revokedAt=new Date(this.now()).toISOString();link.revokedBy=actor.id;}return {link:this.publicLink(link)};}));
  }
  live(code){
   const link=this.enabled&&!this.storageError&&typeof code==='string'&&CODE.test(code)?this.links.find(l=>l.codeHash===sha(code)):null;
@@ -121,7 +129,7 @@ export class AzureCredentials{
   if(!tokens||typeof tokens!=='object'||Array.isArray(tokens)||Object.keys(tokens).some(id=>!link.organizations.includes(id)))fail(400,'tokens-required','Pega el token de las organizaciones de este link.');
   const provided=link.organizations.filter(id=>typeof tokens[id]==='string'&&tokens[id].trim());
   if(!provided.length)fail(400,'tokens-required','Pega al menos un token.');
-  this.inflight.add(link.id);
+  const linkId=link.id;this.inflight.add(linkId);
   try{
    const results=[],accepted=[];
    for(const id of provided){
@@ -129,18 +137,18 @@ export class AzureCredentials{
     try{if(!TOKEN.test(token))throw new Rejection('invalid-token-format');const projects=await this.validate(org,token);accepted.push({id,token,projects});results.push({id,label:org.label,status:'connected',projects});}
     catch(e){if(!(e instanceof Rejection))throw e;results.push({id,label:org.label,status:'error',code:e.code,message:MESSAGES[e.code].replace('{project}',org.requiredProject||''),counts:e.counts});}
    }
-   return await this.serial(async()=>{
-    if(this.linkStatus(link)!=='active')fail(404,'link-unavailable','Este link ya no está disponible.');
-    const before=structuredClone({link,stored:this.stored}),tokensBefore=new Map(this.tokens);
+   return await this.serial(()=>this.transact(async()=>{
+    // El link se vuelve a buscar dentro de la transacción: puede haberse revocado o vencido mientras se validaba.
+    const link=this.links.find(l=>l.id===linkId);
+    if(!link||this.linkStatus(link)!=='active')fail(404,'link-unavailable','Este link ya no está disponible.');
     const at=new Date(this.now()).toISOString(),ipHash=createHmac('sha256',this.subkey('audit')).update(String(ip)).digest('hex').slice(0,16);
     for(const a of accepted){this.stored[a.id]={...this.encrypt(a.id,a.token),projects:a.projects,validatedAt:at,linkId:link.id};this.tokens.set(a.id,a.token);this.unreadable.delete(a.id);}
     if(accepted.length){link.status='used';link.usedAt=at;}
     else if(results.some(r=>r.counts))link.failedAttempts++;
     link.audit.push(...results.map(r=>({at,organization:r.id,result:r.status==='connected'?'connected':r.code,projects:r.projects?.length||0,ipHash})));
-    try{await this.persist();}catch(e){Object.assign(link,before.link);this.stored=before.stored;this.tokens=tokensBefore;throw e;}
     return {results:results.map(({counts,...r})=>r),completed:accepted.length>0};
-   });
-  }finally{this.inflight.delete(link.id);}
+   }));
+  }finally{this.inflight.delete(linkId);}
  }
  /** Registro Azure desde lo guardado + token actual para el proyecto por defecto (BR-06, BR-07). null si no hay nada guardado. */
  connections(users=[]){
