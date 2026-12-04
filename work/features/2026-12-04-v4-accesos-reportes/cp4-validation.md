@@ -43,6 +43,7 @@
 
 - Corrida 1: 662/663; la falla era la expectativa cambiada por D-02 (D-07). `evidence/regression-full-run1.txt`
 - Corrida 2, tras T05-T06 y D-07: **665/665**, `npm run check:v4` exit 0. `evidence/regression-full.txt`
+- Release (con T07 y merge de `feat/v4-azure-multiorg-20261204`): **V4 667/667**, People 30/30, `check:v4` y `check:people` exit 0. `evidence/regression-release.txt`
 
 ## TRUST 5
 
