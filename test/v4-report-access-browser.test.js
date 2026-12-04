@@ -35,6 +35,17 @@ test('report access page: restrict, share, revoke, responsive; link only for man
  await go(base+'accesos-reportes');await wait('document.querySelectorAll("[data-report-row]").length===2');
  assert.match(await ev(`document.querySelector('[data-report-row="${f.r1.id}"] [data-access-chip]').textContent`),/Toda la organización/);
  await click(`[data-report-row="${f.r1.id}"] [data-open-report]`);await wait('!!document.querySelector("#ra-detail:not([hidden]) input[name=mode][value=restricted]")');
+ // D-08: con un link activo, al elegir «Solo personas autorizadas» el panel avisa y ofrece revocarlo.
+ await ev(`(()=>{const form=document.querySelector('[data-form=ra-share]');form.querySelector('[name=days]').value='5';form.requestSubmit();})()`);
+ await wait('!!document.querySelector("#ra-detail [data-share][data-status=active]")');
+ assert.equal(await ev('!!document.querySelector("[data-active-links-warning]:not([hidden])")'),false,'sin aviso mientras el reporte es de toda la organización');
+ await click('#ra-detail input[name=mode][value=restricted]');
+ await wait('!!document.querySelector("[data-active-links-warning]:not([hidden])")');
+ assert.match(await ev('document.querySelector("[data-active-links-warning]").textContent'),/Hay 1 link activo/);
+ await click('[data-active-links-warning] [data-revoke-all]');
+ await wait('!document.querySelector("#ra-detail [data-share][data-status=active]")');
+ assert.equal(await ev('document.querySelector("#ra-detail input[name=mode][value=restricted]").checked'),true,'revocar no pierde la opción elegida');
+ assert.equal(await ev('!!document.querySelector("[data-active-links-warning]:not([hidden])")'),false,'sin links activos ya no hay aviso');
  // Restringir a una persona.
  await click('#ra-detail input[name=mode][value=restricted]');await wait('!!document.querySelector("#ra-people:not([hidden]) input[value=autorizada]")');
  await click('#ra-people input[value=autorizada]');await click('#ra-save');

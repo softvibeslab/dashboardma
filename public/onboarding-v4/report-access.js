@@ -60,15 +60,21 @@ async function open(caseId){
  catch(e){detailBox.replaceChildren(h('p',{class:'callout error',text:e.message}),h('button',{type:'button',class:'button small',text:'Reintentar',onclick:()=>open(caseId)}));}
 }
 
-function renderDetail(message='',error=false){
- const d=detail,people=new Map(d.people.map(p=>[p.id,p.name])),chosen=new Set(d.policy.actorIds);
- let mode=d.policy.mode;
+function renderDetail(message='',error=false,keep=null){
+ const d=detail,people=new Map(d.people.map(p=>[p.id,p.name])),chosen=new Set(keep?keep.chosen:d.policy.actorIds);
+ let mode=keep?keep.mode:d.policy.mode;
+ const active=(d.shares?.shares||[]).filter(s=>s.status==='active');
+ // D-08: restringir no revoca links externos activos; se avisa y se ofrece revocarlos (sin hacerlo solo).
+ const warning=h('div',{class:'callout warning',data:{activeLinksWarning:''},hidden:!(mode==='restricted'&&active.length)},[
+  h('p',{text:`Hay ${active.length} ${active.length===1?'link activo':'links activos'} para externos. Seguirán funcionando aunque restrinjas el reporte, hasta vencer o revocarse.`}),
+  d.shares?.canShare?h('button',{type:'button',class:'button small danger',data:{revokeAll:''},text:active.length===1?'Revocar el link':`Revocar los ${active.length} links`,onclick:()=>revokeAll()}):null]);
+ const revokeAll=async()=>{if(busy)return;busy=true;try{for(const s of active)await api(`/report-access/${d.caseId}/shares/${s.id}/revoke`,{method:'POST',body:{clientRequestId:crypto.randomUUID()}});d.shares=await api(`/report-access/${d.caseId}/shares`);created=null;await refreshRow();renderDetail('Links revocados.',false,{mode,chosen:[...chosen]});}catch(e){renderDetail(e.message,true,{mode,chosen:[...chosen]});}finally{busy=false;}};
  const peopleList=h('div',{class:'ra-people',id:'ra-people',hidden:mode!=='restricted'});
  const filter=h('input',{type:'search',placeholder:'Buscar persona',autocomplete:'off','aria-label':'Buscar persona',oninput:()=>renderPeople()});
  const renderPeople=()=>{const q=filter.value.trim().toLowerCase();peopleList.replaceChildren(...d.people.filter(p=>!q||p.name.toLowerCase().includes(q)||chosen.has(p.id)).map(p=>h('label',{},[h('input',{type:'checkbox',value:p.id,checked:chosen.has(p.id),onchange:e=>{if(e.target.checked)chosen.add(p.id);else chosen.delete(p.id);}}),p.name])));if(!peopleList.children.length)peopleList.append(h('p',{class:'hint',text:'Nadie coincide con la búsqueda.'}));};
  renderPeople();
  const peopleBlock=h('div',{hidden:mode!=='restricted'},[filter,peopleList]);
- const setMode=value=>{mode=value;peopleBlock.hidden=peopleList.hidden=value!=='restricted';};
+ const setMode=value=>{mode=value;peopleBlock.hidden=peopleList.hidden=value!=='restricted';warning.hidden=!(value==='restricted'&&active.length);};
  const radio=(value,label,hint)=>h('label',{},[h('input',{type:'radio',name:'mode',value,checked:mode===value,onchange:()=>setMode(value)}),h('span',{},[h('strong',{text:label}),h('br'),h('small',{class:'hint',text:hint})])]);
  const messageBox=h('p',{class:'ra-message'+(error?' error':''),id:'ra-message',role:'status',text:message});
  const save=async()=>{
@@ -91,6 +97,7 @@ function renderDetail(message='',error=false){
     radio('org','Toda la organización','Cualquier cuenta corporativa de la organización.'),
     radio('restricted','Solo personas autorizadas','Solo las personas elegidas, además de administradores y coordinadores.')]),
    peopleBlock,
+   warning,
    unknown.length?h('p',{class:'hint',text:`${unknown.length} persona(s) de la lista ya no están dadas de alta en V4; se quitarán al guardar.`}):null,
    h('div',{class:'button-row'},[h('button',{type:'button',class:'button primary',id:'ra-save',text:'Guardar',onclick:save}),h('button',{type:'button',class:'button',text:'Cancelar',onclick:()=>renderDetail()})]),
    messageBox

@@ -17,6 +17,8 @@
 | T05 (TRUST 5 hallazgo 1) | RED | `node --test test/v4-report-access-api.test.js test/v4-report-access.test.js` | Quien está en la lista para compartir pero fuera de la lista restringida creaba link: 201 (esperado 403). `evidence/t05-t06-red.txt` |
 | T06 (TRUST 5 hallazgo 3) | RED | mismo comando | Modo desconocido `RESTRICTED` en disco abría a la organización: 200 (esperado 403). `evidence/t05-t06-red.txt` |
 | T05-T06 | GREEN | mismo comando | 8/8. `evidence/t05-t06-green.txt` |
+| T07 (D-08, decisión del PO) | RED | `node --test test/v4-report-access-browser.test.js` | `Browser wait: [data-active-links-warning]:not([hidden])` (no hay aviso de links activos al restringir). `evidence/t07-red.txt` |
+| T07 | GREEN | mismo comando | 1/1: aviso «Hay 1 link activo», botón revoca y conserva la opción elegida; sin aviso sin links activos. `evidence/t07-green.txt` |
 
 ## Correcciones de expectativa
 
