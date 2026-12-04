@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "cssSha256": "700bab6f5bd6511fafd891539bf489edb55a1b09fde1cbc1285bc13784d4c076",
+  "expectedSha256": "700bab6f5bd6511fafd891539bf489edb55a1b09fde1cbc1285bc13784d4c076",
+  "matches": true,
+  "cacheControl": "no-store",
+  "hasAnalysisScroll": true
+}

@@ -1,0 +1,63 @@
+ Image dashboardma-onboarding-v4:fbce530c1fb59c77756ac2fa9c7f88158fc680f9 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.59kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.onboarding-v4
+#2 transferring dockerfile: 1.75kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.5s
+
+#4 [ 1/10] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#4 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.1s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 10.97kB 0.0s done
+#5 DONE 0.0s
+
+#6 [ 6/10] COPY --chown=node:node src/onboarding-v3 ./src/onboarding-v3
+#6 CACHED
+
+#7 [ 9/10] COPY --chown=node:node public/onboarding-v4 ./public/onboarding-v4
+#7 CACHED
+
+#8 [ 4/10] COPY --chown=node:node src/auth.js ./src/auth.js
+#8 CACHED
+
+#9 [ 5/10] COPY --chown=node:node src/onboarding-v2 ./src/onboarding-v2
+#9 CACHED
+
+#10 [ 7/10] COPY --chown=node:node src/onboarding-v4 ./src/onboarding-v4
+#10 CACHED
+
+#11 [ 2/10] WORKDIR /app
+#11 CACHED
+
+#12 [ 8/10] COPY --chown=node:node integrations/hermes/onboarding-v4/ecosystem ./integrations/hermes/onboarding-v4/ecosystem
+#12 CACHED
+
+#13 [ 3/10] COPY --chown=node:node package.json ./
+#13 CACHED
+
+#14 [10/10] RUN mkdir -p /app/data/onboarding-v4 /run/v4-extractor && chown -R node:node /app/data /run/v4-extractor
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:d21af9dffaadcc0054c6dd81ca35e38554c7e986add3bab77dccdf46c4b9cd45 done
+#15 exporting config sha256:87edacaa6ebee4bca1e5c06f6352af5171f3d4dd7d37903b7b1064b5b8dfcd20 done
+#15 exporting attestation manifest sha256:7f351dd216a91edc04f812cb330b5697df63ffde7f060e8fb7bf7d6feb003c12
+#15 exporting attestation manifest sha256:7f351dd216a91edc04f812cb330b5697df63ffde7f060e8fb7bf7d6feb003c12 0.2s done
+#15 exporting manifest list sha256:27bebaf301e1fd01b2cf900d553c0432810eda455a5607a4e3e6ca5c543a9894
+#15 exporting manifest list sha256:27bebaf301e1fd01b2cf900d553c0432810eda455a5607a4e3e6ca5c543a9894 0.1s done
+#15 naming to docker.io/library/dashboardma-onboarding-v4:fbce530c1fb59c77756ac2fa9c7f88158fc680f9 done
+#15 unpacking to docker.io/library/dashboardma-onboarding-v4:fbce530c1fb59c77756ac2fa9c7f88158fc680f9 0.0s done
+#15 DONE 0.4s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image dashboardma-onboarding-v4:fbce530c1fb59c77756ac2fa9c7f88158fc680f9 Built 
+{"prepared": true, "revision": "fbce530c1fb59c77756ac2fa9c7f88158fc680f9", "webImageId": "sha256:27bebaf301e1fd01b2cf900d553c0432810eda455a5607a4e3e6ca5c543a9894", "webOnly": true, "extractorPreserved": true, "otherServicesPreserved": true, "preflight": {"mode": "sso", "inheritance": {"enabled": true, "sources": ["V3_AZURE_PAT", "V3_AZURE_IMPORT_POLICY", "V3_AZURE_ALLOWED_PROJECT", "V3_HERMES_MODEL", "V3_HERMES_BROKER_KEY", "V3_HERMES_AUTHORIZED"]}, "identityCount": 13, "runtimeValid": true, "ssoConfigured": true, "azureConfigured": true, "documentaryReady": true, "hermesProfile": "onboarding-v4", "data": "dedicated-v4", "basePath": "/dashboard/onboarding-v4"}}

@@ -1,0 +1,15 @@
+{
+  "status": "verified-and-refreshed",
+  "baseRevision": "bcc3edb4a7bb67f870d6a85c88f3074fffa02308",
+  "changedFields": [
+    "containerId"
+  ],
+  "addressesChanged": false,
+  "policyHashBefore": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775",
+  "policyHashAfter": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775",
+  "allExistingChainsAndHooksVerifiedBeforeWrite": true,
+  "firewallRulesChanged": false,
+  "allowlistsChanged": false,
+  "priorReceiptPreservedAt": "/root/.config/dashboardma-onboarding-v4/releases/fbce530c1fb59c77756ac2fa9c7f88158fc680f9/private/egress-receipt-before-id-refresh.json",
+  "action": "Updated only containerId in the validated existing receipt after confirming exact address equality and unchanged policy/hooks. No firewall apply/remove command was used for this metadata refresh."
+}

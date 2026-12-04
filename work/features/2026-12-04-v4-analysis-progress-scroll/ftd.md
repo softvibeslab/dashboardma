@@ -83,4 +83,4 @@ Evidencia reproducible: [script](evidence/validate-layout.mjs), [resultado de la
 
 ## Siguiente
 
-Publicación autorizada por el usuario: «ya publica» (conversación Codex, 2026-12-04). Crear release del cambio validado, preservar la configuración privada vigente y desplegar únicamente onboarding-v4. Comprobar health, smoke público, CSS servido y popup real; registrar resultado y rollback en `publication.md`.
+Publicado tras autorización «ya publica» (conversación Codex, 2026-12-04). Release `fbce530c1fb59c77756ac2fa9c7f88158fc680f9`, healthy; smoke 7/7, CSS idéntico al validado y scroll/cierre/reapertura comprobados en producción. [Publicación y reversión](publication.md). Sin pasos pendientes para este ajuste.

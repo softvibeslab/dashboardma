@@ -1,0 +1,101 @@
+ Image dashboardma-onboarding-v4:fbce530c1fb59c77756ac2fa9c7f88158fc680f9 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.59kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.onboarding-v4
+#2 transferring dockerfile: 1.75kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 1.3s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [ 1/10] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#5 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.1s done
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 1.66MB 0.0s done
+#4 DONE 0.1s
+
+#5 [ 1/10] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#5 DONE 0.6s
+
+#5 [ 1/10] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#5 sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765 443B / 443B 0.1s done
+#5 sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9 0B / 1.26MB 0.2s
+#5 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 0B / 57.63MB 0.2s
+#5 sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9 1.26MB / 1.26MB 0.2s done
+#5 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 9.44MB / 57.63MB 0.3s
+#5 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 28.31MB / 57.63MB 0.5s
+#5 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 46.14MB / 57.63MB 0.6s
+#5 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 57.63MB / 57.63MB 0.8s
+#5 sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 57.63MB / 57.63MB 1.2s done
+#5 extracting sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c
+#5 extracting sha256:7c28ba7ea0ce9af90fcfd86629592f3929ec1139a5f26d3108f85db4e53a9d4c 1.3s done
+#5 DONE 3.3s
+
+#5 [ 1/10] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#5 extracting sha256:75e756a4d28f62d26d60e0ca1725166220ada759232c45a433881ff0fd6cc1d9 0.1s done
+#5 extracting sha256:62fb3b81b0366e5fe1b9fe6c1e9878e9a7005c7a59477dc5218af5dee06dc765 0.1s done
+#5 DONE 3.5s
+
+#6 [ 2/10] WORKDIR /app
+#6 DONE 1.7s
+
+#7 [ 3/10] COPY --chown=node:node package.json ./
+#7 DONE 0.2s
+
+#8 [ 4/10] COPY --chown=node:node src/auth.js ./src/auth.js
+#8 DONE 0.2s
+
+#9 [ 5/10] COPY --chown=node:node src/onboarding-v2 ./src/onboarding-v2
+#9 DONE 0.2s
+
+#10 [ 6/10] COPY --chown=node:node src/onboarding-v3 ./src/onboarding-v3
+#10 DONE 0.2s
+
+#11 [ 7/10] COPY --chown=node:node src/onboarding-v4 ./src/onboarding-v4
+#11 DONE 0.2s
+
+#12 [ 8/10] COPY --chown=node:node integrations/hermes/onboarding-v4/ecosystem ./integrations/hermes/onboarding-v4/ecosystem
+#12 DONE 0.3s
+
+#13 [ 9/10] COPY --chown=node:node public/onboarding-v4 ./public/onboarding-v4
+#13 DONE 0.2s
+
+#14 [10/10] RUN mkdir -p /app/data/onboarding-v4 /run/v4-extractor && chown -R node:node /app/data /run/v4-extractor
+#14 DONE 0.4s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 1.4s done
+#15 exporting manifest sha256:d21af9dffaadcc0054c6dd81ca35e38554c7e986add3bab77dccdf46c4b9cd45 0.1s done
+#15 exporting config sha256:87edacaa6ebee4bca1e5c06f6352af5171f3d4dd7d37903b7b1064b5b8dfcd20 0.1s done
+#15 exporting attestation manifest sha256:c11e18176b82127229cbd0eae047ec0cbc4e0cb55d6e596daafc2c044031b9ce 0.1s done
+#15 exporting manifest list sha256:9ae5cea06455f585e6633c2a735023835d34f84563231d09c043de11bcefd88c
+#15 exporting manifest list sha256:9ae5cea06455f585e6633c2a735023835d34f84563231d09c043de11bcefd88c 0.1s done
+#15 naming to docker.io/library/dashboardma-onboarding-v4:fbce530c1fb59c77756ac2fa9c7f88158fc680f9 done
+#15 unpacking to docker.io/library/dashboardma-onboarding-v4:fbce530c1fb59c77756ac2fa9c7f88158fc680f9
+#15 unpacking to docker.io/library/dashboardma-onboarding-v4:fbce530c1fb59c77756ac2fa9c7f88158fc680f9 0.5s done
+#15 DONE 2.4s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image dashboardma-onboarding-v4:fbce530c1fb59c77756ac2fa9c7f88158fc680f9 Built 
+Traceback (most recent call last):
+  File "/root/.config/dashboardma-onboarding-v4/releases/fbce530c1fb59c77756ac2fa9c7f88158fc680f9/private/deploy-analysis-scroll.py", line 363, in <module>
+    main()
+  File "/root/.config/dashboardma-onboarding-v4/releases/fbce530c1fb59c77756ac2fa9c7f88158fc680f9/private/deploy-analysis-scroll.py", line 357, in main
+    prepare(args.revision,old_root,new_root)
+  File "/root/.config/dashboardma-onboarding-v4/releases/fbce530c1fb59c77756ac2fa9c7f88158fc680f9/private/deploy-analysis-scroll.py", line 244, in prepare
+    egress = existing_egress(old_root/'source/scripts/v4-context-egress.py')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.config/dashboardma-onboarding-v4/releases/fbce530c1fb59c77756ac2fa9c7f88158fc680f9/private/deploy-analysis-scroll.py", line 155, in existing_egress
+    require(receipt == identity, 'Current egress receipt does not match the running container and IPs.')
+  File "/root/.config/dashboardma-onboarding-v4/releases/fbce530c1fb59c77756ac2fa9c7f88158fc680f9/private/deploy-analysis-scroll.py", line 73, in require
+    raise RuntimeError(message)
+RuntimeError: Current egress receipt does not match the running container and IPs.
