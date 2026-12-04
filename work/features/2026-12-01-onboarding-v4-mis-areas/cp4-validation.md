@@ -1,6 +1,6 @@
 # Validation (CP4)
 
-**Status:** técnico completo — pendiente de firmas humanas (acta UAT del PO, revisión de seguridad)
+**Status:** validada — acta UAT del PO registrada (2026-12-04); revisión de seguridad independiente hecha antes de publicar.
 **Feature:** onboarding-v4-mis-areas
 **Date:** 2026-12-01
 **Plan:** `cp3-implementation-plan.md`
@@ -48,7 +48,14 @@ Ejecutada con navegador real (Chrome headless) y datos sintéticos (`example.inv
 
 Pruebas de teclado automatizadas: el foco entra al diálogo en la primera área y Tab nunca llega al fondo (el `<dialog>` nativo pasa por la ventana y vuelve al diálogo). En el menú, ArrowDown recorre las opciones y Escape lo cierra y devuelve el foco.
 
-**Pendiente humano:** que el PO recorra el flujo (`npm run review:v4` o el ambiente de revisión) y registre aquí el acta: fecha, nombre y rol, y cita.
+## Acta UAT del PO
+
+- **Fecha:** 2026-12-04
+- **Quién (rol):** solicitante, responsable del producto (PO)
+- **Ambiente:** producción `https://iamobilityappsinc.com/dashboard/onboarding-v4/` (release `8ffcffd`, que incluye `7d097f4` y «Configurar áreas» `72ec3b1`)
+- **Recorrido pedido:** nombre → «Mis áreas» → «⚙ Configurar áreas» → marcar o quitar un área → «Aplicar» → «Guardar».
+- **Resultado:** Aceptada.
+- **Cita y canal:** «acta OK» — conversación con el agente (Claude Code), 2026-12-04, después de recibir la lista de pruebas.
 
 ## Decisiones registradas durante la implementación (visibles para el PO)
 
@@ -115,6 +122,6 @@ Hallazgos bajos B1–B3: B3 («Ahora no» sin áreas crea un registro) queda res
 - [x] `npm run test:v4` 362/362, `npm run test:people` 27/27, checks y pruebas Python en verde.
 - [x] Observaciones de TRUST 5 resueltas (1, 3, 4, 5, 7) o registradas como riesgo (2, 6).
 - [x] Evidencia UAT automatizada: escritorio, 390px y teclado.
-- [ ] Acta UAT del PO (humano).
+- [x] Acta UAT del PO (2026-12-04, «acta OK»).
 - [x] Revisión independiente de seguridad previa a publicar (M1 resuelto con el plan a; B1 y B2 en el backlog).
 - [x] Publicado y verificado en producción el 2026-12-02 (`publication.md`).

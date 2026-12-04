@@ -5,7 +5,7 @@
 **Product:** dashboardma — onboarding V4
 **Owner:** responsable del producto
 **Date:** 2026-12-01
-**Historia:** `work/stories/2026-12-01-onboarding-v4-mis-areas.md` (EN REVISION — LISTA antes de desarrollo)
+**Historia:** `work/stories/2026-12-01-onboarding-v4-mis-areas.md` (LISTA v4; v2 aprobada el 2026-12-01 y v4 con «Configurar áreas»)
 
 > Salida de CP0. No autoriza implementacion.
 

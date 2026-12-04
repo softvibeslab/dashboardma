@@ -1,6 +1,6 @@
 # Validation (CP4)
 
-**Status:** técnico completo para F1 y F2. Pendientes humanos: acta UAT del PO y ratificación de CP1/CP2.
+**Status:** validada — acta UAT del PO registrada (2026-12-04).
 **Feature:** onboarding-v4-guia-inicio
 **Date:** 2026-12-02
 
@@ -18,7 +18,7 @@
 | T06 | GREEN | idem | ✔ (2,1 s). Capturas en `evidence/uat/` |
 | Suites | GREEN | `npm run check:v4`, `npm run test:people`, `node --test --test-concurrency=1 test/v4*.test.js` | OK · 27/27 · **373/373** (`evidence/suite-v4-sequential.txt`) |
 | NFR-02 rendimiento | medido | `node /tmp/guide-perf.mjs` (200 expedientes sintéticos) | p50 **33 ms**; primera llamada 136 ms (< 500 ms). `evidence/perf-guide-state.json` |
-| T07 UAT ESC-12 | pendiente | manual | `Excepcion TDD: validación manual` (acta del PO) |
+| T07 UAT ESC-12 | aceptada | manual en producción (`8ffcffd`) | `Excepcion TDD: validación manual`. Acta del PO del 2026-12-04: «acta OK» |
 
 ## Decisiones registradas
 
@@ -27,9 +27,18 @@
 3. En móvil se oculta la etiqueta «Espacio interno compartido» de la barra superior para que quepa «Mi siguiente paso» sin desbordar; el aviso de modo sigue visible.
 4. El modal «Nuevo requerimiento» se extrajo a `showNewCase()` para reutilizarlo desde la guía, sin cambio de comportamiento.
 
+## Acta UAT del PO (ESC-12)
+
+- **Fecha:** 2026-12-04
+- **Quién (rol):** solicitante, responsable del producto (PO)
+- **Ambiente:** producción `https://iamobilityappsinc.com/dashboard/onboarding-v4/` (release `8ffcffd`, que incluye la guía `3966606` y el hotfix «Ir» `97dbdd6`)
+- **Recorrido pedido:** «Mi siguiente paso» abre el panel con pendientes; «Ir» abre el expediente en la pestaña correcta sin error; «Traer de Azure» con link o número muestra la tarjeta, «importar» lo importa, y uno existente dice «Ya lo tienes: abrir».
+- **Resultado:** Aceptada.
+- **Cita y canal:** «acta OK» — conversación con el agente (Claude Code), 2026-12-04, después de recibir la lista de pruebas.
+
 ## Gate CP4
 
 - [x] Pares T01–T06 con RED → GREEN.
 - [x] Suites completas en verde; NFR-02 medido.
-- [ ] Acta UAT del PO (ESC-12).
-- [ ] TRUST 5 antes del cierre.
+- [x] Acta UAT del PO (ESC-12), 2026-12-04.
+- [x] TRUST 5 antes del cierre (2026-12-04, ver `cp5-closure.md`).

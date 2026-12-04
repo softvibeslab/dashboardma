@@ -56,4 +56,4 @@ No restaurar volúmenes salvo pérdida confirmada.
 
 ## Pendiente humano
 
-Acta UAT del PO (ESC-12) y TRUST 5 para cerrar CP5.
+Ninguno. El acta UAT del PO y TRUST 5 se completaron el 2026-12-04; CP5 está cerrado (`cp5-closure.md`).
