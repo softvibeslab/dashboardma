@@ -1,6 +1,6 @@
 # FTD: estilo Equipo como tema de Onboarding V4
 
-**Status:** in-progress
+**Status:** done
 **Lane:** FTD
 **Author:** RogerDevAndroid
 **Branch:** `feat/v4-estilo-equipo-20261203` (base: `a7869eb`, el commit desplegado como `V4_RELEASE`)
@@ -68,7 +68,7 @@ Que Equipo, el reporte SFA y Onboarding V4 compartan un solo lenguaje visual de 
   Equipo; estados semánticos conservan matiz.
 - [x] T03: contraste AA de texto, botones, badges, sidebar navy.
 - [x] T04: `npm run check:v4` y servidor de revisión local arriba sin errores.
-- [ ] T05: release según `deploy.md` (config, build, check-config, up, smoke) con
+- [x] T05: release según `deploy.md` (config, build, check-config, up, smoke) con
   rollback documentado.
 
 ## Cómo se hizo el mapeo
@@ -96,6 +96,7 @@ azul de marca (anotado en el bloque).
 | T02 | GREEN | `npm run review:v4` + Chrome headless (login, Equipo, detalle de caso, móvil 390px) | sidebar navy con logo blanco, acento `#1d4ed8`, tarjetas Equipo; banner de revisión ámbar, bloqueantes ámbar, contador rojo y matices semánticos intactos |
 | T03 | GREEN | cálculo WCAG | `#1d4ed8`/blanco 6.7; `#526178`/blanco 6.3; sidebar `#c7d4ea`/`#162e50` 9.1 y `#8fa5c6`/`#162e50` 5.4; nav activo `#142e68`/blanco alto; rotación preserva S/L del resto |
 | T04 | GREEN | `npm run check:v4` | exit 0 (los 55 `node --check`); servidor local arriba y API de casos operando |
+| T05 | GREEN | `compose config/build/check-config/up` + `v4-deployed-smoke` + captura live | release `4a0e751…` healthy; check-config: SSO, Azure, broker y 11 identidades OK; smoke 7/7; vecinos intactos (`/dashboard/` 302, SFA 302, V3 200, health 200); producción muestra el tema Equipo |
 
 Excepcion TDD: ajuste puramente visual; se valida con diff acotado, capturas, contraste
 y el smoke del despliegue.
@@ -110,4 +111,6 @@ y el smoke del despliegue.
 
 ## Siguiente
 
-T05: desplegar según `docs/onboarding-v4/deploy.md` y registrar el release.
+Hecho y publicado (ver `publication.md`). Pendiente humano: que una persona con sesión
+corporativa recorra las vistas y confirme el look; cualquier ajuste fino entra como
+iteración de este FTD.

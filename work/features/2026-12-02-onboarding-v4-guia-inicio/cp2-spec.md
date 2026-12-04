@@ -1,6 +1,6 @@
 # Spec (CP2)
 
-**Status:** draft — pendiente de ratificación del PO
+**Status:** aprobada (ratificada por el PO el 2026-12-04)
 **Feature:** onboarding-v4-guia-inicio
 **Owner:** responsable del producto
 **Date:** 2026-12-02
@@ -48,4 +48,4 @@ Criterios y escenarios aceptados: `work/stories/2026-12-02-onboarding-v4-guia-in
 ## Gate CP2 -> CP3
 
 - [x] REQ/NFR con identificador; seguridad; AC con su prueba nombrada.
-- [ ] Ratificación humana (pendiente; la historia ya está aprobada).
+- [x] Ratificación humana. Cita: «ratifico CP1 y CP2» — PO (solicitante, responsable del producto), conversación con el agente (Claude Code), 2026-12-04. Ratificación posterior a la implementación: CP3 a CP5 avanzaron con la historia LISTA, que cubre el mismo alcance.

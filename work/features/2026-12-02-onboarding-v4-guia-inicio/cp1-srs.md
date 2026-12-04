@@ -1,6 +1,6 @@
 # SRS (CP1)
 
-**Status:** draft — pendiente de ratificación del PO (la historia LISTA cubre el mismo alcance)
+**Status:** aprobado (ratificado por el PO el 2026-12-04)
 **Feature:** onboarding-v4-guia-inicio
 **Owner:** responsable del producto
 **Date:** 2026-12-02
@@ -61,4 +61,4 @@ claro y la lleva de un ticket de Azure a un expediente listo para trabajar.
 
 ## 8. Human Approval
 
-- [ ] Ratificación del PO pendiente. La historia aprobada en la sección 22 cubre este alcance.
+- [x] Ratificado por el PO. Cita: «ratifico CP1 y CP2» — PO (solicitante, responsable del producto), conversación con el agente (Claude Code), 2026-12-04. Ratificación posterior a la implementación: CP3 a CP5 avanzaron con la historia LISTA, que cubre el mismo alcance.

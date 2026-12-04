@@ -1,7 +1,8 @@
 # Plan: estilo Equipo como tema de Onboarding V4
 
 **Fecha:** 2026-12-03
-**Estado:** propuesta (sin iniciar; requiere OK del PO)
+**Estado:** ejecutado el 2026-12-03 (FTD `work/features/2026-12-03-v4-estilo-equipo/`,
+release `4a0e751…`); decisiones 1–4 tomadas por recomendación al autorizar la ejecución
 **Carril previsto:** FTD frontend (una capa, sin cambio de contrato); escala a Contrato solo
 si se decide rediseñar los documentos de entrega (ver decisiones pendientes).
 **Referencia visual:** módulo Equipo (`public/people/styles.css`) — ya aplicado al reporte SFA
