@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ecosystem360.invalid/schemas/agent-run.schema.json",
+  "title": "Agent Run",
+  "description": "Registro de una ejecucion multiagente gobernada. Lo valida install/validate-agent-run.py contra configs/agent-evaluations.json. Independiente del stack: los agentes declaran rol, no plataforma.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "mission", "requested_by", "repository", "limits", "agents", "evaluations", "guardrails", "decision"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "run_id": { "type": "string", "pattern": "^RUN-[0-9]{8}-[A-Za-z0-9-]{1,40}$" },
+    "mission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "risk", "checkpoint", "irreversible"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 10 },
+        "risk": { "enum": ["low", "medium", "high", "critical"] },
+        "checkpoint": { "enum": ["CP0", "CP1", "CP2", "CP3", "CP4", "CP5"] },
+        "irreversible": { "type": "boolean", "description": "true si la accion no se puede deshacer (borrado, migracion, publicacion)." },
+        "scope": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "requested_by": { "type": "string", "minLength": 1 },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "branch", "commit"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "branch": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
+    "knowledge_manifest": { "type": "string", "minLength": 1, "description": "Ruta del manifiesto de Repository Knowledge usado por la ejecucion." },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_parallel", "max_attempts"],
+      "properties": {
+        "max_parallel": { "type": "integer", "minimum": 1 },
+        "max_attempts": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "timeout_minutes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/agent" }
+    },
+    "evaluations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evaluation" }
+    },
+    "guardrails": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/guardrail" }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "decided_by"],
+      "properties": {
+        "value": { "enum": ["continue", "retry", "blocked", "approved"] },
+        "decided_by": { "type": "string", "minLength": 1 },
+        "approved_by": { "type": "string", "minLength": 1, "description": "Persona que aprueba. Obligatorio con riesgo high/critical o accion irreversible. Nunca un agente." },
+        "reason": { "type": "string" },
+        "decided_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "$defs": {
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "status", "attempts", "tools_used", "results"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "role": { "type": "string", "minLength": 1, "description": "Id de un agente de configs/agent-evaluations.json." },
+        "status": { "enum": ["queued", "running", "passed", "failed", "blocked"] },
+        "attempts": { "type": "integer", "minimum": 0 },
+        "tools_used": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "started_at": { "type": "string", "format": "date-time" },
+        "finished_at": { "type": "string", "format": "date-time" },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["summary", "evidence"],
+            "properties": {
+              "summary": { "type": "string", "minLength": 1 },
+              "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+            }
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "evaluated_by", "subjects", "evidence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^EVAL-[A-Z0-9-]+$" },
+        "status": { "enum": ["pending", "passed", "failed"] },
+        "evaluated_by": { "type": "string", "pattern": "^(agent|script|human):.+$", "description": "agent:<id>, script:<ruta> o human:<usuario>." },
+        "subjects": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "guardrail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^GR-[A-Z0-9-]+$" },
+        "status": { "enum": ["pass", "fail", "not_applicable"] },
+        "evidence": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+# RED T01-T05 (HTTP) 2026-12-02T15:04:17Z base 466fb29
+$ node --test test/v4-discovery-azure-http.test.js
+✖ case_view_marks_discovery_when_no_azure_source (60.923208ms)
+✖ discovery_accept_requires_approval_quote (27.480916ms)
+✖ azure_link_attaches_ticket_to_same_case_with_audit (22.936083ms)
+✖ azure_link_keeps_acceptance_without_reconciliation (18.626666ms)
+✖ functional_hash_ignores_only_discovery_link_sources (1.0385ms)
+✖ azure_link_is_idempotent_per_request (18.597583ms)
+✖ azure_link_rejected_until_case_accepted (17.031125ms)
+✖ azure_link_rejects_ticket_linked_to_other_case (18.867917ms)
+✖ azure_link_rejects_foreign_missing_or_unavailable (17.241042ms)
+✖ azure_link_forbidden_without_editor_role (15.387417ms)
+✖ azure_link_already_linked_case_is_rejected (11.952459ms)
+✖ azure_link_concurrent_same_ticket_links_exactly_once (20.15425ms)
+✖ import_azure_returns_case_linked_from_discovery (10.257625ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 0
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 343.766583
+✖ case_view_marks_discovery_when_no_azure_source (60.923208ms)
+✖ discovery_accept_requires_approval_quote (27.480916ms)
+✖ azure_link_attaches_ticket_to_same_case_with_audit (22.936083ms)
+✖ azure_link_keeps_acceptance_without_reconciliation (18.626666ms)
+✖ functional_hash_ignores_only_discovery_link_sources (1.0385ms)
+✖ azure_link_is_idempotent_per_request (18.597583ms)
+✖ azure_link_rejected_until_case_accepted (17.031125ms)
+✖ azure_link_rejects_ticket_linked_to_other_case (18.867917ms)
+✖ azure_link_rejects_foreign_missing_or_unavailable (17.241042ms)
+✖ azure_link_forbidden_without_editor_role (15.387417ms)
+✖ azure_link_already_linked_case_is_rejected (11.952459ms)
+✖ azure_link_concurrent_same_ticket_links_exactly_once (20.15425ms)
+✖ import_azure_returns_case_linked_from_discovery (10.257625ms)
+
+## motivos
+  AssertionError [ERR_ASSERTION]: case without Azure source is in discovery
+    actual: undefined,
+    expected: true,
+    actual: 200,
+    expected: 400,
+    actual: 404,
+    expected: 200,
+    actual: 404,
+    expected: 200,
+  AssertionError [ERR_ASSERTION]: discovery-link source excluded from approval hash
+    actual: '503577b65f031a8c94489c5776abd62740c61c6665c209666541392df62a41bd',
+    expected: 'cf9c12fe637e7305e2983cab0ed1fa18b318c4d33d73902b7a6cf677ca5dbe87',
+    actual: 404,
+    expected: 200,
+    actual: 404,
+    expected: 409,
+    actual: 404,
+    expected: 409,
+    actual: 404,
+    expected: 400,
+    actual: 404,
+    expected: 403,
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    actual: 404,
+    expected: 200,
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+    actual: [ 404, 404 ],
+    expected: [ 200, 409 ],
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    actual: 404,
+    expected: 200,
+Nota: antes de GREEN se ajustó la lectura del código de error al sobre existente de V4 ({error:{code,message}}, details para ticket-linked-elsewhere). Las expectativas de comportamiento no cambiaron.

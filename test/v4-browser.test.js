@@ -1,0 +1,154 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn,spawnSync} from 'node:child_process';
+import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {createV4Server} from '../src/onboarding-v4/server.js';
+import {users} from '../test-support/v4-fixture.js';
+import {DocumentaryAI} from '../src/onboarding-v3/documentary-ai.js';
+
+function chromePath(){
+ const choices=[process.env.V4_BROWSER_PATH,process.env.CHROME_BIN,'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/chromium','/usr/bin/chromium-browser','/usr/bin/google-chrome'].filter(Boolean);
+ for(const candidate of choices)if(existsSync(candidate))return candidate;
+ const found=spawnSync('which',['chromium'],{encoding:'utf8'});if(found.status===0)return found.stdout.trim();
+ throw Error('Chrome/Chromium is required for the V4 browser gate; set V4_BROWSER_PATH.');
+}
+
+test('V4 real-browser team flow: separate cases, functional editing, questions, independent review, handoff, conflict and mobile',{timeout:120000},async()=>{
+ const dir=await mkdtemp(path.join(tmpdir(),'v4-team-browser-'));
+ let inferenceCalls=0;
+ const source=()=>({organization:'https://dev.azure.com/MobileappsAmerica',project:'agileNestCorp',fetchedAt:'2026-11-26T15:00:00Z',root:{id:901,rev:3,webUrl:'https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/901',fetchedAt:'2026-11-26T15:00:00Z',fields:{'System.TeamProject':'agileNestCorp','System.Title':'Fuente sintética Azure','System.Description':'<p>Buscar productos por nombre.</p>','Microsoft.VSTS.Common.AcceptanceCriteria':'Informar cuando no hay coincidencias.'},comments:{status:'partial',items:[{id:3,text:'<p>Validar búsqueda parcial.</p>'}]},attachments:[{name:'wireframe.pdf',status:'metadata-only'}]},children:[{id:902,rev:1,fields:{'System.Title':'Detalle hijo sintético','System.Description':'<p>Ayuda al criterio.</p>'},comments:{items:[]},attachments:[]}],warnings:['Consulta parcial sintética']});
+ const cited=text=>({text,sourceRefs:['AZ-901-r3:description']});
+ const documentaryAI=new DocumentaryAI({model:'synthetic-browser',transport:async()=>{inferenceCalls++;return {businessNeed:cited('Necesidad propuesta por fixture de IA.'),scope:[cited('Buscar productos por nombre.')],criteria:[cited('Presentar las coincidencias.')],ambiguities:[],questions:[],attachments:[],instruction:'Revisión humana requerida.'};}});
+ const azureIntake={configured:()=>true,search:async()=>({items:[{id:901,title:'Fuente sintética Azure',project:'agileNestCorp'}]}),read:async()=>source()};
+ const server=createV4Server({authMode:'local-review',dataDir:path.join(dir,'data'),users:users.map(u=>({...u,token:`synthetic-v4-${u.id}-token`})),azureIntake,documentaryAI});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base=`http://127.0.0.1:${server.address().port}/dashboard/onboarding-v4`;
+ const browser=spawn(chromePath(),['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run',`--user-data-dir=${path.join(dir,'profile')}`,'--remote-debugging-pipe'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
+ let sequence=0,buffer='';const pending=new Map(),exceptions=[];
+ browser.stdio[4].on('data',chunk=>{buffer+=chunk;let end;while((end=buffer.indexOf('\0'))>=0){const response=JSON.parse(buffer.slice(0,end));buffer=buffer.slice(end+1);if(response.method==='Runtime.exceptionThrown')exceptions.push(response.params.exceptionDetails);pending.get(response.id)?.(response);pending.delete(response.id);}});
+ const cdp=async(method,params={},sessionId)=>{const id=++sequence,promise=new Promise(resolve=>pending.set(id,resolve));browser.stdio[3].write(JSON.stringify({id,method,params,sessionId})+'\0');const response=await promise;if(response.error)throw Error(JSON.stringify(response.error));return response.result;};
+ try{
+  const {targetId}=await cdp('Target.createTarget',{url:'about:blank'}),{sessionId}=await cdp('Target.attachToTarget',{targetId,flatten:true});
+  const evaluate=async expression=>{const r=await cdp('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},sessionId);if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result?.value;};
+  const wait=async(expression,message=expression)=>{for(let i=0;i<160;i++){if(await evaluate(expression))return;await new Promise(r=>setTimeout(r,40));}throw Error(`Browser wait: ${message}\n`+await evaluate('document.body.innerText'));};
+  const fill=async(selector,value)=>evaluate(`(()=>{const element=document.querySelector(${JSON.stringify(selector)});if(!element)throw Error('Missing input '+${JSON.stringify(selector)});element.value=${JSON.stringify(value)};element.dispatchEvent(new Event('input',{bubbles:true}));element.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+  const click=selector=>evaluate(`(()=>{const element=document.querySelector(${JSON.stringify(selector)});if(!element)throw Error('Missing control '+${JSON.stringify(selector)});element.click();})()`);
+  const login=async id=>{await evaluate(`fetch(${JSON.stringify(base+'/api/login')},{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:${JSON.stringify('synthetic-v4-')}+${JSON.stringify(id)}+'-token'})})`);await cdp('Page.reload',{},sessionId);await wait(`!document.querySelector('#loginForm') && !!document.querySelector('[data-tab="functional"]') && document.querySelector('#identity').textContent.includes(${JSON.stringify(users.find(u=>u.id===id).name)})`);};
+  await cdp('Runtime.enable',{},sessionId);await cdp('Page.enable',{},sessionId);
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false},sessionId);
+  await cdp('Page.navigate',{url:base},sessionId);
+  await wait('!!document.querySelector("#loginForm")');
+  await fill('#token','synthetic-v4-ba-token');await evaluate('document.querySelector("#loginForm").requestSubmit()');
+  await wait('!!document.querySelector("[data-action=new-case]")');
+  assert.equal(await evaluate('document.querySelector("#mode-banner").hidden'),false,'local fixture mode is visible');
+  assert.match(await evaluate('document.querySelector("#main").innerText'),/No hay funcionalidades/);
+  await click('[data-action="new-case"]');await fill('#modal input[name="title"]','Consultar productos sintéticos');await evaluate('document.querySelector("#modal form").requestSubmit()');
+  await wait('!!document.querySelector("[data-tab=context][aria-current=page]")');
+  await click('[data-tab="functional"]');await wait('!!document.querySelector("[data-field=need]")');
+  const firstId=await evaluate('location.hash.split("/")[1]');
+  for(const [key,value]of Object.entries({initiative:'Piloto sintético',need:'Encontrar un producto por su nombre.',inScope:'Consultar coincidencias',outOfScope:'Editar productos',actors:'Persona solicitante',processSteps:'Abrir consulta\nIntroducir nombre\nLeer resultados',businessRules:'La consulta ignora mayúsculas',preconditions:'Existe un catálogo de prueba',dependencies:'Catálogo sintético disponible',wireframes:'Campo de consulta y lista de resultados'}))await fill(`[data-field="${key}"]`,value);
+  await click('[data-action="add-criterion"]');
+  await fill('[data-field="criteria.0.text"]','Buscar un producto existente');await fill('[data-field="criteria.0.expectedOutcome"]','El producto aparece en los resultados');
+  await click('[data-action="add-scenario"]');await fill('[data-field="scenarios.0.preconditions"]','Producto sintético disponible');await fill('[data-field="scenarios.0.steps"]','Abrir consulta\nEscribir Producto A');await fill('[data-field="scenarios.0.expectedResult"]','Se muestra Producto A');await fill('[data-field="scenarios.0.testData"]','SIMULADO IA: Producto A');
+  await evaluate('document.querySelector("[data-form=functional]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Ficha guardada")');
+  await click('[data-action="assignments"]');await fill('#modal select[name="functionalApproverId"]','reviewer');await fill('#modal select[name="criterion:AC-01"]','reviewer');await evaluate('document.querySelector("#modal form").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Responsables actualizados")');
+  await click('[data-tab="questions"]');await click('[data-action="add-question"]');await fill('[data-field="questions.0.text"]','¿Se permiten coincidencias parciales?');await fill('[data-field="questions.0.ownerId"]','qa');await click('[data-action="save-functional"]');await wait('document.querySelector("#message").textContent.includes("Ficha guardada")');
+  await login('qa');await click('[data-tab="questions"]');
+  assert.equal(await evaluate('!!document.querySelector("[data-action=add-question]")'),false,'QA does not receive editor action');
+  await fill('[data-form="answer"] textarea[name="answer"]','Sí, se permite parte del nombre.');await fill('[data-form="answer"] textarea[name="rationale"]','Regla sintética acordada en el escenario de prueba.');await evaluate('document.querySelector("[data-form=answer]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Tu respuesta")');
+  await login('ba');await click('[data-tab="review"]');await click('[data-action="submit-review"]');await wait('document.querySelector("#message").textContent.includes("Revisión solicitada")');
+  await login('reviewer');await click('[data-tab="review"]');
+  await evaluate('document.querySelector(".criterion details:last-child").open=true');
+  await fill('[data-form="comment"] textarea','Criterio claro en esta versión.');await evaluate('document.querySelector("[data-form=comment]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Comentario publicado")');
+  await click('[data-action="accept-criterion"]');await evaluate('document.querySelector("#modal form").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Decisión registrada")');
+  await click('[data-action="accept-functional"]');await evaluate('(()=>{const f=document.querySelector("#modal form");f.elements.reason.value="Cita sintética de aprobación.";f.requestSubmit();})()');await wait('document.querySelector(".detail-meta .badge").textContent.includes("Aceptada")');
+  await login('ba');await click('[data-tab="delivery"]');await click('[data-action="handoff"]');await wait('!!document.querySelector("[data-action=download-handoff]")');
+  assert.match(await evaluate('document.querySelector("#main").innerText'),/VERSIÓN FUNCIONAL ACEPTADA/);
+  await cdp('Page.captureScreenshot',{format:'png'},sessionId).then(r=>writeFile(path.join(dir,'delivery-desktop.png'),Buffer.from(r.data,'base64')));
+  for(const [width,height]of [[1440,1000],[390,844]]){
+   await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390},sessionId);
+   await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,`No horizontal overflow at ${width}`);
+  }
+  await cdp('Page.captureScreenshot',{format:'png'},sessionId).then(r=>writeFile(path.join(dir,'delivery-mobile.png'),Buffer.from(r.data,'base64')));
+  await click('[data-action="back"]');await wait('!!document.querySelector("[data-action=new-case]")');await click('[data-action="new-case"]');await fill('#modal input[name="title"]','Segunda funcionalidad independiente');await evaluate('document.querySelector("#modal form").requestSubmit()');await wait('document.querySelector(".detail-heading h1")?.textContent.includes("Segunda")');
+  await click('[data-action="back"]');await wait('document.querySelectorAll(".case-row").length===2');
+  await cdp('Page.captureScreenshot',{format:'png'},sessionId).then(r=>writeFile(path.join(dir,'queue-mobile.png'),Buffer.from(r.data,'base64')));
+  await click(`[data-open="${firstId}"]`);await wait('!!document.querySelector("[data-tab=context][aria-current=page]")');await click('[data-tab="functional"]');await wait('!!document.querySelector("[data-field=need]")');
+  await fill('[data-field="need"]','Mi edición humana aún no guardada.');
+  const revisionBeforeNavigation=await evaluate(`fetch(${JSON.stringify(base+'/api/cases/')}+${JSON.stringify(firstId)}).then(r=>r.json()).then(v=>v.case.revision)`);
+  await click('[data-tab="context"]');await click('[data-tab="functional"]');
+  assert.equal(await evaluate('document.querySelector("[data-field=need]").value'),'Mi edición humana aún no guardada.','guided navigation preserves functional draft');
+  assert.equal(await evaluate(`fetch(${JSON.stringify(base+'/api/cases/')}+${JSON.stringify(firstId)}).then(r=>r.json()).then(v=>v.case.revision)`),revisionBeforeNavigation,'navigation never persists a stage or changes acceptance');
+  await evaluate(`(async()=>{const detail=await fetch(${JSON.stringify(base+'/api/cases/')}+${JSON.stringify(firstId)}).then(r=>r.json());await fetch(${JSON.stringify(base+'/api/cases/')}+${JSON.stringify(firstId)}+'/functional',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({clientRequestId:crypto.randomUUID(),expectedRevision:detail.case.revision,functional:{need:'Edición concurrente del equipo.'}})});})()`);
+  await evaluate('document.querySelector("[data-form=functional]").requestSubmit()');await wait('document.querySelector("#modal[open] #modal-title")?.textContent.includes("comparar")');
+  assert.equal(await evaluate('document.querySelector("[data-field=need]").value'),'Mi edición humana aún no guardada.','human draft survives conflict');
+  assert.match(await evaluate('document.querySelector("#modal").innerText'),/Edición concurrente del equipo/);
+  for(const [width,height,label]of [[1440,1000,'desktop'],[390,844,'mobile']]){
+   await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390},sessionId);
+   await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth && document.querySelector("#modal").scrollWidth<=document.querySelector("#modal").clientWidth'),true,`Conflict comparison fits width ${width}`);
+   assert.equal(await evaluate('[...document.querySelectorAll("[data-merge-choice]")].every(input=>input.getBoundingClientRect().width<=24)'),true,`Conflict choices leave room for readable labels at width ${width}`);
+   await cdp('Page.captureScreenshot',{format:'png'},sessionId).then(r=>writeFile(path.join(dir,`conflict-${label}.png`),Buffer.from(r.data,'base64')));
+  }
+  await click('[data-action="close-modal"]');
+  await evaluate('document.querySelector("[data-field=need]").focus()');await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9},sessionId);await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9},sessionId);
+  assert.equal(await evaluate('document.activeElement.tagName'), 'TEXTAREA','keyboard moves between labeled editable fields');
+  assert.equal(inferenceCalls,0,'reading, editing and reviewing never invoke an AI provider');
+  await evaluate('window.confirm=()=>true');await click('[data-action="back"]');await wait('document.querySelectorAll(".case-row").length===2');
+  await click('[data-action="import-azure"]');await fill('#modal input[name="q"]','901');await evaluate('document.querySelector("[data-form=azure-search]").requestSubmit()');await wait('!!document.querySelector("[data-action=import-ticket]")');await click('[data-action="import-ticket"]');await wait('document.querySelector(".detail-heading h1")?.textContent.includes("Fuente sintética")');
+  assert.match(await evaluate('document.querySelector("#main").innerText'),/Fuente sintética/);
+  assert.equal(await evaluate('!!document.querySelector("[data-tab=context][aria-current=page]")'),true,'import starts at the source context');
+  await wait('!!document.querySelector("[data-azure-attachment]") && !!document.querySelector(".context-selection-summary")');
+  assert.equal(await evaluate('document.querySelector("[data-azure-attachment]").textContent.includes("wireframe.pdf") && !document.querySelector("[data-azure-attachment]").textContent.includes("Listo para contexto") && document.querySelector(".context-selection-summary").textContent.includes("límites de lectura")'),true,'compact attachment row does not claim reading and selected coverage remains explicit');
+  const unreadSource=await evaluate(`fetch(${JSON.stringify(base+'/api/cases/')}+location.hash.split('/')[1]+'/context').then(r=>r.json()).then(v=>v.sources.find(s=>s.name==='wireframe.pdf'))`);assert.equal(unreadSource.status,'unsupported');assert.equal(unreadSource.coverage.partial,true,'metadata-only attachment remains unread after presentation is simplified');
+  assert.equal(await evaluate('document.querySelector(".context-source .read-text").textContent'),'Buscar productos por nombre.','original markup is normalized as readable text');
+  assert.equal(await evaluate('document.querySelector(".source-link").href'),'https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/901');
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false},sessionId);
+  await evaluate('window.scrollTo(0,0)');await cdp('Page.captureScreenshot',{format:'png'},sessionId).then(r=>writeFile(path.join(dir,'context-desktop.png'),Buffer.from(r.data,'base64')));
+  await click('[data-action="ai-preview"]');await wait('document.querySelector("#ai-preview-result").textContent.includes("sourceHash")');
+  assert.equal(inferenceCalls,0,'preview does not invoke provider');
+  const importedId=await evaluate('location.hash.split("/")[1]');
+  const readCase=()=>evaluate(`fetch(${JSON.stringify(base+'/api/cases/')}+${JSON.stringify(importedId)}).then(r=>r.json())`);
+  const originalNeed=(await readCase()).case.functional.need;
+  await click('[data-action="ai-generate"]');await wait('!!document.querySelector("[data-form=ai-adopt]")');
+  if(await evaluate('document.querySelector(".proposal-review-dialog")?.open'))await click('[data-review-close]');
+  assert.equal(inferenceCalls,1);assert.equal((await readCase()).case.functional.need,originalNeed,'proposal is not applied by generation');
+  assert.equal(await evaluate('document.querySelector("#ai-include-summary").disabled'),true,'unreviewed summary cannot be included');
+  await click('[data-action="review-summary"]');await wait('document.querySelector("#message").textContent.includes("Resumen revisado")');
+  assert.equal(await evaluate('document.querySelector("#ai-include-summary").disabled'),false,'review enables the exact source summary');
+  const beforeSuggestion=await readCase();
+  await click('[data-action="use-instruction"]');
+  assert.equal(await evaluate('document.querySelector("[data-form=ai-seed] textarea").value'),'Revisión humana requerida.','instruction is editable guidance');
+  assert.equal((await readCase()).case.revision,beforeSuggestion.case.revision,'copying instruction does not persist');
+  assert.equal(inferenceCalls,1,'copying instruction does not generate');
+  await fill('[data-form="ai-seed"] textarea','Guía humana pendiente, conservada hasta guardar.');
+  await click('[data-action="ai-preview"]');assert.match(await evaluate('document.querySelector("#message").textContent'),/Guarda la ficha y la guía/);
+  await click('[data-tab="functional"]');await click('[data-tab="context"]');
+  assert.equal(await evaluate('document.querySelector("[data-form=ai-seed] textarea").value'),'Guía humana pendiente, conservada hasta guardar.','guided navigation preserves unsaved guidance');
+  await evaluate('window.confirm=()=>false');await click('[data-form="ai-seed"] [data-action="discard-form-draft"]');
+  assert.equal(await evaluate('document.querySelector("[data-form=ai-seed] textarea").value'),'Guía humana pendiente, conservada hasta guardar.','cancelled discard preserves guidance');
+  await evaluate('window.confirm=()=>true');await click('[data-form="ai-seed"] [data-action="discard-form-draft"]');
+  assert.equal(await evaluate('document.querySelector("[data-form=ai-seed] textarea").value'),'','explicit discard restores the saved guidance');
+  assert.equal((await readCase()).case.revision,beforeSuggestion.case.revision,'navigation and discarding guidance do not persist');
+  await evaluate('document.querySelector("[data-form=ai-adopt] input[value=need]").checked=true;document.querySelector("[data-form=ai-adopt]").requestSubmit()');
+  await wait('document.querySelector("#message").textContent.includes("Selección incorporada")');
+  assert.equal((await readCase()).case.functional.need,'Necesidad propuesta por fixture de IA.');
+  assert.match(await evaluate('document.querySelector(".detail-meta .badge").textContent'),/preparación/,'adoption never accepts');
+  await click('[data-action="use-instruction"]');await fill('[data-form="ai-seed"] textarea','Guía humana guardada explícitamente.');
+  await evaluate('document.querySelector("[data-form=ai-seed]").requestSubmit()');await wait('document.querySelector("#message").textContent.includes("Indicaciones guardadas")');
+  assert.equal((await readCase()).case.seedVersions.at(-1).text,'Guía humana guardada explícitamente.');assert.equal(inferenceCalls,1,'saving guidance is separate from generation');
+  for(const [width,height]of [[1440,1000],[390,844]]){
+   await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390},sessionId);await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+   assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,`Context and five steps fit width ${width}`);
+  }
+  await evaluate('window.scrollTo(0,0)');await cdp('Page.captureScreenshot',{format:'png'},sessionId).then(r=>writeFile(path.join(dir,'context-mobile.png'),Buffer.from(r.data,'base64')));
+  assert.deepEqual(exceptions,[],'no runtime exceptions');
+  console.log('V4 browser evidence:',dir);
+ }finally{
+  browser.kill('SIGTERM');await new Promise(resolve=>{if(browser.exitCode!==null)return resolve();browser.once('exit',resolve);});await new Promise(resolve=>server.close(resolve));await rm(path.join(dir,'profile'),{recursive:true,force:true,maxRetries:5,retryDelay:100});
+ }
+});

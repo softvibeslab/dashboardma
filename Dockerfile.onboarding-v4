@@ -1,0 +1,17 @@
+FROM node:24-alpine
+ARG V4_REVISION=uncommitted
+LABEL org.opencontainers.image.revision=$V4_REVISION
+WORKDIR /app
+ENV NODE_ENV=production V4_PORT=4194 V4_LISTEN_HOST=0.0.0.0 V4_BASE_PATH=/dashboard/onboarding-v4 V4_AUTH_MODE=sso V4_DATA_DIR=/app/data/onboarding-v4 V4_IDENTITY_ROLES_FILE=/run/v4/roles.json
+COPY --chown=node:node package.json ./
+COPY --chown=node:node src/auth.js ./src/auth.js
+COPY --chown=node:node src/onboarding-v2 ./src/onboarding-v2
+COPY --chown=node:node src/onboarding-v3 ./src/onboarding-v3
+COPY --chown=node:node src/onboarding-v4 ./src/onboarding-v4
+COPY --chown=node:node integrations/hermes/onboarding-v4/ecosystem ./integrations/hermes/onboarding-v4/ecosystem
+COPY --chown=node:node public/onboarding-v4 ./public/onboarding-v4
+RUN mkdir -p /app/data/onboarding-v4 /run/v4-extractor && chown -R node:node /app/data /run/v4-extractor
+USER node
+EXPOSE 4194
+HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://127.0.0.1:4194/dashboard/onboarding-v4/api/config').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "src/onboarding-v4/server.js"]

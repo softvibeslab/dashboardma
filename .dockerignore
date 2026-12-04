@@ -10,3 +10,9 @@ data/enrichment-jobs
 data/requirement-workspace.json*
 data/requirement-wizards.json*
 *.log
+
+# V4 private case records and local configuration
+data/onboarding-v4
+team-bootstrap/project-profile.local.yml
+meet
+data/onboarding-v4-local-review

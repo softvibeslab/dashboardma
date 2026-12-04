@@ -1,0 +1,6 @@
+# Intake overlay; preserve all six active V2 compose layers and the data volume.
+# Private env: V2_AZURE_PAT plus explicit project policy or ID allowlist; never commit it.
+services:
+  onboarding-v2:
+    env_file:
+      - ${V2_AZURE_INTAKE_ENV_FILE:?Point to a private Azure read-only intake env file}

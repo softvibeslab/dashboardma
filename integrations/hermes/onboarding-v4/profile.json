@@ -1,0 +1,12 @@
+{
+  "schema": "onboarding.v4.hermes-profile.v1",
+  "profileId": "onboarding-v4",
+  "model": "gpt-6.1-sol",
+  "runtimeCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+  "maxProviderRequests": 3,
+  "maxToolCalls": 4,
+  "maxInputBytes": 40000,
+  "maxOutputTokens": 2000,
+  "deadlineSeconds": 60,
+  "globalMemory": false
+}

@@ -1,0 +1,13 @@
+# Explicit private bindings. This process owns organizational edits and the derived directory.
+services:
+  people:
+    group_add:
+      - ${PEOPLE_V4_IDENTITIES_GID:?Private identities group required}
+    environment:
+      PEOPLE_V4_DIRECTORY_DIR: /run/people/v4-directory
+      PEOPLE_V4_BINDINGS_FILE: /run/people/v4-bindings.json
+      PEOPLE_V4_IDENTITIES_FILE: /run/people/v4-identities.json
+    volumes:
+      - ${PEOPLE_V4_DIRECTORY_DIR:?Derived directory required}:/run/people/v4-directory:rw
+      - ${PEOPLE_V4_BINDINGS_FILE:?Verified private identity bindings required}:/run/people/v4-bindings.json:ro
+      - ${PEOPLE_V4_IDENTITIES_FILE:?Private V4 identities required}:/run/people/v4-identities.json:ro

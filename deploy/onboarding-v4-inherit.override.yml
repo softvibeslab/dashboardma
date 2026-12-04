@@ -1,0 +1,8 @@
+# Explicit inheritance of approved V3 adapters. Never mount operational V3 data.
+services:
+  onboarding-v4:
+    environment:
+      V4_INHERIT_V3: 'true'
+      V4_HERMES_BROKER_SOCKET: /run/v4/llm/broker.sock
+    volumes:
+      - ${V4_BROKER_DIRECTORY:?Directory of the existing authorized documentary broker required}:/run/v4/llm:ro
