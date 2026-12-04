@@ -20,6 +20,8 @@ import {profileDocumentaryIntegrations} from './profile-documentary.js';
 import {QuestionService} from './question-service.js';
 import {TeamDirectory,teamDirectoryHash,areaProfile} from './team-directory.js';
 import {buildGuide,caseFacts,parseAzureInput,createRateLimiter} from './guide.js';
+import {GuestAccess} from './guest-access.js';
+import {GuestService} from './guest-service.js';
 import {azureScope} from '../onboarding-v3/azure-links.js';
 import {AttachmentService} from './attachments.js';
 import {ContextFileService} from './context-files.js';
@@ -67,7 +69,7 @@ const markdown=state=>{
 };
 
 /** An isolated, single-writer V4 application. Integrations are injected and never auto-run. */
-export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs,contextExtractor,contextUrlCapture,contextUrlDeniedHosts=[],adminAllowlist=[]}={}){
+export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs,contextExtractor,contextUrlCapture,contextUrlDeniedHosts=[],adminAllowlist=[],guestAccessFile}={}){
  if(!/^\/[a-zA-Z0-9/_-]+$/.test(basePath))throw Error('V4_BASE_PATH inválido.');
  basePath=basePath.replace(/\/$/,'');
  if(!['sso','local-review'].includes(authMode))throw Error('V4_AUTH_MODE inválido.');
@@ -113,6 +115,11 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const questions=new QuestionService({caseStore:store,catalog,profile:track('diagnosis'),users,teamDirectory:directory,view,briefs});
  const chat=new ChatService({caseStore:store,catalog,profile:track('chat'),users,view,teamDirectory:directory,deadlineMs:chatDeadlineMs});
  const guideLimiter=createRateLimiter({limit:10,windowMs:60000});
+ // Superficie de invitado (feature 2026-12-04-guest-access-external-people): aislada de las APIs
+ // internas; el token solo se canjea por hash y la sesión se re-verifica en cada request (AC-08).
+ const guestAccess=new GuestAccess({filePath:guestAccessFile,sessionSecret:sessionSecret||randomBytes(32).toString('hex')});
+ const guestService=new GuestService({caseStore:store,teamDirectory:directory,guestAccess});
+ const guestLimiter=createRateLimiter({limit:10,windowMs:60000});
  const contextFiles=new ContextFileService({store,catalog,users,extractor:contextExtractor,urlCapture:contextUrlCapture||new ContextUrlCapture({deniedHosts:[...(publicOrigin?[new URL(publicOrigin).hostname]:[]),...contextUrlDeniedHosts]}),onChanged:async id=>chat.sourceChanged(id)});
  catalog.setContextReader((state,source)=>contextFiles.readFragments(state,source));
  const contextGraphs=new ContextGraphService({caseStore:store,catalog,questionService:questions,teamDirectory:directory,users,readContextSource:(state,source)=>contextFiles.readFragments(state,source)});
@@ -165,6 +172,36 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     if(!user)fail(401,'login','Clave de revisión inválida.');
     const key=randomBytes(32).toString('hex');sessions.set(key,{...publicUser(user),authenticated:true,mode:'local-review',expires:Date.now()+4*3600000});
     res.setHeader('set-cookie',`v4_session=${key}; Path=${basePath}; HttpOnly; SameSite=Strict; Max-Age=14400${origin.startsWith('https:')?'; Secure':''}`);return send(res,200,{ok:true});
+   }
+   // ——— Superficie de invitado: sin SSO, sin handlers compartidos con las APIs internas ———
+   if(route==='/api/guest/session'&&req.method==='POST'){
+    // RSK-006: detrás del proxy, remoteAddress es siempre la IP del proxy. La ÚLTIMA entrada de
+    // X-Forwarded-For la escribe el salto más cercano y el cliente no puede alterarla; combinada
+    // con remoteAddress, el límite es por cliente (NFR-003) sin crear un bucket global starvable.
+    const remote=req.socket.remoteAddress||'unknown';
+    const forwarded=String(req.headers['x-forwarded-for']||'').split(',').map(part=>part.trim()).filter(Boolean).at(-1)||'';
+    const ip=forwarded?remote+'|'+forwarded:remote;
+    if(!guestLimiter.allow(ip))fail(429,'rate-limited','Demasiados intentos; espera un momento e inténtalo de nuevo.');
+    const input=await parseBody(req);fields(input,['token']);
+    const invite=await guestAccess.redeem(typeof input.token==='string'?input.token:'');
+    if(!invite){
+     // Página única (AC-06): ausente, expirado o revocado responden idéntico y quedan auditados.
+     await guestAccess.audit({event:'redeem-invalid',ip});
+     fail(404,'invalid-link','Este link de acceso no está disponible. Pide un link nuevo a tu contacto del equipo.');
+    }
+    await guestAccess.audit({event:'redeem-ok',actorId:invite.actorId,ip});
+    const session=guestAccess.issueSession(invite);
+    res.setHeader('set-cookie',`v4_guest=${session.cookieValue}; Path=${basePath}/api/guest; HttpOnly; SameSite=Strict; Max-Age=${session.maxAge}${origin.startsWith('https:')?'; Secure':''}`);
+    return send(res,200,{ok:true,name:invite.name,expiresAt:session.expiresAt});
+   }
+   if(route==='/api/guest'||route.startsWith('/api/guest/')){
+    const cookieValue=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('v4_guest='))?.slice(9)||'';
+    const guest=await guestAccess.verifySession(cookieValue);
+    if(!guest)fail(401,'guest-authentication','Tu acceso de invitado no está vigente. Abre tu link de nuevo o pide uno nuevo.');
+    if(route==='/api/guest/view'&&req.method==='GET')return send(res,200,await guestService.view(guest));
+    if(route==='/api/guest/questions/draft'&&req.method==='POST')return send(res,200,await guestService.draft(guest,await parseBody(req),{route}));
+    await guestAccess.audit({event:'scope-denied',actorId:guest.actorId,route});
+    fail(404,'not-found','Acción no disponible.');
    }
    if(route.startsWith('/api/')){
     await questions.ready;await contextFiles.ready;await ecosystem.ready;
@@ -474,7 +511,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/report.js':'report.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/guest':'guest.html','/guest.js':'guest.js','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/report.js':'report.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);
@@ -495,7 +532,9 @@ export async function createV4ServerFromEnv(env=process.env){
  const chatProfile=config.chat.enabled?new HermesProfileClient({socketPath:config.chat.socketPath,key:config.chat.key}):undefined;
  const knowledgeCatalog=new KnowledgeCatalog(config.chat.catalogFile?{filePath:config.chat.catalogFile}:{});
  const teamDirectory=new TeamDirectory(config.teamDirectoryFile?{filePath:config.teamDirectoryFile}:{});await teamDirectory.load();
- return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,contextExtractor:new ContextExtractorClient({socketPath:config.contextExtractorSocket}),contextUrlDeniedHosts:config.contextUrlDeniedHosts,adminAllowlist:config.adminAllowlist});
+ // El acceso de invitados vive junto al directorio publicado por People (guest-access.json).
+ const guestAccessFile=config.teamDirectoryFile?path.join(path.dirname(config.teamDirectoryFile),'guest-access.json'):undefined;
+ return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,contextExtractor:new ContextExtractorClient({socketPath:config.contextExtractorSocket}),contextUrlDeniedHosts:config.contextUrlDeniedHosts,adminAllowlist:config.adminAllowlist,guestAccessFile});
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

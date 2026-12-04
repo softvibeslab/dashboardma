@@ -1,7 +1,9 @@
 import {readFile,mkdir,writeFile,rename,rm} from 'node:fs/promises';
 import path from 'node:path';
-import {randomUUID} from 'node:crypto';
-export const empty=()=>({revision:0,areas:[],people:[],history:[]});
+import {randomUUID,randomBytes,createHash} from 'node:crypto';
+export const empty=()=>({revision:0,areas:[],people:[],externals:[],history:[]});
+const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const INVITE_TTL_MS=7*24*3600*1000;
 export const fail=(message,status=400)=>{throw Object.assign(Error(message),{status});};
 const only=(o,keys)=>{if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).some(k=>!keys.includes(k)))fail('Campo no permitido.');};
 const text=(s,max)=>{if(typeof s!=='string'||s.length>max)fail('Texto inválido.');return s.trim();};
@@ -19,7 +21,8 @@ export class PeopleStore{
  constructor(file,{projection}={}){this.file=path.resolve(file);this.projection=projection;}
  async read(){
   let s;try{s=JSON.parse(await readFile(this.file,'utf8'));}catch(e){if(e.code==='ENOENT')return empty();throw e;}
-  if(!s||!Number.isSafeInteger(s.revision)||s.revision<0||!Array.isArray(s.areas)||!Array.isArray(s.people)||!Array.isArray(s.history))fail('Almacenamiento de personas inválido.',503);
+  if(!s||!Number.isSafeInteger(s.revision)||s.revision<0||!Array.isArray(s.areas)||!Array.isArray(s.people)||!Array.isArray(s.history)||s.externals!==undefined&&!Array.isArray(s.externals))fail('Almacenamiento de personas inválido.',503);
+  s.externals||=[];
   return s;
  }
  // Deployment admits one People writer. This queue also coordinates all stores for
@@ -97,7 +100,8 @@ export class PeopleStore{
    await mkdir(path.dirname(this.file),{recursive:true});
    const s=await this.read();if(input.revision!==s.revision)fail('Conflicto de revisión: recarga antes de guardar.',409);
    if(input.confirm!==true)fail('Confirma explícitamente los cambios.');
-   let before=null,after=null,id=input.id;const d=input.data;
+   let before=null,after=null,id=input.id,issued=null;const d=input.data;
+   const external=()=>{const found=s.externals.find(x=>x.id===id)||null;if(!found)fail('Persona externa no encontrada.',404);return found;};
    if(input.type==='area.save'){
     only(d,['name','active']);const name=text(d.name,120);if(!name||typeof d.active!=='boolean')fail('Nombre y estado del área requeridos.');
     if(s.areas.some(a=>a.id!==id&&a.name.normalize('NFKC').toLocaleLowerCase('es')===name.normalize('NFKC').toLocaleLowerCase('es')))fail('Ya existe un área con ese nombre.',409);
@@ -117,12 +121,47 @@ export class PeopleStore{
     after={id,areas:[],responsibilities:[],enabled:true,notes:'',...before,areas,primaryAreaId};
     if(!areasOnly){if(typeof d.enabled!=='boolean')fail('Habilitación inválida.');after.responsibilities=list(d.responsibilities,['qa','product','business']);after.enabled=d.enabled;after.notes=text(d.notes||'',2000);}
     if(before)s.people[s.people.indexOf(before)]=after;else s.people.push(after);
+   }else if(input.type==='external.save'){
+    // Personas foráneas (feature 2026-12-04-guest-access-external-people, ADR-001): viven en
+    // `externals`, nunca en `people`; la invariante "identidades solo de Azure" sigue intacta.
+    only(d,id?['name','email','organization','active']:['name','email','organization']);
+    const name=text(d.name,160);if(!name)fail('Nombre de la persona externa requerido.');
+    const organization=text(d.organization??'',160);
+    const email=text(d.email,300).toLocaleLowerCase('es');if(!EMAIL.test(email))fail('Correo de la persona externa inválido.');
+    before=id?external():null;
+    if(id&&typeof d.active!=='boolean')fail('Estado de la persona externa inválido.');
+    const taken=directory.users.some(u=>(u.email||'').toLocaleLowerCase('es')===email)||s.externals.some(x=>x.id!==before?.id&&x.email===email);
+    if(taken)fail('Ya existe una persona con ese correo en el directorio Azure o en personas externas.',409);
+    id=before?.id||randomUUID();
+    after={kind:'external',id,areas:[],primaryAreaId:null,invite:null,...before,name,email,organization,active:id===before?.id?d.active:true};
+    if(before)s.externals[s.externals.indexOf(before)]=after;else s.externals.push(after);
+   }else if(input.type==='external.areas'){
+    only(d,['areas','primaryAreaId']);
+    before=external();
+    const areas=list(d.areas,s.areas.filter(a=>a.active||before.areas.includes(a.id)).map(a=>a.id));
+    const primaryAreaId=primary(areas,d.primaryAreaId,before.primaryAreaId);
+    after={...before,areas,primaryAreaId};
+    s.externals[s.externals.indexOf(before)]=after;
+   }else if(input.type==='external.invite'){
+    if(d!==undefined)only(d,[]);
+    before=external();
+    if(before.active===false)fail('La persona externa está desactivada; actívala antes de generar un link.',409);
+    const token=randomBytes(32).toString('base64url');
+    // Un solo link vigente: el nuevo invite reemplaza (revoca) cualquier anterior. Solo el hash persiste.
+    after={...before,invite:{tokenHash:createHash('sha256').update(token).digest('hex'),createdAt:new Date().toISOString(),expiresAt:new Date(Date.now()+INVITE_TTL_MS).toISOString(),createdBy:actor.id}};
+    s.externals[s.externals.indexOf(before)]=after;
+    issued={token,expiresAt:after.invite.expiresAt};
+   }else if(input.type==='external.invite.revoke'){
+    if(d!==undefined)only(d,[]);
+    before=external();
+    after={...before,invite:null};
+    s.externals[s.externals.indexOf(before)]=after;
    }else fail('Acción no permitida. Las identidades solo proceden de Azure.');
    s.revision++;s.history.push({id:randomUUID(),type:input.type,recordId:id,before,after,actor:{id:actor.id,name:actor.name,email:actor.email},at:new Date().toISOString(),revision:s.revision});
    const temporary=this.file+'.'+randomUUID()+'.pending';
    try{await writeFile(temporary,JSON.stringify(s,null,2),{mode:0o600,flag:'wx'});await rename(temporary,this.file);}finally{await rm(temporary,{force:true});}
    const projection=await this.publish(s,directory);
-   return withProjection?{state:s,projection}:s;
+   return withProjection?{state:s,projection,...(issued?{issued}:{})}:s;
   });
  }
 }
