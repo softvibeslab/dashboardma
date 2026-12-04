@@ -1,0 +1,1215 @@
+
+> mobilityapps-control-tower@0.1.0 test:v4
+> node --test test/v4*.test.js
+
+✔ analysis_popup_shows_live_steps_and_current_document (1.438083ms)
+✔ analysis_popup_ends_with_link_retry_or_case_actions (1.423583ms)
+✔ analysis_chip_reopens_popup_from_case_header (0.132833ms)
+✔ client_share_panel_creates_lists_and_revokes_without_internal_fields (13.364209ms)
+✔ app_wires_popup_on_import_and_share_panel (11.60025ms)
+✔ analysis_progress_reflects_case_state (6.302917ms)
+✔ analysis_progress_route_requires_session_and_returns_progress (211.385625ms)
+✔ signature_to_skill_parity (24.01175ms)
+✔ chat_profile_skills_stay_within_budget_after_gap_analysis_update (17.535458ms)
+✔ area-dependent assignees stay consistent in questions and proposal review (9157.402292ms)
+✔ ecosystem_artifact_renders_self_contained_html_behind_session (307.528708ms)
+✔ board_assignment_is_shared_across_users (255.157625ms)
+✔ assignment_requires_listed_assigner (171.876917ms)
+✔ board_without_access_file_is_read_only (101.696958ms)
+✔ assignments_require_session_and_degrade_gracefully (39.016833ms)
+✔ question_owner_defaults_to_area_leader_and_is_editable (118.153542ms)
+✔ area_owner_assigns_every_task_of_the_area (113.165541ms)
+✔ changing_or_clearing_area_owner_reassigns_all_tasks (97.499458ms)
+✔ manual_question_owner_survives_area_leader_change (102.184833ms)
+✔ assignment_rejects_unknown_person_or_item (429.391ms)
+✔ assignment_rejects_stale_revision (180.337125ms)
+✔ assignment_is_idempotent_per_request (369.130167ms)
+✔ assignment_changes_are_audited (434.110625ms)
+✔ assignment_survives_directory_change_and_is_flagged (296.888041ms)
+✔ assignment_never_writes_directory_or_manifest (268.170791ms)
+✔ board_response_is_private_and_without_emails (204.302625ms)
+✔ invalid_manifest_is_reported_not_guessed (27.44175ms)
+✔ corrupt_state_reports_integrity_error (52.811ms)
+✔ area_code_named_like_prototype_key_has_no_owner (56.370833ms)
+✔ idempotent_retry_survives_person_leaving_directory (209.654833ms)
+✔ email_shaped_actor_ids_are_never_exposed (133.3615ms)
+✔ board_view_is_fast_for_sfa_size (126.034458ms)
+✔ attachment cards offer scoped preview and download actions with the precise parent or child origin (2.854625ms)
+✔ extracted attachment text remains literal and is clearly separate from original preview (0.332125ms)
+✔ untrusted URLs and text mentions never become attachment actions or external links (2.883792ms)
+✔ child Azure origin requires the same bound project and exact work item URL (0.123833ms)
+✔ download filename uses the server UTF-8 name and sanitizes malformed fallback names (1.014583ms)
+✔ V4 attachment viewer reads originals without changing drafts or AI coverage in Chromium (4768.980083ms)
+✔ attachment endpoint serves literal UTF-8 from root and child without changing source or case (246.838209ms)
+✔ attachment previews verify supported binary types and Office downloads preserve original bytes (352.171542ms)
+✔ attachment endpoint denies unauthenticated and unauthorized users and rechecks grants (149.1355ms)
+✔ attachment endpoint rechecks access after fetching and does not expose bytes after revocation (56.579667ms)
+✔ attachment endpoint requires exact source, work item, attachment and immutable snapshot integrity (96.184125ms)
+✔ attachment retrieval rejects absent relation, external origin and unsafe path before fetching (530.20875ms)
+✔ attachment route rejects unsupported query parameters and invalid modes (156.314334ms)
+✔ attachment preview rejects invalid UTF-8 and binary/type masquerading without altering originals (552.655917ms)
+✔ attachment text limits apply independently to UTF-8 bytes and character count (672.337ms)
+✔ attachment byte limits are enforced with and without Content-Length, preserving exact 20 MiB download (843.155291ms)
+✔ attachment transport exposes actionable errors without raw upstream details (622.804125ms)
+✔ attachment filenames cannot inject headers or paths and active downloads cannot render inline (59.837667ms)
+✔ attachment service enforces deadline even when the source does not settle (18.990333ms)
+✔ attachment service cancels an in-progress response when the browser abandons reading (30.679708ms)
+✔ attachment service rejects truncated streams without disclosing their partial bytes (4.745208ms)
+✔ attachment service safely encodes a long Unicode download name without splitting a codepoint (5.344375ms)
+✔ attachment service rechecks a source removed during retrieval (0.949167ms)
+✔ attachment service rejects an upstream redirect without returning its payload (1.0865ms)
+✔ import_with_flag_on_queues_initial_enrichment_idempotent (447.971583ms)
+✔ import_succeeds_when_hermes_down_job_failed_with_manual_retry (516.844666ms)
+✔ caps_per_import_and_daily_skip_with_visible_reason (726.457041ms)
+✔ diagnose_only_preset_schedules_azure_imported_cause_without_full_job (732.514708ms)
+✔ question_service_accepts_and_dedupes_the_azure_imported_cause (147.447208ms)
+✔ http_import_triggers_auto_enrichment_only_for_new_cases (1115.614875ms)
+✔ Azure connections expose only authorized public destinations and immediately honor revocation (1.432917ms)
+✔ Azure targets require explicit selection or a pinned legacy default (0.1745ms)
+✔ Azure URL is parsed locally and conflicting or unauthorized targets are rejected (0.427125ms)
+✔ same work item ID is resolved independently in each organization and rechecked before reads (0.430208ms)
+✔ configured connector reads only its registered organization and project (20.603584ms)
+✔ attachment retrieval selects the source connection and rechecks revoked access before releasing bytes (3.815333ms)
+✔ scoped Azure preserves a missing work item as 404 without exposing upstream content (0.400583ms)
+✔ an explicit mismatched Azure target never falls back to legacy import validation (0.280959ms)
+✔ HTTP import binds the full Azure target, preserves refresh target and enforces revoked grants (598.506666ms)
+✔ builds a valid multi-org registry with every project, all V4 readers and the legacy default (67.615959ms)
+✔ missing or rejected tokens and a missing default project fail without leaking the token (1.91375ms)
+✔ restart rebuilds the connection without calling Azure and recalculates readers for new identities (426.682292ms)
+✔ a different key marks stored tokens unreadable without breaking V4 (50.314834ms)
+✔ runtime reads V4_SECRETS_KEY as 32 base64 bytes and refuses a malformed key (1.171958ms)
+✔ createV4ServerFromEnv wires the token form with the private key and the current token as legacy (51.785375ms)
+✔ damaged credential files leave V4 running with the legacy connection (TRUST 5 F1) (138.409042ms)
+✔ a failed write leaves memory and disk consistent; malformed link entries mark storage unreadable (TRUST 5 N1-N3) (58.874125ms)
+✔ admin creates a token link; the public page explains, validates, saves and is responsive (4456.254583ms)
+✔ only V4 admins create, list and revoke token links; the link is shown once (224.791958ms)
+✔ public page shows instructions for a live link and the same unavailable answer otherwise (73.442875ms)
+✔ without V4_SECRETS_KEY the feature is unavailable and nothing is stored (130.559917ms)
+✔ a valid token connects the organization without restart, keeps legacy cases and consumes the link (351.106209ms)
+✔ rejected tokens explain the concrete error, store nothing and keep the link; five failures block it (60.58ms)
+✔ an invalid replacement keeps the current token; a valid one replaces it (BR-09) (248.06225ms)
+✔ concurrent submissions on the same link are refused while one is in flight (95.661917ms)
+✔ V4 readiness rejects a validly signed broker serving a different model (2.482542ms)
+✔ V4 model-bound readiness still requires the admitted schema and runtime (3.20925ms)
+✔ V2 and V3 transports preserve legacy readiness when no expected model is supplied (2.248666ms)
+✔ Optional readiness model binding does not modify inference route payload or result binding (1.012375ms)
+V4 browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-team-browser-VFi9Fx
+✔ V4 real-browser team flow: separate cases, functional editing, questions, independent review, handoff, conflict and mobile (10228.635833ms)
+✔ PERT uses unrounded rational arithmetic and no automatic 5 percent (5.535542ms)
+✔ PERT rounds half up only for display and sums exact rows (0.258667ms)
+✔ PERT distinguishes missing values, explicit zero and manual dependency adjustment (0.3815ms)
+✔ PERT rejects invalid decimals, order, factors and silent dependency assumptions (0.54875ms)
+✔ requirement approval does not change base PERT arithmetic (0.245ms)
+✔ brief_stays_under_4kb_and_summarizes_sections_questions_sources (7.157333ms)
+✔ brief_service_versions_only_on_change_with_audit (197.605667ms)
+✔ capture_prepends_brief_as_top_fixed_fragment_with_hash_in_manifest (15.733708ms)
+✔ ecosystem_onFinished_hook_regenerates_brief_when_initial_job_ends (273.7815ms)
+✔ http_import_and_azure_refresh_regenerate_the_brief (484.720833ms)
+✔ case_delete_only_by_creator_and_hidden_everywhere (689.480334ms)
+✔ waitFor retries CDP navigation errors during reloads and still fails on real errors (9.478583ms)
+▶ V4 contextual chat Chrome interactions and draft preservation
+  ✔ opens accessible popup, preserves composer through main renders and fits mobile (241.318125ms)
+  ✔ asks with saved context by default and never submits an unsaved draft implicitly (206.6535ms)
+  ✔ generates reviewable changes and applies only selected operations while preserving local edits (312.414ms)
+  ✔ captures an explicitly included draft and keeps later edits out of that snapshot (50.885916ms)
+  ✔ late response remains in originating case and pending chat text survives navigation (1455.090708ms)
+  ✔ stale apply gives an explicit error without losing composer or functional changes (531.970166ms)
+✔ V4 contextual chat Chrome interactions and draft preservation (6874.445208ms)
+✔ older capability probe cannot overwrite the newer chat load in either direction (3093.286333ms)
+✔ completion produces a proposal without mutating the case, with server IDs and captured evidence (5.147042ms)
+✔ explicit selected apply persists once and replay rejects payload changes (2.621916ms)
+✔ missing explicit instruction, empty selection, foreign actor and stale proposal cannot write (0.735542ms)
+✔ typed operations reject arbitrary paths, protected metadata and unverified references (0.522375ms)
+✔ Azure references must be captured as read evidence and proposed collections must fit final domain limits (0.711625ms)
+✔ scenario dependencies must be selected and server-generated criterion IDs remain stable (2.915ms)
+✔ editing existing rows preserves assignments and answers and reserves IDs for new questions (1.170667ms)
+✔ partial application consumes selection and external evidence remains outside Azure snapshots (0.659958ms)
+✔ V4 actual HTTP chat and documentary flow in Chrome (10354.521083ms)
+✔ chat history keeps at most six recent complete turns without changing saved messages (4.721667ms)
+✔ chat history counts UTF8 and JSON escaping and retains the exact newest turn (0.511333ms)
+✔ chat history respects the exact serialized boundary without cutting a human instruction (0.214667ms)
+✔ an oversized latest turn produces an empty inference window instead of an older or truncated conversation (0.168042ms)
+✔ chat history excludes unanswered failed turns before, between and after complete exchanges (0.163708ms)
+▶ HTTP chat continues after a 32000-byte answer while the complete answer remains readable
+  ✔ HTTP inference discloses its reduced conversation window without modifying the durable context capture (2.085709ms)
+✔ HTTP chat continues after a 32000-byte answer while the complete answer remains readable (2200.11475ms)
+✔ chat requires authentication and advertises actual profile without inference (384.547084ms)
+✔ manual case can converse and propose without mutating saved functional; explicit apply saves once (2122.258125ms)
+✔ chat messages and sessions are private even when two editors can view the same case (307.9755ms)
+✔ replayed message returns original run without duplicate inference, payload mismatch conflicts (642.460125ms)
+✔ stale functional proposal does not overwrite human edits and receipt is durable across restart (535.965417ms)
+✔ default context omits unsent drafts, errors are bounded and no blind retry occurs (337.592625ms)
+✔ invalid message fields are rejected before provider and profile unavailability is truthful (64.032709ms)
+✔ cancelling a running turn keeps a terminal cancelled run and does not publish late output (537.780041ms)
+✔ Hermes question chat keeps its conversation and controls visible in narrow and short viewports (6163.482916ms)
+✔ a valid team.my-areas proposal is validated against the directory and exposed to the chat (1587.897834ms)
+✔ invalid team.my-areas outputs fail closed: archived area, third-party shape, mixed operations, several without primary (2089.2375ms)
+✔ ask intent never produces a team areas proposal even if the model returns one (441.410208ms)
+✔ profile client refuses unavailable or fixture profiles and never selects a default profile (45.049666ms)
+✔ profile transport binds results to run actor case and context and sends only Unix authenticated requests (7.968667ms)
+✔ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (470.186625ms)
+✔ durable chat records are atomic, private and recoverable after reopening (285.363292ms)
+✔ single writer serializes concurrent updates and queue survives a failed operation (503.097875ms)
+✔ path traversal, symlinks and corrupt records never escape the private store (90.14475ms)
+✔ chat draft selection excludes assignments, answers and server metadata before hashing (3.226667ms)
+✔ chat draft digest is canonical and measures the submitted snapshot (8.155417ms)
+✔ report tab shows client share panel, creates a link and does not loop requests (6278.717667ms)
+✔ V4 bounds large UTF8 summary sources through the real broker without changing original evidence (1100.842417ms)
+✔ V4 bounds large UTF8 enrich sources through the real broker without changing original evidence (987.835ms)
+✔ V4 keeps small snapshots and documentary hashes unchanged (10.475291ms)
+✔ V4 rejects citations to omitted content and preserves stable attachment identifiers (945.795125ms)
+✔ V4 budgets seeds and reviewed summaries and keeps current proposals adoptable (3040.467541ms)
+✔ V4 refuses oversized reviewed derivatives without truncating human guidance or sending a request (339.62575ms)
+✔ page source context can omit Azure attachments when the compact workspace owns the only list (2.221208ms)
+✔ custom source rows exclude Azure fields/comments and offer explicit inclusion (0.742709ms)
+✔ selected sources offer removal without deleting originals; unread sources cannot be added (0.205167ms)
+✔ compact Azure helper lists exactly fourteen attachments and keeps original viewer bindings (1.006ms)
+✔ diagnosis binding changes on selection and keeps operational jobs irrelevant (11.7185ms)
+✔ native v2 validates real reads and derives review points from exact targets (8.331875ms)
+✔ v2 rejects unread references, fabricated targets and inactive areas (6.024292ms)
+✔ explicit partial consent and selection revision are enforced before inference (1.699125ms)
+✔ excluding immutable evidence requires reconfirmation and reselecting does not revive it (37.792709ms)
+✔ historical URL capture is explicitly selectable after failed refresh without silent fallback (0.563458ms)
+✔ context_sources_rename_replace_delete (1675.311375ms)
+✔ dense metadata retains readable request, Azure and added-file evidence within 14 KB (47.826208ms)
+✔ dense captures report all omissions and keep bindings for omitted-source invalidation (24.31275ms)
+✔ a complete 2000-character file is retained at 14 KB and 22 KB when final metadata leaves room (7.095584ms)
+✔ graph materializes nullable public hashes before its digest without changing private capture (69.177417ms)
+✔ real extractor reads SQL UTF8 with stable line localizer and rejects invalid bytes (676.492166ms)
+✔ HTML extraction includes readable body, ignores script/style and external resources (349.776584ms)
+✔ DOCX paragraphs/tables and XLSX cell/formula extraction are actual bounded parsers (1369.599083ms)
+✔ original hash mismatch and ZIP traversal fail without extracted fragments (426.483917ms)
+✔ long text locators reflect their actual lines and CSV truncation is partial with cell counts (1743.712709ms)
+✔ Unix HTTP server binds without DNS and renamed macro-enabled Office is rejected (1307.256667ms)
+✔ actual Tesseract reads synthetic PNG and scanned PDF with page and confidence provenance (5843.785166ms)
+✔ Unicode fragments stay within the downstream JavaScript character budget without truncating source (604.790833ms)
+✔ upload stores immutable original, extracts asynchronously, exposes version and fragments (436.803417ms)
+✔ upload replay is stable; changed bytes with same request id conflict (133.830334ms)
+✔ file versions preserve prior originals and selected replacement; exclusion is reversible (261.242791ms)
+✔ mutations require case access, editor role, revision and known fields before storing (127.339292ms)
+✔ oversized, empty and unsupported uploads reject without reserving a source (33.293458ms)
+✔ URL registration never fetches; explicit capture creates version and requires-access is truthful (82.523958ms)
+✔ capture stores content and refresh is versioned without network on reads (299.390833ms)
+✔ grant revoked during extraction prevents publication and unauthorized readers see nothing (447.399458ms)
+✔ original corruption is rejected before bytes are served (43.820875ms)
+✔ restart marks reserved jobs interrupted and only an explicit retry runs extraction (312.43125ms)
+✔ source quota includes registered URLs and rejected upload does not leave a manifest (698.455625ms)
+✔ capture replay never refetches and prior capture can be selected explicitly (296.262958ms)
+✔ omitted extractor units cannot be announced as complete reading (59.451208ms)
+✔ recovery removes only unreferenced own version folders and preserves originals and symlinks (81.815541ms)
+✔ failed extraction pins worker identity and retry rejects a different configuration without touching originals (186.766ms)
+✔ unavailable worker has no reservation; first available retry reserves and validates output identity (615.372208ms)
+✔ new excluded upload preserves effective context until explicit selection and is not retrieved (216.965167ms)
+✔ new URL registration and repeated excluded captures preserve selection and effective hash (348.35925ms)
+✔ versions of excluded files stay excluded without changing another saved selection (462.966917ms)
+✔ selected URL refresh replaces only its source id and retains other saved choices in order (418.515208ms)
+✔ legacy absent selection is frozen before introducing a source while existing choices remain unchanged (233.518792ms)
+✔ graph contains exact provenance and paginated fragment inspector with all endpoints (221.51825ms)
+✔ graph omits private proposal points for other authorized readers and reprojects without inference (83.431ms)
+✔ context HTTP exposes selected sources and denies access before any file retrieval (237.112209ms)
+✔ context HTTP keeps an upload outside Hermes until explicit selection and serves its original under existing permissions (310.119125ms)
+✔ HTTP context file and URL flow yields cited graph, proposal review points and one assigned question (2650.848ms)
+✔ diagnosis recovery rereads under store serialization and preserves concurrent file recovery (3.620708ms)
+✔ case-only retrieval reads selected own fragments including matching final fragment (16.815ms)
+✔ explicit exclusion prevents reading own sources and invalidates prior binding (10.73375ms)
+✔ revalidation rereads immutable evidence and refuses changed fragment content (8.9475ms)
+✔ current recorded citations give bounded priority to original fragments during enrichment (21.6305ms)
+✔ context offers the mounted file and graph workspace for manual cases (4.490042ms)
+✔ summary selection hides reviewed-summary inclusion until enrichment is chosen (0.287042ms)
+✔ documentary binding carries selection revision and explicit partial consent (0.695625ms)
+✔ history provides explicit reopen for a proposal and explains obsolete execution (0.693458ms)
+✔ selected registered and OCR partial sources require consent; excluded sources do not (0.18225ms)
+✔ source inventory preserves explicit registered URL, immutable capture date and literal names (0.673042ms)
+✔ OCR coverage reports only actual engine units and scale, never confidence about facts (0.1675ms)
+✔ graph projects only server edges, explicit basis and equivalent textual list (0.774375ms)
+✔ point filters preserve explicit no-area and never derive areas from actor roles (74.379167ms)
+✔ only the initiating tab same-case completed proposal opens once and receipt retains shared IDs (14.097917ms)
+✔ upload batch stays in its originating case, stops on conflict and waits for fresh metadata (4264.025917ms)
+✔ public URL parser preserves document query and rejects credentials, private hosts, IP forms and schemes (221.666708ms)
+✔ address policy rejects local, metadata, reserved and IPv4-in-IPv6 forms (0.515ms)
+✔ IPv6 policy applies CIDRs independent of zero-padding and compressed spelling (0.351542ms)
+✔ mixed public/private DNS is blocked before transport (21.5635ms)
+✔ CNAME to internal host is blocked before transport (50.353042ms)
+✔ capture pins approved IP and does not send credentials; redirects revalidate before request (40.180917ms)
+✔ requires-access on HTTP403 or login HTML, no invented captured content (13.331709ms)
+✔ real bytes captured once with original/final URL and deadline enforced (62.060708ms)
+✔ Chrome uses live UI contracts for files, graph, deferred review, drafts and shared assignments (19598.290583ms)
+Delivery browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-delivery-browser-LuZPXV pages: 11
+✔ delivery template renders saved history for readers and prints complete multipage content (5150.51425ms)
+✔ delivery follows the three template blocks and displays the saved enriched story (104.025542ms)
+✔ delivery identifies Azure and V4 separately and never turns project IDs into customer names (3.857791ms)
+✔ the template keeps Historia inside the identification table and does not claim an absent initiative is registered (1.983125ms)
+✔ delivery preserves explicit non-applicability and exposes uncaptured technical fields honestly (1.019208ms)
+✔ current acceptance is visible to readers without handoff permission and never inferred from workflow alone (8.018042ms)
+✔ a later return decision supersedes an earlier matching acceptance (1.592625ms)
+✔ documentary control shows real R/A assignments and acceptance evidence without manufactured signatures (0.794875ms)
+✔ version control uses version audit events rather than the timestamp and actor archiving an old snapshot (0.713292ms)
+✔ delivery annexes retain scope, complete planned scenarios, questions and saved source references (0.520416ms)
+✔ all document content stays escaped and executable links remain plain text (1.042417ms)
+✔ Public V4 verification accepts compatible SSO config HTML assets and anonymous JSON 401 responses (35.534541ms)
+✔ Generic Microsoft redirects never count as a deployed V4 and never expose redirect details (1.592041ms)
+✔ Foreign JSON 401 errors do not satisfy the V4 authentication contract (1.646375ms)
+✔ V4 diagnostics distinguish invalid config, missing V4 HTML, invalid assets and private auth failures (126.160916ms)
+✔ Malformed JSON, HTML disguised as CSS and network errors fail without exposing server content (29.588125ms)
+✔ V4 verification bounds response bodies and reports an aborted request without leaking errors (6.055292ms)
+✔ Custom V4 base paths are checked exactly and unsafe origins never trigger a request (2.33925ms)
+✔ enrichment never bypasses required diagnosis when a configured native profile lacks that capability (619.6145ms)
+✔ native transport accepts diagnosis with bound output and rejects chat-shaped output (66.751791ms)
+✔ diagnosis broker validates its intent, executed source reads and unchanged budgets (260.254792ms)
+✔ profile explains diagnosis and separates human confirmations from model suggestions (2.546209ms)
+✔ diagnosis validates evidence, hypotheses, unknown answers and exact output shape (13.91925ms)
+✔ native diagnosis captures only shareable context, omits answer drafts and never mutates questions (4.192334ms)
+✔ partial coverage and pending human questions cannot be called sufficient (81.479875ms)
+✔ diagnosis IDs are stable, changes invalidate, and another authorized actor can review (22.342166ms)
+✔ diagnosis results are rejected when profile cites a source without executed read evidence (1.765917ms)
+✔ diagnosis binds the snapshot captured before inference even if caller state changes meanwhile (2.418625ms)
+✔ technical distinctions in question text are not collapsed into one candidate ID (0.347792ms)
+✔ a diagnosis without any authorized executed read is invalid even without citations (1.680125ms)
+✔ diagnosis preserves executed read coverage and never counts merely captured sources as read (3.251209ms)
+✔ available but unread context cannot produce a sufficient diagnosis (1.54025ms)
+✔ case_view_marks_discovery_when_no_azure_source (1084.071084ms)
+✔ discovery_accept_requires_approval_quote (517.593125ms)
+✔ azure_link_attaches_ticket_to_same_case_with_audit (340.062541ms)
+✔ azure_link_keeps_acceptance_without_reconciliation (423.885375ms)
+✔ functional_hash_ignores_only_discovery_link_sources (2.54175ms)
+✔ azure_link_is_idempotent_per_request (477.464875ms)
+✔ azure_link_rejected_until_case_accepted (242.689125ms)
+✔ azure_link_rejects_ticket_linked_to_other_case (564.844042ms)
+✔ azure_link_rejects_foreign_missing_or_unavailable (382.648584ms)
+✔ azure_link_forbidden_without_editor_role (283.528375ms)
+✔ azure_link_already_linked_case_is_rejected (329.938834ms)
+✔ azure_link_concurrent_same_ticket_links_exactly_once (441.474292ms)
+✔ import_azure_returns_case_linked_from_discovery (120.098375ms)
+✔ legacy duplicate import checks case access before returning another creators case (74.108625ms)
+✔ legacy selection rejects partial and contradictory explicit destinations before remote calls (9.998833ms)
+✔ case-insensitive canonical Azure organization cannot link a legacy resource to a second case (82.766625ms)
+✔ legacy conflicting link does not disclose an inaccessible existing case (188.476708ms)
+✔ pre-registry import receipts remain replayable only for their original target (170.101959ms)
+✔ discovery browser flow: badge and filter, pass to Azure, link, guide, quote, report, print by audience, permissions (9328.530916ms)
+✔ published_discovery_page_renders_all_tabs_in_a_real_browser (3045.9725ms)
+✔ client_page_renders_five_tabs_without_people_or_hours (2189.93875ms)
+✔ internal_page_turns_on_assignment_board_when_published_with_board (1902.812125ms)
+✔ render_embeds_data_literally_whatever_the_text_contains (22.357583ms)
+✔ client_copy_has_no_email_addresses_in_free_text (2.25475ms)
+✔ discovery_report_generates_publishes_and_records_visible_stages (1353.437ms)
+✔ discovery_report_publishes_with_pending_summary_when_hermes_down (1101.469708ms)
+✔ discovery_data_composes_every_field_the_template_needs (1.228417ms)
+✔ report_requires_editor_and_supports_discovery_without_azure (184.864833ms)
+✔ published_report_is_served_behind_session_with_exact_ids (222.2665ms)
+✔ http_flow_starts_report_shows_progress_and_auto_runs_after_enrichment (860.352791ms)
+✔ auto_publishes_once_after_azure_enrichment_when_toggle_is_on (440.634417ms)
+✔ enrich_config_accepts_discovery_report_toggle_with_safe_default (7.728625ms)
+✔ published_report_writes_case_board_manifest_and_enables_board (520.465459ms)
+✔ share_link_serves_frozen_client_copy_without_internal_data (417.068333ms)
+✔ expired_revoked_or_tampered_share_returns_generic_page (756.337792ms)
+✔ sharing_requires_allowlist_session_and_published_report (1375.655208ms)
+✔ share_route_is_rate_limited_per_ip (95.4585ms)
+▶ V4 real-browser draft recovery and concurrent editing
+  ✔ saving one form and rerendering preserve other answers and comments (666.708666ms)
+  ✔ typing after the submitted snapshot remains visible and unsaved after its acknowledgement (288.919375ms)
+  ✔ 409 merges non-overlapping edits and permits a deliberate retry against the compared revision (437.645667ms)
+  ✔ overlapping conflict cannot advance without an explicit field choice (616.346875ms)
+  ✔ continuing to edit after a conflict recomputes the combination from the latest local draft (712.004084ms)
+  ✔ a conflicting local question cannot replace another persons newer answer (1177.679583ms)
+  ✔ an editor cannot restore a superseded criterion reviewer while resolving a text conflict (1175.556916ms)
+  ✔ saved functional edits retain pending comments with their original subject until explicit reanchoring (821.367ms)
+✔ V4 real-browser draft recovery and concurrent editing (8714.657334ms)
+✔ V4 three-way merge combines non-overlapping functional and declaration changes (4.277167ms)
+✔ V4 three-way merge exposes overlapping arrays and declarations and requires explicit choices (1.938333ms)
+✔ V4 merges compare human content and omit stale server metadata without deleting current answers (0.312167ms)
+✔ V4 acknowledges only the submitted snapshot and keeps later human edits pending (0.17925ms)
+✔ Chrome verifies ecosystem progress, guided drafts, durable review, checkpoint forms and mobile dialogs (9340.9675ms)
+✔ checkpoint generation never approves and only the independent human can decide (176.832542ms)
+✔ a checkpoint decision binds the exact visible artifact including newly opened questions (57.847042ms)
+✔ CP1 traceability changes invalidate the artifact even when need and scope are identical (101.751459ms)
+✔ checkpoint approval cannot revive when a changed need returns to its previous text (72.754584ms)
+✔ technical plan requires approved CP2, exact revision and real reference-shaped data (289.22875ms)
+✔ CP4 requires actual registered categories and a reviewer independent of evidence registration (464.447291ms)
+✔ future evidence timestamps are rejected even inside the next minute (378.2255ms)
+✔ evidence references cannot preserve embedded credentials (94.071875ms)
+✔ evidence URLs reject authentication query parameters but keep ordinary result identifiers (70.119875ms)
+✔ registered failed evidence blocks CP4 and source-relevant changes stale later checkpoints (403.265333ms)
+✔ story export includes all 24 sections and CP0 to CP5 without fabricating approval or test execution (30.159334ms)
+✔ checkpoint receipts are idempotent and reject reused request ids with changed payload (34.814125ms)
+✔ checkpoint receipts share the action namespace in both directions (27.898583ms)
+✔ CP0 through CP5 require their actual gates and preserve the complete human decision chain (304.611083ms)
+✔ export identifies missing traceability instead of treating a criterion without scenarios as covered (24.762541ms)
+✔ export preserves a justified not-applicable declaration instead of showing a false pending field (33.309416ms)
+✔ HTTP enrichment projects private jobs, applies once and returns progress and checkpoint views (2912.606084ms)
+✔ HTTP resume records the exact request and does not infer completed stages again (1993.498167ms)
+✔ only incorporated current details become case-shared sources with explicit epistemic labels (49.631792ms)
+✔ detail sources preserve access checks, newest version and source/methodology validity (27.103125ms)
+✔ changing an incorporated detail invalidates captured evidence even without changing a functional field (37.776042ms)
+✔ large detail text stays inside the existing context budget and retains hypothesis labels (72.381208ms)
+✔ confirmed questions depend on incorporated detail versions and become stale when it changes (33.223458ms)
+✔ an incorporated hypothesis cannot become supported just by being cited in new enrichment (21.073375ms)
+✔ ecosystem methodology verifies the pinned canonical resources and independent metadata (27.4405ms)
+✔ methodology exposes all 24 canonical sections and eight bounded generation stages (29.018167ms)
+✔ a modified source resource fails integrity before it can become instructions (699.953875ms)
+✔ editing both a resource and its manifest cannot impersonate the compiled revision (189.905459ms)
+✔ methodology rejects symbolic resources and arbitrary resource paths (133.722125ms)
+✔ CP3 to CP5 resources preserve evidence and approval requirements (21.334292ms)
+✔ real-provider probe itself completes with an injected synthetic transport and mixed context (1323.786458ms)
+✔ failed synthetic probe preserves its payload and explicit resume skips completed stages (1120.6805ms)
+✔ five stage percentages come from saved requirements and empty questions are unevaluated (311.518917ms)
+✔ context review is authenticated, bound, idempotent and invalidated when the source changes (641.8135ms)
+✔ checkpoint acceptance needs independent human and exact artifact, never generated evidence (337.656042ms)
+✔ progress excludes justified non-applicable requirements and floors completed applicable checks (97.235209ms)
+✔ a manual context can complete without Azure and its review cannot revive after A-B-A (36.79075ms)
+✔ partial selected sources require a reasoned review and selection A-B-A invalidates it (102.3505ms)
+✔ question progress distinguishes legacy text, confirmed decisions and invalidation (81.06925ms)
+✔ existing confirmed questions do not conceal an outdated diagnosis (22.859833ms)
+✔ existing confirmed questions do not conceal a new blocking proposal (15.706292ms)
+✔ adopted details require current source, methodology and functional bindings just like the shared projection (143.238083ms)
+✔ saved acceptance cannot give review or delivery a complete gate while new functional requirements are missing (25.550875ms)
+✔ a real current handoff increases delivery completion and becomes pending when the functional changes (99.986459ms)
+✔ open criterion observations stay visible and a real resolution clears them (20.79375ms)
+✔ no question inventory or diagnosis reports unevaluated instead of a fabricated 100 percent (21.745875ms)
+✔ critical guidance follows declared dependencies and never invents an order between independent questions (230.5995ms)
+✔ eight bounded stages produce a complete reviewable proposal without saving functional fields (306.538375ms)
+✔ exact human selection applies fields, details and area questions once and retains scenario dependency (346.455292ms)
+✔ scenario selection requires its criterion and does not partially save on failure (342.745459ms)
+✔ failed stage requires explicit resume and never repeats completed stages (490.805625ms)
+✔ changed human functional or selected source makes old proposal obsolete without overwriting (632.298791ms)
+✔ unread citations and out-of-stage operations fail without admitting fabricated content (299.606125ms)
+✔ shared readers cannot access private jobs or apply another actors proposal (773.570333ms)
+✔ restart interrupts jobs durably and explicit resume retains completed results (57.1975ms)
+✔ profile failure and invalid input do not reserve a job or perform inference (60.130375ms)
+✔ details-only incorporation invalidates existing functional acceptance and discloses hypotheses (700.044167ms)
+✔ private artifact is literal reviewable markdown with versioned methodology and no context bodies (636.289458ms)
+✔ canonical method bundle fits all eight native input budgets (1778.711875ms)
+✔ details with an already managed question still invalidate functional approval (2177.33075ms)
+✔ three failed attempts stop resuming and keep successful stages (328.362917ms)
+✔ edits during inference reject the captured result and stop remaining stages (147.635625ms)
+✔ stage-local operation keys cannot collide while assembling scenario references (922.041041ms)
+✔ missing diagnosis capability blocks admission before spending earlier stage calls (71.670584ms)
+✔ ecosystem stage control renders server percentage, requirements and direct next action (2.400291ms)
+✔ ecosystem percentage remains unevaluated when server has no evaluable requirements (0.260459ms)
+✔ ecosystem content escapes source text and checkpoint approval follows server capability (0.481292ms)
+✔ proposal review exposes exact selections, prior values, evidence and pending sources (1.29175ms)
+✔ Hermes activity follows ecosystem stages and explains application only after a receipt (3.054834ms)
+✔ Hermes explains ecosystem-only details from persisted receipt without claiming functional edits (7.244583ms)
+✔ observed ecosystem request resolves an uncertain start without retaining a false unknown status (1.989708ms)
+✔ accepted ecosystem detail distinguishes a stale version from its evidence basis (0.343333ms)
+✔ Hermes recognizes a confirmed resume after its POST response was lost (0.424041ms)
+✔ edit/delete browser flow: rename, change link, delete source, edit title, creator-only delete, deleted link (7387.770375ms)
+✔ renderContextFiles shows display name, hides retired sources and offers the ⋯ menu to editors (AC-01, AC-02) (1.492916ms)
+✔ refLabel marks citations of retired sources as «fuente eliminada» (AC-05) (0.192541ms)
+✔ renderQueue offers a ⋯ actions button per row (AC-07..AC-09) (0.761709ms)
+✔ enrich_config_crud_versioned_with_audit (106.565666ms)
+✔ admin_endpoints_403_outside_allowlist (74.344791ms)
+✖ V4 Chrome generates bounded summary and enrichment only after confirmation and preserves the human draft (13962.415375ms)
+✔ a snapshot read just before generation finishes does not become a false interrupted response (304.366875ms)
+✔ v2 external directory is explicit and preserves legacy identity fingerprint (4.033625ms)
+✔ guest tokens are hashed one-time-visible and reveal only assigned questions (180.375375ms)
+✔ guest drafts stay private and submission is attributed pending review with version guards (360.528833ms)
+✔ revocation, rotation, disabling and reassignment cut access on the next request (110.869208ms)
+✔ coordination only grants named active external people and preserves functional version (2.669875ms)
+✔ rotated and expired invitations invalidate previously exchanged sessions (240.459708ms)
+✔ invitation revocation UUID cannot be reused to revoke a different link (103.729ms)
+✔ internal owner reviews a guest contribution into draft before confirming (203.892834ms)
+✔ guest HTTP session has a restricted cookie and cannot enter the internal API (851.335ms)
+✔ guide browser flow: login panel, priority, go-to, hide, Azure assistant with link, importar, ambiguity, existing, foreign, non-editor, mobile (6384.616625ms)
+✔ guide_state_lists_only_actor_pending_in_priority_order (656.954792ms)
+✔ guide_azure_lookup_parses_id_and_links_and_rejects_foreign (476.823708ms)
+✔ guide_import_is_idempotent_and_resumes_existing (712.722042ms)
+✔ guide_azure_lookup_rate_limits_per_actor (298.294958ms)
+✔ guide_suggestions_follow_priority_and_limits (BR-01) (14.989667ms)
+✔ parseAzureInput reads ids, both link formats of the configured project, titles; rejects foreign and invalid (BR-03) (13.004041ms)
+✔ isImportCommand recognizes explicit confirmations only (BR-04) (2.240208ms)
+✔ createRateLimiter allows 10 per minute per actor (BR-07) (0.356791ms)
+✔ browser isImportCommand matches the server rule (BR-04) (2.03375ms)
+✔ Hermes activity tracks accepted async work until its persisted terminal state (4.647042ms)
+✔ Hermes activity explains only persisted changed fields and newly added questions (0.780375ms)
+✔ Hermes activity isolates cases, ignores old results, and resets on identity changes (0.345708ms)
+✔ Hermes activity distinguishes unknown network outcome, failure, cancelled and recovery (0.508666ms)
+✔ one diagnostic graph job is not duplicated by the two projections (1.982625ms)
+✔ a polling failure reports uncertainty and an observed result resolves it (0.305417ms)
+✔ late responses from a previous identity cannot repopulate activity (0.179875ms)
+✔ an older in-flight read cannot turn a finished task back into running (0.45ms)
+✔ Hermes finalization disables further tools on the measured Responses wire (470.809333ms)
+✔ dedicated profile loads its own SOUL and eight versioned skills without private memory (167.798541ms)
+✔ V4 HTTP Azure import refresh and request replay preserve separate human cases (1815.380833ms)
+✔ V4 HTTP duplicate-ticket imports reserve request IDs against later payload changes (175.845125ms)
+✔ V4 HTTP completes AI ledger and explicitly adopts selected fields with idempotent replay (1617.755709ms)
+✔ V4 HTTP source-bound seed and reviewed summary flow through real documentary adapters (849.056667ms)
+✔ V4 HTTP late AI output is obsolete after an edit and cannot cross into another case (856.997917ms)
+✔ V4 HTTP execution identifiers cannot be reused for a different case (556.094166ms)
+✔ V4 HTTP preserves actionable generation failure codes without raw provider errors (1371.909334ms)
+✔ V4 HTTP isolates sessions, routes, input origins and private exports (501.872917ms)
+✔ V4 HTTP creates independent durable cases with idempotent creation and contextual filters (661.89025ms)
+✔ V4 HTTP enforces independent reviews and immutable accepted handoff; old acceptance cannot revive (712.77375ms)
+✔ V4 HTTP serializes conflicting writes and keeps comments non-authoritative (1286.26175ms)
+✔ V4 HTTP SSO consumes exact signed identities without local fallback (35.90425ms)
+✔ V4 HTTP GET does not infer or read Azure and absent integrations remain explicit (357.201417ms)
+✔ V4 functional export preserves scenarios, declarations and acceptance evidence (498.607334ms)
+✔ V4 HTTP binds idempotency to decoded question targets (274.089292ms)
+✔ legacy published report (before versions) can still be shared (297.591917ms)
+✔ same work item in two Azure organizations never shares an assignment board (842.931584ms)
+✔ V4 reports unconfigured integrations and keeps manual cases usable without inventing AI (4.806833ms)
+✔ V4 reads only the admitted Azure scope and never follows an untrusted item URL (1.146583ms)
+✔ V4 imports immutable source DTOs with canonical hashes and only extracted source references (2.021291ms)
+✔ V4 refresh keeps source evidence and proposal validity when only Azure capture timestamps change (49.759792ms)
+✔ V4 refresh still records real revisions, comments, attachment metadata and arbitrary business timestamps (35.810041ms)
+✔ V4 preview is read only, strips metadata-only content and checks source integrity (1.023917ms)
+✔ V4 generates scoped proposals and never applies output or approves human content (2.338791ms)
+✔ V4 namespaces broker execution IDs by case and actor while preserving local IDs and payload evidence (3.714041ms)
+✔ V4 never consumes a V3 broker journal entry for the same local execution UUID (390.655417ms)
+✔ V4 rejects invented citations, wrong actors and stale request revisions before output adoption (1.899666ms)
+✔ V4 adoption accepts only selected generated fields and rejects tampering cross-case or stale functional content (3.918875ms)
+✔ V4 projects source-bound seeds and includes a summary only after an explicit review (3.055084ms)
+✔ V4 preserves state after provider failure and validates citations after bounding oversized sources (22.4295ms)
+✔ V4 integration DTOs persist through the real model without bypassing authorship or functional versions (3.444417ms)
+✔ searches current project before authorized complementary sources and excludes foreign graphs (31.148375ms)
+✔ editor role does not bypass missing project grants or contradictory bindings (2.813792ms)
+✔ unmapped manual cases use authorized human fields and do not widen to all projects (16.421ms)
+✔ draft inclusion is explicit, hash bound, never persists and rejects authority fields (11.907292ms)
+✔ source version or revoked grant invalidates captured context while irrelevant catalog changes do not (268.68525ms)
+✔ missing extractors and unread attachments are coverage rather than invented source text (5.9185ms)
+✔ catalog validates duplicate bindings, source grants and approval metadata (2.168417ms)
+✔ bounded selection declares partial coverage and retains relevant late information (16.376541ms)
+✔ CTX browser saves prospect profile, preserves conflict draft and renders Microsoft disabled on desktop and mobile (5470.912333ms)
+✔ DOC absent configuration stays disabled and never invokes provider (92.355375ms)
+✔ DOC verifies matching identity, encrypts private credentials, rejects callback replay and leaks no secrets (129.879ms)
+✔ DOC account mismatch never stores connection or downloads (53.855875ms)
+✔ DOC awaiting connection resumes to existing extractor and union selection exactly once (1044.796541ms)
+✔ DOC partial requires promotion and disconnect cancels unresolved intentions (461.659666ms)
+✔ DOC login document is access failure with no extracted fragments (253.913167ms)
+✔ DOC retirement while provider is downloading wins over late completion (394.736917ms)
+✔ DOC disconnected pending intent cannot resume silently (355.411584ms)
+✔ DOC route surface and UI expose disabled status without credentials (6.706292ms)
+✔ DOC disconnect replay cannot cancel a later authorized connection (279.5435ms)
+✔ DOC expired provider session exposes reconnection and resumes only after verified callback (514.667ms)
+✔ DOC private source cannot fall back to unauthenticated public capture (52.893917ms)
+✔ CTX findings links an existing managed question, replays safely, and resolves only a confirmed answer (18.871708ms)
+✔ CTX finding reviews enforce role, targets, fresh diagnosis and reference integrity (13.200292ms)
+✔ CTX graph contains only explicit criterion scenario and finding relations (9.581625ms)
+✔ CTX routes delegate profile findings and explicit partial promotion (2.492209ms)
+✔ CTX UI escapes declared labels and distinguishes stale or absent analysis (0.893875ms)
+✔ CTX source UI shows pending candidate separately and asks before partial promotion (7.264625ms)
+✔ CTX profile renderer respects existing CSP without inline style attributes (0.302875ms)
+✔ CTX profile supports a prospect without Azure and invalidates accepted content without changing its ACL (10.705583ms)
+✔ CTX profile preserves hashes of legacy cases, idempotent requests, and semantic no-op saves (1.956667ms)
+✔ CTX profile rejects injected authority, unavailable references, and unconfigured editors (0.645333ms)
+✔ CTX catalog includes declared product context as citable evidence without granting another project (6.631167ms)
+✔ CTX coverage and brief do not count a queued upload as extracted or read by Hermes (170.509416ms)
+✔ CTX failed replacement preserves effective source, and a partial replacement needs explicit promotion (886.3715ms)
+✔ CTX superseded candidate cannot be selected before its verified promotion (486.707208ms)
+✔ integrated planning and immutable report versions preserve drafts and fit 1440/390 viewports (9629.312625ms)
+✔ targeted reword proposal preserves decision history and requires reconfirmation (12.319041ms)
+✔ targeted reword cannot add questions or edit another destination (1.097042ms)
+✔ coordination saves dates without changing the functional binding or confirmation (37.797791ms)
+✔ question inbox exposes individual pending dates and stable due ordering (2.977917ms)
+✔ inbox exposes independent reduced channel states without provider receipts (4.184708ms)
+✔ coordination rejects calendar overflow dates instead of silently moving the deadline (3.253958ms)
+✔ inbox includes external proposals on informative undated questions without changing legacy status (4.729708ms)
+✔ manual collaboration works without Hermes and preserves legacy answer status (564.577459ms)
+✔ reviewing proposals confirms local replacement and stale collaboration refreshes without losing edits (4701.378083ms)
+✔ question workspace offers scoped reword document review dates and independent delivery status (95.10725ms)
+✔ deadline filters keep only matching questions (2.929791ms)
+✔ collaboration selector offers active directory contacts and invitation only for saved assignments (1.139417ms)
+✔ review filter and editor dismissal remain available independently of answer ownership (1.55975ms)
+✔ manual workspace preserves the legacy answer action until explicitly managed (0.582208ms)
+✔ guest browser scopes questions saves drafts submits review and preserves edits on conflict (3408.787375ms)
+✔ approved meeting routes expose planning and report versions with authenticated HTML (678.411667ms)
+✔ v4 creates independent authenticated drafts and validates strict payloads (11.756875ms)
+✔ v4 requires assigned owners and lets only the exact question owner answer (16.689875ms)
+✔ v4 accepts functional scope independently before technical work and enforces assigned reviewers (276.799041ms)
+✔ v4 binds criterion reviews to exact versions and never revives A B A decisions (9.178375ms)
+✔ v4 comments preserve exact subject versions without invalidating acceptance (5.939291ms)
+✔ v4 rejects stale writes and forged server fields with exact idempotent replay (1.9355ms)
+✔ v4 rejects invalid criteria references, fake executed QA and unsafe IDs (5.417792ms)
+✔ v4 source refresh preserves human scope and blocks until explicit reconciliation (7.724417ms)
+✔ v4 capabilities derive from configured actor and exact assignments without leaking private identity fields (1.883125ms)
+✔ v4 no-op source imports remain idempotent after later case activity (4.931917ms)
+✔ v4 criterion epochs support valid IDs that coincide with object property names (1.381291ms)
+✔ v4 initial import preserves the exact pre-import history subject (0.64525ms)
+✔ v4 advances only affected criterion versions when their source binding changes (2.254333ms)
+✔ v4 records server answer authorship when an editor saves their own answer in the functional form (2.5305ms)
+✔ my-areas browser flow (v4): configure own areas popup, select-on-login without areas, defer, identity menu, unlinked notice (7778.461834ms)
+✔ onboarding decision (v4): select when no areas, confirm once when has areas, unlinked/disabled informative (0.851291ms)
+✔ applyConfiguration keeps catalog order, preserves a still-selected primary, auto-primary with one (4.706833ms)
+✔ selection rules: at least one area, primary required among several, auto with one (0.331334ms)
+✔ payloads match the People self contract (2.059042ms)
+✔ planning browser completes WBS review, manual hours and precise DEV subtotal at desktop/mobile (3774.834917ms)
+✔ planning requires reviewed WBS, hours then manual dates without invented calendar (561.232708ms)
+✔ planning rejects cycles, missing references, unauthorized owner and invalid date (197.912917ms)
+✔ planning changes invalidate review and replay is idempotent (165.652791ms)
+✔ planning stores exact PERT subtotal independently from manual dates (115.722041ms)
+✔ local Azure delivery requires accepted handoff and never claims remote publication (72.0085ms)
+✔ accepted local Azure preview freezes reviewed tasks and replays without external writes (243.864333ms)
+✔ planning honors Azure connection revocation on reads and actions (195.706542ms)
+✔ documentary buttons call native profile for manual requirement and retain reviewed output shape (23.105375ms)
+✔ profile documentary evidence remains external and selection changes only proposed fields (3.2525ms)
+✔ native documentary proposal becomes stale after human edit and unavailable profile never falls back (4.122375ms)
+✔ point batch creates one managed identity and exact replay never duplicates it (97.496375ms)
+✔ all-duplicate adoption preserves managed question but consumes proposal version (41.674583ms)
+✔ adoption rejects foreign actor, manipulated selection and canonical points atomically (20.253084ms)
+✔ Hermes budgets the actual serialized context across history and tool rounds (882.04575ms)
+✔ question context is exposed by the authorized read tool with bounded provenance (377.78375ms)
+✔ message contract accepts scoped ask or propose without a functional draft (4.384209ms)
+✔ question chat validates the target before inference and rejects other sections or unsaved drafts (259.313916ms)
+✔ question chat uses only the same shared question history and never writes an answer (2058.710333ms)
+✔ copy availability is recalculated after reassignment or source edits without hiding history (372.876125ms)
+✔ old private or stale question context is excluded even if the questionId matches (988.122792ms)
+✔ question citations require executed reads and invalid traces never create a copyable answer (294.006375ms)
+✔ a late answer is obsolete after its question changes and cannot update the case (303.977541ms)
+✔ document results match questions with verified citations and never confirm answers (546.107208ms)
+✔ unread citations fail without creating proposals (203.904708ms)
+✔ late document result becomes obsolete when selected question changes (166.265167ms)
+✔ team directory keeps organizational membership distinct from roles, validates and filters candidates (10.636917ms)
+✔ private directory reads current revisions and rejects symbolic files (45.962667ms)
+✔ area assignment creates a queue without granting access and claim has one eligible owner (12.710583ms)
+✔ human draft is private, does not become an answer and does not change functional binding (52.567083ms)
+✔ only explicit owner confirmation resolves a managed blocker and records provenance (6.344792ms)
+✔ legacy responses retain legacy gate until explicitly managed without inventing a confirmation (3.830833ms)
+✔ first draft activates the managed gate and supersedes prior approval; subsequent drafts preserve its binding (6.620667ms)
+✔ managed response and owner cannot be forged through legacy functional or answer endpoints (1.200542ms)
+✔ question changes invalidate confirmation permanently while unrelated fields do not (3.141917ms)
+✔ adoption reuses normalized duplicate IDs and manages inherited answers without overwriting them (3.417708ms)
+✔ adopting a duplicate managed question preserves its confirmed decision and metadata (0.915625ms)
+✔ team directory rejects revision rollback and different contents under the same revision (159.046042ms)
+✔ specific field evidence invalidates only affected confirmations and excludes questions aggregate (4.938083ms)
+✔ area-first sorting keeps global blockers visible and does not infer membership from qa role (2.94375ms)
+✔ shared question adoption rejects external refs and tracks suggestion-only local evidence (3.023125ms)
+✔ source content changes invalidate only relevant confirmations and A B A cannot revive them (6.51425ms)
+✔ editor may update unrelated functional content while a managed question waits in an area queue (2.286833ms)
+✔ valid legacy IDs matching inherited object names remain distinct question records (20.15125ms)
+✔ removing a cited comment in a newer source invalidates the confirmation (5.694041ms)
+✔ dual outbox deduplicates concurrent evaluation and never retries uncertain channels (528.693ms)
+✔ disabled and unapproved policies send nothing; missing authorized destinations are pending configuration (380.743584ms)
+✔ changed assignment cancels queued reminders and safe failure never repeats the successful channel (125.131667ms)
+✔ dry run remains visibly simulated and restart marks sending unknown (69.986916ms)
+✔ confirmed questions cancel both queued channels and safe retries do not repeat success (249.181834ms)
+✔ functional question changes require the actor to be eligible before mutation (956.414083ms)
+✔ functional deletion and append cannot bypass question scope (496.41425ms)
+✔ saving other functional fields keeps unchanged managed questions and ignores answer metadata (561.998584ms)
+✔ an eligible editor may revise question text while owner and confirmed answer remain intact (472.405208ms)
+✔ question editing rechecks current catalog access instead of treating a prior edit as a grant (629.225292ms)
+✔ profile-disabled legacy functional editing retains its existing behavior (93.53625ms)
+✔ question workspace orders the current area first without deriving it from roles (22.111417ms)
+✔ suggestion is distinct from human response and does not confirm or autofill it (0.913417ms)
+✔ diagnosis explains incomplete coverage and preserves question proposals for explicit adoption (0.488375ms)
+✔ rendering escapes source/user content and unknown suggestions are honest (0.442542ms)
+✔ manual local rows remain editable and do not expose server actions before being saved (0.46575ms)
+✔ managed questions retain text editing without bypassing assignment or answer actions (1.730166ms)
+✔ unread sources and server analysis permissions remain explicit (0.247666ms)
+✔ legacy answers disclose first adoption and saved drafts are not confirmations (0.722916ms)
+✔ new manual questions offer only previously eligible assignees with display-name fallback (1.032791ms)
+✔ question edit permission overrides generic editor controls without removing assigned response actions (0.751625ms)
+✔ area assignees include only eligible members including secondary memberships (19.00775ms)
+✔ individual assignment without an area preserves every eligible actor (1.553791ms)
+✔ area without eligible members offers the area inbox and explains the empty selector (0.580875ms)
+✔ saved incompatible owner is disclosed outside candidates and cannot be silently removed on load (0.7395ms)
+✖ V4 question workspace browser flow with explicit protocol fixtures (9139.905792ms)
+✔ diagnosis is reviewable without functional mutation and explicit area membership drives UI (959.657541ms)
+✔ adopt, claim, save draft and confirm keeps AI distinct and reanalysis follows confirmation (892.39325ms)
+✔ assignment cannot manufacture access and only one eligible area member claims (552.567875ms)
+✔ confirmation receipt replays once and wrong actor or stale version cannot replace it (819.409208ms)
+✔ failed diagnosis keeps safe durable state and never adopts a partial model response (97.73425ms)
+✔ enrichment first obtains diagnosis then invokes documentary purpose on the same profile (108.655375ms)
+✔ question chat is bound to its question and cannot copy general/private history (285.9335ms)
+✔ analysis ignores an obsolete response and coalesces concurrent requests without adoption (111.209916ms)
+✔ legacy functional assignment cannot manufacture eligibility in the new workspace (44.644292ms)
+✔ diagnosis durable replay survives a temporarily unavailable profile (80.93875ms)
+✔ identical analysis requests from different authorized actors keep separate audit jobs (107.209541ms)
+✔ replaying an applied proposal never retries its failed automatic reanalysis (219.17175ms)
+✔ saving a managed answer draft during a documentary run does not obsolete unchanged functional context (241.101625ms)
+✔ renamed source shows its visible name in records and new graphs without changing any hash (34.850125ms)
+✔ context projection lists the renamed source with its visible name (267.217667ms)
+✔ panel list and detail are for admins and coordinators only and never expose emails (683.580375ms)
+✔ changing a policy applies immediately, records history and rejects stale revisions and unknown people (584.605292ms)
+✔ admins and coordinators create, list and revoke external links from the panel (511.16175ms)
+✔ a listed sharer outside a restricted report cannot create an external link for it (770.251958ms)
+✔ report access page: restrict, share, revoke, responsive; link only for managers; org reader sees report without errors (4012.550625ms)
+✔ runtime reads V4_ORG_TENANT_ID and V4_ORG_EMAIL_DOMAINS (29.053625ms)
+✔ server from env lets organization accounts read when configured (395.222541ms)
+✔ server from env without organization config keeps reports to V4 identities (280.633834ms)
+✔ organization-wide default: org accounts read, guests and other tenants do not, no session goes to login (661.223667ms)
+✔ restricted report: listed person, admins and coordinators read; everyone else gets 403 on alias and version URLs (677.174333ms)
+✔ without tenant or domains configured nobody qualifies as organization (safe default) (748.511166ms)
+✔ unknown policy modes deny instead of opening to the organization (318.8315ms)
+✔ report history distinguishes failed attempts, immutable versions and unsafe URLs (0.938292ms)
+✔ discovery report without Azure publishes immutable case versions (290.572167ms)
+✔ report API and HTML enforce per-case access and replay actor binding (181.9115ms)
+✔ report body and summary use one admitted snapshot (171.792083ms)
+✔ numeric aliases pin their original Azure tuple across organizations (207.46975ms)
+✔ published files never survive deleted-case access and reject path traversal (169.440416ms)
+✔ auto report never substitutes an unrelated editor (51.033125ms)
+✔ V4 runtime stays isolated unless inheritance is explicitly enabled (1.859417ms)
+✔ V4 opt-in inherits only the named integration settings in existing adapter shapes (0.546917ms)
+✔ V4 explicit empty values override every inherited key and disable integrations (0.400834ms)
+✔ V4 own values win individually and report only settings actually inherited (0.4385ms)
+✔ V4 never inherits V3 storage routes ports local mode or synthetic review identities (0.375917ms)
+✔ V4 synthetic startup remains disconnected even when V3 inheritance is requested (0.201292ms)
+✔ V4 reads an explicit allowlist without enumerating env or consulting inherited properties (0.2205ms)
+✔ V4 explicit runtime inheritance uses existing signed identities and keeps V3 state intact (294.721542ms)
+✔ V4 runtime inheritance fails closed without a configured corporate identity file (1.312958ms)
+✔ V4 configuration preflight rejects identities the running server would reject and redacts secrets (202.436625ms)
+✔ shared question context filters external material before any connector read (10.456584ms)
+✔ stage_context_carries_full_story_without_omitting_azure_sources (59.337792ms)
+✔ azure_rich_text_sources_arrive_as_readable_plain_text (0.935042ms)
+✔ v4 stores independent case files atomically and preserves them across new store instances (92.873542ms)
+✔ v4 serial writer survives rejection and prevents lost updates (167.574125ms)
+✔ v4 store rejects paths, symlinks, corrupted identity and capacity overflow without touching other data (4347.46475ms)
+✔ story_section_definitions_match_harness_template_sections (4.739333ms)
+✔ directory accepts explicit archive state and rejects non-boolean active values (2.865625ms)
+✔ directory content hash normalizes legacy active values and ordering but binds archive state (8.243458ms)
+✔ same directory instance sees atomic replacements and rejects archive edits without a new revision (71.039ms)
+✔ archived areas reject new question classifications without removing historical membership (6.887125ms)
+✔ existing archived questions can retain their area, be claimed, drafted and confirmed by eligible members (5.154625ms)
+✔ question selector offers active areas plus the current archived area and preserves its label (31.605708ms)
+✔ diagnosis sends only active areas and rejects model classifications into archived areas (9.578791ms)
+✔ direct diagnosis output validation rejects archived classifications even with the complete directory (0.267666ms)
+✔ team directory status uses exact SSO identity, reveals only revision/hash, and consumes atomic updates (233.015708ms)
+✔ V4 inherited source projection strips active markup and decodes readable paragraphs without mutating input (1.7795ms)
+✔ V4 canonical source link accepts only the server-bound Azure project and item URL (0.240917ms)
+✔ V4 Contexto is the default first step and distinguishes read source, partial comments and unread attachments (23.567625ms)
+✔ V4 summary presents cited groups and attachment limits instead of raw JSON as primary content (0.2045ms)
+✔ V4 reviewed summary and saved guidance are bound to current documentary source and latest summary (0.346583ms)
+✔ V4 instruction is an explicit editable guidance action and inclusion requires exact reviewed summary (1.217916ms)
+✔ V4 proposal incorporation becomes unavailable when saved guidance changes after generation (2.183375ms)
+✔ V4 enrichment proposal becomes unavailable if its included reviewed summary is superseded (0.3735ms)
+✔ V4 queue renders actionable independent cases and escapes source text (1.407292ms)
+✔ V4 empty queue is honest and offers creation without seeded examples (0.199125ms)
+✔ V4 question owner can answer without editor privilege (1.991ms)
+✔ V4 review and handoff actions require server permissions (1.537791ms)
+✔ V4 mutation envelope uses reviewed revision and never grants roles (0.655917ms)
+✔ V4 version comparison reports changed human fields, safe URLs reject executable schemes (0.225084ms)
+✔ V4 inference uses execution ID without an extra mutation receipt field (0.13175ms)
+✔ V4 manual case has no inference action even with a configured adapter (3.947458ms)
+✔ V4 criterion discussion stays current after an unrelated functional edit (0.395042ms)
+✔ V4 editor without coordination cannot change a question assignee from the form (1.02475ms)
+✔ V4 failed generation explains safe codes and keeps unknown details private (0.414458ms)
+✔ V4 preview and proposals disclose partial context with escaped source references (1.049542ms)
+✔ runs_record_tokens_duration_stage_origin (355.635667ms)
+✔ usage_api_aggregates_per_import_and_daily_caps (271.454333ms)
+✔ vault ingest stores binary attachments as immutable context files with provenance and queues extraction (400.9545ms)
+✔ vault ingest is idempotent per attachment across repeated runs (89.913792ms)
+✔ a failing download is recorded with its reason and does not stop the remaining attachments (46.731875ms)
+✔ ingest requires an editor identity and an azure source on the case (8.898875ms)
+ℹ tests 681
+ℹ suites 0
+ℹ pass 679
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33198.858666
+
+✖ failing tests:
+
+test at test/v4-generation-browser.test.js:12:1
+✖ V4 Chrome generates bounded summary and enrichment only after confirmation and preserves the human draft (13962.415375ms)
+  Error: Browser wait: !!document.querySelector("#ai-preview-result [data-context-coverage=partial]")
+  Saltar al contenido
+  ESPACIO DEL EQUIPO V4
+  
+  TRABAJO COMPARTIDO
+  
+  ◈
+  Mi trabajo
+  ↗
+  ▦
+  Equipo
+  ↗
+  ⚿
+  Accesos a reportes
+  ↗
+  Primero, un alcance claro.
+  
+  Refinamos juntos. Revisamos cada criterio. Entregamos una versión acordada.
+  
+  AS
+  Analista sintético
+  Revisión local sintética
+   Onboarding / Requerimiento
+  Espacio interno compartido
+  Mi siguiente paso
+  1
+  Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.
+  Fuente importada. Hermes analiza el requerimiento; puedes seguir el avance en el indicador «Análisis».
+  ← Volver al equipo
+  
+  EXPEDIENTE FUNCIONAL
+  
+  Fuente extensa sintética
+  En preparación
+  Análisis automático apagado
+  Funcional v1
+  948f2aef
+  Analista sintético
+  1
+  Contexto
+  Conocer la fuente
+  50%
+  2
+  Funcional
+  Definir el alcance
+  12%
+  3
+  Preguntas
+  Aclarar con el equipo
+  Pendiente de evaluar
+  4
+  Revisión
+  Revisar y acordar
+  20%
+  5
+  Entrega
+  Preparar el relevo
+  0%
+  Reporte ↗
+  Historial ↗
+  
+  Paso 1 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.
+  
+  Contexto · 50%
+  
+  2 de 4 requisitos cumplidos · En curso
+  
+  Checkpoints
+  Bloqueantes · 2
+  
+  Lectura y límites de las fuentes
+  
+  1 fuentes con lectura parcial o no disponible; revisa los límites antes de continuar.
+  
+  Sin área · Analista sintético
+  
+  Ir al pendiente
+  Tu próximo paso
+  
+  Lectura y límites de las fuentes
+  
+  Continuar con Hermes
+  Qué falta completar · 2
+  Ruta crítica · Cadena de bloqueo
+  Contexto del requerimiento
+  
+  Declara la necesidad y el producto; las fuentes aportan la evidencia de su comportamiento.
+  
+  Relación
+  Por definir
+  Prospecto
+  Cliente
+  Momento
+  Por definir
+  Preventa
+  Proyecto
+  Propósito
+  Por definir
+  Adquirir producto
+  Configurar producto
+  Adaptar producto existente
+  Desarrollar desde cero
+  Organización
+  Producto
+  Versión
+  Objetivo del negocio
+  Operación actual
+  Evidencia del producto
+   title · v3
+   description · v3
+   acceptanceCriteria · v3
+   Comentario Azure · v3
+   wireframe.pdf · v3
+   synthetic-long-document.txt · v3
+  Documentos de la necesidad
+   title · v3
+   description · v3
+   acceptanceCriteria · v3
+   Comentario Azure · v3
+   wireframe.pdf · v3
+   synthetic-long-document.txt · v3
+  Guardar contexto
+  Consistencia del contexto
+  
+  Analiza el contexto para revisar contradicciones propuestas.
+  
+  Documentos Microsoft
+  
+  Pendiente de configurar
+  
+  El equipo debe configurar y autorizar la conexión antes de importar documentos privados.
+  
+  EL CONTEXTO, ANTES DEL ACUERDO
+  
+  Qué recibimos de Azure
+  Solo lectura
+  Fuente extensa sintética
+  
+  #901 · Tipo no informado · Estado no informado · revisión 3
+  
+  Abrir requerimiento en Azure ↗
+  Descripción original
+  
+  Necesidad humana original: consultar productos.
+  
+  Criterios originales
+  
+  Mostrar coincidencias.
+  
+  LECTURA REGISTRADA
+  4 dic 2026, 3:51 p.m.
+  RECURSOS DEL SNAPSHOT
+  0/0 hijos leídos · 1 comentarios · 2 adjuntos
+  
+  Vista de la fuente conservada, sin análisis IA. Leer o navegar no modifica Azure ni acepta el alcance.
+  
+  Archivos del requerimiento
+  Ver grafo
+  Adjuntos de Azure · 2
+  wireframe.pdf
+  PDF · #901
+  Abrir
+  synthetic-long-document.txt
+  Texto · #901
+  Abrir
+  Añade fuentes al requerimiento
+  
+  Carga, revisa y elige qué agregar al contexto.
+  
+  Adjuntar archivos
+  Añadir enlace
+  
+  Los archivos y enlaces que añadas aparecerán aquí.
+  
+  Formatos y límites
+  0 archivos y enlaces en contexto
+  
+  6 fuentes seleccionadas · 5 extraídas completas y 0 parciales · 0 leídas completas y 0 parciales por Hermes
+  
+  El contexto seleccionado tiene límites de lectura. Revisa la cobertura antes de analizar.
+  
+  Analizar con contexto parcial
+  Recursos y límites de lectura
+  Comentarios de Azure · 1 leídos
+  Requerimientos hijos · 0 de 0 leídos
+  
+  Ver un archivo no cambia su estado de lectura por Hermes. Solo el texto extraído está disponible como contexto; el original se consulta al abrirlo o descargarlo.
+  
+  Evidencia original del snapshot
+  Actualizar fuente de Azure
+  Consulta explícita de solo lectura.
+  Entender y enriquecer con IA
+  Comprueba el contexto antes de enriquecer
+  
+  Hermes identifica lo que está claro, las decisiones pendientes y las fuentes que aún no pudo leer.
+  
+  Analizar contexto
+  Diagnóstico
+  Preguntas del equipo
+  Propuesta de enriquecimiento
+  Preguntas del equipo
+  
+  Sin área asignada · 0 preguntas bloqueantes en todo el requerimiento
+  
+  0
+  Todas (0)
+  Asignadas a mí (0)
+  Solo bloqueantes
+  Por revisar
+  Revisar respuestas desde documentos
+  Todas las fechas
+  Vencidas
+  Próximas 24 h
+  Sin fecha
+  
+  No hay preguntas en este filtro. Puedes consultar las demás áreas.
+  
+  ＋ Añadir pregunta
+  Guardar preguntas
+  En este expediente
+  RESPONSABLE FUNCIONAL
+  Analista sintético
+  ACEPTACIÓN FUNCIONAL
+  Sin asignar
+  SIGUIENTE ACCIÓN
+  Asigna un aprobador funcional independiente del responsable y autor.
+  ÚLTIMA ACTUALIZACIÓN
+  4 dic 2026, 3:51 p.m.
+  Asignar responsables
+  Un acuerdo antes de construir
+  
+  Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.
+  
+  Continuar a Funcional →
+  MobilityApps · Equipo
+  Del requerimiento al acuerdo funcional.
+  ×
+  Progreso del análisis
+  
+  El análisis automático está apagado en la configuración. Puedes enriquecer el caso a mano.
+  
+  Avance: 0 de 4 pasos 
+  
+  ✓ Requerimiento importado #901
+  · Adjuntos en la bóveda 0 de 2 en bóveda
+  · Análisis de Hermes por etapas En espera
+  · Reporte de descubrimiento Se genera desde la pestaña «Reporte ↗»
+  Ir al caso
+  ✦
+  Hermes · No disponible
+  Hola, Analista
+  ×
+  
+  Esto es lo que te toca ahora, en orden de prioridad.
+  
+  ◎
+  Configura tus áreas para ver primero lo que te toca.
+  Ir
+  Traer de Azure
+  Crear requerimiento
+  Ocultar por ahora
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-analysis-scroll/test/v4-generation-browser.test.js:40:165)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-analysis-scroll/test/v4-generation-browser.test.js:54:47)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test/v4-questions-browser.test.js:12:1
+✖ V4 question workspace browser flow with explicit protocol fixtures (9139.905792ms)
+  Error: Browser wait: document.querySelector("#message").classList.contains("error")
+  undefined
+  Saltar al contenido
+  ESPACIO DEL EQUIPO V4
+  
+  TRABAJO COMPARTIDO
+  
+  ◈
+  Mi trabajo
+  ↗
+  ▦
+  Equipo
+  ↗
+  ⚿
+  Accesos a reportes
+  ↗
+  Primero, un alcance claro.
+  
+  Refinamos juntos. Revisamos cada criterio. Entregamos una versión acordada.
+  
+  AS
+  Analista sintético
+  Revisión local sintética
+   Onboarding / Requerimiento
+  Espacio interno compartido
+  Mi siguiente paso
+  1
+  Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.
+  Solicitud registrada. Puedes consultar su estado y revisar el resultado al terminar.
+  ← Volver al equipo
+  
+  EXPEDIENTE FUNCIONAL
+  
+  Caso Alpha sintético
+  En preparación
+  Descubrimiento · sin Azure
+  Funcional v1
+  fecf7fc8
+  Analista sintético
+  1
+  Contexto
+  Conocer la fuente
+  50%
+  2
+  Funcional
+  Definir el alcance
+  6%
+  3
+  Preguntas
+  Aclarar con el equipo
+  Pendiente de evaluar
+  4
+  Revisión
+  Revisar y acordar
+  20%
+  5
+  Entrega
+  Preparar el relevo
+  0%
+  Reporte ↗
+  Historial ↗
+  
+  Paso 1 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.
+  
+  Contexto · 50%
+  
+  2 de 4 requisitos cumplidos · En curso
+  
+  Checkpoints
+  Bloqueantes · 2
+  
+  Necesidad inicial registrada
+  
+  Pendiente de completar.
+  
+  Sin área · Analista sintético
+  
+  Ir al pendiente
+  Tu próximo paso
+  
+  Necesidad inicial registrada
+  
+  Continuar con Hermes
+  Qué falta completar · 2
+  Ruta crítica · Cadena de bloqueo
+  Contexto del requerimiento
+  
+  Declara la necesidad y el producto; las fuentes aportan la evidencia de su comportamiento.
+  
+  Relación
+  Por definir
+  Prospecto
+  Cliente
+  Momento
+  Por definir
+  Preventa
+  Proyecto
+  Propósito
+  Por definir
+  Adquirir producto
+  Configurar producto
+  Adaptar producto existente
+  Desarrollar desde cero
+  Organización
+  Producto
+  Versión
+  Objetivo del negocio
+  Operación actual
+  Evidencia del producto
+  
+  Agrega y selecciona fuentes para poder vincularlas.
+  
+  Documentos de la necesidad
+  
+  Agrega y selecciona fuentes para poder vincularlas.
+  
+  Guardar contexto
+  Consistencia del contexto
+  
+  Analiza el contexto para revisar contradicciones propuestas.
+  
+  Documentos Microsoft
+  
+  Pendiente de configurar
+  
+  El equipo debe configurar y autorizar la conexión antes de importar documentos privados.
+  
+  PUNTO DE PARTIDA
+  
+  Una idea que el equipo puede definir
+  
+  Este requerimiento se creó manualmente. Empieza con la necesidad, el alcance y las condiciones que permiten comprobar el resultado.
+  
+  No hay una fuente importada de Azure. Revisa los archivos y enlaces del requerimiento en Preparar contexto.
+  Archivos del requerimiento
+  Ver grafo
+  Adjuntos de Azure · 0
+  
+  No hay adjuntos de Azure en este requerimiento.
+  
+  Añade fuentes al requerimiento
+  
+  Carga, revisa y elige qué agregar al contexto.
+  
+  Adjuntar archivos
+  Añadir enlace
+  
+  Los archivos y enlaces que añadas aparecerán aquí.
+  
+  Formatos y límites
+  0 archivos y enlaces en contexto
+  
+  0 fuentes seleccionadas · 0 extraídas completas y 0 parciales · 0 leídas completas y 0 parciales por Hermes
+  
+  Analizar contexto
+  Entender y enriquecer con IA
+  Análisis parcial
+  
+  Falta leer un adjunto.
+  
+  Analizar de nuevo
+  2 fuentes leídas
+  1 adjunto o fuente sin procesar
+  Análisis anterior. Actualiza el diagnóstico antes de incorporar sus preguntas.
+  Diagnóstico
+  Preguntas del equipo
+  Propuesta de enriquecimiento
+  Entender y enriquecer con IA Disponible
+  
+  Hermes trabaja con la ficha y las fuentes disponibles. Revisa el resumen, orienta el análisis y elige qué incorporar.
+  
+  Tu guía para el análisis
+  Indicaciones para el análisis
+  
+  Guía editada, pendiente de guardar
+  
+  Guardar indicacionesDescartar este borrador
+  
+  La sugerencia se convierte en texto editable. No se guarda ni se genera automáticamente.
+  
+  Tipo de ayuda
+  Resumir contexto
+  Enriquecer funcional
+  Incluir el resumen revisado al enriquecer
+  
+  Primero revisa el último resumen contra la fuente. Solo esa versión puede incluirse como contexto revisado.
+  
+  Ver contexto que se enviará
+  Generar propuesta
+  
+  Enriquecimiento · En proceso Ver seguimiento
+  
+  Versiones de resúmenes y guía · 0
+  En este expediente
+  RESPONSABLE FUNCIONAL
+  Analista sintético
+  ACEPTACIÓN FUNCIONAL
+  Sin asignar
+  SIGUIENTE ACCIÓN
+  Completa el título y la necesidad funcional.
+  ÚLTIMA ACTUALIZACIÓN
+  4 dic 2026, 3:51 p.m.
+  Asignar responsables
+  Un acuerdo antes de construir
+  
+  Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.
+  
+  Continuar a Funcional →
+  MobilityApps · Equipo
+  Del requerimiento al acuerdo funcional.
+  ✦
+  Hermes · Trabajando…
+  Hermes · Trabajando…
+  
+  HERMES · REVISIÓN DE PROPUESTA
+  
+  Propuesta para enriquecer
+  
+  Caso Alpha sintético · 4 dic 2026, 3:51 p.m.
+  
+  Cerrar
+  
+  Hermes está trabajando · 6 s transcurridos
+  
+  Puedes cerrar y continuar trabajando. El resultado quedará disponible al terminar.
+  
+  Consultar estado
+  Hola, Analista
+  ×
+  
+  Esto es lo que te toca ahora, en orden de prioridad.
+  
+  ◎
+  Configura tus áreas para ver primero lo que te toca.
+  Ir
+  Traer de Azure
+  Crear requerimiento
+  Ocultar por ahora
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-analysis-scroll/test/v4-questions-browser.test.js:24:133)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-analysis-scroll/test/v4-questions-browser.test.js:83:92)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

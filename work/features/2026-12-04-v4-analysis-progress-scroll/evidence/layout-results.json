@@ -1,0 +1,2916 @@
+{
+  "date": "2026-12-04",
+  "timezone": "America/Cancun",
+  "mode": "local synthetic isolated Chrome headless",
+  "baselineCommit": "bcc3edb4a7bb67f870d6a85c88f3074fffa02308",
+  "cssSha256": "700bab6f5bd6511fafd891539bf489edb55a1b09fde1cbc1285bc13784d4c076",
+  "renderer": "public/onboarding-v4/analysis-panel.js",
+  "modal": "Function and dialog markup extracted verbatim from app.js and index.html",
+  "viewports": [
+    "1440x900",
+    "1366x500",
+    "390x844",
+    "320x568",
+    "390x300"
+  ],
+  "status": "PASS",
+  "failures": [],
+  "browserErrors": [],
+  "results": [
+    {
+      "viewport": "1440x900",
+      "top": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "modal": {
+          "x": 425,
+          "y": 16,
+          "width": 590,
+          "height": 868,
+          "top": 16,
+          "bottom": 884,
+          "left": 425,
+          "right": 1015
+        },
+        "title": {
+          "x": 454,
+          "y": 45,
+          "width": 496.6875,
+          "height": 24,
+          "top": 45,
+          "bottom": 69,
+          "left": 454,
+          "right": 950.6875
+        },
+        "close": {
+          "x": 966.6875,
+          "y": 45,
+          "width": 19.3125,
+          "height": 26,
+          "top": 45,
+          "bottom": 71,
+          "left": 966.6875,
+          "right": 986
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1440,
+        "host": {
+          "x": 454,
+          "y": 79,
+          "width": 532,
+          "height": 776,
+          "top": 79,
+          "bottom": 855,
+          "left": 454,
+          "right": 986,
+          "clientHeight": 776,
+          "scrollHeight": 1939,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 760.71875,
+            "y": 1978.25,
+            "width": 121.140625,
+            "height": 40,
+            "top": 1978.25,
+            "bottom": 2018.25,
+            "left": 760.71875,
+            "right": 881.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 890.859375,
+            "y": 1978.25,
+            "width": 95.140625,
+            "height": 40,
+            "top": 1978.25,
+            "bottom": 2018.25,
+            "left": 890.859375,
+            "right": 986,
+            "visible": false
+          }
+        ]
+      },
+      "wheel": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "modal": {
+          "x": 425,
+          "y": 16,
+          "width": 590,
+          "height": 868,
+          "top": 16,
+          "bottom": 884,
+          "left": 425,
+          "right": 1015
+        },
+        "title": {
+          "x": 454,
+          "y": 45,
+          "width": 496.6875,
+          "height": 24,
+          "top": 45,
+          "bottom": 69,
+          "left": 454,
+          "right": 950.6875
+        },
+        "close": {
+          "x": 966.6875,
+          "y": 45,
+          "width": 19.3125,
+          "height": 26,
+          "top": 45,
+          "bottom": 71,
+          "left": 966.6875,
+          "right": 986
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1440,
+        "host": {
+          "x": 454,
+          "y": 79,
+          "width": 532,
+          "height": 776,
+          "top": 79,
+          "bottom": 855,
+          "left": 454,
+          "right": 986,
+          "clientHeight": 776,
+          "scrollHeight": 1939,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 160,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 760.71875,
+            "y": 1818.25,
+            "width": 121.140625,
+            "height": 40,
+            "top": 1818.25,
+            "bottom": 1858.25,
+            "left": 760.71875,
+            "right": 881.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 890.859375,
+            "y": 1818.25,
+            "width": 95.140625,
+            "height": 40,
+            "top": 1818.25,
+            "bottom": 1858.25,
+            "left": 890.859375,
+            "right": 986,
+            "visible": false
+          }
+        ]
+      },
+      "beforeRepaint": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "modal": {
+          "x": 425,
+          "y": 16,
+          "width": 590,
+          "height": 868,
+          "top": 16,
+          "bottom": 884,
+          "left": 425,
+          "right": 1015
+        },
+        "title": {
+          "x": 454,
+          "y": 45,
+          "width": 496.6875,
+          "height": 24,
+          "top": 45,
+          "bottom": 69,
+          "left": 454,
+          "right": 950.6875
+        },
+        "close": {
+          "x": 966.6875,
+          "y": 45,
+          "width": 19.3125,
+          "height": 26,
+          "top": 45,
+          "bottom": 71,
+          "left": 966.6875,
+          "right": 986
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1440,
+        "host": {
+          "x": 454,
+          "y": 79,
+          "width": 532,
+          "height": 776,
+          "top": 79,
+          "bottom": 855,
+          "left": 454,
+          "right": 986,
+          "clientHeight": 776,
+          "scrollHeight": 1939,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 120,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 760.71875,
+            "y": 1858.25,
+            "width": 121.140625,
+            "height": 40,
+            "top": 1858.25,
+            "bottom": 1898.25,
+            "left": 760.71875,
+            "right": 881.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 890.859375,
+            "y": 1858.25,
+            "width": 95.140625,
+            "height": 40,
+            "top": 1858.25,
+            "bottom": 1898.25,
+            "left": 890.859375,
+            "right": 986,
+            "visible": false
+          }
+        ]
+      },
+      "afterRepaint": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "modal": {
+          "x": 425,
+          "y": 16,
+          "width": 590,
+          "height": 868,
+          "top": 16,
+          "bottom": 884,
+          "left": 425,
+          "right": 1015
+        },
+        "title": {
+          "x": 454,
+          "y": 45,
+          "width": 496.6875,
+          "height": 24,
+          "top": 45,
+          "bottom": 69,
+          "left": 454,
+          "right": 950.6875
+        },
+        "close": {
+          "x": 966.6875,
+          "y": 45,
+          "width": 19.3125,
+          "height": 26,
+          "top": 45,
+          "bottom": 71,
+          "left": 966.6875,
+          "right": 986
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1440,
+        "host": {
+          "x": 454,
+          "y": 79,
+          "width": 532,
+          "height": 776,
+          "top": 79,
+          "bottom": 855,
+          "left": 454,
+          "right": 986,
+          "clientHeight": 776,
+          "scrollHeight": 1939,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 120,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 760.71875,
+            "y": 1858.25,
+            "width": 121.140625,
+            "height": 40,
+            "top": 1858.25,
+            "bottom": 1898.25,
+            "left": 760.71875,
+            "right": 881.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 890.859375,
+            "y": 1858.25,
+            "width": 95.140625,
+            "height": 40,
+            "top": 1858.25,
+            "bottom": 1898.25,
+            "left": 890.859375,
+            "right": 986,
+            "visible": false
+          }
+        ]
+      },
+      "end": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "modal": {
+          "x": 425,
+          "y": 16,
+          "width": 590,
+          "height": 868,
+          "top": 16,
+          "bottom": 884,
+          "left": 425,
+          "right": 1015
+        },
+        "title": {
+          "x": 454,
+          "y": 45,
+          "width": 496.6875,
+          "height": 24,
+          "top": 45,
+          "bottom": 69,
+          "left": 454,
+          "right": 950.6875
+        },
+        "close": {
+          "x": 966.6875,
+          "y": 45,
+          "width": 19.3125,
+          "height": 26,
+          "top": 45,
+          "bottom": 71,
+          "left": 966.6875,
+          "right": 986
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1440,
+        "host": {
+          "x": 454,
+          "y": 79,
+          "width": 532,
+          "height": 776,
+          "top": 79,
+          "bottom": 855,
+          "left": 454,
+          "right": 986,
+          "clientHeight": 776,
+          "scrollHeight": 1939,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 1163,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 760.71875,
+            "y": 815.25,
+            "width": 121.140625,
+            "height": 40,
+            "top": 815.25,
+            "bottom": 855.25,
+            "left": 760.71875,
+            "right": 881.859375,
+            "visible": true
+          },
+          {
+            "text": "Copiar link",
+            "x": 890.859375,
+            "y": 815.25,
+            "width": 95.140625,
+            "height": 40,
+            "top": 815.25,
+            "bottom": 855.25,
+            "left": 890.859375,
+            "right": 986,
+            "visible": true
+          }
+        ]
+      },
+      "short": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "modal": {
+          "x": 425,
+          "y": 391.203125,
+          "width": 590,
+          "height": 117.59375,
+          "top": 391.203125,
+          "bottom": 508.796875,
+          "left": 425,
+          "right": 1015
+        },
+        "title": {
+          "x": 454,
+          "y": 420.203125,
+          "width": 496.6875,
+          "height": 24,
+          "top": 420.203125,
+          "bottom": 444.203125,
+          "left": 454,
+          "right": 950.6875
+        },
+        "close": {
+          "x": 966.6875,
+          "y": 420.203125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 420.203125,
+          "bottom": 446.203125,
+          "left": 966.6875,
+          "right": 986
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1440,
+        "host": {
+          "x": 454,
+          "y": 454.203125,
+          "width": 532,
+          "height": 25.59375,
+          "top": 454.203125,
+          "bottom": 479.796875,
+          "left": 454,
+          "right": 986,
+          "clientHeight": 26,
+          "scrollHeight": 26,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "actions": []
+      },
+      "otherCurrent": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "modal": {
+          "x": 425,
+          "y": 319.453125,
+          "width": 590,
+          "height": 261.09375,
+          "top": 319.453125,
+          "bottom": 580.546875,
+          "left": 425,
+          "right": 1015
+        },
+        "title": {
+          "x": 454,
+          "y": 348.453125,
+          "width": 532,
+          "height": 24,
+          "top": 348.453125,
+          "bottom": 372.453125,
+          "left": 454,
+          "right": 986
+        },
+        "close": {
+          "x": 966.6875,
+          "y": 348.453125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 348.453125,
+          "bottom": 374.453125,
+          "left": 966.6875,
+          "right": 986
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "block",
+        "overflow": "auto",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1440,
+        "host": null,
+        "actions": []
+      },
+      "otherBaseline": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "modal": {
+          "x": 425,
+          "y": 319.453125,
+          "width": 590,
+          "height": 261.09375,
+          "top": 319.453125,
+          "bottom": 580.546875,
+          "left": 425,
+          "right": 1015
+        },
+        "title": {
+          "x": 454,
+          "y": 348.453125,
+          "width": 532,
+          "height": 24,
+          "top": 348.453125,
+          "bottom": 372.453125,
+          "left": 454,
+          "right": 986
+        },
+        "close": {
+          "x": 966.6875,
+          "y": 348.453125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 348.453125,
+          "bottom": 374.453125,
+          "left": 966.6875,
+          "right": 986
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "block",
+        "overflow": "auto",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1440,
+        "host": null,
+        "actions": []
+      },
+      "closeWorks": true
+    },
+    {
+      "viewport": "1366x500",
+      "top": {
+        "viewport": {
+          "width": 1366,
+          "height": 500
+        },
+        "modal": {
+          "x": 388,
+          "y": 16,
+          "width": 590,
+          "height": 468,
+          "top": 16,
+          "bottom": 484,
+          "left": 388,
+          "right": 978
+        },
+        "title": {
+          "x": 417,
+          "y": 45,
+          "width": 496.6875,
+          "height": 24,
+          "top": 45,
+          "bottom": 69,
+          "left": 417,
+          "right": 913.6875
+        },
+        "close": {
+          "x": 929.6875,
+          "y": 45,
+          "width": 19.3125,
+          "height": 26,
+          "top": 45,
+          "bottom": 71,
+          "left": 929.6875,
+          "right": 949
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1366,
+        "host": {
+          "x": 417,
+          "y": 79,
+          "width": 532,
+          "height": 376,
+          "top": 79,
+          "bottom": 455,
+          "left": 417,
+          "right": 949,
+          "clientHeight": 376,
+          "scrollHeight": 1939,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 723.71875,
+            "y": 1978.25,
+            "width": 121.140625,
+            "height": 40,
+            "top": 1978.25,
+            "bottom": 2018.25,
+            "left": 723.71875,
+            "right": 844.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 853.859375,
+            "y": 1978.25,
+            "width": 95.140625,
+            "height": 40,
+            "top": 1978.25,
+            "bottom": 2018.25,
+            "left": 853.859375,
+            "right": 949,
+            "visible": false
+          }
+        ]
+      },
+      "wheel": {
+        "viewport": {
+          "width": 1366,
+          "height": 500
+        },
+        "modal": {
+          "x": 388,
+          "y": 16,
+          "width": 590,
+          "height": 468,
+          "top": 16,
+          "bottom": 484,
+          "left": 388,
+          "right": 978
+        },
+        "title": {
+          "x": 417,
+          "y": 45,
+          "width": 496.6875,
+          "height": 24,
+          "top": 45,
+          "bottom": 69,
+          "left": 417,
+          "right": 913.6875
+        },
+        "close": {
+          "x": 929.6875,
+          "y": 45,
+          "width": 19.3125,
+          "height": 26,
+          "top": 45,
+          "bottom": 71,
+          "left": 929.6875,
+          "right": 949
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1366,
+        "host": {
+          "x": 417,
+          "y": 79,
+          "width": 532,
+          "height": 376,
+          "top": 79,
+          "bottom": 455,
+          "left": 417,
+          "right": 949,
+          "clientHeight": 376,
+          "scrollHeight": 1939,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 160,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 723.71875,
+            "y": 1818.25,
+            "width": 121.140625,
+            "height": 40,
+            "top": 1818.25,
+            "bottom": 1858.25,
+            "left": 723.71875,
+            "right": 844.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 853.859375,
+            "y": 1818.25,
+            "width": 95.140625,
+            "height": 40,
+            "top": 1818.25,
+            "bottom": 1858.25,
+            "left": 853.859375,
+            "right": 949,
+            "visible": false
+          }
+        ]
+      },
+      "beforeRepaint": {
+        "viewport": {
+          "width": 1366,
+          "height": 500
+        },
+        "modal": {
+          "x": 388,
+          "y": 16,
+          "width": 590,
+          "height": 468,
+          "top": 16,
+          "bottom": 484,
+          "left": 388,
+          "right": 978
+        },
+        "title": {
+          "x": 417,
+          "y": 45,
+          "width": 496.6875,
+          "height": 24,
+          "top": 45,
+          "bottom": 69,
+          "left": 417,
+          "right": 913.6875
+        },
+        "close": {
+          "x": 929.6875,
+          "y": 45,
+          "width": 19.3125,
+          "height": 26,
+          "top": 45,
+          "bottom": 71,
+          "left": 929.6875,
+          "right": 949
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1366,
+        "host": {
+          "x": 417,
+          "y": 79,
+          "width": 532,
+          "height": 376,
+          "top": 79,
+          "bottom": 455,
+          "left": 417,
+          "right": 949,
+          "clientHeight": 376,
+          "scrollHeight": 1939,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 120,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 723.71875,
+            "y": 1858.25,
+            "width": 121.140625,
+            "height": 40,
+            "top": 1858.25,
+            "bottom": 1898.25,
+            "left": 723.71875,
+            "right": 844.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 853.859375,
+            "y": 1858.25,
+            "width": 95.140625,
+            "height": 40,
+            "top": 1858.25,
+            "bottom": 1898.25,
+            "left": 853.859375,
+            "right": 949,
+            "visible": false
+          }
+        ]
+      },
+      "afterRepaint": {
+        "viewport": {
+          "width": 1366,
+          "height": 500
+        },
+        "modal": {
+          "x": 388,
+          "y": 16,
+          "width": 590,
+          "height": 468,
+          "top": 16,
+          "bottom": 484,
+          "left": 388,
+          "right": 978
+        },
+        "title": {
+          "x": 417,
+          "y": 45,
+          "width": 496.6875,
+          "height": 24,
+          "top": 45,
+          "bottom": 69,
+          "left": 417,
+          "right": 913.6875
+        },
+        "close": {
+          "x": 929.6875,
+          "y": 45,
+          "width": 19.3125,
+          "height": 26,
+          "top": 45,
+          "bottom": 71,
+          "left": 929.6875,
+          "right": 949
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1366,
+        "host": {
+          "x": 417,
+          "y": 79,
+          "width": 532,
+          "height": 376,
+          "top": 79,
+          "bottom": 455,
+          "left": 417,
+          "right": 949,
+          "clientHeight": 376,
+          "scrollHeight": 1939,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 120,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 723.71875,
+            "y": 1858.25,
+            "width": 121.140625,
+            "height": 40,
+            "top": 1858.25,
+            "bottom": 1898.25,
+            "left": 723.71875,
+            "right": 844.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 853.859375,
+            "y": 1858.25,
+            "width": 95.140625,
+            "height": 40,
+            "top": 1858.25,
+            "bottom": 1898.25,
+            "left": 853.859375,
+            "right": 949,
+            "visible": false
+          }
+        ]
+      },
+      "end": {
+        "viewport": {
+          "width": 1366,
+          "height": 500
+        },
+        "modal": {
+          "x": 388,
+          "y": 16,
+          "width": 590,
+          "height": 468,
+          "top": 16,
+          "bottom": 484,
+          "left": 388,
+          "right": 978
+        },
+        "title": {
+          "x": 417,
+          "y": 45,
+          "width": 496.6875,
+          "height": 24,
+          "top": 45,
+          "bottom": 69,
+          "left": 417,
+          "right": 913.6875
+        },
+        "close": {
+          "x": 929.6875,
+          "y": 45,
+          "width": 19.3125,
+          "height": 26,
+          "top": 45,
+          "bottom": 71,
+          "left": 929.6875,
+          "right": 949
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1366,
+        "host": {
+          "x": 417,
+          "y": 79,
+          "width": 532,
+          "height": 376,
+          "top": 79,
+          "bottom": 455,
+          "left": 417,
+          "right": 949,
+          "clientHeight": 376,
+          "scrollHeight": 1939,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 1563,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 723.71875,
+            "y": 415.25,
+            "width": 121.140625,
+            "height": 40,
+            "top": 415.25,
+            "bottom": 455.25,
+            "left": 723.71875,
+            "right": 844.859375,
+            "visible": true
+          },
+          {
+            "text": "Copiar link",
+            "x": 853.859375,
+            "y": 415.25,
+            "width": 95.140625,
+            "height": 40,
+            "top": 415.25,
+            "bottom": 455.25,
+            "left": 853.859375,
+            "right": 949,
+            "visible": true
+          }
+        ]
+      },
+      "short": {
+        "viewport": {
+          "width": 1366,
+          "height": 500
+        },
+        "modal": {
+          "x": 388,
+          "y": 191.203125,
+          "width": 590,
+          "height": 117.59375,
+          "top": 191.203125,
+          "bottom": 308.796875,
+          "left": 388,
+          "right": 978
+        },
+        "title": {
+          "x": 417,
+          "y": 220.203125,
+          "width": 496.6875,
+          "height": 24,
+          "top": 220.203125,
+          "bottom": 244.203125,
+          "left": 417,
+          "right": 913.6875
+        },
+        "close": {
+          "x": 929.6875,
+          "y": 220.203125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 220.203125,
+          "bottom": 246.203125,
+          "left": 929.6875,
+          "right": 949
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1366,
+        "host": {
+          "x": 417,
+          "y": 254.203125,
+          "width": 532,
+          "height": 25.59375,
+          "top": 254.203125,
+          "bottom": 279.796875,
+          "left": 417,
+          "right": 949,
+          "clientHeight": 26,
+          "scrollHeight": 26,
+          "clientWidth": 532,
+          "scrollWidth": 532,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "actions": []
+      },
+      "otherCurrent": {
+        "viewport": {
+          "width": 1366,
+          "height": 500
+        },
+        "modal": {
+          "x": 388,
+          "y": 119.453125,
+          "width": 590,
+          "height": 261.09375,
+          "top": 119.453125,
+          "bottom": 380.546875,
+          "left": 388,
+          "right": 978
+        },
+        "title": {
+          "x": 417,
+          "y": 148.453125,
+          "width": 532,
+          "height": 24,
+          "top": 148.453125,
+          "bottom": 172.453125,
+          "left": 417,
+          "right": 949
+        },
+        "close": {
+          "x": 929.6875,
+          "y": 148.453125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 148.453125,
+          "bottom": 174.453125,
+          "left": 929.6875,
+          "right": 949
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "block",
+        "overflow": "auto",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1366,
+        "host": null,
+        "actions": []
+      },
+      "otherBaseline": {
+        "viewport": {
+          "width": 1366,
+          "height": 500
+        },
+        "modal": {
+          "x": 388,
+          "y": 119.453125,
+          "width": 590,
+          "height": 261.09375,
+          "top": 119.453125,
+          "bottom": 380.546875,
+          "left": 388,
+          "right": 978
+        },
+        "title": {
+          "x": 417,
+          "y": 148.453125,
+          "width": 532,
+          "height": 24,
+          "top": 148.453125,
+          "bottom": 172.453125,
+          "left": 417,
+          "right": 949
+        },
+        "close": {
+          "x": 929.6875,
+          "y": 148.453125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 148.453125,
+          "bottom": 174.453125,
+          "left": 929.6875,
+          "right": 949
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "block",
+        "overflow": "auto",
+        "modalClientWidth": 588,
+        "modalScrollWidth": 588,
+        "documentScrollWidth": 1366,
+        "host": null,
+        "actions": []
+      },
+      "closeWorks": true
+    },
+    {
+      "viewport": "390x844",
+      "top": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 356,
+          "height": 812,
+          "top": 16,
+          "bottom": 828,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 274.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 310,
+          "height": 732,
+          "top": 73,
+          "bottom": 805,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 732,
+          "scrollHeight": 2702,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 124.71875,
+            "y": 2733.75,
+            "width": 121.140625,
+            "height": 41,
+            "top": 2733.75,
+            "bottom": 2774.75,
+            "left": 124.71875,
+            "right": 245.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 254.859375,
+            "y": 2733.75,
+            "width": 95.140625,
+            "height": 41,
+            "top": 2733.75,
+            "bottom": 2774.75,
+            "left": 254.859375,
+            "right": 350,
+            "visible": false
+          }
+        ]
+      },
+      "wheel": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 356,
+          "height": 812,
+          "top": 16,
+          "bottom": 828,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 274.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 310,
+          "height": 732,
+          "top": 73,
+          "bottom": 805,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 732,
+          "scrollHeight": 2702,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 160,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 124.71875,
+            "y": 2573.75,
+            "width": 121.140625,
+            "height": 41,
+            "top": 2573.75,
+            "bottom": 2614.75,
+            "left": 124.71875,
+            "right": 245.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 254.859375,
+            "y": 2573.75,
+            "width": 95.140625,
+            "height": 41,
+            "top": 2573.75,
+            "bottom": 2614.75,
+            "left": 254.859375,
+            "right": 350,
+            "visible": false
+          }
+        ]
+      },
+      "beforeRepaint": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 356,
+          "height": 812,
+          "top": 16,
+          "bottom": 828,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 274.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 310,
+          "height": 732,
+          "top": 73,
+          "bottom": 805,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 732,
+          "scrollHeight": 2702,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 120,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 124.71875,
+            "y": 2613.75,
+            "width": 121.140625,
+            "height": 41,
+            "top": 2613.75,
+            "bottom": 2654.75,
+            "left": 124.71875,
+            "right": 245.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 254.859375,
+            "y": 2613.75,
+            "width": 95.140625,
+            "height": 41,
+            "top": 2613.75,
+            "bottom": 2654.75,
+            "left": 254.859375,
+            "right": 350,
+            "visible": false
+          }
+        ]
+      },
+      "afterRepaint": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 356,
+          "height": 812,
+          "top": 16,
+          "bottom": 828,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 274.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 310,
+          "height": 732,
+          "top": 73,
+          "bottom": 805,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 732,
+          "scrollHeight": 2702,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 120,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 124.71875,
+            "y": 2613.75,
+            "width": 121.140625,
+            "height": 41,
+            "top": 2613.75,
+            "bottom": 2654.75,
+            "left": 124.71875,
+            "right": 245.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 254.859375,
+            "y": 2613.75,
+            "width": 95.140625,
+            "height": 41,
+            "top": 2613.75,
+            "bottom": 2654.75,
+            "left": 254.859375,
+            "right": 350,
+            "visible": false
+          }
+        ]
+      },
+      "end": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 356,
+          "height": 812,
+          "top": 16,
+          "bottom": 828,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 274.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 310,
+          "height": 732,
+          "top": 73,
+          "bottom": 805,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 732,
+          "scrollHeight": 2702,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 1970,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 124.71875,
+            "y": 763.75,
+            "width": 121.140625,
+            "height": 41,
+            "top": 763.75,
+            "bottom": 804.75,
+            "left": 124.71875,
+            "right": 245.859375,
+            "visible": true
+          },
+          {
+            "text": "Copiar link",
+            "x": 254.859375,
+            "y": 763.75,
+            "width": 95.140625,
+            "height": 41,
+            "top": 763.75,
+            "bottom": 804.75,
+            "left": 254.859375,
+            "right": 350,
+            "visible": true
+          }
+        ]
+      },
+      "short": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "modal": {
+          "x": 17,
+          "y": 369.203125,
+          "width": 356,
+          "height": 105.59375,
+          "top": 369.203125,
+          "bottom": 474.796875,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 392.203125,
+          "width": 274.6875,
+          "height": 24,
+          "top": 392.203125,
+          "bottom": 416.203125,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 392.203125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 392.203125,
+          "bottom": 418.203125,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 426.203125,
+          "width": 310,
+          "height": 25.59375,
+          "top": 426.203125,
+          "bottom": 451.796875,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 26,
+          "scrollHeight": 26,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "actions": []
+      },
+      "otherCurrent": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "modal": {
+          "x": 17,
+          "y": 296.953125,
+          "width": 356,
+          "height": 250.09375,
+          "top": 296.953125,
+          "bottom": 547.046875,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 319.953125,
+          "width": 310,
+          "height": 24,
+          "top": 319.953125,
+          "bottom": 343.953125,
+          "left": 40,
+          "right": 350
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 319.953125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 319.953125,
+          "bottom": 345.953125,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "block",
+        "overflow": "auto",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": null,
+        "actions": []
+      },
+      "otherBaseline": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "modal": {
+          "x": 17,
+          "y": 296.953125,
+          "width": 356,
+          "height": 250.09375,
+          "top": 296.953125,
+          "bottom": 547.046875,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 319.953125,
+          "width": 310,
+          "height": 24,
+          "top": 319.953125,
+          "bottom": 343.953125,
+          "left": 40,
+          "right": 350
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 319.953125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 319.953125,
+          "bottom": 345.953125,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "block",
+        "overflow": "auto",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": null,
+        "actions": []
+      },
+      "closeWorks": true
+    },
+    {
+      "viewport": "320x568",
+      "top": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 286,
+          "height": 536,
+          "top": 16,
+          "bottom": 552,
+          "left": 17,
+          "right": 303
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 204.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 244.6875
+        },
+        "close": {
+          "x": 260.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 260.6875,
+          "right": 280
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 284,
+        "modalScrollWidth": 284,
+        "documentScrollWidth": 320,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 240,
+          "height": 456,
+          "top": 73,
+          "bottom": 529,
+          "left": 40,
+          "right": 280,
+          "clientHeight": 456,
+          "scrollHeight": 3867,
+          "clientWidth": 240,
+          "scrollWidth": 240,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 54.71875,
+            "y": 3899.09375,
+            "width": 121.140625,
+            "height": 41,
+            "top": 3899.09375,
+            "bottom": 3940.09375,
+            "left": 54.71875,
+            "right": 175.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 184.859375,
+            "y": 3899.09375,
+            "width": 95.140625,
+            "height": 41,
+            "top": 3899.09375,
+            "bottom": 3940.09375,
+            "left": 184.859375,
+            "right": 280,
+            "visible": false
+          }
+        ]
+      },
+      "wheel": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 286,
+          "height": 536,
+          "top": 16,
+          "bottom": 552,
+          "left": 17,
+          "right": 303
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 204.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 244.6875
+        },
+        "close": {
+          "x": 260.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 260.6875,
+          "right": 280
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 284,
+        "modalScrollWidth": 284,
+        "documentScrollWidth": 320,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 240,
+          "height": 456,
+          "top": 73,
+          "bottom": 529,
+          "left": 40,
+          "right": 280,
+          "clientHeight": 456,
+          "scrollHeight": 3867,
+          "clientWidth": 240,
+          "scrollWidth": 240,
+          "scrollTop": 160,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 54.71875,
+            "y": 3739.09375,
+            "width": 121.140625,
+            "height": 41,
+            "top": 3739.09375,
+            "bottom": 3780.09375,
+            "left": 54.71875,
+            "right": 175.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 184.859375,
+            "y": 3739.09375,
+            "width": 95.140625,
+            "height": 41,
+            "top": 3739.09375,
+            "bottom": 3780.09375,
+            "left": 184.859375,
+            "right": 280,
+            "visible": false
+          }
+        ]
+      },
+      "beforeRepaint": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 286,
+          "height": 536,
+          "top": 16,
+          "bottom": 552,
+          "left": 17,
+          "right": 303
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 204.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 244.6875
+        },
+        "close": {
+          "x": 260.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 260.6875,
+          "right": 280
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 284,
+        "modalScrollWidth": 284,
+        "documentScrollWidth": 320,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 240,
+          "height": 456,
+          "top": 73,
+          "bottom": 529,
+          "left": 40,
+          "right": 280,
+          "clientHeight": 456,
+          "scrollHeight": 3867,
+          "clientWidth": 240,
+          "scrollWidth": 240,
+          "scrollTop": 120,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 54.71875,
+            "y": 3779.09375,
+            "width": 121.140625,
+            "height": 41,
+            "top": 3779.09375,
+            "bottom": 3820.09375,
+            "left": 54.71875,
+            "right": 175.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 184.859375,
+            "y": 3779.09375,
+            "width": 95.140625,
+            "height": 41,
+            "top": 3779.09375,
+            "bottom": 3820.09375,
+            "left": 184.859375,
+            "right": 280,
+            "visible": false
+          }
+        ]
+      },
+      "afterRepaint": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 286,
+          "height": 536,
+          "top": 16,
+          "bottom": 552,
+          "left": 17,
+          "right": 303
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 204.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 244.6875
+        },
+        "close": {
+          "x": 260.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 260.6875,
+          "right": 280
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 284,
+        "modalScrollWidth": 284,
+        "documentScrollWidth": 320,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 240,
+          "height": 456,
+          "top": 73,
+          "bottom": 529,
+          "left": 40,
+          "right": 280,
+          "clientHeight": 456,
+          "scrollHeight": 3867,
+          "clientWidth": 240,
+          "scrollWidth": 240,
+          "scrollTop": 120,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 54.71875,
+            "y": 3779.09375,
+            "width": 121.140625,
+            "height": 41,
+            "top": 3779.09375,
+            "bottom": 3820.09375,
+            "left": 54.71875,
+            "right": 175.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 184.859375,
+            "y": 3779.09375,
+            "width": 95.140625,
+            "height": 41,
+            "top": 3779.09375,
+            "bottom": 3820.09375,
+            "left": 184.859375,
+            "right": 280,
+            "visible": false
+          }
+        ]
+      },
+      "end": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 286,
+          "height": 536,
+          "top": 16,
+          "bottom": 552,
+          "left": 17,
+          "right": 303
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 204.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 244.6875
+        },
+        "close": {
+          "x": 260.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 260.6875,
+          "right": 280
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 284,
+        "modalScrollWidth": 284,
+        "documentScrollWidth": 320,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 240,
+          "height": 456,
+          "top": 73,
+          "bottom": 529,
+          "left": 40,
+          "right": 280,
+          "clientHeight": 456,
+          "scrollHeight": 3867,
+          "clientWidth": 240,
+          "scrollWidth": 240,
+          "scrollTop": 3411,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 54.71875,
+            "y": 488.09375,
+            "width": 121.140625,
+            "height": 41,
+            "top": 488.09375,
+            "bottom": 529.09375,
+            "left": 54.71875,
+            "right": 175.859375,
+            "visible": true
+          },
+          {
+            "text": "Copiar link",
+            "x": 184.859375,
+            "y": 488.09375,
+            "width": 95.140625,
+            "height": 41,
+            "top": 488.09375,
+            "bottom": 529.09375,
+            "left": 184.859375,
+            "right": 280,
+            "visible": true
+          }
+        ]
+      },
+      "short": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "modal": {
+          "x": 17,
+          "y": 222.40625,
+          "width": 286,
+          "height": 123.1875,
+          "top": 222.40625,
+          "bottom": 345.59375,
+          "left": 17,
+          "right": 303
+        },
+        "title": {
+          "x": 40,
+          "y": 245.40625,
+          "width": 204.6875,
+          "height": 24,
+          "top": 245.40625,
+          "bottom": 269.40625,
+          "left": 40,
+          "right": 244.6875
+        },
+        "close": {
+          "x": 260.6875,
+          "y": 245.40625,
+          "width": 19.3125,
+          "height": 26,
+          "top": 245.40625,
+          "bottom": 271.40625,
+          "left": 260.6875,
+          "right": 280
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 284,
+        "modalScrollWidth": 284,
+        "documentScrollWidth": 320,
+        "host": {
+          "x": 40,
+          "y": 279.40625,
+          "width": 240,
+          "height": 43.1875,
+          "top": 279.40625,
+          "bottom": 322.59375,
+          "left": 40,
+          "right": 280,
+          "clientHeight": 43,
+          "scrollHeight": 43,
+          "clientWidth": 240,
+          "scrollWidth": 240,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "actions": []
+      },
+      "otherCurrent": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "modal": {
+          "x": 17,
+          "y": 146.953125,
+          "width": 286,
+          "height": 274.09375,
+          "top": 146.953125,
+          "bottom": 421.046875,
+          "left": 17,
+          "right": 303
+        },
+        "title": {
+          "x": 40,
+          "y": 169.953125,
+          "width": 240,
+          "height": 48,
+          "top": 169.953125,
+          "bottom": 217.953125,
+          "left": 40,
+          "right": 280
+        },
+        "close": {
+          "x": 260.6875,
+          "y": 169.953125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 169.953125,
+          "bottom": 195.953125,
+          "left": 260.6875,
+          "right": 280
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "block",
+        "overflow": "auto",
+        "modalClientWidth": 284,
+        "modalScrollWidth": 284,
+        "documentScrollWidth": 320,
+        "host": null,
+        "actions": []
+      },
+      "otherBaseline": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "modal": {
+          "x": 17,
+          "y": 146.953125,
+          "width": 286,
+          "height": 274.09375,
+          "top": 146.953125,
+          "bottom": 421.046875,
+          "left": 17,
+          "right": 303
+        },
+        "title": {
+          "x": 40,
+          "y": 169.953125,
+          "width": 240,
+          "height": 48,
+          "top": 169.953125,
+          "bottom": 217.953125,
+          "left": 40,
+          "right": 280
+        },
+        "close": {
+          "x": 260.6875,
+          "y": 169.953125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 169.953125,
+          "bottom": 195.953125,
+          "left": 260.6875,
+          "right": 280
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "block",
+        "overflow": "auto",
+        "modalClientWidth": 284,
+        "modalScrollWidth": 284,
+        "documentScrollWidth": 320,
+        "host": null,
+        "actions": []
+      },
+      "closeWorks": true
+    },
+    {
+      "viewport": "390x300",
+      "top": {
+        "viewport": {
+          "width": 390,
+          "height": 300
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 356,
+          "height": 268,
+          "top": 16,
+          "bottom": 284,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 274.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 310,
+          "height": 188,
+          "top": 73,
+          "bottom": 261,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 188,
+          "scrollHeight": 2702,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 124.71875,
+            "y": 2733.75,
+            "width": 121.140625,
+            "height": 41,
+            "top": 2733.75,
+            "bottom": 2774.75,
+            "left": 124.71875,
+            "right": 245.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 254.859375,
+            "y": 2733.75,
+            "width": 95.140625,
+            "height": 41,
+            "top": 2733.75,
+            "bottom": 2774.75,
+            "left": 254.859375,
+            "right": 350,
+            "visible": false
+          }
+        ]
+      },
+      "wheel": {
+        "viewport": {
+          "width": 390,
+          "height": 300
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 356,
+          "height": 268,
+          "top": 16,
+          "bottom": 284,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 274.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 310,
+          "height": 188,
+          "top": 73,
+          "bottom": 261,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 188,
+          "scrollHeight": 2702,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 160,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 124.71875,
+            "y": 2573.75,
+            "width": 121.140625,
+            "height": 41,
+            "top": 2573.75,
+            "bottom": 2614.75,
+            "left": 124.71875,
+            "right": 245.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 254.859375,
+            "y": 2573.75,
+            "width": 95.140625,
+            "height": 41,
+            "top": 2573.75,
+            "bottom": 2614.75,
+            "left": 254.859375,
+            "right": 350,
+            "visible": false
+          }
+        ]
+      },
+      "beforeRepaint": {
+        "viewport": {
+          "width": 390,
+          "height": 300
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 356,
+          "height": 268,
+          "top": 16,
+          "bottom": 284,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 274.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 310,
+          "height": 188,
+          "top": 73,
+          "bottom": 261,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 188,
+          "scrollHeight": 2702,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 120,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 124.71875,
+            "y": 2613.75,
+            "width": 121.140625,
+            "height": 41,
+            "top": 2613.75,
+            "bottom": 2654.75,
+            "left": 124.71875,
+            "right": 245.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 254.859375,
+            "y": 2613.75,
+            "width": 95.140625,
+            "height": 41,
+            "top": 2613.75,
+            "bottom": 2654.75,
+            "left": 254.859375,
+            "right": 350,
+            "visible": false
+          }
+        ]
+      },
+      "afterRepaint": {
+        "viewport": {
+          "width": 390,
+          "height": 300
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 356,
+          "height": 268,
+          "top": 16,
+          "bottom": 284,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 274.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 310,
+          "height": 188,
+          "top": 73,
+          "bottom": 261,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 188,
+          "scrollHeight": 2702,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 120,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 124.71875,
+            "y": 2613.75,
+            "width": 121.140625,
+            "height": 41,
+            "top": 2613.75,
+            "bottom": 2654.75,
+            "left": 124.71875,
+            "right": 245.859375,
+            "visible": false
+          },
+          {
+            "text": "Copiar link",
+            "x": 254.859375,
+            "y": 2613.75,
+            "width": 95.140625,
+            "height": 41,
+            "top": 2613.75,
+            "bottom": 2654.75,
+            "left": 254.859375,
+            "right": 350,
+            "visible": false
+          }
+        ]
+      },
+      "end": {
+        "viewport": {
+          "width": 390,
+          "height": 300
+        },
+        "modal": {
+          "x": 17,
+          "y": 16,
+          "width": 356,
+          "height": 268,
+          "top": 16,
+          "bottom": 284,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 39,
+          "width": 274.6875,
+          "height": 24,
+          "top": 39,
+          "bottom": 63,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 39,
+          "width": 19.3125,
+          "height": 26,
+          "top": 39,
+          "bottom": 65,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 73,
+          "width": 310,
+          "height": 188,
+          "top": 73,
+          "bottom": 261,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 188,
+          "scrollHeight": 2702,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 2514,
+          "overflowY": "auto"
+        },
+        "actions": [
+          {
+            "text": "Abrir reporte ↗",
+            "x": 124.71875,
+            "y": 219.75,
+            "width": 121.140625,
+            "height": 41,
+            "top": 219.75,
+            "bottom": 260.75,
+            "left": 124.71875,
+            "right": 245.859375,
+            "visible": true
+          },
+          {
+            "text": "Copiar link",
+            "x": 254.859375,
+            "y": 219.75,
+            "width": 95.140625,
+            "height": 41,
+            "top": 219.75,
+            "bottom": 260.75,
+            "left": 254.859375,
+            "right": 350,
+            "visible": true
+          }
+        ]
+      },
+      "short": {
+        "viewport": {
+          "width": 390,
+          "height": 300
+        },
+        "modal": {
+          "x": 17,
+          "y": 97.203125,
+          "width": 356,
+          "height": 105.59375,
+          "top": 97.203125,
+          "bottom": 202.796875,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 120.203125,
+          "width": 274.6875,
+          "height": 24,
+          "top": 120.203125,
+          "bottom": 144.203125,
+          "left": 40,
+          "right": 314.6875
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 120.203125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 120.203125,
+          "bottom": 146.203125,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "grid",
+        "overflow": "hidden",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": {
+          "x": 40,
+          "y": 154.203125,
+          "width": 310,
+          "height": 25.59375,
+          "top": 154.203125,
+          "bottom": 179.796875,
+          "left": 40,
+          "right": 350,
+          "clientHeight": 26,
+          "scrollHeight": 26,
+          "clientWidth": 310,
+          "scrollWidth": 310,
+          "scrollTop": 0,
+          "overflowY": "auto"
+        },
+        "actions": []
+      },
+      "otherCurrent": {
+        "viewport": {
+          "width": 390,
+          "height": 300
+        },
+        "modal": {
+          "x": 17,
+          "y": 24.953125,
+          "width": 356,
+          "height": 250.09375,
+          "top": 24.953125,
+          "bottom": 275.046875,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 47.953125,
+          "width": 310,
+          "height": 24,
+          "top": 47.953125,
+          "bottom": 71.953125,
+          "left": 40,
+          "right": 350
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 47.953125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 47.953125,
+          "bottom": 73.953125,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "block",
+        "overflow": "auto",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": null,
+        "actions": []
+      },
+      "otherBaseline": {
+        "viewport": {
+          "width": 390,
+          "height": 300
+        },
+        "modal": {
+          "x": 17,
+          "y": 24.953125,
+          "width": 356,
+          "height": 250.09375,
+          "top": 24.953125,
+          "bottom": 275.046875,
+          "left": 17,
+          "right": 373
+        },
+        "title": {
+          "x": 40,
+          "y": 47.953125,
+          "width": 310,
+          "height": 24,
+          "top": 47.953125,
+          "bottom": 71.953125,
+          "left": 40,
+          "right": 350
+        },
+        "close": {
+          "x": 330.6875,
+          "y": 47.953125,
+          "width": 19.3125,
+          "height": 26,
+          "top": 47.953125,
+          "bottom": 73.953125,
+          "left": 330.6875,
+          "right": 350
+        },
+        "titleVisible": true,
+        "closeVisible": true,
+        "display": "block",
+        "overflow": "auto",
+        "modalClientWidth": 354,
+        "modalScrollWidth": 354,
+        "documentScrollWidth": 390,
+        "host": null,
+        "actions": []
+      },
+      "closeWorks": true
+    }
+  ]
+}

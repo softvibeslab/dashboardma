@@ -1,0 +1,10 @@
+Layout validation: PASS
+Viewports: 1440x900, 1366x500, 390x844, 320x568, 390x300
+CSS SHA-256: 700bab6f5bd6511fafd891539bf489edb55a1b09fde1cbc1285bc13784d4c076
+Failures: 0
+Browser exceptions: 0
+1440x900: modal 868.0px; body 776px / 1939px; final actions true; scroll preserved 120 -> 120; short 117.6px; other modal unchanged true
+1366x500: modal 468.0px; body 376px / 1939px; final actions true; scroll preserved 120 -> 120; short 117.6px; other modal unchanged true
+390x844: modal 812.0px; body 732px / 2702px; final actions true; scroll preserved 120 -> 120; short 105.6px; other modal unchanged true
+320x568: modal 536.0px; body 456px / 3867px; final actions true; scroll preserved 120 -> 120; short 123.2px; other modal unchanged true
+390x300: modal 268.0px; body 188px / 2702px; final actions true; scroll preserved 120 -> 120; short 105.6px; other modal unchanged true
