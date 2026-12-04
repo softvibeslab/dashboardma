@@ -102,10 +102,11 @@ Regresión: `node --test --test-concurrency=1 test/v4*.test.js` → `tests 516 �
   (`V4_TEAM_DIRECTORY_FILE`); el default de clase de `GuestAccess` (hermano del archivo) se
   conserva para uso programático y tests; solo el arranque desde entorno elige una ruta
   escribible.
-- **Secured:** sin secretos ni datos reales; la auditoría conserva modo 0600 y nunca registra
-  el token; el cambio reduce un modo de falla de disponibilidad (DoS accidental del canje en
-  despliegue `:ro`).
+- **Secured:** sin secretos ni datos reales; la auditoría se crea con modo 0600 (un archivo
+  preexistente en `V4_GUEST_AUDIT_FILE` conserva sus permisos: es responsabilidad del operador)
+  y nunca registra el token; el cambio reduce un modo de falla de disponibilidad (DoS
+  accidental del canje en despliegue `:ro`).
 - **Trackable:** origen = comentarios P1/P2 del revisor cubic en PR #2, verificados con traza;
-  este documento registra evidencia y commit.
+  evidencia arriba; commit `0d3f270` (PR #3).
 
 **Siguiente paso:** push y PR (el PR #2 ya fue mergeado; estos fixes van en un PR nuevo).
