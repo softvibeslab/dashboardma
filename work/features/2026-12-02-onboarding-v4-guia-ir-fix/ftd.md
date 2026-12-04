@@ -65,3 +65,7 @@ Que «Ir» funcione limpio, como define AC-03.
 ## Siguiente
 
 Publicar como hotfix solo de la web V4.
+
+## Validación del PO
+
+- 2026-12-04: el PO probó «Ir» de la guía en producción (`8ffcffd`) dentro del recorrido de la guía y respondió «acta OK» — conversación con el agente (Claude Code), 2026-12-04. El error ya no aparece.
