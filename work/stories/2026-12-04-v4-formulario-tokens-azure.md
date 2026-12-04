@@ -1,6 +1,6 @@
 # Historia Enriquecida: Formulario público y seguro para cargar los tokens de Azure
 
-**Readiness:** EN REVISION
+**Readiness:** LISTA
 **ID:** HU-V4-AZURE-TOKEN-FORM
 **Solicitante:** responsable del producto
 **Product Owner (aprueba):** responsable del producto
@@ -88,8 +88,8 @@ Como administrador de V4, quiero generar un link público y temporal con instruc
 
 ## 9. Diseno
 
-**Estado del diseno:** Borrador
-**Fuente del diseno:** wireframe propuesto en este documento (Propuesto IA)
+**Estado del diseno:** Aprobado
+**Fuente del diseno:** wireframe propuesto en este documento (Propuesto IA), aprobado por el PO con la v1
 
 | Pantalla / componente | Existe en el diseno | Estados cubiertos (carga, vacio, error, exito) | Observaciones |
 |---|---|---|---|
@@ -99,7 +99,7 @@ Como administrador de V4, quiero generar un link público y temporal con instruc
 **`/admin` · «Conexiones de Azure»:** tabla por organización (Conectada · N proyectos · validada el dd/mm/aaaa / Sin token / Token actual solo para agileNestCorp); formulario «Crear link para cargar tokens» con casillas de organizaciones y vigencia en horas; link creado mostrado una vez con «Copiar»; lista de links (Vigente hasta… / Usado / Vencido / Revocado / Bloqueado) con «Revocar».
 
 **Página pública:** título «Conectar Azure DevOps con Onboarding V4»; aviso «Este link es personal, de un solo uso y vence el dd/mm/aaaa hh:mm»; instrucciones:
-1. Entra a `https://dev.azure.com/<organización>` con una cuenta que tenga acceso a los proyectos (de preferencia una cuenta de servicio).
+1. Entra a `https://dev.azure.com/{organización}` con una cuenta que tenga acceso a los proyectos (de preferencia una cuenta de servicio).
 2. Arriba a la derecha, **User settings** (ícono de persona con engrane) → **Personal access tokens** → **+ New Token**.
 3. Nombre: «Onboarding V4 – lectura». **Organization:** la misma organización (no «All accessible organizations»). **Expiration:** la mayor que permita tu política (máximo 1 año); anota la fecha para renovarlo.
 4. **Scopes:** «Custom defined» → **Work Items: Read** y **Project and Team: Read** (en «Show all scopes» si no aparece). Nada más.
@@ -109,47 +109,47 @@ Campos: uno por organización del link (tipo contraseña, sin autocompletar, opc
 
 ## 10. Datos, Contratos E Integraciones
 
-- Volumen de datos: `azure-credentials/credentials.json` (600): por organización `{organization, iv, tag, ciphertext, projects:[nombres], validatedAt, validatedBy:'link:<id>'}`; `azure-credentials/links.json`: `{id, codeHash, organizations, expiresAt, createdAt, createdBy, usedAt, revokedAt, failedAttempts, audit:[…]}`.
+- Volumen de datos: `azure-credentials/credentials.json` (600): por organización `{organization, iv, tag, ciphertext, projects:[nombres], validatedAt, validatedBy:'link:{id}'}`; `azure-credentials/links.json`: `{id, codeHash, organizations, expiresAt, createdAt, createdBy, usedAt, revokedAt, failedAttempts, audit:[…]}`.
 - Configuración privada nueva: `V4_SECRETS_KEY` (32 bytes en base64), generada en el servidor sin imprimirse.
 - API admin (allowlist): `GET /api/admin/azure-credentials` (estado + links), `POST /api/admin/azure-credentials/links` `{organizations, hours, clientRequestId}`, `POST /api/admin/azure-credentials/links/{id}/revoke`.
-- Público: `GET /azure-token/{código}` (HTML), `POST /azure-token/{código}` (JSON `{tokens:{<org>:<token>}}`), con `Origin` igual al sitio y límite por IP.
+- Público: `GET /azure-token/{código}` (HTML), `POST /azure-token/{código}` (JSON `{tokens:{organización: token}}`), con `Origin` igual al sitio y límite por IP.
 - Azure: `GET {org}/_apis/projects` y `GET {org}/{proyecto}/_apis/wit/workitemtypes` con autenticación Basic, solo hacia `dev.azure.com`.
 
 ## 11. Criterios De Aceptacion
 
 | ID | Origen | Criterio (Dado / Cuando / Entonces) | Tipo | Estado PO | Comentario PO |
 |---|---|---|---|---|---|
-| AC-01 | Proporcionado | Dado un admin de V4, cuando crea un link para una o ambas organizaciones con vigencia válida, entonces ve el link una sola vez y en la lista aparece «Vigente hasta…» | positivo | Pendiente | |
-| AC-02 | Propuesto IA | Dado una persona sin rol admin, cuando llama a la API de links, entonces recibe 403 | negativo | Pendiente | |
-| AC-03 | Proporcionado | Dado un link vigente, cuando se abre sin sesión, entonces se ven las instrucciones y un campo por organización del link | positivo | Pendiente | |
-| AC-04 | Propuesto IA | Dado un link usado, vencido, revocado, bloqueado o inexistente, cuando se abre o se envía, entonces responde «Este link ya no está disponible» sin revelar cuál de los casos es | negativo | Pendiente | |
-| AC-05 | Proporcionado | Dado un token válido para `MobilityAppsInc`, cuando se guarda, entonces se muestra «Conectada: N proyectos» y, sin reiniciar, la importación de V4 ofrece esa organización y sus proyectos | positivo | Pendiente | |
-| AC-06 | Propuesto IA | Dado un token rechazado o sin alguno de los dos permisos, cuando se guarda, entonces se muestra el error concreto, no se guarda nada y el link sigue vigente | negativo | Pendiente | |
-| AC-07 | Propuesto IA | Dado 5 intentos fallidos con el mismo link, cuando llega el sexto, entonces el link queda bloqueado | borde | Pendiente | |
-| AC-08 | Propuesto IA | Dado un guardado exitoso, cuando se reabre el mismo link, entonces ya no está disponible | borde | Pendiente | |
-| AC-09 | Propuesto IA | Dado cualquier respuesta, página, log o archivo, entonces el token no aparece en claro | negativo | Pendiente | |
-| AC-10 | Propuesto IA | Dado solo `MobilityAppsInc` conectada, entonces los casos ya importados de `MobileappsAmerica/agileNestCorp` siguen visibles y actualizables | regresión | Pendiente | |
-| AC-11 | Propuesto IA | Dado tokens guardados, cuando V4 reinicia, entonces la conexión sigue activa sin llamar a Azure al arrancar | borde | Pendiente | |
-| AC-12 | Propuesto IA | Dado una identidad V4 nueva, cuando V4 reinicia o se guarda otro token, entonces esa persona lee Azure y ve los casos importados | borde | Pendiente | |
-| AC-13 | Propuesto IA | Dado sin `V4_SECRETS_KEY`, cuando se abre `/admin` o un link, entonces la función aparece como no disponible y nada se guarda | negativo | Pendiente | |
+| AC-01 | Proporcionado | Dado un admin de V4, cuando crea un link para una o ambas organizaciones con vigencia válida, entonces ve el link una sola vez y en la lista aparece «Vigente hasta…» | positivo | Aceptado | |
+| AC-02 | Propuesto IA | Dado una persona sin rol admin, cuando llama a la API de links, entonces recibe 403 | negativo | Aceptado | |
+| AC-03 | Proporcionado | Dado un link vigente, cuando se abre sin sesión, entonces se ven las instrucciones y un campo por organización del link | positivo | Aceptado | |
+| AC-04 | Propuesto IA | Dado un link usado, vencido, revocado, bloqueado o inexistente, cuando se abre o se envía, entonces responde «Este link ya no está disponible» sin revelar cuál de los casos es | negativo | Aceptado | |
+| AC-05 | Proporcionado | Dado un token válido para `MobilityAppsInc`, cuando se guarda, entonces se muestra «Conectada: N proyectos» y, sin reiniciar, la importación de V4 ofrece esa organización y sus proyectos | positivo | Aceptado | |
+| AC-06 | Propuesto IA | Dado un token rechazado o sin alguno de los dos permisos, cuando se guarda, entonces se muestra el error concreto, no se guarda nada y el link sigue vigente | negativo | Aceptado | |
+| AC-07 | Propuesto IA | Dado 5 intentos fallidos con el mismo link, cuando llega el sexto, entonces el link queda bloqueado | borde | Aceptado | |
+| AC-08 | Propuesto IA | Dado un guardado exitoso, cuando se reabre el mismo link, entonces ya no está disponible | borde | Aceptado | |
+| AC-09 | Propuesto IA | Dado cualquier respuesta, página, log o archivo, entonces el token no aparece en claro | negativo | Aceptado | |
+| AC-10 | Propuesto IA | Dado solo `MobilityAppsInc` conectada, entonces los casos ya importados de `MobileappsAmerica/agileNestCorp` siguen visibles y actualizables | regresión | Aceptado | |
+| AC-11 | Propuesto IA | Dado tokens guardados, cuando V4 reinicia, entonces la conexión sigue activa sin llamar a Azure al arrancar | borde | Aceptado | |
+| AC-12 | Propuesto IA | Dado una identidad V4 nueva, cuando V4 reinicia o se guarda otro token, entonces esa persona lee Azure y ve los casos importados | borde | Aceptado | |
+| AC-13 | Propuesto IA | Dado sin `V4_SECRETS_KEY`, cuando se abre `/admin` o un link, entonces la función aparece como no disponible y nada se guarda | negativo | Aceptado | |
 
 ## 12. Escenarios De Prueba (Funcionales Y De Usuario)
 
 | ID | AC cubiertos | Tipo | Precondicion | Pasos | Resultado esperado | Datos | Nivel de prueba | Origen | Estado PO |
 |---|---|---|---|---|---|---|---|---|---|
-| ESC-01 | AC-01, AC-02 | positivo/negativo | Admin y editor | 1. Admin crea link para ambas, 48 h 2. Editor intenta crear | 1: 201 y link de 43 caracteres 2: 403 | DS-01 | integration | Propuesto IA | Pendiente |
-| ESC-02 | AC-03, AC-04, AC-08 | positivo/negativo | Link vigente, usado, vencido, revocado | Abrir cada uno sin sesión | Vigente: instrucciones y 2 campos; demás: mismo mensaje «no disponible» | DS-01, DS-02 | integration | Propuesto IA | Pendiente |
-| ESC-03 | AC-05, AC-09, AC-10, AC-11 | positivo | Azure simulado con 3 proyectos | 1. Guardar token válido de MobilityAppsInc 2. Consultar conexiones Azure como editor 3. Abrir caso legacy de agileNestCorp 4. Reiniciar servidor | 1: «Conectada: 3 proyectos» 2: aparece la organización 3: visible 4: conexión activa sin llamadas a Azure; el token no aparece en respuestas ni archivos | DS-02 | integration | Propuesto IA | Pendiente |
-| ESC-04 | AC-06, AC-07 | negativo/borde | Azure simulado | Enviar token rechazado (401), sin permiso de proyectos y sin permiso de work items; luego 5 fallos | Errores concretos; nada guardado; al sexto, bloqueado | DS-02 | integration | Propuesto IA | Pendiente |
-| ESC-05 | AC-12, AC-13 | borde/negativo | Identidad nueva; servidor sin llave | 1. Agregar identidad y guardar otro token 2. Servidor sin `V4_SECRETS_KEY` | 1: la persona lee Azure 2: 503 «no disponible», sin archivos | DS-01 | integration | Propuesto IA | Pendiente |
-| ESC-06 | AC-01, AC-03, AC-05 | UAT | Producción | 1. Admin crea link 2. Quien administra Azure sigue las instrucciones y pega los dos tokens 3. Importar un requerimiento de MobilityAppsInc | Ambas organizaciones conectadas; el requerimiento se importa | Real (no se versiona) | e2e + UAT manual | Propuesto IA | Pendiente |
+| ESC-01 | AC-01, AC-02 | positivo/negativo | Admin y editor | 1. Admin crea link para ambas, 48 h 2. Editor intenta crear | 1: 201 y link de 43 caracteres 2: 403 | DS-01 | integration | Propuesto IA | Aceptado |
+| ESC-02 | AC-03, AC-04, AC-08 | positivo/negativo | Link vigente, usado, vencido, revocado | Abrir cada uno sin sesión | Vigente: instrucciones y 2 campos; demás: mismo mensaje «no disponible» | DS-01, DS-02 | integration | Propuesto IA | Aceptado |
+| ESC-03 | AC-05, AC-09, AC-10, AC-11 | positivo | Azure simulado con 3 proyectos | 1. Guardar token válido de MobilityAppsInc 2. Consultar conexiones Azure como editor 3. Abrir caso legacy de agileNestCorp 4. Reiniciar servidor | 1: «Conectada: 3 proyectos» 2: aparece la organización 3: visible 4: conexión activa sin llamadas a Azure; el token no aparece en respuestas ni archivos | DS-02 | integration | Propuesto IA | Aceptado |
+| ESC-04 | AC-06, AC-07 | negativo/borde | Azure simulado | Enviar token rechazado (401), sin permiso de proyectos y sin permiso de work items; luego 5 fallos | Errores concretos; nada guardado; al sexto, bloqueado | DS-02 | integration | Propuesto IA | Aceptado |
+| ESC-05 | AC-12, AC-13 | borde/negativo | Identidad nueva; servidor sin llave | 1. Agregar identidad y guardar otro token 2. Servidor sin `V4_SECRETS_KEY` | 1: la persona lee Azure 2: 503 «no disponible», sin archivos | DS-01 | integration | Propuesto IA | Aceptado |
+| ESC-06 | AC-01, AC-03, AC-05 | UAT | Producción | 1. Admin crea link 2. Quien administra Azure sigue las instrucciones y pega los dos tokens 3. Importar un requerimiento de MobilityAppsInc | Ambas organizaciones conectadas; el requerimiento se importa (tokens reales del PO, fuera del expediente) | DS-01 | e2e + UAT manual | Propuesto IA | Aceptado |
 
 ## 13. Datos De Prueba
 
 | ID | Descripcion | Origen | Registros | Por que aplica (regla / AC) | Validado PO | Comentario PO |
 |---|---|---|---|---|---|---|
-| DS-01 | Identidades V4 sintéticas (admin, editor, nueva) | Simulado IA | 3 | BR-01, BR-06; AC-01, AC-02, AC-12 | Pendiente | |
-| DS-02 | Azure simulado: tokens `valido`, `rechazado` (401), `sin-proyectos` (403 en projects), `sin-work-items` (403 en workitemtypes); MobilityAppsInc con 3 proyectos, MobileappsAmerica con `agileNestCorp` | Simulado IA | 4 tokens | BR-03, BR-07, BR-09; AC-05..07, AC-10 | Pendiente | |
+| DS-01 | Identidades V4 sintéticas (admin, editor, nueva) | Simulado IA | 3 | BR-01, BR-06; AC-01, AC-02, AC-12 | Si | |
+| DS-02 | Azure simulado: tokens `valido`, `rechazado` (401), `sin-proyectos` (403 en projects), `sin-work-items` (403 en workitemtypes); MobilityAppsInc con 3 proyectos, MobileappsAmerica con `agileNestCorp` | Simulado IA | 4 tokens | BR-03, BR-07, BR-09; AC-05..07, AC-10 | Si | |
 
 ## 14. Mapa De Cobertura
 
@@ -189,11 +189,11 @@ Campos: uno por organización del link (tipo contraseña, sin autocompletar, opc
 
 | ID | Tipo | Categoria | Pregunta o supuesto | Recomendacion IA | Impacto si se decide mal | Bloquea | Para quien | Respuesta / decision | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| Q-01 | Pregunta | Seguridad | ¿Cómo es el link público? | Público con código de un solo uso que caduca | Reemplazo o corte de tokens por terceros | Si | PO | «Público con código (Recomendado)» | Respondida |
-| Q-02 | Pregunta | Alcance | ¿Cómo se activa? | Automática | Paso manual | Si | PO | «Automática (Recomendado)» | Respondida |
-| Q-03 | Supuesto | Seguridad | Solo admins de V4 (allowlist) crean links, no coordinadores | Aceptar: son secretos de toda la plataforma | Más personas podrían cambiar la conexión | Si | PO | | Abierta |
-| Q-04 | Supuesto | UX | Vigencia por defecto 48 h, máximo 7 días; 5 intentos fallidos | Aceptar | Links vivos demasiado tiempo | No | PO | | Abierta |
-| Q-05 | Supuesto | Alcance | La página muestra los nombres de los proyectos encontrados como confirmación | Aceptar; quien tiene el token ya los ve | Exposición menor si se filtra el link antes de usarse | No | PO | | Abierta |
+| Q-01 | Pregunta | Seguridad | ¿Cómo es el link público? | Público con código de un solo uso que caduca | Reemplazo o corte de tokens por terceros | Si | PO | «Público con código (Recomendado)» | Validado |
+| Q-02 | Pregunta | Alcance | ¿Cómo se activa? | Automática | Paso manual | Si | PO | «Automática (Recomendado)» | Validado |
+| Q-03 | Supuesto | Seguridad | Solo admins de V4 (allowlist) crean links, no coordinadores | Aceptar: son secretos de toda la plataforma | Más personas podrían cambiar la conexión | Si | PO | Aceptado como recomendado al aprobar v1 («apruebo la historia de tokens v1») | Validado |
+| Q-04 | Supuesto | UX | Vigencia por defecto 48 h, máximo 7 días; 5 intentos fallidos | Aceptar | Links vivos demasiado tiempo | No | PO | Aceptado como recomendado al aprobar v1 («apruebo la historia de tokens v1») | Validado |
+| Q-05 | Supuesto | Alcance | La página muestra los nombres de los proyectos encontrados como confirmación | Aceptar; quien tiene el token ya los ve | Exposición menor si se filtra el link antes de usarse | No | PO | Aceptado como recomendado al aprobar v1 («apruebo la historia de tokens v1») | Validado |
 
 ## 18. Dependencias Y Riesgos
 
@@ -227,10 +227,10 @@ Campos: uno por organización del link (tipo contraseña, sin autocompletar, opc
 
 ## 22. Aprobacion Del Product Owner
 
-**Decision del PO:** Pendiente
-**Aprobado por (nombre y rol):** `<nombre y rol>`
-**Fecha de aprobacion:** `<yyyy-mm-dd>`
-**Evidencia de aprobacion (cita y canal):** `<"texto exacto" - canal>`
+**Decision del PO:** Aprobada
+**Aprobado por (nombre y rol):** responsable del producto (PO)
+**Fecha de aprobacion:** 2026-12-04
+**Evidencia de aprobacion (cita y canal):** "apruebo la historia de tokens v1" - sesión Claude Code 2026-12-04, después de presentar Q-03..Q-05 con recomendación y pedir esa frase si estaba de acuerdo con todo
 **Version aprobada:** v1
 
 ## 23. Revisiones
@@ -238,6 +238,7 @@ Campos: uno por organización del link (tipo contraseña, sin autocompletar, opc
 | Version | Fecha | Cambio | Motivo |
 |---|---|---|---|
 | v1 | 2026-12-04 | Creacion | Solicitud del PO en sesión Claude Code |
+| v1 | 2026-12-04 | Aprobación del PO; Readiness LISTA | Cita en sección 22 |
 
 ## 24. Estimacion Para Cotizacion
 
