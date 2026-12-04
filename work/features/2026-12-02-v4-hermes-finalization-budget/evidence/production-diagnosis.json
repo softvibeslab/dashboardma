@@ -1,0 +1,14 @@
+{
+  "category": "inference-budget",
+  "exceptionType": "ValueError",
+  "elapsedSeconds": 12.41,
+  "brokerFrames": [
+    "File \"<broker-release>/scripts/onboarding-v4-hermes-broker.py\", line 289, in run_native"
+  ],
+  "caseUnchanged": true,
+  "brokerDatabaseUnchanged": true,
+  "nativeRuns": 1,
+  "brokerExecuteCalled": false,
+  "healthAvailableBefore": true,
+  "healthActiveRunsBefore": 0
+}

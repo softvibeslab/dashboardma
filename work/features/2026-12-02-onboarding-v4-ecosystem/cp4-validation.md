@@ -1,6 +1,6 @@
 # CP4 Validation
 
-**Status:** validated · pendiente verificación de publicación
+**Status:** validated · publicación verificada
 
 ## Evidencia TDD
 
@@ -89,3 +89,17 @@ La validación automática del producto no sustituye las decisiones humanas de l
 ## Preparación operativa
 
 15/15 pruebas offline del despliegue: gate de nuevas escrituras, espera de trabajos, snapshot, rollback y retención del gate ante restauración incompleta. Bundle verificado dentro de imagen durante prepare. [Revisión independiente](evidence/deploy-readonly-review.md), [salida](evidence/deploy-gate-green.txt). El drain observa trabajos persistidos y no promete contar todos los handlers HTTP de Azure todavía en lectura; el límite y seguimiento quedan declarados en esa revisión.
+
+Los recursos metodológicos canónicos se conservan byte por byte, incluidos saltos Markdown y espacios finales del repositorio fuente; no se normalizan porque invalidaría el pin. `git diff HEAD^ HEAD --check -- src public scripts Dockerfile.onboarding-v4 Dockerfile.onboarding-v4.dockerignore package.json test` pasó para código/configuración productivos.
+
+## Verificación publicada
+
+Imagen saludable, bundle27 verificado, diez controles públicos PASS y reapertura del guardado confirmada. Caso solicitado: proyección de cinco etapas/seis CP/24 apartados sin modificación de bytes persistidos. El respaldo y los 19 archivos productivos coinciden durante el corte. [Acta](publication.md).
+
+## Seguimiento posterior del caso real
+
+La [auditoría inicial conservada](evidence/live-run/README.md), con [dashboard histórico y seguimiento](evidence/live-run/qa-dashboard.html), registró 11 comprobaciones de proyección/integridad, diez públicas y disponibilidad de Hermes/extractor. En ese momento, revisión 36 / versión funcional 6, faltaba sesión Microsoft para generar e incorporar.
+
+**Actualización del 2026-12-02:** el recorrido autenticado completó **8/8 etapas**, incorporó **0 campos, 5 apartados y 1 pregunta** y dejó un diagnóstico vigente en revisión **49 / versión funcional 7**. Las dos respuestas confirmadas anteriores permanecen idénticas y vigentes. La [auditoría final de 14 comprobaciones PASS](../2026-12-02-v4-hermes-finalization-budget/evidence/live-run/README.md) y su [dashboard](../2026-12-02-v4-hermes-finalization-budget/evidence/live-run/qa-dashboard.html) conservan la evidencia posterior. El diagnóstico es parcial: 6 fuentes leídas, 5 parcialmente, ninguna sin leer o procesar dentro de la captura; 0 preguntas nuevas.
+
+Avance guardado: Contexto 50%, Funcional 25%, Preguntas 66%, Revisión 20% y Entrega 0%. El bloqueo inicial de acceso quedó resuelto; esta validación no aprueba el requerimiento, cierra sus CP ni sustituye sus pendientes humanos. El JSON inicial y sus fechas permanecen intactos; el cierre de entrega del portal se conserva.

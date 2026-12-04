@@ -1,6 +1,6 @@
 # CP3 Implementation Plan
 
-**Status:** ready · mismo alcance autorizado en conversación.
+**Status:** implemented · mismo alcance autorizado en conversación.
 
 ## Repo Paths
 

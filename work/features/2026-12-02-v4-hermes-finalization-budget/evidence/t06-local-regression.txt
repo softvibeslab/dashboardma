@@ -1,0 +1,32 @@
+✔ profile client refuses unavailable or fixture profiles and never selects a default profile (17.65725ms)
+✔ profile transport binds results to run actor case and context and sends only Unix authenticated requests (4.824334ms)
+✔ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (98.693167ms)
+✔ native transport accepts diagnosis with bound output and rejects chat-shaped output (19.6715ms)
+✔ diagnosis broker validates its intent, executed source reads and unchanged budgets (94.32475ms)
+✔ profile explains diagnosis and separates human confirmations from model suggestions (0.862208ms)
+✔ diagnosis validates evidence, hypotheses, unknown answers and exact output shape (5.942875ms)
+✔ native diagnosis captures only shareable context, omits answer drafts and never mutates questions (2.449666ms)
+✔ partial coverage and pending human questions cannot be called sufficient (2.78425ms)
+✔ diagnosis IDs are stable, changes invalidate, and another authorized actor can review (2.446916ms)
+✔ diagnosis results are rejected when profile cites a source without executed read evidence (1.083ms)
+✔ diagnosis binds the snapshot captured before inference even if caller state changes meanwhile (1.038209ms)
+✔ technical distinctions in question text are not collapsed into one candidate ID (0.114167ms)
+✔ a diagnosis without any authorized executed read is invalid even without citations (0.704958ms)
+✔ diagnosis preserves executed read coverage and never counts merely captured sources as read (1.162375ms)
+✔ available but unread context cannot produce a sufficient diagnosis (0.833583ms)
+✔ only incorporated current details become case-shared sources with explicit epistemic labels (20.83825ms)
+✔ detail sources preserve access checks, newest version and source/methodology validity (10.156042ms)
+✔ changing an incorporated detail invalidates captured evidence even without changing a functional field (10.421625ms)
+✔ large detail text stays inside the existing context budget and retains hypothesis labels (29.046583ms)
+✔ confirmed questions depend on incorporated detail versions and become stale when it changes (9.127ms)
+✔ an incorporated hypothesis cannot become supported just by being cited in new enrichment (6.777459ms)
+✔ Hermes finalization disables further tools on the measured Responses wire (94.339542ms)
+✔ Hermes budgets the actual serialized context across history and tool rounds (165.273334ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 223.8785

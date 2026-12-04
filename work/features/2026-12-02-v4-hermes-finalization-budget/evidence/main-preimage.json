@@ -1,0 +1,12 @@
+{
+  "scripts/onboarding-v4-hermes-worker.py": {
+    "mainMatchesBase": true,
+    "mainSha256": "c21331e21eb8b2e9edc90c3e7141a7c7306fd92cdf11f59d91e64f73041a3910",
+    "baseSha256": "c21331e21eb8b2e9edc90c3e7141a7c7306fd92cdf11f59d91e64f73041a3910"
+  },
+  "scripts/onboarding-v4-hermes-broker.py": {
+    "mainMatchesBase": true,
+    "mainSha256": "33d77dea9a35024246216ea5e32811506cb0300a7b0722fb96fb4433482c7fe1",
+    "baseSha256": "33d77dea9a35024246216ea5e32811506cb0300a7b0722fb96fb4433482c7fe1"
+  }
+}

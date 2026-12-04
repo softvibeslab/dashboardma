@@ -1,0 +1,48 @@
+{
+  "prepared": true,
+  "revision": "c0ad2fe6ef8423747a838a7259f0c14fc8267d1d",
+  "baseRevision": "a7869eb97304f82c08c32c61886e96d1221a5d82",
+  "nativeBaseRevision": "8c4de364fadd8f09b07eacfcc2750d9fa65808c5",
+  "extractorRevision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+  "hermesStage": {
+    "profileId": "onboarding-v4",
+    "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+    "model": "gpt-6.1-sol",
+    "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c"
+  },
+  "nativeOnly": true,
+  "changedScriptCount": 1,
+  "priorHermesHashes": {
+    "onboarding-v4-hermes-broker.py": "e7c20565e08520f5bcdde30a28812f95386927dea6ae332b2e09690725ad3ec6",
+    "onboarding-v4-hermes-worker.py": "de0b1b61fd57ae3f375ce4b49c15be8d208d63f52bba9640bc694a41a1a1da25"
+  },
+  "newHermesHashes": {
+    "onboarding-v4-hermes-broker.py": "fcd817d5f1d552ad365dd24f36bd6f1cf0cf6fd9c5b258393ccb5cefc1420060",
+    "onboarding-v4-hermes-worker.py": "de0b1b61fd57ae3f375ce4b49c15be8d208d63f52bba9640bc694a41a1a1da25"
+  },
+  "runtime": {
+    "commit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+    "files": {
+      "run_agent.py": "4b0ad16f9cde3d64bf9d6e40b4f86eeface983d1ddb23839c4ab0a55446b33ab",
+      "agent/chat_completion_helpers.py": "1eabfe9684a54508c812756a9dd6ab7cbaaa8393e3f92003fee7be092f476af3",
+      "agent/turn_finalizer.py": "99e772703dc357cd9a8a3ed06c7a4a5ce406dde6e7cfb47bdd4387e0b3b2b367"
+    }
+  },
+  "webImage": "dashboardma-onboarding-v4:a7869eb97304f82c08c32c61886e96d1221a5d82",
+  "webImageId": "sha256:310b15b1cbffc839e544bd2c6b12c529a8d3063d72fe4c342b7bfc200680f0b8",
+  "protectedServiceCount": 4,
+  "privateConfigurationFileCount": 6,
+  "egressPolicyHash": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775",
+  "gatePublicVerified": true,
+  "gateRemoved": true,
+  "drain": {
+    "documentary": 0,
+    "context": 0,
+    "chat": 0,
+    "files": 0,
+    "ecosystem": 0,
+    "waitedSeconds": 109.314,
+    "settleSeconds": 105,
+    "zeroSamples": 2
+  }
+}

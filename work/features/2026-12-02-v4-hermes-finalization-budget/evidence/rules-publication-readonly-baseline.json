@@ -1,0 +1,132 @@
+{
+  "schema": "onboarding.v4.native-publication-readonly.v1",
+  "at": "2026-12-02T16:38:22.689330+00:00",
+  "release": "8c4de364fadd8f09b07eacfcc2750d9fa65808c5",
+  "status": "PASS",
+  "checks": {
+    "caseBytesUnchanged": true,
+    "caseMatchesBeforePublication": true,
+    "caseRevisionPreserved": true,
+    "functionalVersionPreserved": true,
+    "twoConfirmationsPreserved": true,
+    "webImagePreserved": true,
+    "webHealthy": true,
+    "scriptsMatchReviewedRelease": true,
+    "hermesHealthyIdle": true,
+    "profileModelRuntimePreserved": true,
+    "extractorHealthy": true,
+    "gateAbsent": true,
+    "deploymentReportedPreservation": true
+  },
+  "caseAlias": "real-case-under-review",
+  "caseBytes": 573825,
+  "caseSha256": "eb2e69217e1424a3230b906107fc7e4e4afc9ddedb413c48ef545c20748b813f",
+  "revision": 42,
+  "functionalVersion": 6,
+  "confirmedQuestions": 2,
+  "brokerDatabaseSha256": "fb790a855f340c5603539cbd60d094e1f48ef3f52d49dd4023909c3997571f01",
+  "web": {
+    "image": "dashboardma-onboarding-v4:a7869eb97304f82c08c32c61886e96d1221a5d82",
+    "imageId": "sha256:310b15b1cbffc839e544bd2c6b12c529a8d3063d72fe4c342b7bfc200680f0b8",
+    "health": "healthy"
+  },
+  "nativeScriptHashes": {
+    "onboarding-v4-hermes-broker.py": "e7c20565e08520f5bcdde30a28812f95386927dea6ae332b2e09690725ad3ec6",
+    "onboarding-v4-hermes-worker.py": "de0b1b61fd57ae3f375ce4b49c15be8d208d63f52bba9640bc694a41a1a1da25"
+  },
+  "health": {
+    "hermes": {
+      "available": true,
+      "activeRuns": 0,
+      "profileId": "onboarding-v4",
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+      "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+      "model": "gpt-6.1-sol"
+    },
+    "extractor": {
+      "available": true,
+      "identity": {
+        "id": "v4-native-context",
+        "version": "1",
+        "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+      }
+    }
+  },
+  "latestJobStatus": "failed",
+  "latestStageAttempts": 3,
+  "stages": [
+    {
+      "id": "functional-overview",
+      "status": "completed",
+      "attempts": 3
+    },
+    {
+      "id": "scope",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "id": "rules",
+      "status": "failed",
+      "attempts": 1
+    },
+    {
+      "id": "acceptance",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "business-context",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "quality-security",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "implementation-handoff",
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "questions",
+      "status": "pending",
+      "attempts": 0
+    }
+  ],
+  "deployment": {
+    "published": true,
+    "revision": "8c4de364fadd8f09b07eacfcc2750d9fa65808c5",
+    "webRevision": "a7869eb97304f82c08c32c61886e96d1221a5d82",
+    "nativeBaseRevision": "3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd",
+    "nativeOnly": true,
+    "at": "2026-12-02T16:38:08.977119+00:00",
+    "changedScriptCount": 1,
+    "dataPreserved": true,
+    "backupVerified": true,
+    "fileCount": 19,
+    "dataManifestHash": "bcdc403acaff55dd0e92a087c6405a88c6beba18de4d13ae702f30e96b174662",
+    "brokerDatabase": {
+      "rows": 64,
+      "logicalHash": "301b578bb09c55bcbc59d8b130f3cb60f1afa44880e5cb07f3d846ced2aa3afa",
+      "schemaHash": "03b4b69e072855be7127db0308e60237a366b3a2979f7f4172de8d30c381fb07",
+      "semanticsPreserved": true,
+      "bytesPreserved": true,
+      "metadataChanged": false
+    },
+    "privateConfigurationPreserved": true,
+    "otherServicesPreserved": true,
+    "extractorPreserved": true,
+    "profilePreserved": true,
+    "runtimePreserved": true,
+    "healthy": true
+  },
+  "actions": {
+    "inferences": 0,
+    "caseWrites": 0,
+    "jobWrites": 0,
+    "serviceRestarts": 0
+  }
+}

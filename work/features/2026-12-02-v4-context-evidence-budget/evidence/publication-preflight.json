@@ -1,0 +1,23 @@
+{
+  "prepared": true,
+  "revision": "a7869eb97304f82c08c32c61886e96d1221a5d82",
+  "baseRevision": "550891b2899d36019b11ff94e730377bf2dad4c7",
+  "extractorRevision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+  "webImageId": "sha256:310b15b1cbffc839e544bd2c6b12c529a8d3063d72fe4c342b7bfc200680f0b8",
+  "methodology": {
+    "revision": "a0d4f9fdb50482527dd17140f8159e73330c2381",
+    "bundleHash": "ca6468e0a1d76ed41df815f632ce83e9fe0ad6caba635d620f78b4a577e54eac",
+    "resourceCount": 27
+  },
+  "preflight": {
+    "mode": "sso",
+    "runtimeValid": true,
+    "ssoConfigured": true,
+    "azureConfigured": true,
+    "documentaryReady": true,
+    "hermesProfile": "onboarding-v4",
+    "basePath": "/dashboard/onboarding-v4"
+  },
+  "protectedServiceCount": 4,
+  "extractorAvailable": true
+}

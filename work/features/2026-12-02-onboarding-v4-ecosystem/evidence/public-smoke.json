@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-02T12:59:12.613240+00:00",
+  "revision": "be518e2e53331ea6428dac569c4b4c1f1daac148",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/config",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/access",
+      "status": 401,
+      "expected": 401,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "ff7182ef677d766667c4cff5b47e78242c99274e45db5a296c042f778a137df2",
+      "matchesRelease": true
+    },
+    {
+      "path": "/chat.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "b05ed6b2e078e8f326df53babb3c14e276bb1245a9064bef5088531cd23eb7dc",
+      "matchesRelease": true
+    },
+    {
+      "path": "/ecosystem-ui.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "94ec036123b65a5027a78245706a908319a39c931cc52f444e3adccd0d750469",
+      "matchesRelease": true
+    },
+    {
+      "path": "/ecosystem-ui.css",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "584e905e6d1bc95c7ff427aa7a5f6cb40b85f5fc1cac4321bf11b57e3403d3c0",
+      "matchesRelease": true
+    },
+    {
+      "path": "/context.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "571818bd8e2268236e485561efc6818b8baaa69eabd8f1c7e182340e547763f9",
+      "matchesRelease": true
+    },
+    {
+      "path": "/context-files-ui.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "e8e85695adcb9d04bad28bcdc3b98ed6d924b6ffaea0041ec009443476ac53c4",
+      "matchesRelease": true
+    },
+    {
+      "path": "/question-workspace.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "398a9a8807c0f838d9788b17df0a9305753fca75f95fca117d1cb50a49beb7e1",
+      "matchesRelease": true
+    }
+  ],
+  "passed": true,
+  "writes": 0
+}

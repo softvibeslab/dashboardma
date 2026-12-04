@@ -1,0 +1,61 @@
+{
+  "published": true,
+  "revision": "a7869eb97304f82c08c32c61886e96d1221a5d82",
+  "baseRevision": "550891b2899d36019b11ff94e730377bf2dad4c7",
+  "extractorRevision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+  "webOnly": true,
+  "at": "2026-12-02T15:54:42.552406+00:00",
+  "dataPreserved": true,
+  "backupVerified": true,
+  "fileCount": 19,
+  "dataManifestHash": "bc910d40554a093d7ca3741ac755238e6f35dcd4bc8466c1aff0316256b4f89a",
+  "privateConfigurationPreserved": true,
+  "otherServicesPreserved": true,
+  "extractorPreserved": true,
+  "healthy": true,
+  "methodology": {
+    "revision": "a0d4f9fdb50482527dd17140f8159e73330c2381",
+    "bundleHash": "ca6468e0a1d76ed41df815f632ce83e9fe0ad6caba635d620f78b4a577e54eac",
+    "resourceCount": 27
+  },
+  "service": {
+    "image": "dashboardma-onboarding-v4:a7869eb97304f82c08c32c61886e96d1221a5d82",
+    "imageId": "sha256:310b15b1cbffc839e544bd2c6b12c529a8d3063d72fe4c342b7bfc200680f0b8",
+    "startedAt": "2026-12-02T15:54:11.098658982Z"
+  },
+  "extractor": {
+    "image": "dashboardma-onboarding-v4-extractor:ee15c662a64489203a01bc3b5b0494588570c0d1",
+    "imageId": "sha256:84d717f9cdfed7f58de7f4eb8c928c84d036431336577c6022d9cf8090762a19",
+    "startedAt": "2026-11-27T18:14:44.733226582Z"
+  },
+  "maintenance": {
+    "attempted": true,
+    "enabled": true,
+    "removed": true,
+    "verified": true,
+    "enabledAt": "2026-12-02T15:51:17.573815+00:00",
+    "verifiedAt": "2026-12-02T15:51:50.021126+00:00",
+    "removedAt": "2026-12-02T15:54:43.073290+00:00",
+    "postStatus": 503,
+    "getStatus": 200
+  },
+  "drain": {
+    "documentary": 0,
+    "context": 0,
+    "chat": 0,
+    "files": 0,
+    "ecosystem": 0,
+    "waitedSeconds": 109.213,
+    "settleSeconds": 105,
+    "zeroSamples": 2
+  },
+  "adapters": {
+    "hermesAvailable": true,
+    "hermesActiveRuns": 0,
+    "extractorAvailable": true
+  },
+  "egress": {
+    "applied": true,
+    "policyHash": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775"
+  }
+}

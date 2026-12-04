@@ -1,6 +1,6 @@
 # FTD — Reservar evidencia legible dentro del contexto de Hermes
 
-**Status:** validated — publicación y validación en vivo pendientes
+**Status:** published — validación real del enriquecimiento en curso
 **Carril:** FTD — corrección acotada de backend, sin cambiar API pública, permisos, fuentes seleccionadas ni límite del proveedor.
 **Fecha:** 2026-12-02
 **Base publicada:** `550891b2899d36019b11ff94e730377bf2dad4c7`
@@ -107,3 +107,11 @@ Publicar solo el servicio Web V4 sobre la base actual después de pruebas. Conse
 - Replay de fuentes reales sin inferencia ni escritura: ocho capturas y ocho consultas autorizadas PASS; capturas 14000 bytes, payloads 16449–18043, resultado de herramienta 2838–2845. Conserva 54 bindings, dependencia y revalidación. Texto legible 611–633 bytes; **continúa parcial**, con 66 candidatos y tres fragmentos omitidos. No equivale a lectura integral.
 - Receta de despliegue web validada: 15/15 pruebas offline. Conserva el extractor existente, configuración, datos, otras versiones y política de red. Parte de la base publicada exacta y aborta si cambió.
 - Los screenshots sintéticos modificados por la suite se restauraron únicamente en este worktree aislado porque el arreglo no cambia la interfaz.
+
+## Publicación observada
+
+Publicada la revisión `a7869eb97304f82c08c32c61886e96d1221a5d82` el 2026-12-02 a las 10:54 (America/Cancun), sobre `550891b2899d36019b11ff94e730377bf2dad4c7`. El helper reportó `published: true`, Web saludable, Hermes y extractor disponibles, mantenimiento retirado y cero errores de liberación.
+
+Se verificaron los mismos hashes de los 19 archivos de datos durante el corte; configuración privada, extractor, otros servicios y política de red conservados. Snapshot verificado antes del cambio. El drenado observó 109.213 segundos y dos muestras consecutivas sin trabajos activos; sigue aplicando su límite documentado para solicitudes HTTP ya admitidas.
+
+El smoke público posterior (`evidence/public-smoke.json`) pasó. La reanudación real se registra aparte; publicar este ajuste no equivale a completar ni aprobar el requerimiento.
