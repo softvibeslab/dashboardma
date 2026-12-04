@@ -1,0 +1,14 @@
+# RED T08 (TRUST 5 integración FND-I1..I3) · 2026-12-04T10:41:39Z · node --test test/v4-client-share-browser.test.js test/v4-integration-share-board.test.js
+✖ report tab shows client share panel, creates a link and does not loop requests (12253.257292ms)
+✖ legacy published report (before versions) can still be shared (9.00725ms)
+✖ same work item in two Azure organizations never shares an assignment board (32.701708ms)
+ℹ tests 3
+ℹ pass 0
+ℹ fail 3
+✖ failing tests:
+✖ report tab shows client share panel, creates a link and does not loop requests (12253.257292ms)
+  Error: Browser wait: !!document.querySelector("[data-client-share] [data-form=discovery-share]")
+✖ legacy published report (before versions) can still be shared (9.00725ms)
+  Error: No hay una versión publicada disponible.
+✖ same work item in two Azure organizations never shares an assignment board (32.701708ms)
+  AssertionError [ERR_ASSERTION]: tableros distintos por caso/organización

@@ -59,3 +59,14 @@
 | `npm run check:v4` tras integrar `ee0a71a` (merge sin conflictos) | exit 0 (con `analysis-progress.js`, `discovery-shares.js` y `analysis-panel.js` agregados al gate) |
 | `node --test test/v4*.test.js` tras integrar `ee0a71a` | `tests 552 / pass 552 / fail 0` |
 | `npm run check:v4` + `node --test test/v4*.test.js` tras arreglos TRUST 5 (T07) | `evidence/regression-full.txt`: exit 0 y **`tests 554 / pass 554 / fail 0`** |
+
+## Integración con aportes de reuniones (rama `test/v4-integracion-reuniones-20261204`)
+
+| Paso | Resultado |
+|---|---|
+| Merge `feat/v4-meeting-contributions-20261203` sobre la base de producción (`5e8eb02`) | 4 conflictos resueltos: publicación por versiones de reuniones + render, tablero y link de producción |
+| Regresión tras el merge | `check:v4` y `check:people` exit 0; `node --test --test-concurrency=3 test/v4*.test.js` **650/650**; `test:people` **30/30**. Con concurrencia total, pruebas de navegador fallan por tiempo bajo carga y pasan aisladas |
+| UAT local del PO (puerto 4195, datos sintéticos) | «esta bien subelo» |
+| TRUST 5 de la integración | **NO PASA** en la primera corrida: FND-I1 panel del cliente nunca se cargaba (el `render()` de reuniones no llamaba al cargador); FND-I2 reporte legacy no se podía compartir (404); FND-I3 tablero compartido entre organizaciones con el mismo work item |
+| T08 RED | `evidence/t08-red.txt`: `fail 3/3` por aserción (panel ausente en navegador, «No hay una versión publicada disponible», tableros iguales entre organizaciones) |
+| T08 GREEN | `evidence/t08-green.txt`: `30/30` (panel visible, link creado, sin ciclo de peticiones; legacy compartible; tableros distintos por caso/organización) |

@@ -14,7 +14,7 @@ import {mkdir,writeFile,rename,lstat,open,rm} from 'node:fs/promises';
 import {constants} from 'node:fs';
 import {randomUUID,createHash} from 'node:crypto';
 import {fail,hash,functionalHash} from './model.js';
-import {composeDiscoveryData,renderDiscoveryPage,analysisRequests,parseAnalysisJson,boardManifest,boardIdFor,boardApi} from './discovery-data.js';
+import {composeDiscoveryData,renderDiscoveryPage,analysisRequests,parseAnalysisJson,boardManifest,boardIdFor} from './discovery-data.js';
 import {KnowledgeCatalog} from './knowledge-catalog.js';
 import {contextDependencyHash} from './context-state.js';
 
@@ -113,6 +113,8 @@ export class DiscoveryReportService{
   let html;
   if(report?.schema==='onboarding.v4.discovery-report.v2')html=await this.readFile('cases',caseId,report.id,'index.html');
   else if(numeric&&!reportId)html=await this.readFile(String(azureId),'index.html');
+  // Versión legacy (antes de las versiones por caso): su único archivo es el numérico.
+  else if(report&&!report.schema&&/^[1-9]\d{0,9}$/.test(String(report.azureId||'')))html=await this.readFile(String(report.azureId),'index.html');
   if(!html)fail(404,'report-not-found','No hay una versión publicada disponible.');
   if(report?.contentHash&&createHash('sha256').update(html).digest('hex')!==report.contentHash)fail(500,'report-integrity','El reporte publicado cambió.');
   return {html,report:report?{...clonePublic(report),caseId}:{caseId,azureId:Number(azureId),legacy:true,status:'published',versionUrl:null}};
@@ -145,12 +147,19 @@ export class DiscoveryReportService{
    const data=composeDiscoveryData(captured,{analysis});
    const azureId=azureSource(captured)?.snapshot?.root?.id||null;
    // Tablero de responsables del reporte (feature 2026-12-04, REQ-01): manifiesto sin personas.
-   if(azureId)data.board={id:boardIdFor(azureId),api:boardApi(azureId,this.basePath)};
+   // El tablero `azure-<id>` solo es de este caso si también le pertenece el alias numérico (misma
+   // organización/proyecto); si no, el tablero es por caso y nunca se mezcla entre organizaciones.
+   if(azureId){
+    let owner=await this.alias(azureId);
+    if(!owner){try{owner=await this.resolveNumeric(azureId);}catch(error){if(error.code!=='report-ambiguous')throw error;}}
+    const boardId=owner&&owner.caseId===caseId&&tuple(owner)===tuple(targetOf(captured))?boardIdFor(azureId):`case-${caseId}`;
+    data.board={id:boardId,api:`${this.basePath}/api/assignment-boards/${boardId}`};
+   }
    const html=renderDiscoveryPage(data);
    await this.#update(caseId,reportId,e=>this.#stage(e,'renderizar',{status:'completed',finishedAt:now()}));
    await this.#update(caseId,reportId,async(e,state)=>{
     await this.authorize(state,actor);
-    if(data.board)await writeAtomic(path.join(this.boardsRoot,'manifests'),boardIdFor(azureId)+'.json',JSON.stringify(boardManifest(data,azureId),null,1));
+    if(data.board)await writeAtomic(path.join(this.boardsRoot,'manifests'),data.board.id+'.json',JSON.stringify(boardManifest(data,data.board.id),null,1));
     const dir=await this.directory('cases',caseId,reportId);await this.atomic(dir,'index.html',html);
     e.url=caseUrl(caseId);e.versionUrl=`${caseUrl(caseId)}versions/${reportId}/`;e.contentHash=createHash('sha256').update(html).digest('hex');
     if(azureId){let alias=await this.alias(azureId);if(!alias){try{alias=await this.resolveNumeric(azureId);}catch(error){if(error.code!=='report-ambiguous')throw error;}}

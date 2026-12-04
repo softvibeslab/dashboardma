@@ -210,12 +210,13 @@ export function boardApi(azureId,basePath='/dashboard/onboarding-v4'){return `${
 const ITEM_ID=/^[A-Za-z0-9][A-Za-z0-9._-]{0,72}$/;
 
 /** Manifiesto (onboarding.v4.assignment-board-manifest.v1): preguntas y subtareas hoja; sin personas. */
-export function boardManifest(data,azureId){
+export function boardManifest(data,board){
+ const boardId=typeof board==='string'?board:boardIdFor(board);
  const S=data.story,area=code=>TEAM_AREAS[code]?code:'PM',items=[],seen=new Set();
  const add=(kind,id,code)=>{const key=`${kind}:${id}`;if(!ITEM_ID.test(id)||seen.has(key))return;seen.add(key);items.push({key,kind,area:area(code),label:id});};
  for(const q of list(S.questions))add('question',text(q.ID),row(S.questionAreas?.[q.ID])?.area);
  for(const w of list(data.wbs))if(w.leaf)add('task',text(w.id),w.area);
- return {schema:'onboarding.v4.assignment-board-manifest.v1',boardId:boardIdFor(azureId),title:`${text(S.title).slice(0,180)||'Requerimiento'} · ${text(S.id)}`.slice(0,200),
+ return {schema:'onboarding.v4.assignment-board-manifest.v1',boardId,title:`${text(S.title).slice(0,180)||'Requerimiento'} · ${text(S.id)}`.slice(0,200),
   areas:Object.entries(TEAM_AREAS).map(([code,teamAreaId])=>({code,label:AREAS[code],teamAreaId})),items};
 }
 
