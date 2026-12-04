@@ -1,0 +1,346 @@
+✖ PERT uses unrounded rational arithmetic and no automatic 5 percent (0.602375ms)
+✖ PERT rounds half up only for display and sums exact rows (0.08175ms)
+✖ PERT distinguishes missing values, explicit zero and manual dependency adjustment (0.065625ms)
+✖ PERT rejects invalid decimals, order, factors and silent dependency assumptions (0.191125ms)
+✖ requirement approval does not change base PERT arithmetic (0.339708ms)
+✖ planning requires reviewed WBS, hours then manual dates without invented calendar (0.643708ms)
+✖ planning rejects cycles, missing references, unauthorized owner and invalid date (0.105333ms)
+✖ planning changes invalidate review and replay is idempotent (0.086625ms)
+✖ planning stores exact PERT subtotal independently from manual dates (0.069292ms)
+✖ local Azure delivery requires accepted handoff and never claims remote publication (0.066209ms)
+✖ discovery report without Azure publishes immutable case versions (5.084583ms)
+✖ report API and HTML enforce per-case access and replay actor binding (2.675875ms)
+✖ report body and summary use one admitted snapshot (1.651291ms)
+✖ numeric aliases pin their original Azure tuple across organizations (15.320708ms)
+✖ published files never survive deleted-case access and reject path traversal (1.350542ms)
+✖ auto report never substitutes an unrelated editor (1.773375ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 0
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.980792
+
+✖ failing tests:
+
+test at test/v4-calculator.test.js:6:1
+✖ PERT uses unrounded rational arithmetic and no automatic 5 percent (0.602375ms)
+  AssertionError [ERR_ASSERTION]: exact PERT calculator must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at calc (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:5:39)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:7:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-calculator.test.js:12:1
+✖ PERT rounds half up only for display and sums exact rows (0.08175ms)
+  AssertionError [ERR_ASSERTION]: exact PERT calculator must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at calc (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:5:39)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:13:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-calculator.test.js:16:1
+✖ PERT distinguishes missing values, explicit zero and manual dependency adjustment (0.065625ms)
+  AssertionError [ERR_ASSERTION]: exact PERT calculator must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at calc (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:5:39)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:17:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-calculator.test.js:21:1
+✖ PERT rejects invalid decimals, order, factors and silent dependency assumptions (0.191125ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+
+  Caught error:
+
+  AssertionError [ERR_ASSERTION]: exact PERT calculator must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:22:71)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: exact PERT calculator must exist
+    + actual - expected
+
+    + 'undefined'
+    - 'function'
+
+        at calc (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:5:39)
+        at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:22:82
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:22:71)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1201:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+        at Test.postRun (node:internal/test_runner/test:1330:19)
+        at Test.run (node:internal/test_runner/test:1258:12),
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/v4-calculator.test.js:28:1
+✖ requirement approval does not change base PERT arithmetic (0.339708ms)
+  AssertionError [ERR_ASSERTION]: exact PERT calculator must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at calc (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:5:39)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-calculator.test.js:29:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-planning.test.js:7:1
+✖ planning requires reviewed WBS, hours then manual dates without invented calendar (0.643708ms)
+  AssertionError [ERR_ASSERTION]: PlanningService must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-planning.test.js:5:34)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-planning.test.js:7:114)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-planning.test.js:8:1
+✖ planning rejects cycles, missing references, unauthorized owner and invalid date (0.105333ms)
+  AssertionError [ERR_ASSERTION]: PlanningService must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-planning.test.js:5:34)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-planning.test.js:8:113)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-planning.test.js:9:1
+✖ planning changes invalidate review and replay is idempotent (0.086625ms)
+  AssertionError [ERR_ASSERTION]: PlanningService must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-planning.test.js:5:34)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-planning.test.js:9:92)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-planning.test.js:10:1
+✖ planning stores exact PERT subtotal independently from manual dates (0.069292ms)
+  AssertionError [ERR_ASSERTION]: PlanningService must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-planning.test.js:5:34)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-planning.test.js:10:100)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-planning.test.js:11:1
+✖ local Azure delivery requires accepted handoff and never claims remote publication (0.066209ms)
+  AssertionError [ERR_ASSERTION]: PlanningService must exist
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at fixture (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-planning.test.js:5:34)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-planning.test.js:11:115)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-report-versions.test.js:6:1
+✖ discovery report without Azure publishes immutable case versions (5.084583ms)
+  Error: Este expediente no tiene un requerimiento Azure importado.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/model.js:11:79)
+      at azureSource (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/discovery-report.js:24:35)
+      at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/discovery-report.js:115:19 {
+    status: 409,
+    code: 'source-required'
+  }
+
+test at test/v4-report-versions.test.js:7:1
+✖ report API and HTML enforce per-case access and replay actor binding (2.675875ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+
+  Caught error:
+
+  Error: Este expediente no tiene un requerimiento Azure importado.
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-report-versions.test.js:7:154)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Este expediente no tiene un requerimiento Azure importado.
+        at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/model.js:11:79)
+        at azureSource (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/discovery-report.js:24:35)
+        at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/discovery-report.js:115:19,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/v4-report-versions.test.js:8:1
+✖ report body and summary use one admitted snapshot (1.651291ms)
+  Error: Este expediente no tiene un requerimiento Azure importado.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/model.js:11:79)
+      at azureSource (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/discovery-report.js:24:35)
+      at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/discovery-report.js:115:19 {
+    status: 409,
+    code: 'source-required'
+  }
+
+test at test/v4-report-versions.test.js:9:1
+✖ numeric aliases pin their original Azure tuple across organizations (15.320708ms)
+  TypeError: f.service.readPublished is not a function
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-report-versions.test.js:9:711)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at test/v4-report-versions.test.js:10:1
+✖ published files never survive deleted-case access and reject path traversal (1.350542ms)
+  Error: Este expediente no tiene un requerimiento Azure importado.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/model.js:11:79)
+      at azureSource (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/discovery-report.js:24:35)
+      at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/discovery-report.js:115:19 {
+    status: 409,
+    code: 'source-required'
+  }
+
+test at test/v4-report-versions.test.js:11:1
+✖ auto report never substitutes an unrelated editor (1.773375ms)
+  Error: Este expediente no tiene un requerimiento Azure importado.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/model.js:11:79)
+      at azureSource (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/discovery-report.js:24:35)
+      at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/discovery-report.js:115:19 {
+    status: 409,
+    code: 'source-required'
+  }

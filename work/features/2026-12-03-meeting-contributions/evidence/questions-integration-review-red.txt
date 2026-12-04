@@ -1,0 +1,103 @@
+✔ targeted reword proposal preserves decision history and requires reconfirmation (4.4615ms)
+✔ targeted reword cannot add questions or edit another destination (0.577125ms)
+✔ coordination saves dates without changing the functional binding or confirmation (10.932583ms)
+✔ question inbox exposes individual pending dates and stable due ordering (0.531542ms)
+✔ inbox exposes independent reduced channel states without provider receipts (0.307416ms)
+✔ coordination rejects calendar overflow dates instead of silently moving the deadline (0.286542ms)
+✖ inbox includes external proposals on informative undated questions without changing legacy status (0.470042ms)
+✖ manual collaboration works without Hermes and preserves legacy answer status (36.807375ms)
+✖ reviewing proposals confirms local replacement and stale collaboration refreshes without losing edits (1312.800584ms)
+✔ question workspace offers scoped reword document review dates and independent delivery status (9.664375ms)
+✔ deadline filters keep only matching questions (0.340541ms)
+✔ collaboration selector offers active directory contacts and invitation only for saved assignments (0.236583ms)
+✖ review filter and editor dismissal remain available independently of answer ownership (6.387958ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 9
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1397.327625
+
+✖ failing tests:
+
+test at test/v4-meeting-question-contract.test.js:28:1
+✖ inbox includes external proposals on informative undated questions without changing legacy status (0.470042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - true
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-question-contract.test.js:28:261)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-meeting-question-manual-http.test.js:2:1
+✖ manual collaboration works without Hermes and preserves legacy answer status (36.807375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-question-manual-http.test.js:2:1239)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-meeting-question-review-browser.test.js:12:1
+✖ reviewing proposals confirms local replacement and stale collaboration refreshes without losing edits (1312.800584ms)
+  AssertionError [ERR_ASSERTION]: local response must be reviewed before replacement
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-question-review-browser.test.js:69:129)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-meeting-question-ui.test.js:8:1
+✖ review filter and editor dismissal remain available independently of answer ownership (6.387958ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(html.includes('data-question-filter="reviewPending"'))
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-question-ui.test.js:8:392)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

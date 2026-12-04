@@ -1,0 +1,46 @@
+✔ case_view_marks_discovery_when_no_azure_source (61.641584ms)
+✔ discovery_accept_requires_approval_quote (16.470083ms)
+✔ azure_link_attaches_ticket_to_same_case_with_audit (19.792208ms)
+✔ azure_link_keeps_acceptance_without_reconciliation (26.996083ms)
+✔ functional_hash_ignores_only_discovery_link_sources (0.709084ms)
+✔ azure_link_is_idempotent_per_request (36.30425ms)
+✔ azure_link_rejected_until_case_accepted (16.819292ms)
+✔ azure_link_rejects_ticket_linked_to_other_case (55.702625ms)
+✔ azure_link_rejects_foreign_missing_or_unavailable (95.146ms)
+✔ azure_link_forbidden_without_editor_role (44.123583ms)
+✔ azure_link_already_linked_case_is_rejected (58.011292ms)
+✔ azure_link_concurrent_same_ticket_links_exactly_once (70.603709ms)
+✔ import_azure_returns_case_linked_from_discovery (88.486625ms)
+✔ legacy duplicate import checks case access before returning another creators case (36.906ms)
+✔ legacy selection rejects partial and contradictory explicit destinations before remote calls (6.128583ms)
+✔ case-insensitive canonical Azure organization cannot link a legacy resource to a second case (39.973667ms)
+✔ legacy conflicting link does not disclose an inaccessible existing case (15.146ms)
+✖ pre-registry import receipts remain replayable only for their original target (16.128416ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 778.185625
+
+✖ failing tests:
+
+test at test/v4-discovery-azure-http.test.js:207:1
+✖ pre-registry import receipts remain replayable only for their original target (16.128416ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"request-conflict","message":"Solicitud de importación ya utilizada."}}
+
+  409 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-discovery-azure-http.test.js:209:84)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

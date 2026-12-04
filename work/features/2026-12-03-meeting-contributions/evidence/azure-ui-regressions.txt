@@ -1,0 +1,17 @@
+V4 browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-team-browser-hcfBIZ
+✔ V4 real-browser team flow: separate cases, functional editing, questions, independent review, handoff, conflict and mobile (3279.707167ms)
+✔ discovery browser flow: badge and filter, pass to Azure, link, guide, quote, report, print by audience, permissions (2679.610292ms)
+V4 generation browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-generation-browser-QXgSmO
+✔ V4 Chrome generates bounded summary and enrichment only after confirmation and preserves the human draft (2128.426958ms)
+✔ guide_state_lists_only_actor_pending_in_priority_order (62.001375ms)
+✔ guide_azure_lookup_parses_id_and_links_and_rejects_foreign (25.02325ms)
+✔ guide_import_is_idempotent_and_resumes_existing (48.587084ms)
+✔ guide_azure_lookup_rate_limits_per_actor (31.890291ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3366.721292

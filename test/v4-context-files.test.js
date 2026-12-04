@@ -42,7 +42,7 @@ test('file versions preserve prior originals and selected replacement; exclusion
  const f=await fixture(t),a=await f.service.upload(f.id,actor,await f.input({name:'a.txt'}),{name:'a.txt',bytes:Buffer.from('first')});await f.service.drain();
  await f.service.select(f.id,actor,await f.input({selectedSourceIds:[a.file.versions[0].sourceId]}));
  const b=await f.service.upload(f.id,actor,await f.input({name:'a.txt'}),{name:'a.txt',bytes:Buffer.from('second')},a.file.id);await f.service.drain();
- assert.equal(b.file.activeVersion,2);const p=await f.service.project(f.id,actor);assert.equal(p.files[0].versions.length,2);
+ assert.equal(b.file.activeVersion,1);assert.equal(b.file.pendingVersion,2);const p=await f.service.project(f.id,actor);assert.equal(p.files[0].activeVersion,2);assert.equal(p.files[0].versions.length,2);
  assert(p.selection.selectedSourceIds.includes(b.file.versions[1].sourceId));assert(!p.selection.selectedSourceIds.includes(a.file.versions[0].sourceId));
  await f.service.select(f.id,actor,await f.input({selectedSourceIds:[]}));assert.equal((await f.service.project(f.id,actor)).sources.find(s=>s.id===b.file.versions[1].sourceId).selected,false);
  const old=await f.service.content(f.id,actor,{kind:'file',id:a.file.id,version:1,mode:'download'});assert.equal(old.body.toString(),'first');
@@ -175,8 +175,8 @@ test('selected URL refresh replaces only its source id and retains other saved c
  await f.service.captureUrl(f.id,actor,registered.url.id,await f.input());await f.service.drain();const first=(await f.service.project(f.id,actor)).urls[0].captures[0].sourceId;
  const file=await f.service.upload(f.id,actor,await f.input({name:'other.txt'}),{name:'other.txt',bytes:Buffer.from('other')});await f.service.drain();const other=file.file.versions[0].sourceId;
  await f.service.select(f.id,actor,await f.input({selectedSourceIds:[first,other]}));const before=getContextSelection(await f.store.read(f.id));
- const refreshed=await f.service.captureUrl(f.id,actor,registered.url.id,await f.input());const next=refreshed.capture.sourceId;assert.deepEqual(refreshed.selection.selectedSourceIds,[next,other]);assert.equal(refreshed.selection.revision,before.revision+1);
- await f.service.drain();assert.deepEqual(getContextSelection(await f.store.read(f.id)),refreshed.selection);
+ const refreshed=await f.service.captureUrl(f.id,actor,registered.url.id,await f.input());const next=refreshed.capture.sourceId;assert.deepEqual(refreshed.selection.selectedSourceIds,[first,other]);assert.equal(refreshed.selection.revision,before.revision);
+ await f.service.drain();const promoted=getContextSelection(await f.store.read(f.id));assert.deepEqual(promoted.selectedSourceIds,[next,other]);assert.equal(promoted.revision,before.revision+1);
 });
 
 test('legacy absent selection is frozen before introducing a source while existing choices remain unchanged',async t=>{

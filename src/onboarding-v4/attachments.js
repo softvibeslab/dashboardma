@@ -27,17 +27,17 @@ function disposition(name,mode){
 function validatedReference(state,{sourceId,workItemId,attachmentIndex},connector){
  const sources=(state.sourceSnapshots||[]).filter(s=>s.id===sourceId);
  if(sources.length!==1)unavailable();
- const source=sources[0],snapshot=source.snapshot;
+ const source=sources[0],snapshot=source.snapshot,scopeOrganization=connector?.organization||organization,scopeProject=connector?.project||project;
  if(source.kind!=='azure'||!snapshot||source.sourceHash!==hash(snapshot))fail(409,'source-integrity','La fuente guardada no puede verificarse. Actualiza el expediente.');
- if(snapshot.organization!==organization||snapshot.project!==project||snapshot.root?.fields?.['System.TeamProject']!==project)unavailable();
- const items=[snapshot.root,...(Array.isArray(snapshot.children)?snapshot.children:[])].filter(item=>item?.id===workItemId&&item.fields?.['System.TeamProject']===project);
+ if(snapshot.organization.toLowerCase()!==scopeOrganization.toLowerCase()||snapshot.project!==scopeProject||snapshot.root?.fields?.['System.TeamProject']!==scopeProject)unavailable();
+ const items=[snapshot.root,...(Array.isArray(snapshot.children)?snapshot.children:[])].filter(item=>item?.id===workItemId&&item.fields?.['System.TeamProject']===scopeProject);
  if(items.length!==1)unavailable();
  const item=items[0],attachment=Array.isArray(item.attachments)?item.attachments[attachmentIndex]:undefined;
  if(!attachment||typeof attachment.url!=='string'||!Array.isArray(item.relations)||!item.relations.some(r=>r.rel==='AttachedFile'&&r.url===attachment.url))unavailable();
  // The URL is server-held evidence, but still untrusted; reuse the connector's
  // organization/path allowlist and require the attachment endpoint specifically.
  const safe=typeof connector?.safeUrl==='function'?connector.safeUrl(attachment.url):null;
- if(!safe||!/^\/MobileappsAmerica\/(?:agileNestCorp\/|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/)?_apis\/wit\/attachments\/[a-z0-9-]+$/i.test(safe.pathname))unavailable();
+ if(!safe||!/\/_apis\/wit\/attachments\/[a-z0-9-]+$/i.test(safe.pathname))unavailable();
  safe.search='?api-version=7.1';
  const name=fileName(attachment.name||attachment.fileName),extension=name.split('.').at(-1).toLowerCase();
  return {url:safe,name,extension,sourceHash:source.sourceHash,sourceId,workItemId,attachmentIndex};
@@ -63,13 +63,14 @@ function previewType(extension,buffer,response){
 
 /** Read-only original retrieval. Nothing here changes snapshots or AI coverage. */
 export class AttachmentService{
- constructor({azureIntake,catalog,readCase,timeoutMs=30000}={}){this.azure=azureIntake;this.catalog=catalog;this.readCase=readCase;this.timeoutMs=timeoutMs;}
+ constructor({azureIntake,resolveConnector,catalog,readCase,timeoutMs=30000}={}){this.azure=azureIntake;this.resolveConnector=resolveConnector;this.catalog=catalog;this.readCase=readCase;this.timeoutMs=timeoutMs;}
  async read(state,actor,reference,{signal}={}){
   await this.catalog.resolve(state,actor);
   if(!['preview','download'].includes(reference.mode)||!Number.isSafeInteger(reference.workItemId)||reference.workItemId<1||!Number.isSafeInteger(reference.attachmentIndex)||reference.attachmentIndex<0)fail(400,'attachment-input','La solicitud de archivo no es válida.');
-  const selected=validatedReference(state,reference,this.azure),{extension}=selected;
+  const connector=this.resolveConnector?await this.resolveConnector(state,actor,state.sourceSnapshots?.find(s=>s.id===reference.sourceId)):this.azure;
+  const selected=validatedReference(state,reference,connector),{extension}=selected;
   if(reference.mode==='preview'&&!textExtensions.has(extension)&&!previewTypes[extension])fail(415,'attachment-format','Este formato no tiene vista previa en V4. Descarga el original o abre su origen en Azure.');
-  if(!this.azure?.configured?.()||typeof this.azure.token!=='string'||!this.azure.token||typeof this.azure.fetcher!=='function')fail(503,'azure-unavailable','La lectura de archivos Azure no está configurada.');
+  if(!connector?.configured?.()||typeof connector.token!=='string'||!connector.token||typeof connector.fetcher!=='function')fail(503,'azure-unavailable','La lectura de archivos Azure no está configurada.');
   const limit=reference.mode==='preview'&&textExtensions.has(extension)?textBytesLimit:bytesLimit;
   const controller=new AbortController();let timer,response,reader;
   const aborted=()=>error(502,'attachment-interrupted','La lectura del archivo se interrumpió. Puedes volver a intentarlo.');
@@ -78,7 +79,7 @@ export class AttachmentService{
   if(signal?.aborted)cancel();else signal?.addEventListener('abort',abortListener,{once:true});
   const transfer=async()=>{
    if(controller.signal.aborted)throw aborted();
-   response=await this.azure.fetcher(selected.url,{method:'GET',headers:{authorization:`Basic ${Buffer.from(':'+this.azure.token).toString('base64')}`,accept:'application/octet-stream'},redirect:'error',signal:controller.signal});
+   response=await connector.fetcher(selected.url,{method:'GET',headers:{authorization:`Basic ${Buffer.from(':'+connector.token).toString('base64')}`,accept:'application/octet-stream'},redirect:'error',signal:controller.signal});
    if(response.redirected)throw error(502,'attachment-source','Azure devolvió una redirección no permitida.');
    if(!response.ok){
     if(response.status===404||response.status===403)throw error(404,'attachment-not-available','Archivo no disponible en Azure. Puede haber cambiado su acceso o disponibilidad.');
@@ -108,7 +109,8 @@ export class AttachmentService{
    // source binding before delivering any byte to the browser.
    const current=this.readCase?await this.readCase(state.id):state;
    await this.catalog.resolve(current,actor);
-   const currentReference=validatedReference(current,reference,this.azure);
+   const currentConnector=this.resolveConnector?await this.resolveConnector(current,actor,current.sourceSnapshots?.find(s=>s.id===reference.sourceId)):connector;
+   const currentReference=validatedReference(current,reference,currentConnector);
    if(currentReference.sourceHash!==selected.sourceHash)fail(409,'source-integrity','La fuente cambió durante la lectura. Actualiza el expediente.');
    return {...result,fileName:selected.name,disposition:disposition(selected.name,reference.mode)};
   }catch(e){

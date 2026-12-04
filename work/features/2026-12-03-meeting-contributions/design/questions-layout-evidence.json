@@ -1,0 +1,26 @@
+{
+  "method": "Chrome CDP pipe + Emulation.setDeviceMetricsOverride + full-page screenshot",
+  "source": "questions.html",
+  "observations": [
+    {
+      "viewportWidth": 1440,
+      "viewportHeight": 1100,
+      "documentWidth": 1440,
+      "overflowElements": 0,
+      "phoneBottom": 1041.5,
+      "notificationCardTop": 1061.5,
+      "gap": 20
+    },
+    {
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentWidth": 390,
+      "overflowElements": 0,
+      "phoneBottom": 3563,
+      "notificationCardTop": 3583,
+      "gap": 20
+    }
+  ],
+  "visualReview": "Both screenshots inspected; no horizontal clipping or card overlap",
+  "htmlChanged": false
+}

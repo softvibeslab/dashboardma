@@ -4,6 +4,7 @@ import {validateDocumentaryOutput, sensitive} from '../onboarding-v2/documentary
 import {DocumentaryAI, sourceRefs, derivatives} from '../onboarding-v3/documentary-ai.js';
 import {v3AzureLinks, snapshotUrl} from '../onboarding-v3/azure-links.js';
 import {hash} from './model.js';
+import {azureSnapshotUrl,sameAzureResource} from './azure-connections.js';
 import {boundedContext} from './bounded-context.js';
 
 const fail = (status, code, message) => {
@@ -18,7 +19,7 @@ const copy = value => structuredClone(value);
 const sourceOf = state => {
   const source = state.sourceSnapshots?.findLast(item => item.kind === 'azure');
   if (!source) fail(409, 'source-required', 'La asistencia requiere una fuente Azure compatible. La ficha puede editarse manualmente.');
-  if (!source.snapshot || hash(source.snapshot) !== source.sourceHash || !snapshotUrl(source.snapshot)) {
+  if (!source.snapshot || hash(source.snapshot) !== source.sourceHash || !(source.azureConnectionId?azureSnapshotUrl(source.snapshot):snapshotUrl(source.snapshot))) {
     fail(409, 'source-integrity', 'La fuente cambió o no corresponde al proyecto autorizado.');
   }
   return source;
@@ -100,9 +101,9 @@ function capturedContentHash(snapshot) {
 }
 
 /** Prepare source and editable draft DTOs. The caller persists through the model. */
-export function importSnapshot(state, snapshot, actor) {
+export function importSnapshot(state, snapshot, actor, target) {
   requireEditor(actor);
-  if (!snapshotUrl(snapshot) || !Array.isArray(snapshot.children || []) || !Number.isSafeInteger(snapshot.root?.rev)) {
+  if (!(target?(target.connectionId&&sameAzureResource(snapshot,target)&&azureSnapshotUrl(snapshot)):snapshotUrl(snapshot)) || !Array.isArray(snapshot.children || []) || !Number.isSafeInteger(snapshot.root?.rev)) {
     fail(502, 'source-scope', 'La fuente Azure no corresponde al ámbito autorizado.');
   }
   let refs;
@@ -119,7 +120,7 @@ export function importSnapshot(state, snapshot, actor) {
   const sourceHash = hash(snapshot);
   const sourceSnapshot = {
     id: `AZ-${snapshot.root.id}-r${snapshot.root.rev}-${sourceHash.slice(0, 12)}`,
-    kind: 'azure', version: snapshot.root.rev, sourceHash,
+    kind: 'azure', version: snapshot.root.rev, sourceHash, ...(target?{azureConnectionId:target.connectionId}:{}),
     retrievedAt: snapshot.fetchedAt || snapshot.root.fetchedAt || new Date().toISOString(),
     snapshot: copy(snapshot), sourceRefs: Object.keys(refs)
   };

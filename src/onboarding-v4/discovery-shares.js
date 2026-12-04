@@ -22,9 +22,11 @@ const sha256=value=>createHash('sha256').update(value).digest('hex');
 const plain=v=>v&&typeof v==='object'&&!Array.isArray(v);
 
 export class DiscoveryShares{
- constructor({dataDir,store,users=[],basePath='/dashboard/onboarding-v4',now=()=>Date.now()}){
+ constructor({dataDir,store,users=[],basePath='/dashboard/onboarding-v4',now=()=>Date.now(),readReport=null}){
   this.root=path.join(dataDir,'discovery-shares');this.publishRoot=path.join(dataDir,'published-reports');
   this.store=store;this.users=users;this.basePath=basePath;this.now=now;this.queue=Promise.resolve();
+  // readReport(caseId,reportId,actor) → html de esa versión exacta (verifica hash y permiso de Azure).
+  this.readReport=readReport;
  }
  serial(fn){const run=this.queue.then(fn);this.queue=run.then(()=>{},()=>{});return run;}
  async #readJson(file){
@@ -81,7 +83,10 @@ export class DiscoveryShares{
    const state=await this.store.read(caseId);if(!state)fail(404,'not-found','Expediente no encontrado.');
    const report=(state.discoveryReports||[]).findLast(r=>r.status==='published');
    if(!report)fail(409,'report-required','Primero genera y publica el reporte de descubrimiento.');
-   let published;try{published=await readFile(path.join(this.publishRoot,String(report.azureId),'index.html'),'utf8');}catch{fail(409,'report-required','Primero genera y publica el reporte de descubrimiento.');}
+   let published;
+   if(this.readReport)published=(await this.readReport(caseId,report.id,actor))?.html;
+   else{try{published=await readFile(path.join(this.publishRoot,String(report.azureId),'index.html'),'utf8');}catch{}}
+   if(!published)fail(409,'report-required','Primero genera y publica el reporte de descubrimiento.');
    const data=readPublishedData(published);if(!data)fail(409,'report-unreadable','El reporte publicado no se puede compartir; vuelve a generarlo.');
    const createdAt=new Date(this.now()).toISOString(),expiresAt=new Date(this.now()+days*DAY).toISOString();
    const token=randomBytes(32).toString('base64url'),id=randomUUID();

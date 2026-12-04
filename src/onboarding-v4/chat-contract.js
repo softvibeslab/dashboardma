@@ -49,11 +49,11 @@ export function validateMessageInput(input){
  return clone(input);
 }
 
-/** A focused question conversation cannot carry a private functional draft or a mutation. */
+/** A focused question may ask or propose a scoped rewording, never carry a private draft. */
 export function validateQuestionTargetInput(input){
  if(input.questionId===undefined)return undefined;
  id(input.questionId,inputError);
- if(input.intent!=='ask'||Object.hasOwn(input,'draft'))inputError('La consulta de una pregunta admite solo conversación, sin borrador funcional.');
+ if(!['ask','propose'].includes(input.intent)||Object.hasOwn(input,'draft')||input.intent==='propose'&&input.section!=='questions')inputError('La pregunta admite consulta o reformulación dirigida, sin borrador funcional.');
  return input.questionId;
 }
 
@@ -118,7 +118,7 @@ export function validateTeamAreas(value,{areas=[],allowed}={}){
 }
 
 function proposalBasis(proposal){
- return Object.fromEntries(['schema','id','actorId','caseId','sessionId','scope','baseRevision','baseFunctionalVersion','baseFunctionalHash','contextHash','contextManifest','operations','citations','summary','teamAreas','createdAt'].map(k=>[k,proposal[k]]));
+ return Object.fromEntries(['schema','id','actorId','caseId','sessionId','scope','baseRevision','baseFunctionalVersion','baseFunctionalHash','contextHash','contextManifest','operations','citations','summary','teamAreas','questionId','questionBefore','createdAt'].map(k=>[k,proposal[k]]));
 }
 export const proposalDigest=proposal=>hash(proposalBasis(proposal));
 
@@ -131,6 +131,8 @@ export function validateProposal(output,{state,actor,context,sessionId,directory
  // Plan a: solo áreas que la persona ya tiene en el directorio publicado (quitar o cambiar principal).
  const teamAreas=output.teamAreas===undefined?undefined:validateTeamAreas(output.teamAreas,{areas:directory?.areas||[],allowed:directory?.memberships?.find(m=>m.actorId===actor.id)?.areaIds||[]});
  if(bytes(output)>32000)bad('La propuesta supera el límite de salida.');
+ const focused=context.activeQuestion;
+ if(focused&&(context.audience!=='case'||context.draft||output.teamAreas||output.operations?.length!==1||output.operations.some(op=>op.op!=='set'||op.field!=='questions'||op.targetId!==focused.id)))bad('La reformulación solo puede modificar la pregunta seleccionada.');
  const sources=sourceMap(context),operations=[],keys=new Map(),targets=new Set();
  for(const raw of array(output.operations,40)){
   exact(raw,['key','op','field','targetId','value','evidenceRefs','explanation']);
@@ -152,7 +154,7 @@ export function validateProposal(output,{state,actor,context,sessionId,directory
   const criterion=operations.find(x=>x.id===ref&&x.field==='criteria'&&x.op==='append');
   if(!criterion)bad('La dependencia del escenario no corresponde a un criterio nuevo.');operation.value.criterionRef={operationId:criterion.id};
  }
- const proposal={schema:'onboarding.v4.chat-proposal.v1',id:randomUUID(),actorId:actor.id,caseId:state.id,sessionId,scope:clone(context.scope),baseRevision:state.revision,baseFunctionalVersion:state.functionalVersion,baseFunctionalHash:functionalHash(state),contextHash:context.manifest.hash,contextManifest:clone(context.manifest),operations,citations:validateCitations(output.citations,context),summary:output.summary,...(teamAreas?{teamAreas}:{}),createdAt:new Date().toISOString(),status:'pending-review'};
+ const proposal={schema:'onboarding.v4.chat-proposal.v1',id:randomUUID(),actorId:actor.id,caseId:state.id,sessionId,scope:clone(context.scope),baseRevision:state.revision,baseFunctionalVersion:state.functionalVersion,baseFunctionalHash:functionalHash(state),contextHash:context.manifest.hash,contextManifest:clone(context.manifest),operations,citations:validateCitations(output.citations,context),summary:output.summary,...(focused?{questionId:focused.id,questionBefore:clone(state.functional.questions.find(q=>q.id===focused.id))}:{}),...(teamAreas?{teamAreas}:{}),createdAt:new Date().toISOString(),status:'pending-review'};
  proposal.proposalHash=proposalDigest(proposal);proposal.hash=proposal.proposalHash;return proposal;
 }
 
@@ -200,6 +202,7 @@ export function applyProposal(state,proposal,input,actor,users){
  if((state.chatApplyReceipts||[]).length>=1000)fail(409,'capacity','Se alcanzó el límite de recibos; requiere revisión operativa.');
  const {functional,fieldBindings}=projection(state,proposal,input.selection,actor);
  const next=applyAction(state,{type:'functional',expectedRevision:input.expectedRevision,clientRequestId:input.clientRequestId,functional},actor,users);
+ if(proposal.questionId){const d=next.questionDetails?.[proposal.questionId],previous=state.functional.questions.find(q=>q.id===proposal.questionId),current=next.functional.questions.find(q=>q.id===proposal.questionId);if(d&&previous.text!==current.text){d.history||=[];if(d.history.length>=100)fail(409,'question-history-full','La pregunta alcanzó el límite de historial.');d.history.push({type:'question-reworded',actorId:actor.id,at:new Date().toISOString(),before:previous.text,after:current.text,proposalId:proposal.id});}}
  const receipt={schema:'onboarding.v4.chat-apply-receipt.v1',id:input.clientRequestId,clientRequestId:input.clientRequestId,actorId:actor.id,caseId:state.id,sessionId:proposal.sessionId,proposalId:proposal.id,proposalHash:proposal.proposalHash,requestHash:payloadHash,userInstruction:input.userInstruction,contextHash:proposal.contextHash,catalogRevision:proposal.scope.catalogRevision,appliedOperations:clone(input.selection),fieldBindings,sourceManifest:clone(proposal.contextManifest),previousRevision:state.revision,resultingRevision:next.revision,revision:next.revision,functionalVersion:next.functionalVersion,at:new Date().toISOString()};
  next.chatApplyReceipts=[...(next.chatApplyReceipts||[]),receipt];
  next.requestReceipts=next.requestReceipts.filter(r=>!(r.actor===actor.id&&r.clientRequestId===input.clientRequestId));

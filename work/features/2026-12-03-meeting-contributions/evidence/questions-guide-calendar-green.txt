@@ -1,0 +1,14 @@
+✔ targeted reword proposal preserves decision history and requires reconfirmation (3.783708ms)
+✔ targeted reword cannot add questions or edit another destination (0.268958ms)
+✔ coordination saves dates without changing the functional binding or confirmation (6.833458ms)
+✔ question inbox exposes individual pending dates and stable due ordering (0.289333ms)
+✔ inbox exposes independent reduced channel states without provider receipts (0.148625ms)
+✔ coordination rejects calendar overflow dates instead of silently moving the deadline (0.174125ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47.023792

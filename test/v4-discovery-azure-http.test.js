@@ -4,9 +4,10 @@ import {mkdtemp,rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
+import {AzureConnections} from '../src/onboarding-v4/azure-connections.js';
 import {createV4Server} from '../src/onboarding-v4/server.js';
 import {CaseStore} from '../src/onboarding-v4/store.js';
-import {createCase,applyAction,criterionHash,functionalHash} from '../src/onboarding-v4/model.js';
+import {createCase,applyAction,criterionHash,functionalHash,hash} from '../src/onboarding-v4/model.js';
 import {users as baseUsers,actor,caseId,completeFunctional,completeDeclarations} from '../test-support/v4-fixture.js';
 
 // Historia: work/stories/2026-12-02-onboarding-v4-descubrimiento-antes-de-azure.md
@@ -36,12 +37,12 @@ const azure=(state={enabled:true})=>{
   async search(q){calls.push(['search',q]);const id=Number(q);return {items:TICKETS[id]?[{id,title:TICKETS[id][0],type:'Epic',state:'New',project:TICKETS[id][1],importAllowed:true}]:[]};},
   async read(id){calls.push(['read',id]);if(!TICKETS[id])throw Object.assign(Error('no'),{status:404});return snapshot(id);}};
 };
-async function fixture(t,{seed=[]}={}){
+async function fixture(t,{seed=[],azureConnections}={}){
  const dataDir=await mkdtemp(path.join(os.tmpdir(),'v4-discovery-http-'));
  const store=new CaseStore({dataDir});
  for(const s of seed)await store.write(s);
  const intake=azure();
- const server=createV4Server({dataDir,users,authMode:'local-review',azureIntake:intake});
+ const server=createV4Server({dataDir,users,authMode:'local-review',azureIntake:intake,azureConnections});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const origin=`http://127.0.0.1:${server.address().port}`,cookies={};
  const req=async(route,{method='GET',body,who='ba'}={})=>{
@@ -174,4 +175,36 @@ test('import_azure_returns_case_linked_from_discovery',async t=>{
  const r=await f.req('/cases/import-azure',{method:'POST',body:{clientRequestId:randomUUID(),workItemId:12345}});
  assert.equal(r.status,200,JSON.stringify(r.body));assert.equal(r.body.case.id,caseId(41),'«Ya lo tienes»: same case');
  assert.equal((await f.req('/cases?scope=team')).body.total,total,'no duplicate case');
+});
+
+// Meeting contributions: integration review regressions, synthetic targets only.
+test('legacy duplicate import checks case access before returning another creators case',async t=>{
+ const f=await fixture(t);const id=await importedCase(f);const before=await f.store.read(id);
+ const r=await f.req('/cases/import-azure',{method:'POST',who:'dev',body:{clientRequestId:randomUUID(),workItemId:777}});
+ assert.equal(r.status,403,JSON.stringify(r.body));assert.ok(!JSON.stringify(r.body).includes(id));assert.equal((await f.store.read(id)).revision,before.revision);
+});
+test('legacy selection rejects partial and contradictory explicit destinations before remote calls',async t=>{
+ const f=await fixture(t);
+ for(const suffix of ['&connectionId=other&project=Other','&connectionId=legacy','&project=agileNestCorp']){
+  const r=await f.req('/azure/search?q=12345'+suffix);assert.equal(r.status,suffix.includes('other')?403:400,JSON.stringify(r.body));
+ }
+ assert.equal(f.intake.calls.length,0);
+ const ok=await f.req('/azure/search?q=12345&connectionId=legacy&project=agileNestCorp');assert.equal(ok.status,200);
+});
+test('case-insensitive canonical Azure organization cannot link a legacy resource to a second case',async t=>{
+ const prior=accepted(51,'Legacy synthetic'),next=accepted(52,'New synthetic');prior.sourceSnapshots=[{kind:'azure',snapshot:{organization:'https://dev.azure.com/MobileappsAmerica',project:'agileNestCorp',root:{id:12345}}}];
+ const legacy=azure(),registry={schema:'onboarding.v4.azure-connections.v1',revision:1,legacyDefault:{connectionId:'same',project:'agileNestCorp'},connections:[{id:'same',label:'Synthetic',organization:'https://dev.azure.com/mobileappsamerica',enabled:true,secretRef:'SYNTHETIC',readerActorIds:['ba'],writerActorIds:[],projects:[{project:'agileNestCorp',readerActorIds:['ba'],writerActorIds:[]}]}]};
+ const connections=new AzureConnections({registry,connectorFactory:c=>({...legacy,read:async id=>({...await legacy.read(id),organization:c.organization})})});
+ const f=await fixture(t,{seed:[prior,next],azureConnections:connections}),r=await f.link(next.id,12345);
+ assert.equal(r.status,409,JSON.stringify(r.body));assert.equal(r.body.error.code,'ticket-linked-elsewhere');assert.equal((await f.store.read(next.id)).sourceSnapshots.length,0);
+});
+
+test('legacy conflicting link does not disclose an inaccessible existing case',async t=>{
+ const other=accepted(53,'PRIVATE-OTHER-TITLE'),mine=accepted(54,'Synthetic own case');other.createdBy='dev';other.assignments.functionalOwnerId='dev';other.sourceSnapshots=[{kind:'azure',snapshot:{organization:'https://dev.azure.com/MobileappsAmerica',project:'agileNestCorp',root:{id:12345}}}];
+ const f=await fixture(t,{seed:[other,mine]}),r=await f.link(mine.id,12345);assert.equal(r.status,403,JSON.stringify(r.body));assert.doesNotMatch(JSON.stringify(r.body),/PRIVATE-OTHER-TITLE/);assert.ok(!JSON.stringify(r.body).includes(other.id));
+});
+
+test('pre-registry import receipts remain replayable only for their original target',async t=>{
+ const f=await fixture(t),id=await importedCase(f),state=await f.store.read(id),input={clientRequestId:state.creationRequest.clientRequestId,workItemId:777};state.creationRequest.payloadHash=hash({type:'import',input});await f.store.write(state);
+ const replay=await f.req('/cases/import-azure',{method:'POST',body:input});assert.equal(replay.status,200,JSON.stringify(replay.body));assert.equal(replay.body.case.id,id);assert.equal((await f.store.read(id)).revision,state.revision);
 });

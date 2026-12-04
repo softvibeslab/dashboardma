@@ -1,5 +1,7 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {questionDetail,questionIsConfirmed,questionBindingHash,syncQuestionChanges} from './question-state.js';
+import {contextSourceRecords,getContextSelection} from './context-state.js';
+import {contextProfileBinding,contextProfileValues,validateContextProfile} from './context-profile-contract.js';
 
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const ID=/^[A-Za-z0-9][A-Za-z0-9_.@:-]{0,119}$/;
@@ -40,8 +42,8 @@ export const isDiscovery=s=>!(s.sourceSnapshots||[]).some(x=>x.kind==='azure'||x
 const sourceIds=s=>new Set((s.sourceSnapshots||[]).flatMap(x=>[x.id,...(x.sourceRefs||[])]));
 const sourceBindings=(s,refs)=>(s.sourceSnapshots||[]).filter(x=>refs.includes(x.id)||(x.sourceRefs||[]).some(r=>refs.includes(r))).map(x=>({id:x.id,sourceHash:x.sourceHash,version:x.version}));
 const criterionContent=c=>({id:c.id,text:c.text,expectedOutcome:c.expectedOutcome,sourceRefs:c.sourceRefs,reviewerId:c.reviewerId});
-export function criterionHash(s,id){const c=s.functional.criteria.find(c=>c.id===id);if(!c)fail(404,'criterion-not-found','Criterio no encontrado.');return hash({criterion:criterionContent(c),criterionVersion:c.criterionVersion,authorId:c.authorId,sources:sourceBindings(s,c.sourceRefs)});}
-export const functionalHash=s=>{const questionBindings=questionBindingHash(s);return hash({functionalVersion:s.functionalVersion,functionalAuthorId:s.functionalAuthorId,functional:s.functional,sectionDeclarations:s.sectionDeclarations,assignments:s.assignments,sources:approvalReferences(s),sourceReconciliationRequired:Boolean(s.sourceReconciliationRequired),...(questionBindings?{questionBindings}:{})});};
+export function criterionHash(s,id){const c=s.functional.criteria.find(c=>c.id===id);if(!c)fail(404,'criterion-not-found','Criterio no encontrado.');return hash({criterion:criterionContent(c),criterionVersion:c.criterionVersion,authorId:c.authorId,sources:sourceBindings(s,c.sourceRefs),...(s.contextProfile?{contextProfile:contextProfileBinding(s)}:{})});}
+export const functionalHash=s=>{const questionBindings=questionBindingHash(s);return hash({functionalVersion:s.functionalVersion,functionalAuthorId:s.functionalAuthorId,functional:s.functional,sectionDeclarations:s.sectionDeclarations,assignments:s.assignments,sources:approvalReferences(s),sourceReconciliationRequired:Boolean(s.sourceReconciliationRequired),...(questionBindings?{questionBindings}:{}),...(s.contextProfile?{contextProfile:contextProfileBinding(s)}:{})});};
 const emptyFunctional=title=>({title,initiative:'',need:'',...Object.fromEntries(LISTS.map(k=>[k,[]])),criteria:[],scenarios:[],questions:[]});
 
 export function createCase({id,title,actor,clientRequestId,payloadHash,now=new Date().toISOString()}){
@@ -90,7 +92,7 @@ function normalizeDeclarations(input){
 }
 function remember(s,actor,at,subject=s){
  if(s.history.length>=100)fail(409,'history-full','Se alcanzó el límite de versiones; no se elimina evidencia.');
- s.history.push({revision:subject.revision,functionalVersion:subject.functionalVersion,functionalAuthorId:subject.functionalAuthorId,functional:structuredClone(subject.functional),sectionDeclarations:structuredClone(subject.sectionDeclarations),assignments:structuredClone(subject.assignments),sourceReferences:sourceReferences(subject),functionalHash:functionalHash(subject),at,actor:actor.id});
+ s.history.push({revision:subject.revision,functionalVersion:subject.functionalVersion,functionalAuthorId:subject.functionalAuthorId,functional:structuredClone(subject.functional),sectionDeclarations:structuredClone(subject.sectionDeclarations),assignments:structuredClone(subject.assignments),sourceReferences:sourceReferences(subject),...(subject.contextProfile?{contextProfile:structuredClone(subject.contextProfile)}:{}),functionalHash:functionalHash(subject),at,actor:actor.id});
 }
 function newFunctionalVersion(s,actor,at,subject=s){remember(s,actor,at,subject);s.functionalVersion++;s.workflowState='draft';}
 function nextCriterionVersion(s,id,previous=0){const current=own(s.criterionEpochs,id)?s.criterionEpochs[id]:previous;const next=current+1;s.criterionEpochs[id]=next;return next;}
@@ -144,7 +146,7 @@ const FIELDS={
  functional:['functional','sectionDeclarations'],assignments:['functionalOwnerId','functionalApproverId','criterionReviewers'],answer:['questionId','answer','rationale'],
  'submit-review':[],'criterion-review':['criterionId','criterionVersion','subjectHash','decision','reason'],'functional-decision':['functionalVersion','functionalHash','decision','reason'],
  comment:['targetType','targetId','subjectHash','text','parentId'],'resolve-comment':['commentId','resolution'],handoff:['functionalVersion','functionalHash'],
- 'source-import':['sourceSnapshot','functional','initial'],'source-link-discovery':['sourceSnapshot','workItemId']
+ 'source-import':['sourceSnapshot','functional','initial'],'source-link-discovery':['sourceSnapshot','workItemId'],'context-profile':['profile']
 };
 export function applyAction(state,action,actor,users){
  actor=authenticated(actor,users);if(!plain(action)||!own(FIELDS,action.type))bad('Acción no admitida.');exact(action,['type','expectedRevision','clientRequestId',...FIELDS[action.type]]);uuid(action.clientRequestId);
@@ -153,7 +155,13 @@ export function applyAction(state,action,actor,users){
  if(receipt){if(receipt.type!==action.type||receipt.payloadHash!==payloadHash)fail(409,'idempotency-conflict','Solicitud repetida con contenido diferente.');return structuredClone(state);}
  if(!Number.isSafeInteger(action.expectedRevision)||action.expectedRevision!==state.revision)fail(409,'stale-revision','La versión cambió; conserva tu borrador y recarga.',state.revision);
  const s=structuredClone(state),at=new Date().toISOString();let resultId;
- if(action.type==='functional'){
+ if(action.type==='context-profile'){
+  if(!has(actor,'editor'))forbidden();
+  if(Buffer.byteLength(JSON.stringify(action))>16384)fail(413,'context-profile-input','El contexto supera 16 KiB.');
+  const profile=validateContextProfile(action.profile,{sources:contextSourceRecords(s),selectedSourceIds:getContextSelection(s).selectedSourceIds});
+  if(s.contextProfile&&hash(profile)===hash(contextProfileValues(s.contextProfile))){s.requestReceipts.push({actor:actor.id,clientRequestId:action.clientRequestId,type:action.type,payloadHash,revision:s.revision});return s;}
+  newFunctionalVersion(s,actor,at);s.contextProfile={schema:'onboarding.v4.context-profile.v1',version:(s.contextProfile?.version||0)+1,...profile,updatedBy:actor.id,updatedAt:at};s.functionalAuthorId=actor.id;
+ }else if(action.type==='functional'){
   if(!has(actor,'editor'))forbidden();const f=normalizeFunctional(s,action.functional,actor,users,at),d=normalizeDeclarations(action.sectionDeclarations??s.sectionDeclarations);installFunctional(s,f,d,actor,at);
  }else if(action.type==='assignments'){
   if(!has(actor,'coordinator'))forbidden();const owner=action.functionalOwnerId??s.assignments.functionalOwnerId,approver=action.functionalApproverId??s.assignments.functionalApproverId;
@@ -192,15 +200,16 @@ export function applyAction(state,action,actor,users){
  }else if(action.type==='handoff'){
   if(!has(actor,'editor')&&!has(actor,'coordinator'))forbidden();if(action.functionalVersion!==s.functionalVersion||action.functionalHash!==functionalHash(s))fail(409,'stale-subject','El funcional o su versión cambiaron.');if(!accepted(s,users))fail(409,'handoff-blocked','Se requiere aceptación funcional vigente.');
   resultId=randomUUID();const content={schema:'mobilityapps.onboarding.v4.handoff',id:resultId,caseId:s.id,functionalRevision:s.functionalVersion,functionalHash:action.functionalHash,preparedBy:actor.id,preparedAt:at,functional:structuredClone(s.functional),sectionDeclarations:structuredClone(s.sectionDeclarations),criteriaReviews:s.functional.criteria.map(c=>structuredClone(criterionReview(s,c))),functionalDecision:structuredClone(currentDecision(s)),sourceReferences:sourceReferences(s),limitations:['Aceptación documental interna; no aprobación de SPEC técnica ni cierre CP.','Análisis técnico, arquitectura, estimación y planificación pendientes.','No se ejecutó desarrollo, QA de software, publicación Azure ni despliegue.']};
-  const manifest=Object.fromEntries(['functional','sectionDeclarations','criteriaReviews','functionalDecision','sourceReferences','limitations'].map(k=>[k,hash(content[k])]));const payload={...content,manifest};s.handoffs.push({...payload,packageHash:hash(payload)});
+  if(s.contextProfile)content.contextProfile=structuredClone(s.contextProfile);
+  const manifest=Object.fromEntries(['functional','sectionDeclarations','criteriaReviews','functionalDecision','sourceReferences','limitations',...(s.contextProfile?['contextProfile']:[])].map(k=>[k,hash(content[k])]));const payload={...content,manifest};s.handoffs.push({...payload,packageHash:hash(payload)});
  }else if(action.type==='source-link-discovery'){
   if(!has(actor,'editor'))forbidden();const blocked=discoveryLinkBlocker(s,users);if(blocked)fail(409,blocked.code,blocked.message);
-  const source=action.sourceSnapshot;exact(source,['id','kind','version','sourceHash','retrievedAt','snapshot','sourceRefs']);identifier(source.id);
+  const source=action.sourceSnapshot;exact(source,['id','kind','version','sourceHash','retrievedAt','snapshot','sourceRefs','azureConnectionId']);identifier(source.id);if(source.azureConnectionId!==undefined)identifier(source.azureConnectionId);
   if(source.kind!=='azure'||!plain(source.snapshot)||source.sourceHash!==hash(source.snapshot)||source.snapshot.root?.id!==action.workItemId)bad('Fuente Azure o integridad inválida.');
   if(!Number.isSafeInteger(source.version)||source.version<1)bad('Versión de fuente inválida.');string(source.retrievedAt,'Fecha',{max:100,required:true});rows(source.sourceRefs||[],'Referencias',2000).forEach(ref=>string(ref,'Referencia',{max:1000,required:true}));
   s.sourceSnapshots.push({...structuredClone(source),origin:'discovery-link'});
  }else if(action.type==='source-import'){
-  if(!has(actor,'editor'))forbidden();const source=action.sourceSnapshot;exact(source,['id','kind','version','sourceHash','retrievedAt','snapshot','sourceRefs']);identifier(source.id);if(source.kind!=='azure'||!plain(source.snapshot)||source.sourceHash!==hash(source.snapshot))bad('Fuente Azure o integridad inválida.');if(!Number.isSafeInteger(source.version)||source.version<1)bad('Versión de fuente inválida.');string(source.retrievedAt,'Fecha',{max:100,required:true});rows(source.sourceRefs||[],'Referencias',2000).forEach(ref=>string(ref,'Referencia',{max:1000,required:true}));
+  if(!has(actor,'editor'))forbidden();const source=action.sourceSnapshot;exact(source,['id','kind','version','sourceHash','retrievedAt','snapshot','sourceRefs','azureConnectionId']);identifier(source.id);if(source.azureConnectionId!==undefined)identifier(source.azureConnectionId);if(source.kind!=='azure'||!plain(source.snapshot)||source.sourceHash!==hash(source.snapshot))bad('Fuente Azure o integridad inválida.');if(!Number.isSafeInteger(source.version)||source.version<1)bad('Versión de fuente inválida.');string(source.retrievedAt,'Fecha',{max:100,required:true});rows(source.sourceRefs||[],'Referencias',2000).forEach(ref=>string(ref,'Referencia',{max:1000,required:true}));
   if(!s.sourceSnapshots.some(x=>x.sourceHash===source.sourceHash)){
    if(s.sourceSnapshots.some(x=>x.id===source.id))bad('ID de fuente ya utilizado con otro contenido.');
    if(action.initial&&s.sourceSnapshots.length)bad('La importación inicial no reemplaza fuentes existentes.');

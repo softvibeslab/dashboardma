@@ -1,0 +1,111 @@
+Verificando gobierno del ecosistema: .
+Falta core: core/feature-lifecycle.md
+Falta core: core/principles.md
+Falta core: core/trust5-checklist.md
+Falta core: core/governance.md
+Falta core: core/raci.md
+Falta core: core/glossary.md
+Falta core: core/definition-of-ready-done.md
+Falta core: core/metrics.md
+Falta plantilla: templates/intake-template.md
+Falta plantilla: templates/srs-template.md
+Falta plantilla: templates/spec-template.md
+Falta plantilla: templates/implementation-plan-template.md
+Falta plantilla: templates/validation-report-template.md
+Falta plantilla: templates/closure-template.md
+Falta plantilla: templates/adr-template.md
+Falta plantilla: templates/decision-log-template.md
+Falta plantilla: templates/raci-template.md
+Falta plantilla: templates/risk-register-template.md
+Falta plantilla: templates/test-plan-template.md
+Falta plantilla: templates/threat-model-template.md
+Falta plantilla: templates/postmortem-template.md
+Falta plantilla: templates/ftd-template.md
+Falta extensibilidad: adapters/registry.yml
+Falta extensibilidad: adapters/_template.md
+Falta extensibilidad: onboarding/tooling-registry.yml
+Falta extensibilidad: layer-packs/_template/LAYER_PROFILE.yml
+Falta extensibilidad: layer-packs/_template/QUICKSTART.md
+Falta extensibilidad: layer-packs/_template/CHECKLISTS.md
+Falta extensibilidad: layer-packs/_template/DATABASE_CONTEXT.md
+Falta extensibilidad: prompts/neutral-agent-contract.md
+Falta extensibilidad: ai-specs/README.md
+Falta extensibilidad: ai-specs/mapping-cp0-cp5.md
+Falta extensibilidad: ai-specs/changes/_template/proposal.md
+Falta extensibilidad: ai-specs/changes/_template/design.md
+Falta extensibilidad: docs/README.md
+Falta extensibilidad: docs/project-isolation.md
+Falta extensibilidad: docs/verification-gates.md
+Falta extensibilidad: .cursor/rules/ecosystem-360.mdc
+Falta extensibilidad: docs/install-existing-project.md
+Falta extensibilidad: docs/quick-start.md
+Falta extensibilidad: docs/spec-driven-development.md
+Falta extensibilidad: docs/cp0-cp5-vs-ai-specs.md
+Falta extensibilidad: install/bootstrap-project.sh
+Falta extensibilidad: install/bootstrap-project.ps1
+Falta extensibilidad: install/verify-openapi.sh
+Falta extensibilidad: install/verify-openapi.ps1
+Falta extensibilidad: install/build-features-dashboard.sh
+Falta extensibilidad: install/build-features-dashboard.ps1
+Falta extensibilidad: install/templates/governance-check.product.yml
+Falta extensibilidad: examples/stack-guides/README.md
+Falta extensibilidad: templates/stack-guide-template.md
+Falta extensibilidad: rules-neutral/workflow-lanes.md
+Falta extensibilidad: rules-neutral/workflow-tdd.md
+Falta extensibilidad: skills-neutral/ftd.md
+Falta extensibilidad: skills-neutral/enrich.md
+Falta extensibilidad: skills-neutral/test-plan.md
+Falta extensibilidad: skills-neutral/qa-validate.md
+Falta extensibilidad: skills-neutral/ui-from-design.md
+Falta extensibilidad: templates/story-enrichment-template.md
+Falta extensibilidad: skills-neutral/estimate.md
+Falta extensibilidad: skills-neutral/document.md
+Falta extensibilidad: rules-neutral/workflow-ready.md
+Falta extensibilidad: install/verify-story.sh
+Falta extensibilidad: install/verify-story.ps1
+Falta extensibilidad: docs/story-readiness.md
+Falta extensibilidad: install/hermes-enrich.sh
+Falta extensibilidad: install/hermes-enrich.ps1
+Falta extensibilidad: install/setup-hermes.sh
+Falta extensibilidad: install/setup-hermes.ps1
+Falta extensibilidad: install/configure-knowledge.sh
+Falta extensibilidad: install/configure-knowledge.ps1
+Falta extensibilidad: docs/hermes-integration.md
+Falta extensibilidad: docs/work-lanes.md
+Validando iniciativa: work/features/2026-12-03-meeting-contributions
+Strict: la historia work/stories/2026-12-03-meeting-contributions.md no esta LISTA para desarrollo:
+  FALTA: punto abierto bloqueante sin resolver: Q-03 (Cronograma general y regla dependencias 5%)
+  FALTA: punto abierto bloqueante sin resolver: Q-04 (Aprobar contrato delegado del mismo tenant)
+  FALTA: punto abierto bloqueante sin resolver: Q-05 (Aprobar acceso limitado propuesto)
+  FALTA: punto abierto bloqueante sin resolver: Q-06 (Aprobar CP2, escenarios y datos propuestos)
+  FALTA: Readiness es "en revision"; debe ser LISTA (solo tras la aprobacion del PO)
+  FALTA: Estado del diseno es "borrador"; debe ser Aprobado o No aplica
+  FALTA: criterio AC-01 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-02 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-03 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-04 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-05 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-06 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-07 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-08 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-09 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-10 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-11 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: criterio AC-12 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: ningun criterio de aceptacion fue Aceptado por el PO
+  FALTA: escenario ESC-01 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-02 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-03 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-04 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-05 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-06 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-07 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-08 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-09 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-10 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-11 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: escenario ESC-12 con Estado PO "pendiente" (debe ser Aceptado o Descartado)
+  FALTA: Decision del PO es "pendiente"; debe ser Aprobada
+  FALTA: falta quien aprobo (nombre y rol)
+  FALTA: fecha de aprobacion invalida: "-" (yyyy-mm-dd)
+RESULTADO: gobierno INCOMPLETO.

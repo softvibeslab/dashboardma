@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="770" viewBox="0 0 1120 770" role="img" aria-labelledby="title desc"><title id="title">Contexto y fuentes: wireframe propuesto</title><desc id="desc">Vista de escritorio del contexto comercial, fuentes y lectura real, con tarjeta móvil de una fuente. Datos sintéticos.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#263445;font-size:16px}.small{font-size:13px;fill:#596679}.title{font-size:25px;font-weight:bold}.label{font-size:14px;font-weight:bold}.green{fill:#21634e}.amber{fill:#8b5e08}</style>
+<rect width="1120" height="770" fill="#f4f6f8"/><text x="32" y="42" class="small">DISEÑO PROPUESTO · DATOS SINTÉTICOS · CP2 PENDIENTE</text>
+<rect x="28" y="64" width="770" height="670" rx="12" fill="white" stroke="#ccd6e0"/>
+<text x="52" y="104" class="title">Caso ejemplo · Descubrimiento</text><text x="52" y="133" class="small">Sin Azure · Coordinación: Persona A · Contexto por revisar</text>
+<path d="M28 154H798" stroke="#d7dfe7"/><text x="52" y="184" class="green">Contexto</text><text x="163" y="184">Preguntas</text><text x="289" y="184">Funcional</text><text x="421" y="184">Planeación</text><text x="565" y="184">Reporte</text>
+<text x="52" y="227" class="label">Propósito</text><rect x="52" y="240" width="345" height="43" rx="6" fill="#f7f9fb" stroke="#cbd5df"/><text x="66" y="267">Adaptar producto existente ▾</text>
+<text x="421" y="227" class="label">Relación</text><rect x="421" y="240" width="345" height="43" rx="6" fill="#f7f9fb" stroke="#cbd5df"/><text x="435" y="267">Prospecto ▾</text>
+<text x="52" y="313" class="label">Producto / versión de referencia</text><rect x="52" y="326" width="714" height="43" rx="6" fill="#f7f9fb" stroke="#cbd5df"/><text x="66" y="353">Producto de ejemplo · versión por confirmar</text>
+<rect x="52" y="391" width="714" height="53" rx="6" fill="#fff4db"/><text x="68" y="414" class="amber">Falta evidencia del comportamiento actual del producto.</text><text x="68" y="434" class="small">Selecciona una fuente de referencia; no se presupone desarrollo desde cero.</text>
+<text x="52" y="482" class="label">Fuentes del expediente</text><text x="52" y="508" class="small">Extraer un archivo y leerlo con Hermes son estados distintos.</text>
+<rect x="52" y="526" width="714" height="66" rx="5" fill="#f2f7f4"/><text x="66" y="551">Requerimiento de ejemplo.pdf</text><text x="66" y="575" class="small">Extraído completo · Seleccionado · Leído por Hermes · v1</text><text x="666" y="563" class="green">Ver fuente</text>
+<rect x="52" y="604" width="714" height="66" rx="5" fill="#fff9ed"/><text x="66" y="629">Documento colaborativo</text><text x="66" y="653" class="small">Requiere acceso · No leído · Original conservado</text><text x="645" y="641" class="amber">Conectar</text>
+<rect x="590" y="686" width="176" height="32" rx="6" fill="#21634e"/><text x="611" y="707" style="fill:white;font-size:14px">Guardar contexto</text>
+<text x="834" y="90" class="label">MÓVIL · MIS FUENTES</text><rect x="824" y="110" width="266" height="506" rx="20" fill="white" stroke="#b9c7d3" stroke-width="2"/>
+<text x="844" y="149" style="font-weight:bold">Caso ejemplo</text><text x="844" y="175" class="small">Contexto · Adaptación</text><path d="M824 194H1090" stroke="#d7dfe7"/>
+<text x="844" y="227" class="label">Fuentes: 2</text><text x="844" y="250" class="small">1 leída · 1 requiere acceso</text><rect x="840" y="272" width="234" height="181" rx="8" fill="#fff9ed"/>
+<text x="853" y="301">Documento colaborativo</text><text x="853" y="331" class="amber">Requiere acceso</text><text x="853" y="355" class="small">El contenido no está disponible.</text><text x="853" y="377" class="small">No cuenta como fuente leída.</text><rect x="852" y="399" width="205" height="35" rx="6" fill="#21634e"/><text x="901" y="422" style="fill:white">Conectar</text>
+<text x="844" y="486" class="small">Los permisos se solicitan al</text><text x="844" y="506" class="small">conectar la cuenta corporativa.</text><text x="844" y="552" class="green">Ver historial de la fuente →</text>
+</svg>

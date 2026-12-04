@@ -63,7 +63,7 @@ test('guide_azure_lookup_parses_id_and_links_and_rejects_foreign',async t=>{
  const f=await fixture(t);
  let r=await f.req('/guide/azure/lookup',{method:'POST',who:'dev',body:{input:'901'}});
  assert.equal(r.status,200,JSON.stringify(r.body));assert.equal(r.body.kind,'id');
- assert.deepEqual(r.body.items,[{id:901,title:'Fuente sintética Azure',project:'agileNestCorp',importAllowed:true,existingCaseId:null}]);
+ assert.deepEqual(r.body.items,[{id:901,title:'Fuente sintética Azure',project:'agileNestCorp',target:{connectionId:'legacy',organization:'https://dev.azure.com/MobileappsAmerica',project:'agileNestCorp',workItemId:901},importAllowed:true,existingCaseId:null}]);
  r=await f.req('/guide/azure/lookup',{method:'POST',who:'dev',body:{input:'https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/edit/901'}});
  assert.equal(r.body.kind,'link');assert.deepEqual(r.body.items.map(i=>i.id),[901]);
  r=await f.req('/guide/azure/lookup',{method:'POST',who:'dev',body:{input:'sintética'}});

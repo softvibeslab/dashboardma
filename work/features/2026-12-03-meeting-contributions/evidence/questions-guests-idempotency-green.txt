@@ -1,0 +1,17 @@
+✔ v2 external directory is explicit and preserves legacy identity fingerprint (1.384084ms)
+✔ guest tokens are hashed one-time-visible and reveal only assigned questions (26.326125ms)
+✔ guest drafts stay private and submission is attributed pending review with version guards (31.306916ms)
+✔ revocation, rotation, disabling and reassignment cut access on the next request (54.283958ms)
+✔ coordination only grants named active external people and preserves functional version (0.898542ms)
+✔ rotated and expired invitations invalidate previously exchanged sessions (42.875333ms)
+✔ invitation revocation UUID cannot be reused to revoke a different link (26.024875ms)
+✔ guest HTTP session has a restricted cookie and cannot enter the internal API (86.540375ms)
+✔ guest browser scopes questions saves drafts submits review and preserves edits on conflict (694.673792ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 765.667833

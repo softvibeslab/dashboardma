@@ -150,7 +150,7 @@ export function composeDiscoveryData(state,{analysis={},generatedAt=new Date()}=
  return {
   generated:`${fecha} ${pad(generatedAt.getHours())}:${pad(generatedAt.getMinutes())}`,
   story:{
-   id:azureId!=null?`HU ${azureId}`:'HU —',title,lane:'Carril Descubrimiento · propuesta sin aprobar',
+   id:azureId!=null?`HU ${azureId}`:'HU —',title,lane:azureId!=null?'Carril Descubrimiento · propuesta sin aprobar':'Carril Descubrimiento · sin Azure · propuesta sin aprobar',
    readiness:'EN REVISION',solicitante:person(fields['System.CreatedBy'])||'Equipo del cliente',
    po:text(fx.po)||'Pendiente de nombrar',fecha,design:text(fx.design)||'No registrado',
    designNote:text(fx.designNote)||undefined,decision_po:'Pendiente',

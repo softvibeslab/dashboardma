@@ -1,0 +1,15 @@
+V4 browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-team-browser-WUkGiV
+✔ V4 real-browser team flow: separate cases, functional editing, questions, independent review, handoff, conflict and mobile (2831.413417ms)
+✔ question workspace offers scoped reword document review dates and independent delivery status (8.674416ms)
+✔ deadline filters keep only matching questions (0.345291ms)
+✔ collaboration selector offers active directory contacts and invitation only for saved assignments (0.252792ms)
+✔ review filter and editor dismissal remain available independently of answer ownership (0.238875ms)
+✔ manual workspace preserves the legacy answer action until explicitly managed (0.188458ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2895.01175
