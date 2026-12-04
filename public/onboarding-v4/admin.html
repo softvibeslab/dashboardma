@@ -7,6 +7,7 @@
   <title>Configuración · Enriquecimiento automático · MobilityApps V4</title>
   <link rel="stylesheet" href="__V4_BASE__/styles.css">
   <script type="module" src="__V4_BASE__/admin.js"></script>
+  <script type="module" src="__V4_BASE__/admin-azure.js"></script>
 </head>
 <body>
   <main class="login" id="admin-root" data-base="__V4_BASE__">
@@ -17,5 +18,11 @@
     <div id="admin-status" class="loading">Cargando configuración…</div>
     <div id="admin-app" hidden></div>
   </main>
+  <section class="login azure-admin" id="azure-admin" data-base="__V4_BASE__" hidden aria-labelledby="azure-admin-title">
+    <p class="eyebrow">Onboarding V4 · Administración</p>
+    <h2 id="azure-admin-title">Conexión con Azure DevOps</h2>
+    <p class="hint">Crea un link de un solo uso para que quien administra Azure pegue los tokens de lectura. El token no se puede volver a ver; solo su estado.</p>
+    <div id="azure-admin-body"></div>
+  </section>
 </body>
 </html>

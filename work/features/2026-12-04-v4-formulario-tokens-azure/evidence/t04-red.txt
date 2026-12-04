@@ -1,0 +1,69 @@
+✖ admin creates a token link; the public page explains, validates, saves and is responsive (11775.05575ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11883.567
+
+✖ failing tests:
+
+test at test/v4-azure-token-browser.test.js:11:1
+✖ admin creates a token link; the public page explains, validates, saves and is responsive (11775.05575ms)
+  Error: Browser wait: !!document.querySelector("#azure-admin:not([hidden]) [data-azure-org=mobilityappsinc]")
+  ONBOARDING V4 · ADMINISTRACIÓN
+  
+  Enriquecimiento automático
+  
+  Disparo inicial al importar de Azure: flag, preset de etapas y topes de consumo. Acceso restringido a la allowlist del servidor.
+  
+  Disparo automático
+  Apagado
+  Disparar el enriquecimiento inicial automáticamente al importar de Azure
+  Tope de corridas por importación
+  Tope de corridas por día
+  Presets de etapas
+  Agregar preset
+  
+  Solo un preset está activo; sus etapas y modo definen qué corre tras cada import.
+  
+  full
+  Preset activo
+  Quitar
+  Nombre
+  Modo
+  Enriquecimiento completo (etapas seleccionadas)
+  Solo diagnóstico contextual
+  Etapas del Ecosistema 360
+  Necesidad y resultado
+  Alcance y recorrido
+  Reglas y referencias
+  Criterios y escenarios
+  Contexto de negocio
+  Calidad y seguridad
+  Implementación y relevo
+  Preguntas por área
+  Historial de cambios
+  Revisión 0
+  
+  Sin cambios registrados todavía.
+  
+  Guardar configuración
+  Volver al espacio del equipo
+  Indicadores de consumo
+  Actualizar
+  Tokens totales (entrada + salida)
+  0
+  Promedio por importación
+  0
+  Corridas hoy vs tope
+  0 / 100
+  
+  Todavía no hay importaciones con consumo registrado.
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-azure-tokens/test/v4-azure-token-browser.test.js:23:132)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-azure-tokens/test/v4-azure-token-browser.test.js:37:51)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

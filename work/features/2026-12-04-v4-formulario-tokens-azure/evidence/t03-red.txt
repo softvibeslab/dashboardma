@@ -1,0 +1,62 @@
+✖ restart rebuilds the connection without calling Azure and recalculates readers for new identities (69.50825ms)
+✔ a different key marks stored tokens unreadable without breaking V4 (16.666916ms)
+✖ runtime reads V4_SECRETS_KEY as 32 base64 bytes and refuses a malformed key (0.319041ms)
+✖ createV4ServerFromEnv wires the token form with the private key and the current token as legacy (5.126ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 192.563458
+
+✖ failing tests:
+
+test at test/v4-azure-token-boot.test.js:19:1
+✖ restart rebuilds the connection without calling Azure and recalculates readers for new identities (69.50825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  403 !== 200
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-azure-tokens/test/v4-azure-token-boot.test.js:27:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 403,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-azure-token-boot.test.js:41:1
+✖ runtime reads V4_SECRETS_KEY as 32 base64 bytes and refuses a malformed key (0.319041ms)
+  TypeError: Cannot read properties of undefined (reading 'equals')
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-azure-tokens/test/v4-azure-token-boot.test.js:43:80)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at test/v4-azure-token-boot.test.js:48:1
+✖ createV4ServerFromEnv wires the token form with the private key and the current token as legacy (5.126ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-azure-tokens/test/v4-azure-token-boot.test.js:54:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

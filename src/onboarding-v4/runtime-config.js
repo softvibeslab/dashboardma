@@ -1,3 +1,9 @@
+function secretsKey(value){
+  if(!String(value||'').trim())return null;
+  const key=Buffer.from(String(value).trim(),'base64');
+  if(key.length!==32||key.toString('base64')!==String(value).trim())throw Error('V4_SECRETS_KEY debe ser base64 de 32 bytes.');
+  return key;
+}
 /** Resolve an explicit environment projection; never read files or scan the host. */
 export function resolveV4Runtime(env = {}) {
   const owns = name => Object.prototype.hasOwnProperty.call(env, name);
@@ -24,6 +30,8 @@ export function resolveV4Runtime(env = {}) {
     adminAllowlist: own('V4_ADMIN_ALLOWLIST', '').split(',').map(v=>v.trim()).filter(Boolean),
     // Lectores de la organización (ADR-014): tenant corporativo y dominios de correo; sin ellos, solo identidades V4.
     orgAccess: {tenantId: own('V4_ORG_TENANT_ID', '').trim(), domains: own('V4_ORG_EMAIL_DOMAINS', '').split(',').map(d=>d.trim().toLowerCase().replace(/^@/,'')).filter(Boolean)},
+    // Llave de cifrado de tokens Azure (ADR-015): base64 de 32 bytes; vacía = función apagada; mal formada = error de configuración.
+    secretsKey: secretsKey(own('V4_SECRETS_KEY', '')),
     authMode: own('V4_AUTH_MODE', 'sso'),
     sessionSecret: own('SESSION_SECRET', ''),
     publicOrigin: select('PUBLIC_ORIGIN'),

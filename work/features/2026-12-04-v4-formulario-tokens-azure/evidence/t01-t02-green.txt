@@ -1,0 +1,15 @@
+✔ only V4 admins create, list and revoke token links; the link is shown once (55.878417ms)
+✔ public page shows instructions for a live link and the same unavailable answer otherwise (34.939042ms)
+✔ without V4_SECRETS_KEY the feature is unavailable and nothing is stored (4.673083ms)
+✔ a valid token connects the organization without restart, keeps legacy cases and consumes the link (94.254667ms)
+✔ rejected tokens explain the concrete error, store nothing and keep the link; five failures block it (22.898417ms)
+✔ an invalid replacement keeps the current token; a valid one replaces it (BR-09) (16.18275ms)
+✔ concurrent submissions on the same link are refused while one is in flight (58.235916ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 303.081666

@@ -164,3 +164,5 @@ input[type=radio]{width:17px;height:17px;accent-color:var(--green);flex-shrink:0
 
 /* Enlace «Accesos a reportes» en la navegación (feature 2026-12-04-v4-accesos-reportes). */
 a.nav-item{text-decoration:none}
+/* Feature 2026-12-04-v4-formulario-tokens-azure: sección de tokens Azure en /admin. */
+.azure-admin{margin-top:0;margin-bottom:65px}.azure-orgs,.azure-links{list-style:none;padding:0;margin:14px 0}.azure-orgs li,.azure-links li{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}.azure-links li .button{align-self:flex-start;margin-top:4px}.azure-link-form{display:grid;gap:14px;margin:18px 0}.azure-link-url{display:block;margin:8px 0;padding:8px;background:#fff;border-radius:6px;font-size:11px;overflow-wrap:anywhere;word-break:break-all}

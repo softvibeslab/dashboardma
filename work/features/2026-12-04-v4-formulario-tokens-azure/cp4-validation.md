@@ -1,0 +1,37 @@
+# CP4 · Validación
+
+**Historia:** `work/stories/2026-12-04-v4-formulario-tokens-azure.md` (LISTA, `verify-story` OK)
+
+## Evidencia RED → GREEN
+
+| Tarea | Fase | Comando | Resultado observado |
+|---|---|---|---|
+| T01 | RED | `node --test test/v4-azure-token-links.test.js` | 0/3 con stub: rutas `/api/admin/azure-credentials*` y `/azure-token/*` responden 404 (esperado 403/200). `evidence/t01-red.txt` |
+| T01 | GREEN | `node --test test/v4-azure-token-links.test.js test/v4-azure-token-save.test.js` | 3/3. `evidence/t01-t02-green.txt` |
+| T02 | RED | `node --test test/v4-azure-token-save.test.js` | 0/4: no se puede crear el link (`url` indefinida). `evidence/t02-red.txt` |
+| T02 | GREEN | mismo comando que T01 GREEN | 4/4 (tras D-03). `evidence/t01-t02-green.txt` |
+| T03 | RED | `node --test test/v4-azure-token-boot.test.js` | 1/4: `nueva` recibe 403 (ver D-04); `secretsKey` indefinida; `createV4ServerFromEnv` sin formulario (`enabled:false`). `evidence/t03-red.txt` |
+| T03 | GREEN | mismo comando | 4/4: reinicio sin llamadas a Azure, lectores recalculados, llave distinta → `unreadable`, llave mal formada rechazada. `evidence/t03-green.txt` |
+| T04 | RED | `node --test test/v4-azure-token-browser.test.js` | 0/1: `Browser wait: #azure-admin:not([hidden]) [data-azure-org=mobilityappsinc]` (no existe la sección). `evidence/t04-red.txt` |
+| T04 | GREEN | `V4_SCREENSHOT_DIR=… node --test test/v4-azure-token-browser.test.js` | 1/1: admin crea link, página pública con instrucciones, campos `password`, guarda uno válido y reporta uno rechazado, campos borrados, 1440 y 390 px sin desborde, sin excepciones. Capturas en `evidence/screenshots/`. `evidence/t04-green.txt` |
+
+## Correcciones de expectativa
+
+- D-03: T02 leía `cases` en lugar de `items` en `/api/cases`.
+- D-04: AC-12 se verifica con la lectura Azure de la identidad nueva; la visibilidad de un caso concreto sigue la regla existente.
+
+## Cobertura AC
+
+| AC | Prueba |
+|---|---|
+| AC-01, AC-02 | `v4-azure-token-links` (1), `v4-azure-token-browser` |
+| AC-03, AC-04 | `v4-azure-token-links` (2), `v4-azure-token-browser` |
+| AC-05, AC-10 | `v4-azure-token-save` (1) |
+| AC-06, AC-07 | `v4-azure-token-save` (2) |
+| AC-08 | `v4-azure-token-save` (1) |
+| AC-09 | `v4-azure-token-save` (1, 2, 3), `v4-azure-token-browser` |
+| AC-11, AC-12 | `v4-azure-token-boot` (1) |
+| AC-13 | `v4-azure-token-links` (3), `v4-azure-token-boot` (2, 4) |
+| BR-09 | `v4-azure-token-save` (3) |
+| D-01 | `v4-azure-token-save` (3) |
+| D-02 | `v4-azure-token-save` (2) |

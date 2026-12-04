@@ -1,0 +1,36 @@
+/* Feature 2026-12-04-v4-formulario-tokens-azure: página pública de carga de tokens. Autónoma (sin styles.css). */
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f9;color:#1d2433;font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.token-page{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:#5b6475;margin:0 0 6px}
+h1{font-size:24px;line-height:1.25;margin:0 0 10px}
+h2{font-size:16px;margin:0 0 12px}
+h3{font-size:14px;margin:0 0 6px}
+.lead{color:#3b4456;margin:0 0 8px}
+.expires{font-size:12px;color:#5b6475;margin:0 0 16px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:12px;padding:20px;margin-top:16px}
+.steps{padding-left:20px;margin:0}
+.steps li{margin-bottom:8px;overflow-wrap:anywhere}
+.steps ul{margin:6px 0 0;padding-left:18px}
+code{background:#eef1f6;border-radius:4px;padding:1px 5px;font-size:13px}
+a{color:#1f4fb5;overflow-wrap:anywhere}
+.note{font-size:12px;color:#5b6475;margin:12px 0 0}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;margin-bottom:4px}
+.field small{display:block;color:#5b6475;font-size:12px;margin-bottom:6px;overflow-wrap:anywhere}
+.field .row{display:flex;gap:8px}
+.field input{flex:1;min-width:0;padding:10px 12px;border:1px solid #c7cdd8;border-radius:8px;font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+.field input:focus{outline:2px solid #1f4fb5;outline-offset:1px}
+button{padding:10px 16px;border-radius:8px;border:1px solid #1f4fb5;background:#1f4fb5;color:#fff;font-weight:600;cursor:pointer}
+button.secondary{background:#fff;color:#1f4fb5}
+button:disabled{opacity:.6;cursor:wait}
+.message{min-height:20px;font-size:13px;margin:10px 0 0}
+.message.error{color:#9d2f1f}
+.results{list-style:none;padding:0;margin:8px 0 0}
+.results li{padding:10px 12px;border-radius:8px;margin-top:8px;overflow-wrap:anywhere}
+.results li.ok{background:#e9f6ee;border:1px solid #b9e0c6}
+.results li.error{background:#fbeeec;border:1px solid #efc9c2}
+.done{margin-top:14px;padding:14px;border-radius:8px;background:#e9f6ee;border:1px solid #b9e0c6}
+.security ul{margin:0;padding-left:18px}
+.security li{margin-bottom:6px}
+@media (max-width:480px){.token-page{padding:24px 14px 40px}h1{font-size:20px}.card{padding:16px}.field .row{flex-direction:column}}
