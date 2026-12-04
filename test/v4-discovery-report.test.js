@@ -12,6 +12,7 @@ import {EcosystemService} from '../src/onboarding-v4/ecosystem-service.js';
 import {DiscoveryReportService} from '../src/onboarding-v4/discovery-report.js';
 import {createV4Server} from '../src/onboarding-v4/server.js';
 import {users as baseUsers,actor} from '../test-support/v4-fixture.js';
+import {syntheticAnalysis,caseWithAzure,readEmbeddedData} from '../test-support/v4-discovery-fixture.js';
 
 // Feature 2026-12-03-v4-reporte-descubrimiento — agente Hermes que genera y publica el
 // Reporte de descubrimiento en /dashboard/enrich/<id azure>/ tras la sesión corporativa.
@@ -21,7 +22,12 @@ const method={metadata:()=>({schema:'ecosystem.methodology.v1',version:1,reposit
 const directory={schema:'onboarding.v4.team-directory.v1',revision:1,areas:[{id:'qa',name:'QA'},{id:'product',name:'Producto'}],memberships:[{actorId:'ba',areaIds:['product'],primaryAreaId:'product'},{actorId:'qa',areaIds:['qa'],primaryAreaId:'qa'}]};
 
 function generated(payload){
- if(payload.intent==='ask')return {text:'Resumen ejecutivo sintético: la exhibición de productos ordena el catálogo del promotor.',operations:[],citations:[payload.context.sources[0].id],toolTrace:[{status:'executed',sourceIds:payload.context.sources.map(s=>s.id)}],profile:{profileId:'onboarding-v4',profileRevision:'synthetic-native'},coverage:payload.context.coverage};
+ if(payload.intent==='ask'){
+  const prompt=JSON.parse(payload.text);
+  const section=syntheticAnalysis[prompt.seccion];
+  assert.ok(section,'sección de análisis conocida: '+prompt.seccion);
+  return {text:JSON.stringify(section),operations:[],citations:[payload.context.sources[0].id],toolTrace:[{status:'executed',sourceIds:payload.context.sources.map(s=>s.id)}],profile:{profileId:'onboarding-v4',profileRevision:'synthetic-native'},coverage:payload.context.coverage};
+ }
  const prompt=JSON.parse(payload.documentary?.prompt||payload.diagnosis?.prompt||payload.text),stage=prompt.stage,ref=payload.context.sources[0].id,operations=[];
  const op=(field,value,extra={})=>operations.push({op:'set',field,value,evidenceRefs:[ref],explanation:'Propuesta sintética sustentada.',...extra});
  if(stage==='functional-overview'){op('title','Exhibición de productos enriquecida');op('initiative','Piloto retail');op('need','Exhibir productos del catálogo con existencias.');}
@@ -37,13 +43,6 @@ function generated(payload){
  return {...base,text:'Propuesta sintética '+stage,operations,citations:[ref]};
 }
 
-function caseWithAzure(){
- const snapshot={organization:'https://dev.azure.com/MobileappsAmerica',project:'agileNestCorp',root:{id:3675,rev:2,fields:{'System.TeamProject':'agileNestCorp','System.Title':'Exhibición de productos','System.Description':'Como promotor quiero exhibir productos del catálogo con existencias visibles para decidir el acomodo.'},comments:{items:[{id:1,version:1,text:'El acomodo cambia por temporada.'}]},attachments:[],relations:[]},children:[]};
- const state=createCase({id:randomUUID(),title:'Exhibición de productos',actor:actor('ba'),clientRequestId:randomUUID(),payloadHash:'synthetic'});
- state.functional.title='Exhibición de productos';state.functional.need='Exhibir productos del catálogo.';
- state.sourceSnapshots=[{id:`AZ-3675-r2-${hash(snapshot).slice(0,12)}`,kind:'azure',version:1,sourceHash:hash(snapshot),retrievedAt:new Date().toISOString(),snapshot,sourceRefs:[]}];
- return state;
-}
 
 async function fixture(t,{profileAvailable=true}={}){
  const dataDir=await mkdtemp(path.join(os.tmpdir(),'v4-discovery-')),store=new CaseStore({dataDir}),catalog=new KnowledgeCatalog();
@@ -79,13 +78,21 @@ test('discovery_report_generates_publishes_and_records_visible_stages',async t=>
  for(const stage of entry.stages)assert.equal(stage.status,'completed',stage.id);
  const html=await readFile(path.join(f.dataDir,'published-reports','3675','index.html'),'utf8');
  assert.ok(html.startsWith('<!doctype html'),'HTML autocontenido');
- assert.ok(html.includes('Resumen ejecutivo'),'resumen ejecutivo presente');
- assert.ok(html.includes('Resumen ejecutivo sintético'),'la redacción de Hermes entra al reporte');
- assert.ok(html.includes('Propuesto IA'),'el contenido propuesto queda marcado, no aprobado');
- assert.ok(html.includes('Filtrar catálogo por existencia.'),'criterios propuestos del ecosistema');
- assert.ok(html.includes('¿Qué pasa cuando no hay existencias?'),'preguntas abiertas visibles');
- assert.ok(html.includes('Fuentes'),'inventario de fuentes');
- assert.ok(!html.includes('<script'),'sin scripts');
+ // Paridad con la plantilla de enrich/sfa: dashboard interactivo de pestañas con DATA embebido.
+ assert.ok(html.includes('id="tabs"'),'navegación de pestañas de la plantilla');
+ assert.ok(html.includes('Documento de requerimientos'),'pestaña del documento de requerimientos');
+ assert.ok(html.includes('<title>Reporte de descubrimiento — Exhibición de productos'),'título renderizado');
+ const data=readEmbeddedData(html);
+ assert.ok(data.story.summary.includes('Resumen ejecutivo sintético'),'la redacción de Hermes entra al reporte');
+ assert.equal(data.story.ac[0]['Estado PO'],'Propuesto IA','criterios marcados como propuesta, no aprobación');
+ assert.equal(data.story.esc[0].ID,'ESC-01','escenarios de prueba propuestos');
+ assert.ok(data.story.ds.length&&data.story.nfr.length&&data.story.risks.length,'datos de prueba, NFR y riesgos');
+ assert.ok(data.story.epics.length&&data.story.roles.length&&data.story.integrations.length,'épicas, roles e integraciones');
+ assert.ok(data.story.questions.some(q=>q['Pregunta o supuesto'].includes('¿Qué pasa cuando no hay existencias?')),'preguntas abiertas visibles');
+ assert.ok(data.wbs.some(w=>w.leaf&&Number(w.hours)>0),'desglose propuesto con horas');
+ assert.ok(data.phases.length&&data.tdd.length,'fases y pares TDD propuestos');
+ assert.ok(data.sources.some(s=>/3675/.test(s)),'inventario de fuentes del requerimiento');
+ assert.ok(data.cps.length>=3,'ruta del descubrimiento visible');
  // Idempotencia: el mismo clientRequestId no duplica ni re-publica.
  const replay=await f.reports.generate(f.id,actor('ba'),{clientRequestId:started.report.requestId});
  assert.equal(replay.replay,true);
@@ -103,7 +110,41 @@ test('discovery_report_publishes_with_pending_summary_when_hermes_down',async t=
  assert.equal(redactar.status,'skipped');
  assert.equal(redactar.reason,'profile-unavailable');
  const html=await readFile(path.join(f.dataDir,'published-reports','3675','index.html'),'utf8');
- assert.ok(/Resumen ejecutivo[\s\S]{0,400}pendiente/i.test(html),'resumen marcado pendiente');
+ const data=readEmbeddedData(html);
+ assert.ok(/pendiente/i.test(data.story.summary),'resumen marcado pendiente');
+ // Sin Hermes la página sale igual con lo que el caso sí tiene (base del expediente).
+ assert.ok(data.story.ac.length>=1,'criterios base del caso presentes');
+ assert.deepEqual(data.wbs,[],'sin plan inventado cuando no hubo análisis');
+});
+
+test('discovery_data_composes_every_field_the_template_needs',async()=>{
+ const {composeDiscoveryData,renderDiscoveryPage}=await import('../src/onboarding-v4/discovery-data.js');
+ const state=caseWithAzure();
+ state.functional.criteria=[{id:'AC-1',text:'Exhibir productos con existencia.',expectedOutcome:'Catálogo visible.',sourceRefs:[]}];
+ state.functional.questions=[{id:'Q-1',text:'¿Qué pasa sin existencias?',blocking:true,answer:''}];
+ state.functional.businessRules=['Solo productos con existencia'];
+ const data=composeDiscoveryData(state,{analysis:{}});
+ const S=data.story;
+ for(const k of ['id','title','lane','readiness','solicitante','po','fecha','design','summary','statement','role'])assert.equal(typeof S[k],'string',k);
+ for(const k of ['epics','excluded','integrations','roles','rules','nfr','risks','ac','esc','ds','coverage','tests','questions','designScreens','revisions'])assert.ok(Array.isArray(S[k]),'story.'+k);
+ assert.ok(Array.isArray(S.flow.main)&&Array.isArray(S.flow.alt),'flow');
+ assert.ok(S.questionAreas&&typeof S.questionAreas==='object','questionAreas');
+ for(const k of ['wbs','cps','tdd','todo','sources'])assert.ok(Array.isArray(data[k]),k);
+ assert.ok(Array.isArray(data.fase6.planning)&&Array.isArray(data.fase6.gate)&&typeof data.fase6.status==='string','fase6');
+ assert.ok(data.areas&&data.phaseNames&&data.texts&&data.doc&&data.next,'objetos de la plantilla');
+ assert.equal(data.verify.ran,false);
+ assert.equal(data.board,null);assert.equal(data.docVersions,null);assert.equal(data.v4Case,null);
+ assert.ok(data.cps.length>=3&&data.cps.every(c=>Array.isArray(c.gate)),'ruta con gates');
+ assert.ok(data.next.items.some(i=>/dev\.azure\.com/.test(i.href||'')),'link al work item de Azure');
+ // El funcional del caso llega a la base aunque no haya análisis de Hermes.
+ assert.ok(S.ac.some(a=>a['Criterio (Dado / Cuando / Entonces)'].includes('Exhibir productos con existencia')),'base de criterios del caso');
+ assert.ok(S.rules.some(r=>r.Regla.includes('Solo productos con existencia')),'reglas base del caso');
+ assert.ok(S.questions.some(q=>q.Bloquea==='Sí'&&q.Estado==='Abierta'),'preguntas base del caso');
+ // Render: inyección segura — un solo </script> (el de la plantilla) aunque los datos lo traigan.
+ state.functional.need='Cierra </script><script>alert(1)</script> la etiqueta.';
+ const html=renderDiscoveryPage(composeDiscoveryData(state,{analysis:{}}));
+ assert.equal(html.split('</script>').length-1,1,'solo el cierre de script de la plantilla');
+ assert.ok(html.includes('__TITLE__')===false&&html.includes('__DOC_HEADER__')===false&&html.includes('__DOC_VERSION__')===false,'placeholders resueltos');
 });
 
 test('report_requires_editor_and_azure_source',async t=>{
@@ -129,6 +170,8 @@ test('published_report_is_served_behind_session_with_exact_ids',async t=>{
  const ok=await fetch(origin+'/dashboard/enrich/3675/',{headers:{cookie}});
  assert.equal(ok.status,200);
  assert.ok((ok.headers.get('content-type')||'').startsWith('text/html'));
+ // La plantilla interactiva necesita su script inline; todo lo demás sigue cerrado.
+ assert.ok((ok.headers.get('content-security-policy')||'').includes("script-src 'unsafe-inline'"),'CSP permite el script de la plantilla');
  assert.ok((await ok.text()).includes('Reporte sintético 3675'));
  // Solo ids numéricos exactos y publicados; nada de recorrer el disco.
  assert.equal((await fetch(origin+'/dashboard/enrich/9999/',{headers:{cookie}})).status,404);

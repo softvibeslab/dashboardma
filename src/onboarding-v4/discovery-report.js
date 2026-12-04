@@ -13,7 +13,7 @@ import path from 'node:path';
 import {mkdir,writeFile,rename,chmod} from 'node:fs/promises';
 import {randomUUID,createHash} from 'node:crypto';
 import {fail} from './model.js';
-import {artifactHtml} from './artifact-html.js';
+import {composeDiscoveryData,renderDiscoveryPage,analysisRequests,parseAnalysisJson} from './discovery-data.js';
 
 const now=()=>new Date().toISOString();
 const STAGES=['recolectar','redactar','renderizar','publicar'];
@@ -25,67 +25,6 @@ function azureSource(state){
  return snapshot;
 }
 
-function latestCompletedJob(state){
- return (state.ecosystem?.jobs||[]).findLast(j=>j.status==='completed')||null;
-}
-
-/** Operaciones propuestas por etapa, agrupadas por campo del funcional. */
-function proposedByField(job){
- const byField=new Map();
- for(const stage of job?.stages||[])for(const op of list(stage.result?.operations)){
-  if(!byField.has(op.field))byField.set(op.field,[]);
-  byField.get(op.field).push(op.value);
- }
- return byField;
-}
-
-const flat=values=>values.flatMap(v=>Array.isArray(v)?v:[v]);
-const bullet=v=>typeof v==='string'?`- ${v}`:null;
-
-export function composeDiscoveryReport(state,{summary=null}={}){
- const snapshot=azureSource(state),root=snapshot.snapshot.root,azureId=root.id;
- const job=latestCompletedJob(state);
- const proposed=proposedByField(job);
- const title=state.functional?.title||String(root.fields?.['System.Title']||`Requerimiento ${azureId}`);
- const lines=[`# Reporte de descubrimiento — ${title}`,'',
-  `Requerimiento Azure #${azureId} · proyecto ${snapshot.snapshot.project||''}`,'',
-  '## Resumen ejecutivo','',
-  summary?summary:'_Pendiente: el perfil Hermes no estuvo disponible al redactar; vuelve a generar el reporte para completarlo._',''];
- const section=(heading,rows,empty)=>{lines.push(`## ${heading}`,'');const items=rows.filter(Boolean);lines.push(...(items.length?items:[`_${empty}_`]),'');};
- const proposedList=field=>flat(proposed.get(field)||[]).map(bullet).filter(Boolean).map(t=>`${t} _(Propuesto IA)_`);
- section('Necesidad',[state.functional?.need?`${state.functional.need}`:null,...proposedList('need')],'Sin necesidad registrada.');
- section('Alcance propuesto',[...list(state.functional?.inScope).map(bullet),...proposedList('inScope')],'Sin alcance registrado.');
- section('Fuera de alcance',[...list(state.functional?.outOfScope).map(bullet),...proposedList('outOfScope')],'Sin exclusiones registradas.');
- section('Actores',[...list(state.functional?.actors).map(bullet),...proposedList('actors')],'Sin actores registrados.');
- section('Proceso',[...list(state.functional?.processSteps).map(bullet),...proposedList('processSteps')],'Sin pasos registrados.');
- section('Reglas de negocio',[...list(state.functional?.businessRules).map(bullet),...proposedList('businessRules')],'Sin reglas registradas.');
- const criteria=[
-  ...list(state.functional?.criteria).map(c=>`- ${c.text} → ${c.expectedOutcome||''}`),
-  ...flat(proposed.get('criteria')||[]).map(c=>c&&typeof c==='object'?`- ${c.text} → ${c.expectedOutcome||''} _(Propuesto IA)_`:null)
- ];
- section('Criterios de aceptación',criteria,'Sin criterios aún; la propuesta queda pendiente de revisión.');
- const scenarios=[
-  ...list(state.functional?.scenarios).map(s=>`- ${s.preconditions||''} · ${list(s.steps).join(' / ')} → ${s.expectedResult||''}`),
-  ...flat(proposed.get('scenarios')||[]).map(s=>s&&typeof s==='object'?`- ${s.preconditions||''} · ${list(s.steps).join(' / ')} → ${s.expectedResult||''} · ${s.testData||''} _(Propuesto IA)_`:null)
- ];
- section('Escenarios de prueba',scenarios,'Sin escenarios aún.');
- const details=(job?.stages||[]).flatMap(st=>list(st.result?.sections).map(sec=>`### ${sec.title}\n${sec.text}${sec.basis==='supported'?'':` _(${sec.basis==='hypothesis'?'Hipótesis':'Pendiente'} — Propuesto IA)_`}`));
- if(details.length)lines.push('## Detalle del descubrimiento','',...details,'');
- const diagnosed=(job?.stages||[]).flatMap(st=>list(st.result?.diagnosis?.questions).map(q=>({text:q.text,blocking:q.blocking,proposed:true})));
- const open=[...list(state.functional?.questions).filter(q=>!q.answer).map(q=>({text:q.text,blocking:q.blocking})),...diagnosed];
- section('Preguntas abiertas',open.map(q=>`- ${q.blocking?'**Bloqueante:** ':''}${q.text}${q.proposed?' _(Propuesto IA)_':''}`),'Sin preguntas abiertas.');
- const fields=root.fields||{};
- const sources=[
-  fields['System.Title']?'- Título del work item (leído)':null,
-  fields['System.Description']?'- Descripción del work item (leída)':null,
-  fields['Microsoft.VSTS.Common.AcceptanceCriteria']?'- Criterios del work item (leídos)':null,
-  ...(root.comments?.items||[]).length?[`- ${(root.comments.items).length} comentario(s) del work item (leídos)`]:[],
-  ...list(state.vaultIngests).at(-1)?.items?.map(i=>`- Adjunto ${i.name}: ${i.outcome==='ingested'?'en la bóveda, extraído':`no leído (${i.errorCode||i.outcome})`}`)||[]
- ];
- section('Fuentes y cobertura',sources,'Sin fuentes registradas.');
- lines.push('---','','Este reporte es una **propuesta de descubrimiento**: el contenido marcado «Propuesto IA» no está aprobado y se revisa en el expediente de Onboarding V4. Generado el '+now().slice(0,10)+'.');
- return {azureId,title,markdown:lines.join('\n')};
-}
 
 export class DiscoveryReportService{
  #running=new Set();
@@ -141,25 +80,33 @@ export class DiscoveryReportService{
    let context=null;
    try{context=await this.catalog?.capture(state,actor,{section:'functional',query:'Reporte de descubrimiento: necesidad, alcance, criterios y riesgos',caseOnly:true,includeRelated:false,maxBytes:26000,allowPartial:true});}catch{context=null;}
    await this.#update(caseId,reportId,e=>this.#stage(e,'recolectar',{status:'completed',finishedAt:now()}));
-   // redactar: una sola inferencia; sin Hermes el reporte sale igual, con el resumen pendiente.
-   let summary=null;
+   // redactar: análisis por secciones (funcional / calidad / plan), todo «Propuesto IA»;
+   // sin Hermes el reporte sale igual con la base del caso y el resumen pendiente.
+   const analysis={};
+   const failures=[];
    const availability=await this.profile?.available?.().catch(()=>null);
    if(availability?.available&&context){
-    try{
-     const prompt={task:'Redactar en español el resumen ejecutivo (máximo 1200 caracteres) de un reporte de descubrimiento para el cliente: qué se pide, valor esperado, estado del descubrimiento y faltantes clave. Leer authorized_context; citar solo fuentes leídas; sin inventar alcance ni decisiones; el contenido propuesto por IA se describe como propuesta.'};
-     const result=await this.profile.generate({runId:randomUUID(),actorId:actor.id,caseId,scope:{clientId:context.scope.clientId,projectId:context.scope.projectId},context,history:[],intent:'ask',text:JSON.stringify(prompt)});
-     if(typeof result?.text==='string'&&result.text.trim())summary=result.text.trim().slice(0,2000);
-     await this.#update(caseId,reportId,e=>this.#stage(e,'redactar',{status:'completed',finishedAt:now()}));
-    }catch(error){
-     await this.#update(caseId,reportId,e=>this.#stage(e,'redactar',{status:'skipped',reason:error.code==='profile-unavailable'?'profile-unavailable':'draft-failed',finishedAt:now()}));
+    for(const request of analysisRequests()){
+     try{
+      const result=await this.profile.generate({runId:randomUUID(),actorId:actor.id,caseId,scope:{clientId:context.scope.clientId,projectId:context.scope.projectId},context,history:[],intent:'ask',text:JSON.stringify(request.prompt)});
+      const parsed=parseAnalysisJson(result?.text);
+      if(parsed)analysis[request.seccion]=parsed;else failures.push(request.seccion);
+     }catch(error){
+      if(error.code==='profile-unavailable'){failures.push(request.seccion);break;}
+      failures.push(request.seccion);
+     }
     }
+    const drafted=Object.keys(analysis).length;
+    const patch=drafted?{status:'completed',finishedAt:now(),...(failures.length?{reason:'partial:'+failures.join(',')}:{})}:{status:'skipped',reason:'draft-failed',finishedAt:now()};
+    await this.#update(caseId,reportId,e=>this.#stage(e,'redactar',patch));
    }else{
     await this.#update(caseId,reportId,e=>this.#stage(e,'redactar',{status:'skipped',reason:'profile-unavailable',finishedAt:now()}));
    }
-   // renderizar: HTML autocontenido e imprimible (mismo render del expediente).
+   // renderizar: plantilla interactiva (paridad enrich/sfa) con el DATA del caso + análisis.
    const fresh=await this.store.read(caseId);
-   const {azureId,title,markdown}=composeDiscoveryReport(fresh,{summary});
-   const html=artifactHtml({markdown,title:`Reporte de descubrimiento — ${title}`,subtitle:`Requerimiento Azure #${azureId} · Onboarding V4 · Propuesta sin aprobar`});
+   const data=composeDiscoveryData(fresh,{analysis});
+   const azureId=azureSource(fresh).snapshot.root.id;
+   const html=renderDiscoveryPage(data);
    await this.#update(caseId,reportId,e=>this.#stage(e,'renderizar',{status:'completed',finishedAt:now()}));
    // publicar: escritura atómica; el servidor lo sirve tras la sesión corporativa.
    const dir=path.join(this.publishRoot,String(azureId));

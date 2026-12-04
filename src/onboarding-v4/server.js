@@ -170,7 +170,8 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      const saved=sessions.get(key);if(!saved||saved.expires<Date.now())fail(401,'authentication','Sesión requerida para ver este reporte.');
     }
     let html;try{html=await readFile(path.join(dataDir,'published-reports',published[1],'index.html'));}catch{fail(404,'not-found','No hay un reporte publicado para ese requerimiento.');}
-    res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
+    // La plantilla interactiva (paridad enrich/sfa) renderiza con su script inline; red y todo lo demás siguen cerrados.
+    res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
     res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'});
     return res.end(html);
    }
