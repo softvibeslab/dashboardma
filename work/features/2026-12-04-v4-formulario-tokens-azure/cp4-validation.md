@@ -21,7 +21,7 @@
 
 ## Regresión
 
-- `node --test --test-concurrency=3 --test-reporter=tap test/v4*.test.js` → 679/679 antes de T05 (TRUST 5 también la corrió: 679/679, exit 0). Tras T05: 679/680; el único fallo fue `v4-delivery-template-browser` («Inspected target navigated or closed», Chrome en concurrencia) y pasó 2/2 aislado. Corrida final tras T06 abajo.
+- `node --test --test-concurrency=3 --test-reporter=tap test/v4*.test.js` → 679/679 antes de T05 (TRUST 5 también la corrió: 679/679, exit 0). Tras T05: 679/680; el único fallo fue `v4-delivery-template-browser` («Inspected target navigated or closed», Chrome en concurrencia) y pasó 2/2 aislado. Corrida final tras T06 (commit 562f4c6): **681/681, exit 0**.
 
 ## Correcciones de expectativa
 
