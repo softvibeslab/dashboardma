@@ -1,0 +1,3410 @@
+{
+ "generated": "2026-12-03 08:06",
+ "story": {
+  "title": "Sistema de Tareas en Campo (SFA Rutas 2026)",
+  "readiness": "EN REVISION",
+  "id": "HU-SFA-2026-001",
+  "solicitante": "Gerencia Comercial del Distribuidor (vía Alvaro, contacto comercial)",
+  "po": "Product Owner del proyecto (pendiente de nombrar)",
+  "fecha": "2026-12-01",
+  "design": "No existe",
+  "decision_po": "Pendiente",
+  "summary": "Un Sistema de Tareas en Campo (SFA) compuesto por una aplicación   móvil Android para los operativos de campo (asesor de venta, gestor de entrega, gestor de   cobro, agente de venta directa, supervisor de ruta) y un BackOffice web (administración +   servicios), integrado con el ERP JD Edwards, el WMS y Oracle BI del Distribuidor.",
+  "epics": [
+   "EP-01 Seguridad y dispositivos (registro de dispositivo, login, roles, credenciales, descarga de datos operativos)",
+   "EP-02 Expedición e itinerario (modo asistente / sin asistente, guía GPS, eventos con GPS, estadísticas)",
+   "EP-03 Clientes (alta, actualización, coordenadas, llamada, encuesta, inventario de cliente y competencia, motivo de no atención, estado de cuenta)",
+   "EP-04 Preventa (orden de venta, selección y sustitutos, pedido sugerido, precios/descuentos/promos/impuestos, bodega por zona, voucher, cotización, pedidos no enviados)",
+   "EP-05 Reparto (entrega de preventa, entregas parciales con devolución y bonificación proporcional, hoja de alisto, impresiones)",
+   "EP-06 Devoluciones fuera de ruta (solicitud, aprobación en JDE, orden de retiro vía WMS, recepción)",
+   "EP-07 Cobranza y valores (cobro de facturas vencidas, medios de pago, multimoneda, depósitos en banco)",
+   "EP-08 Venta directa (bodega rodante, serie de factura propia, facturación en sitio)",
+   "EP-09 Cierre y liquidación (cierre de día, arqueo, entrada/salida del CEDI con solvencia)"
+  ],
+  "excluded": [
+   "CRM ni integración con planta telefónica para televentas (deseo declarado, no requerido — Q-08).",
+   "Cambios dentro de JD Edwards, el WMS u OBIEE más allá de los puntos de integración.",
+   "App iOS (el baseline es Android únicamente — Q-02).",
+   "Hardware (teléfonos, impresoras portátiles) y su logística; sí la compatibilidad de impresión (Q-04).",
+   "Módulo de planificación/optimización de rutas (la planificación de paradas vive en JDE)."
+  ],
+  "roles": [
+   {
+    "Rol": "Asesor de Venta",
+    "Que puede hacer": "Clientes nuevos y actualización, pedidos/órdenes (preventa), inventario de cliente, cotización, encuestas, cobro de facturas vencidas asignadas, consultas, estadística de expedición, cierre de día",
+    "Que no puede hacer": "Entregar mercadería; cambiar bodega de despacho; aprobar devoluciones"
+   },
+   {
+    "Rol": "Supervisor de Venta",
+    "Que puede hacer": "Actualización de clientes, encuestas, consultas, inventario de cliente, seguimiento de gestores",
+    "Que no puede hacer": "Registrar pedidos o cobros a nombre de otro rol"
+   },
+   {
+    "Rol": "Gestor de entrega",
+    "Que puede hacer": "Entrega de preventa, hoja de alisto, registro de depósitos, entrada/salida del CEDI, cobro contra entrega (contado), recepción de devolución fuera de ruta, cierre de día",
+    "Que no puede hacer": "Modificar montos de factura; entregar más de lo facturado"
+   },
+   {
+    "Rol": "Gestor de cobro",
+    "Que puede hacer": "Cobro de facturas vencidas, estado de cuenta, depósitos bancarios, cierre de día",
+    "Que no puede hacer": "Registrar pedidos"
+   },
+   {
+    "Rol": "Agente de venta directa",
+    "Que puede hacer": "Todo el ciclo de venta directa con su bodega rodante y serie de factura",
+    "Que no puede hacer": "Facturar fuera de su serie/bodega rodante"
+   },
+   {
+    "Rol": "Administrador BackOffice",
+    "Que puede hacer": "Usuarios, roles, dispositivos, catálogos, parámetros, consultas, reproceso de pedidos retenidos",
+    "Que no puede hacer": "Operaciones de campo"
+   },
+   {
+    "Rol": "Guarda de seguridad (CEDI)",
+    "Que puede hacer": "Autorizar salida/entrada del CEDI con sus credenciales",
+    "Que no puede hacer": "Nada más dentro de la app"
+   }
+  ],
+  "rules": [
+   {
+    "ID": "BR-01",
+    "Regla": "Impuestos: el ISC se aplica después del descuento; un producto puede tener dos ISC (porcentual y monto fijo); el IVA se aplica al subtotal después del ISC; hay productos exentos y clientes exonerados; porcentajes diferenciados por producto",
+    "Fuente": "DOCX impuestos",
+    "Ejemplo": "Ver DS-02"
+   },
+   {
+    "ID": "BR-02",
+    "Regla": "Promociones mensuales: descuento % por artículo, descuento global por factura, bonificación del mismo artículo o de artículo alterno; asignables por cliente, segmento o tipo de cliente",
+    "Fuente": "DOCX promociones",
+    "Ejemplo": "Ver DS-03"
+   },
+   {
+    "ID": "BR-03",
+    "Regla": "En entrega parcial, la bonificación se recalcula proporcionalmente a lo que el cliente recibe; la diferencia (vendida + bonificada) se registra como devolución",
+    "Fuente": "PDF func. 26",
+    "Ejemplo": "Factura 48+8 bonif.; cliente acepta 24 → entrega 24+4; devolución 24+4"
+   },
+   {
+    "ID": "BR-04",
+    "Regla": "Cliente nuevo: validación de cédula/RUC contra duplicados; código temporal asignado por la app; el definitivo lo asigna JDE; solo se traslada a JDE si tiene pedido en la misma fecha de ingreso",
+    "Fuente": "PDF func. 14",
+    "Ejemplo": "FA-06"
+   },
+   {
+    "ID": "BR-05",
+    "Regla": "Numeración: pedido = código de empleado + aamm + día + hora + minuto + segundos; recibo = \"SY\" + código de empleado + aaaa + mm + día + hora + minuto + segundos",
+    "Fuente": "PDF func. 17 y 26",
+    "Ejemplo": "—"
+   },
+   {
+    "ID": "BR-06",
+    "Regla": "Un recibo de cobro no mezcla monedas; cheques posfechados se registran en recibo aparte",
+    "Fuente": "PDF func. 34",
+    "Ejemplo": "DS-06"
+   },
+   {
+    "ID": "BR-07",
+    "Regla": "En entrega no se puede registrar cantidad mayor a la facturada por artículo; entregar menos exige motivo y genera devolución",
+    "Fuente": "PDF func. 26",
+    "Ejemplo": "ESC-09"
+   },
+   {
+    "ID": "BR-08",
+    "Regla": "El cálculo de precios, descuentos y promociones usa el mismo algoritmo que JD Edwards, tanto online (servicio) como offline (datos de la descarga operativa)",
+    "Fuente": "PDF func. 21",
+    "Ejemplo": "ESC-04"
+   },
+   {
+    "ID": "BR-09",
+    "Regla": "La salida del CEDI requiere autorización del guarda (sus credenciales + kilometraje) y solvencia de Cartera y Cobro de la expedición anterior",
+    "Fuente": "PDF func. 36",
+    "Ejemplo": "ESC-13"
+   },
+   {
+    "ID": "BR-10",
+    "Regla": "Solo dispositivos previamente registrados en el BackOffice acceden a los servicios",
+    "Fuente": "PDF func. 1",
+    "Ejemplo": "ESC-01"
+   },
+   {
+    "ID": "BR-11",
+    "Regla": "La bodega de despacho se determina por la zona del cliente (configurada en JDE); el usuario no puede modificarla en la orden",
+    "Fuente": "PDF func. 22",
+    "Ejemplo": "—"
+   },
+   {
+    "ID": "BR-12",
+    "Regla": "Las actividades de una parada solo se habilitan al llegar a la parada; en viaje solo se permiten tareas no asociadas a parada",
+    "Fuente": "PDF func. 9",
+    "Ejemplo": "—"
+   },
+   {
+    "ID": "BR-13",
+    "Regla": "Sin disponibilidad no se cancela la línea: se permite el ingreso con advertencia (estadística de venta perdida)",
+    "Fuente": "PDF func. 17",
+    "Ejemplo": "ESC-06"
+   },
+   {
+    "ID": "BR-14",
+    "Regla": "Venta directa: factura con la serie única de la bodega rodante, secuencial a partir del último número cargado en los datos operativos",
+    "Fuente": "PDF func. 36",
+    "Ejemplo": "ESC-12"
+   },
+   {
+    "ID": "BR-15",
+    "Regla": "Toda actividad registra fecha, hora y coordenada GPS; el seguimiento GPS corre recurrente en segundo plano",
+    "Fuente": "PDF func. 8",
+    "Ejemplo": "—"
+   }
+  ],
+  "integrations": [
+   {
+    "Elemento": "Servicios externos del BackOffice (app móvil ↔ BackOffice, mensaje cifrado)",
+    "Tipo": "nuevo",
+    "Cambio esperado": "API versionada: login, descarga operativa, disponibilidad/precio, envío de pedidos, clientes, recibos, depósitos, eventos, cierres, encuestas, consultas",
+    "Responsable": "Backend"
+   },
+   {
+    "Elemento": "Base de datos del BackOffice",
+    "Tipo": "nuevo",
+    "Cambio esperado": "Esquema propio del SFA (operación, staging hacia JDE)",
+    "Responsable": "Backend / Data"
+   },
+   {
+    "Elemento": "Base de datos local móvil",
+    "Tipo": "nuevo",
+    "Cambio esperado": "SQLite cifrada con datos operativos y cola de envío",
+    "Responsable": "Android"
+   },
+   {
+    "Elemento": "Interfaz JD Edwards",
+    "Tipo": "nuevo",
+    "Cambio esperado": "Creación de órdenes de venta, clientes nuevos, actualización de clientes; lectura de catálogos, precios, promociones, listas, itinerarios, solvencia",
+    "Responsable": "Backend / equipo ERP del Distribuidor"
+   },
+   {
+    "Elemento": "Interfaz WMS (eWMS)",
+    "Tipo": "nuevo",
+    "Cambio esperado": "Devoluciones en ruta y fuera de ruta; órdenes de retiro",
+    "Responsable": "Backend / equipo WMS"
+   },
+   {
+    "Elemento": "ETL hacia Oracle BI (OBIEE)",
+    "Tipo": "nuevo",
+    "Cambio esperado": "Datos de gestión de rutas desde la BD del BackOffice al datawarehouse",
+    "Responsable": "Data / equipo BI"
+   },
+   {
+    "Elemento": "Google Maps / Waze",
+    "Tipo": "lectura",
+    "Cambio esperado": "Deep-link de navegación hacia coordenadas de la parada",
+    "Responsable": "Android"
+   }
+  ],
+  "ac": [
+   {
+    "ID": "AC-01",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un dispositivo NO registrado en el BackOffice, cuando intenta consumir cualquier servicio (incluido login), entonces la petición es rechazada y la app muestra \"dispositivo no autorizado\"",
+    "Tipo": "negativo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-02",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un usuario válido con rol asignado en un dispositivo registrado, cuando inicia sesión, entonces se descarga su archivo de datos operativos y la app habilita solo las funciones de su rol",
+    "Tipo": "positivo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-03",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un asesor en una parada con conexión, cuando ingresa código y cantidad de un artículo, entonces la app consulta al BackOffice y muestra disponibilidad, precio, descuento y promoción vigentes",
+    "Tipo": "positivo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-04",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado el mismo pedido y los mismos datos operativos, cuando se calcula offline y online, entonces los totales (precio, descuentos, promociones e impuestos) son idénticos",
+    "Tipo": "borde",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-05",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un artículo con descuento, dos ISC (porcentual y monto fijo) e IVA, cuando se totaliza la línea, entonces el ISC se aplica sobre el precio con descuento, el IVA sobre el subtotal después del ISC, y el total coincide con el valor esperado del set de datos",
+    "Tipo": "positivo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-06",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un artículo sin disponibilidad y sin sustituto aplicable, cuando se ingresa a la orden, entonces la línea se conserva, se muestra advertencia y se registra la venta perdida",
+    "Tipo": "borde",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-07",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un cliente y artículo configurados para sustitución y sin stock suficiente, cuando se envía la orden, entonces el servicio sustituye por el artículo sustituto en las mismas cantidades, recalcula precios/promos y la app muestra la advertencia de sustitución",
+    "Tipo": "positivo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-08",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un cliente nuevo cuyo número de identificación ya existe, cuando el asesor intenta registrarlo, entonces el sistema lo rechaza por duplicado; y dado un cliente nuevo sin pedido en su misma fecha de ingreso, entonces NO se traslada a JDE",
+    "Tipo": "negativo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-09",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dada una factura de 48 unidades + 8 bonificadas, cuando el cliente acepta solo 24 unidades y existe promoción 24+4, entonces la entrega registra 24 vendidas + 4 bonificadas y la devolución 24 vendidas + 4 bonificadas, con motivo obligatorio",
+    "Tipo": "borde",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-10",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un cobro con efectivo en córdobas y dólares y un cheque posfechado, cuando se registra el pago, entonces el sistema genera un recibo por cada moneda y un recibo separado para el cheque posfechado",
+    "Tipo": "negativo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-11",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un gestor con efectivo recaudado, cuando registra un depósito bancario, entonces el efectivo depositado se descarga de su caja rodante y queda sustituido por el depósito para el arqueo",
+    "Tipo": "positivo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-12",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un agente de venta directa con bodega rodante y serie cargada (último número N), cuando factura una venta, entonces la factura usa su serie con número N+1 y descuenta el inventario de la bodega rodante",
+    "Tipo": "positivo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-13",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dada una expedición cuyo agente NO tiene solvencia de Cartera y Cobro, cuando el guarda intenta autorizar la salida del CEDI, entonces la salida es rechazada indicando la falta de solvencia",
+    "Tipo": "negativo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-14",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dada una parada no atendida o saltada, cuando el usuario la cierra sin venta, entonces la app exige un motivo de no atención antes de continuar",
+    "Tipo": "negativo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-15",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un usuario con registros no enviados (ventas, recibos, depósitos), cuando ejecuta el cierre de día, entonces se envía toda la información pendiente más el último número de factura de su serie (si aplica) y el cierre queda registrado con fecha, hora y GPS",
+    "Tipo": "positivo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "AC-16",
+    "Origen": "Propuesto IA",
+    "Criterio (Dado / Cuando / Entonces)": "Dado un pedido que falló al enviarse a JDE, cuando el administrador lo reprocesa desde el BackOffice, entonces el pedido se crea en JDE y sale del estado retenido",
+    "Tipo": "positivo",
+    "Estado PO": "Pendiente",
+    "Comentario PO": ""
+   }
+  ],
+  "esc": [
+   {
+    "ID": "ESC-01",
+    "AC cubiertos": "AC-01",
+    "Tipo": "negativo",
+    "Precondicion": "Dispositivo con IDs no registrados",
+    "Pasos": "1. Abrir app 2. Intentar login",
+    "Resultado esperado": "HTTP rechazado; mensaje \"dispositivo no autorizado\"; evento auditado",
+    "Datos": "DS-01",
+    "Nivel de prueba": "integration",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-02",
+    "AC cubiertos": "AC-02",
+    "Tipo": "positivo",
+    "Precondicion": "Usuario rol Asesor en dispositivo registrado",
+    "Pasos": "1. Login 2. Esperar descarga",
+    "Resultado esperado": "Datos operativos descargados; menú solo con funciones de Asesor",
+    "Datos": "DS-01",
+    "Nivel de prueba": "e2e",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-03",
+    "AC cubiertos": "AC-03",
+    "Tipo": "positivo",
+    "Precondicion": "Parada activa; conexión",
+    "Pasos": "1. Iniciar orden 2. Ingresar ART-001 x10",
+    "Resultado esperado": "Línea con precio, descuento y promo de la lista vigente; disponibilidad confirmada",
+    "Datos": "DS-02, DS-03",
+    "Nivel de prueba": "integration",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-04",
+    "AC cubiertos": "AC-04",
+    "Tipo": "borde",
+    "Precondicion": "Mismos datos operativos cargados offline",
+    "Pasos": "1. Capturar pedido en modo avión 2. Repetirlo online 3. Comparar",
+    "Resultado esperado": "Totales idénticos centavo a centavo",
+    "Datos": "DS-02, DS-03",
+    "Nivel de prueba": "integration",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-05",
+    "AC cubiertos": "AC-05",
+    "Tipo": "positivo",
+    "Precondicion": "Artículo ART-001 con 10% desc., ISC 15% + ISC fijo, IVA 15%",
+    "Pasos": "1. Línea de 10 unidades 2. Totalizar",
+    "Resultado esperado": "Total = valor esperado de DS-02 (fila a fila)",
+    "Datos": "DS-02",
+    "Nivel de prueba": "unit",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-06",
+    "AC cubiertos": "AC-06",
+    "Tipo": "borde",
+    "Precondicion": "ART-002 sin stock, cliente sin sustitutos",
+    "Pasos": "1. Ingresar ART-002 x5 2. Confirmar advertencia",
+    "Resultado esperado": "Línea conservada; venta perdida registrada",
+    "Datos": "DS-02",
+    "Nivel de prueba": "integration",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-07",
+    "AC cubiertos": "AC-07",
+    "Tipo": "positivo",
+    "Precondicion": "CLI-003 acepta sustitutos; ART-002 sin stock; sustituto ART-003",
+    "Pasos": "1. Enviar orden con ART-002 x5",
+    "Resultado esperado": "Orden llega con ART-003 x5, precios recalculados, advertencia mostrada",
+    "Datos": "DS-02, DS-04",
+    "Nivel de prueba": "integration",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-08",
+    "AC cubiertos": "AC-08",
+    "Tipo": "negativo",
+    "Precondicion": "RUC de CLI-001 ya existe",
+    "Pasos": "1. Alta de cliente con mismo RUC 2. Alta de CLI-NEW sin pedido",
+    "Resultado esperado": "Duplicado rechazado; CLI-NEW no viaja a JDE ese día",
+    "Datos": "DS-04",
+    "Nivel de prueba": "integration",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-09",
+    "AC cubiertos": "AC-09",
+    "Tipo": "borde",
+    "Precondicion": "Factura FAC-100: 48 und ART-001 + 8 bonif.",
+    "Pasos": "1. Entregar 24 2. Indicar motivo 3. Cerrar entrega",
+    "Resultado esperado": "Entrega 24+4; devolución 24+4; comprobante impreso",
+    "Datos": "DS-05",
+    "Nivel de prueba": "e2e",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-10",
+    "AC cubiertos": "AC-10",
+    "Tipo": "negativo",
+    "Precondicion": "FAC-200 (C$) y FAC-201 (US$) vencidas; cheque posfechado",
+    "Pasos": "1. Registrar pago mixto",
+    "Resultado esperado": "Tres recibos: C$ efectivo, US$ efectivo, cheque posfechado aparte",
+    "Datos": "DS-06",
+    "Nivel de prueba": "integration",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-11",
+    "AC cubiertos": "AC-11",
+    "Tipo": "positivo",
+    "Precondicion": "Gestor con C$ 50,000 recaudados",
+    "Pasos": "1. Depositar C$ 30,000 2. Registrar depósito 3. Arqueo",
+    "Resultado esperado": "Caja rodante: C$ 20,000 efectivo + depósito C$ 30,000",
+    "Datos": "DS-06",
+    "Nivel de prueba": "integration",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-12",
+    "AC cubiertos": "AC-12",
+    "Tipo": "positivo",
+    "Precondicion": "Bodega rodante BR-01, serie A, último nro. 1000",
+    "Pasos": "1. Venta directa ART-001 x12 2. Cobrar y facturar",
+    "Resultado esperado": "Factura A-1001; inventario BR-01 −12",
+    "Datos": "DS-07",
+    "Nivel de prueba": "e2e",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-13",
+    "AC cubiertos": "AC-13",
+    "Tipo": "negativo",
+    "Precondicion": "Expedición EXP-02 sin solvencia",
+    "Pasos": "1. Guarda ingresa credenciales y kilometraje",
+    "Resultado esperado": "Salida rechazada: \"sin solvencia de Cartera y Cobro\"",
+    "Datos": "DS-08",
+    "Nivel de prueba": "integration",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-14",
+    "AC cubiertos": "AC-14",
+    "Tipo": "negativo",
+    "Precondicion": "Parada programada, cliente cerrado",
+    "Pasos": "1. Marcar no atención sin motivo 2. Con motivo",
+    "Resultado esperado": "Sin motivo: bloqueo; con motivo: parada cerrada como no atendida",
+    "Datos": "DS-08",
+    "Nivel de prueba": "e2e",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-15",
+    "AC cubiertos": "AC-15",
+    "Tipo": "positivo",
+    "Precondicion": "Ventas y un recibo sin enviar; modo offline durante el día",
+    "Pasos": "1. Recuperar conexión 2. Cierre de día",
+    "Resultado esperado": "Pendientes enviados + último nro. de factura; cierre con GPS",
+    "Datos": "DS-07",
+    "Nivel de prueba": "e2e",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-16",
+    "AC cubiertos": "AC-16",
+    "Tipo": "positivo",
+    "Precondicion": "Pedido PED-900 retenido (JDE caído al enviar)",
+    "Pasos": "1. Admin abre retenidos 2. Reprocesar",
+    "Resultado esperado": "PED-900 creado en JDE; sale de retenidos; auditoría",
+    "Datos": "DS-05",
+    "Nivel de prueba": "integration",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   },
+   {
+    "ID": "ESC-17",
+    "AC cubiertos": "AC-02,03,05,09,15",
+    "Tipo": "positivo",
+    "Precondicion": "Ambiente UAT con datos completos",
+    "Pasos": "Día completo: login → expedición → visita → pedido → (despacho simulado) → entrega → cobro → depósito → cierre",
+    "Resultado esperado": "Ciclo completo sin intervención técnica; comprobantes correctos",
+    "Datos": "DS-01..DS-08",
+    "Nivel de prueba": "UAT manual",
+    "Origen": "Propuesto IA",
+    "Estado PO": "Pendiente"
+   }
+  ],
+  "ds": [
+   {
+    "ID": "DS-01",
+    "Descripcion": "Usuarios, roles y dispositivos (registrado y no registrado)",
+    "Origen": "Simulado IA",
+    "Registros": "6",
+    "Por que aplica (regla / AC)": "BR-10, AC-01, AC-02",
+    "Validado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "DS-02",
+    "Descripcion": "Catálogo de artículos con casos de impuestos (ISC %, ISC fijo, exento) y stock",
+    "Origen": "Simulado IA",
+    "Registros": "4",
+    "Por que aplica (regla / AC)": "BR-01, BR-13, AC-04..AC-07",
+    "Validado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "DS-03",
+    "Descripcion": "Lista de precios, descuentos y promociones vigentes",
+    "Origen": "Simulado IA",
+    "Registros": "4",
+    "Por que aplica (regla / AC)": "BR-02, BR-08, AC-03",
+    "Validado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "DS-04",
+    "Descripcion": "Clientes: normal, exonerado, acepta sustitutos, RUC duplicado",
+    "Origen": "Simulado IA",
+    "Registros": "4",
+    "Por que aplica (regla / AC)": "BR-04, AC-07, AC-08",
+    "Validado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "DS-05",
+    "Descripcion": "Facturas para entrega y pedido retenido",
+    "Origen": "Simulado IA",
+    "Registros": "3",
+    "Por que aplica (regla / AC)": "BR-03, BR-07, AC-09, AC-16",
+    "Validado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "DS-06",
+    "Descripcion": "Facturas vencidas multimoneda y formas de pago",
+    "Origen": "Simulado IA",
+    "Registros": "4",
+    "Por que aplica (regla / AC)": "BR-06, AC-10, AC-11",
+    "Validado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "DS-07",
+    "Descripcion": "Bodega rodante, serie de factura y cola offline",
+    "Origen": "Simulado IA",
+    "Registros": "3",
+    "Por que aplica (regla / AC)": "BR-14, AC-12, AC-15",
+    "Validado PO": "Pendiente",
+    "Comentario PO": ""
+   },
+   {
+    "ID": "DS-08",
+    "Descripcion": "Expediciones e itinerarios (con y sin solvencia; parada no atendida)",
+    "Origen": "Simulado IA",
+    "Registros": "3",
+    "Por que aplica (regla / AC)": "BR-09, BR-12, AC-13, AC-14",
+    "Validado PO": "Pendiente",
+    "Comentario PO": ""
+   }
+  ],
+  "coverage": [
+   {
+    "AC": "AC-01",
+    "Escenarios": "ESC-01",
+    "Datos": "DS-01",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-02",
+    "Escenarios": "ESC-02, ESC-17",
+    "Datos": "DS-01",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-03",
+    "Escenarios": "ESC-03, ESC-17",
+    "Datos": "DS-02, DS-03",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-04",
+    "Escenarios": "ESC-04",
+    "Datos": "DS-02, DS-03",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-05",
+    "Escenarios": "ESC-05, ESC-17",
+    "Datos": "DS-02",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-06",
+    "Escenarios": "ESC-06",
+    "Datos": "DS-02",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-07",
+    "Escenarios": "ESC-07",
+    "Datos": "DS-02, DS-04",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-08",
+    "Escenarios": "ESC-08",
+    "Datos": "DS-04",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-09",
+    "Escenarios": "ESC-09, ESC-17",
+    "Datos": "DS-05",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-10",
+    "Escenarios": "ESC-10",
+    "Datos": "DS-06",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-11",
+    "Escenarios": "ESC-11",
+    "Datos": "DS-06",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-12",
+    "Escenarios": "ESC-12",
+    "Datos": "DS-07",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-13",
+    "Escenarios": "ESC-13",
+    "Datos": "DS-08",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-14",
+    "Escenarios": "ESC-14",
+    "Datos": "DS-08",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-15",
+    "Escenarios": "ESC-15, ESC-17",
+    "Datos": "DS-07",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "AC-16",
+    "Escenarios": "ESC-16",
+    "Datos": "DS-05",
+    "Estado": "cubierto"
+   },
+   {
+    "AC": "Épicas sin AC detallado aún (encuestas, inventario de cliente, estado de cuenta, cotización, pedido sugerido, hoja de alisto, devolución fuera de ruta, supervisión, estadísticas, consultas generales, ETL BI)",
+    "Escenarios": "—",
+    "Datos": "—",
+    "Estado": "HUECO declarado: se detallan por fase en su propio refinamiento antes de implementar cada épica (ver sección 21)"
+   }
+  ],
+  "nfr": [
+   {
+    "ID": "NFR-01",
+    "Atributo": "Offline",
+    "Requisito medible": "Todas las operaciones de campo del rol funcionan sin red durante una jornada completa; sincronización al recuperar conexión sin pérdida ni duplicados"
+   },
+   {
+    "ID": "NFR-02",
+    "Atributo": "Seguridad transporte",
+    "Requisito medible": "Canal cifrado (TLS 1.2+) en servicios externos; el baseline exige mensaje cifrado app↔BackOffice"
+   },
+   {
+    "ID": "NFR-03",
+    "Atributo": "Seguridad acceso",
+    "Requisito medible": "Solo dispositivos registrados; credenciales con hash; sesión por rol; BD local móvil cifrada"
+   },
+   {
+    "ID": "NFR-04",
+    "Atributo": "Rendimiento",
+    "Requisito medible": "Descarga de datos operativos de un usuario promedio < 3 min en red móvil 4G (umbral a validar con Q-07)"
+   },
+   {
+    "ID": "NFR-05",
+    "Atributo": "Exactitud",
+    "Requisito medible": "Cálculo de totales idéntico al algoritmo JDE (diferencia = C$0.00) online y offline"
+   },
+   {
+    "ID": "NFR-06",
+    "Atributo": "Batería/GPS",
+    "Requisito medible": "Seguimiento GPS en segundo plano sin exceder consumo que impida la jornada (medible en piloto)"
+   },
+   {
+    "ID": "NFR-07",
+    "Atributo": "Auditoría",
+    "Requisito medible": "Toda actividad con fecha, hora y GPS consultable en BackOffice"
+   },
+   {
+    "ID": "NFR-08",
+    "Atributo": "Disponibilidad",
+    "Requisito medible": "Servicios BackOffice disponibles en horario operativo de campo (objetivo a definir con Q-07)"
+   }
+  ],
+  "questions": [
+   {
+    "ID": "Q-01",
+    "Tipo": "Pregunta",
+    "Categoria": "Alcance",
+    "Pregunta o supuesto": "¿El PDF describe el sistema a CONSTRUIR (baseline de paridad para reemplazo) o es la ficha de un producto existente a evaluar/comprar?",
+    "Recomendacion IA": "Tratarlo como baseline de construcción con paridad funcional; confirmarlo con el solicitante antes de CP1",
+    "Impacto si se decide mal": "Proyecto equivocado (build vs buy)",
+    "Bloquea": "Si",
+    "Para quien": "Solicitante / PO",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-02",
+    "Tipo": "Pregunta",
+    "Categoria": "Alcance",
+    "Pregunta o supuesto": "¿Android únicamente (como el baseline) o se desea iOS?",
+    "Recomendacion IA": "Android nativo (Kotlin) únicamente en fase 1",
+    "Impacto si se decide mal": "Doble plataforma duplica esfuerzo",
+    "Bloquea": "No",
+    "Para quien": "PO",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-03",
+    "Tipo": "Pregunta",
+    "Categoria": "Legal/fiscal",
+    "Pregunta o supuesto": "¿Qué requisitos fiscales aplican a facturas impresas en campo (numeración/serie autorizada, facturación electrónica DGI Nicaragua)?",
+    "Recomendacion IA": "Validar con contabilidad del Distribuidor antes de diseñar impresión y series",
+    "Impacto si se decide mal": "Facturas inválidas fiscalmente",
+    "Bloquea": "Si",
+    "Para quien": "Distribuidor (fiscal)",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-04",
+    "Tipo": "Pregunta",
+    "Categoria": "Hardware",
+    "Pregunta o supuesto": "¿Qué impresoras portátiles se usan (marca/modelo, Bluetooth)? ¿Formato de voucher/factura?",
+    "Recomendacion IA": "Inventariar hardware actual y mantener compatibilidad",
+    "Impacto si se decide mal": "Reimpresión de hardware o vouchers inservibles",
+    "Bloquea": "No",
+    "Para quien": "Distribuidor (TI)",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-05",
+    "Tipo": "Pregunta",
+    "Categoria": "Integración",
+    "Pregunta o supuesto": "¿Versión de JD Edwards y mecanismo de integración disponible (Orchestrator/AIS, BSFN, tablas Z/interfaz batch)? ¿Quién desarrolla el lado JDE?",
+    "Recomendacion IA": "Levantar inventario de interfaces con el equipo ERP en CP1",
+    "Impacto si se decide mal": "Rediseño de toda la capa de interoperabilidad",
+    "Bloquea": "Si",
+    "Para quien": "Distribuidor (TI/ERP)",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-06",
+    "Tipo": "Pregunta",
+    "Categoria": "Integración",
+    "Pregunta o supuesto": "¿Qué WMS es (eWMS) y qué API/mecanismo expone para devoluciones y órdenes de retiro?",
+    "Recomendacion IA": "Igual que Q-05: inventario técnico en CP1",
+    "Impacto si se decide mal": "Igual que Q-05",
+    "Bloquea": "Si",
+    "Para quien": "Distribuidor (TI)",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-07",
+    "Tipo": "Pregunta",
+    "Categoria": "Dimensionamiento",
+    "Pregunta o supuesto": "¿Cuántos usuarios móviles, clientes activos, artículos y listas de precios? (el DOCX da visitas/día pero no tamaños de catálogo)",
+    "Recomendacion IA": "Pedir cifras para dimensionar descarga operativa, BD y NFR-04/NFR-08",
+    "Impacto si se decide mal": "NFRs mal calibrados",
+    "Bloquea": "No",
+    "Para quien": "Distribuidor",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-08",
+    "Tipo": "Supuesto",
+    "Categoria": "Alcance",
+    "Pregunta o supuesto": "CRM + planta telefónica para televentas queda fuera de este alcance (el DOCX lo marca \"deseable\")",
+    "Recomendacion IA": "Excluir de fase 1; registrar como iniciativa futura",
+    "Impacto si se decide mal": "Expectativa comercial no cumplida",
+    "Bloquea": "No",
+    "Para quien": "PO",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-09",
+    "Tipo": "Pregunta",
+    "Categoria": "Transición",
+    "Pregunta o supuesto": "¿Estrategia de corte con el SFA actual: piloto por ruta, migración de datos (clientes eventuales, históricos), convivencia?",
+    "Recomendacion IA": "Piloto por ruta/zona con rollback al SFA actual",
+    "Impacto si se decide mal": "Parálisis operativa en el corte",
+    "Bloquea": "No",
+    "Para quien": "PO / Distribuidor",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-10",
+    "Tipo": "Supuesto",
+    "Categoria": "Alcance",
+    "Pregunta o supuesto": "El BackOffice web se construye nuevo (frontend + servicios); el ETL de OBIEE se re-apunta a la nueva BD",
+    "Recomendacion IA": "Confirmar que no existe intención de reusar el BackOffice del SFA actual",
+    "Impacto si se decide mal": "Duplicación o hueco de soporte",
+    "Bloquea": "No",
+    "Para quien": "PO",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-11",
+    "Tipo": "Pregunta",
+    "Categoria": "Seguridad",
+    "Pregunta o supuesto": "El baseline usa pregunta/respuesta secreta para reset de contraseña (práctica débil). ¿Se replica igual o se permite mecanismo más fuerte? Regla \"no decidir lo no pedido\": no se endurece sin aprobación",
+    "Recomendacion IA": "Permitir reset vía administrador u OTP; decisión del PO",
+    "Impacto si se decide mal": "Riesgo de cuenta comprometida vs. desviarse del baseline",
+    "Bloquea": "No",
+    "Para quien": "PO / Seguridad",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-12",
+    "Tipo": "Pregunta",
+    "Categoria": "Negocio",
+    "Pregunta o supuesto": "Operación multimoneda: ¿cuál es la fuente de la tasa de cambio C$/US$ y con qué vigencia se distribuye al móvil?",
+    "Recomendacion IA": "Tasa diaria distribuida en la descarga operativa, origen JDE",
+    "Impacto si se decide mal": "Cobros/recibos mal valorados",
+    "Bloquea": "No",
+    "Para quien": "Distribuidor (finanzas)",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-13",
+    "Tipo": "Pregunta",
+    "Categoria": "Negocio",
+    "Pregunta o supuesto": "Política de redondeo de impuestos y totales (por línea vs por documento, 2 decimales, regla de redondeo) — debe igualar a JDE",
+    "Recomendacion IA": "Replicar exactamente la parametrización JDE; obtenerla en CP1",
+    "Impacto si se decide mal": "Descuadres de centavos en liquidación (NFR-05)",
+    "Bloquea": "Si",
+    "Para quien": "Distribuidor (ERP/finanzas)",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-14",
+    "Tipo": "Pregunta",
+    "Categoria": "Éxito",
+    "Pregunta o supuesto": "¿Metas numéricas de éxito (adopción, efectividad, tiempos de liquidación)?",
+    "Recomendacion IA": "Definir 3 KPIs medibles en OBIEE antes del piloto",
+    "Impacto si se decide mal": "No se puede demostrar el valor",
+    "Bloquea": "No",
+    "Para quien": "PO",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-15",
+    "Tipo": "Pregunta",
+    "Categoria": "Diseño",
+    "Pregunta o supuesto": "No existe diseño UI. ¿Se aprueba producir diseño por fases (empezando por login/expedición/orden de venta) antes de implementar cada fase?",
+    "Recomendacion IA": "Sí: diseño por fase, aprobado por PO antes del código de esa fase",
+    "Impacto si se decide mal": "Retrabajo de UI",
+    "Bloquea": "Si",
+    "Para quien": "PO",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   },
+   {
+    "ID": "Q-16",
+    "Tipo": "Pregunta",
+    "Categoria": "Técnica",
+    "Pregunta o supuesto": "La numeración BR-05 usa fecha/hora del dispositivo: ¿cómo se evitan colisiones/abusos si el reloj está alterado?",
+    "Recomendacion IA": "Validar contra hora de servidor al sincronizar y registrar desviaciones",
+    "Impacto si se decide mal": "Documentos duplicados o inconsistentes",
+    "Bloquea": "No",
+    "Para quien": "PO / Arquitectura",
+    "Respuesta / decision": "",
+    "Estado": "Abierta"
+   }
+  ],
+  "questionAreas": {
+   "Q-01": {
+    "area": "PM",
+    "why": "Decisión de alcance (construir o comprar)"
+   },
+   "Q-02": {
+    "area": "AN",
+    "why": "Define la plataforma móvil"
+   },
+   "Q-03": {
+    "area": "BE",
+    "why": "Numeración fiscal y facturación electrónica del lado servidor"
+   },
+   "Q-04": {
+    "area": "AN",
+    "why": "Impresión Bluetooth desde la app"
+   },
+   "Q-05": {
+    "area": "BE",
+    "why": "Integración con JD Edwards"
+   },
+   "Q-06": {
+    "area": "BE",
+    "why": "Integración con el WMS"
+   },
+   "Q-07": {
+    "area": "IN",
+    "why": "Dimensionamiento de infraestructura"
+   },
+   "Q-08": {
+    "area": "PM",
+    "why": "Límite de alcance (CRM y telefonía)"
+   },
+   "Q-09": {
+    "area": "DA",
+    "why": "Corte y migración de datos"
+   },
+   "Q-10": {
+    "area": "FE",
+    "why": "BackOffice web nuevo"
+   },
+   "Q-11": {
+    "area": "SE",
+    "why": "Mecanismo de recuperación de contraseña"
+   },
+   "Q-12": {
+    "area": "BE",
+    "why": "Fuente y distribución de la tasa de cambio"
+   },
+   "Q-13": {
+    "area": "BE",
+    "why": "Motor de impuestos y redondeo igual a JDE"
+   },
+   "Q-14": {
+    "area": "PM",
+    "why": "Metas de éxito del programa"
+   },
+   "Q-15": {
+    "area": "UX",
+    "why": "Ruta de diseño por fases"
+   },
+   "Q-16": {
+    "area": "AN",
+    "why": "Numeración con reloj del dispositivo"
+   }
+  },
+  "risks": [
+   {
+    "Tipo": "Dependencia",
+    "Descripcion": "Equipo ERP del Distribuidor para interfaces JDE (pedidos, clientes, catálogos, solvencia)",
+    "Mitigacion": "Inventario de interfaces en CP1; contratos versionados en CP3",
+    "Responsable": "Distribuidor (ERP)"
+   },
+   {
+    "Tipo": "Dependencia",
+    "Descripcion": "Equipo WMS para devoluciones y órdenes de retiro",
+    "Mitigacion": "Igual que arriba",
+    "Responsable": "Distribuidor (TI)"
+   },
+   {
+    "Tipo": "Dependencia",
+    "Descripcion": "Equipo BI para ETL hacia OBIEE",
+    "Mitigacion": "Definir modelo de datos de indicadores en CP2 de la fase correspondiente",
+    "Responsable": "Distribuidor (BI)"
+   },
+   {
+    "Tipo": "Riesgo",
+    "Descripcion": "Paridad del algoritmo de precios/impuestos con JDE (BR-08, NFR-05)",
+    "Mitigacion": "Suite de casos dorados generada desde JDE y corrida contra el motor local en CI",
+    "Responsable": "Backend / QA"
+   },
+   {
+    "Tipo": "Riesgo",
+    "Descripcion": "Operación offline con sincronización (duplicados, pérdidas)",
+    "Mitigacion": "Diseño idempotente con IDs de cliente + pruebas de cola offline",
+    "Responsable": "Arquitectura"
+   },
+   {
+    "Tipo": "Riesgo",
+    "Descripcion": "Cumplimiento fiscal de facturas en campo (Q-03)",
+    "Mitigacion": "Resolver Q-03 antes del diseño de impresión",
+    "Responsable": "PO / fiscal"
+   },
+   {
+    "Tipo": "Riesgo",
+    "Descripcion": "Alcance grande (plataforma completa) con expectativa de entrega única",
+    "Mitigacion": "Entrega por fases con piloto por ruta (sección 21, Q-09)",
+    "Responsable": "PO"
+   }
+  ],
+  "flow": {
+   "main": [
+    "El asesor inicia sesión en un dispositivo registrado; descarga datos operativos.",
+    "La app muestra la expedición del día (paradas por día/semana/secuencia); en modo asistente lo guía parada a parada (con Google Maps/Waze si hay coordenadas).",
+    "Al llegar a una parada se habilitan las actividades; registra la orden de venta (disponibilidad, precio, descuento, promoción e impuestos calculados).",
+    "El pedido viaja al BackOffice y de ahí a JD Edwards; WMS prepara; se arman rutas de reparto.",
+    "El gestor de entrega recibe su expedición (facturas), sale del CEDI con autorización del guarda y solvencia de Cartera y Cobro, entrega (total o parcial con devolución), cobra facturas de contado e imprime comprobantes.",
+    "Repartidor/vendedor deposita en banco lo recaudado cuando aplica y registra el depósito.",
+    "Cierre de día: arqueo, envío de ventas/recibos/depósitos pendientes, liquidación en caja general y bodega; se emite solvencia."
+   ],
+   "alt": [
+    "FA-01: Sin conexión → la app opera offline (login con últimas credenciales, cálculo local con datos de la descarga operativa, almacenamiento local y envío diferido).",
+    "FA-02: Artículo sin disponibilidad → la línea NO se cancela; advertencia y registro de venta perdida; si cliente y artículo aceptan sustituto, el servicio sustituye con aviso.",
+    "FA-03: Parada no atendida o saltada → motivo obligatorio; paradas saltadas pueden reordenarse y ejecutarse después.",
+    "FA-04: Entrega parcial → cantidades entregadas ≤ facturadas; devolución con motivo; bonificaciones recalculadas proporcionalmente (ver BR-03).",
+    "FA-05: Pedido falla al enviarse a JDE → queda retenido en BackOffice; el administrador lo reprocesa.",
+    "FA-06: Cliente nuevo sin pedido el mismo día → no se traslada a JDE.",
+    "FA-07: Expedición sin solvencia de Cartera y Cobro → el guarda no puede autorizar la salida."
+   ]
+  },
+  "designScreens": [
+   {
+    "Pantalla / componente": "Login + registro de dispositivo",
+    "Existe en el diseno": "No",
+    "Estados cubiertos (carga, vacio, error, exito)": "—",
+    "Observaciones": "Fase 0; incluye estado \"dispositivo no autorizado\""
+   },
+   {
+    "Pantalla / componente": "Expedición / itinerario / parada",
+    "Existe en el diseno": "No",
+    "Estados cubiertos (carga, vacio, error, exito)": "—",
+    "Observaciones": "Fase 1; modos asistente y sin asistente"
+   },
+   {
+    "Pantalla / componente": "Orden de venta (selección, sustitutos, sugerido, totales con impuestos)",
+    "Existe en el diseno": "No",
+    "Estados cubiertos (carga, vacio, error, exito)": "—",
+    "Observaciones": "Fase 1; estados offline/online visibles"
+   },
+   {
+    "Pantalla / componente": "Entrega de preventa + devolución en ruta",
+    "Existe en el diseno": "No",
+    "Estados cubiertos (carga, vacio, error, exito)": "—",
+    "Observaciones": "Fase 2"
+   },
+   {
+    "Pantalla / componente": "Cobro / recibo / depósito",
+    "Existe en el diseno": "No",
+    "Estados cubiertos (carga, vacio, error, exito)": "—",
+    "Observaciones": "Fase 3"
+   },
+   {
+    "Pantalla / componente": "Venta directa",
+    "Existe en el diseno": "No",
+    "Estados cubiertos (carga, vacio, error, exito)": "—",
+    "Observaciones": "Fase 4"
+   },
+   {
+    "Pantalla / componente": "BackOffice (admin, catálogos, retenidos, reportes)",
+    "Existe en el diseno": "No",
+    "Estados cubiertos (carga, vacio, error, exito)": "—",
+    "Observaciones": "Transversal por fase"
+   }
+  ],
+  "revisions": [
+   {
+    "Version": "v1",
+    "Fecha": "2026-12-01",
+    "Cambio": "Creacion",
+    "Motivo": "Enriquecimiento desde los dos documentos fuente de dashboardma/Alvaro/"
+   }
+  ],
+  "v4CaseId": "Pendiente (alta en Azure y «Traer de Azure» sin realizar; al crear el caso en Onboarding V4, poner aquí su id)",
+  "tests": [
+   {
+    "Escenario": "ESC-01",
+    "Prueba automatizada prevista": "device_registry_rejects_unregistered_device",
+    "Nivel": "integration",
+    "Datos (fixture)": "DS-01"
+   },
+   {
+    "Escenario": "ESC-02",
+    "Prueba automatizada prevista": "login_downloads_operational_data_and_filters_menu_by_role",
+    "Nivel": "e2e",
+    "Datos (fixture)": "DS-01"
+   },
+   {
+    "Escenario": "ESC-03",
+    "Prueba automatizada prevista": "order_line_resolves_price_discount_promo_online",
+    "Nivel": "integration",
+    "Datos (fixture)": "DS-02, DS-03"
+   },
+   {
+    "Escenario": "ESC-04",
+    "Prueba automatizada prevista": "pricing_engine_offline_equals_online_totals",
+    "Nivel": "integration",
+    "Datos (fixture)": "DS-02, DS-03"
+   },
+   {
+    "Escenario": "ESC-05",
+    "Prueba automatizada prevista": "tax_engine_applies_isc_after_discount_and_vat_after_isc",
+    "Nivel": "unit",
+    "Datos (fixture)": "DS-02"
+   },
+   {
+    "Escenario": "ESC-06",
+    "Prueba automatizada prevista": "order_keeps_line_and_logs_lost_sale_when_no_stock",
+    "Nivel": "integration",
+    "Datos (fixture)": "DS-02"
+   },
+   {
+    "Escenario": "ESC-07",
+    "Prueba automatizada prevista": "backoffice_substitutes_article_and_recalculates",
+    "Nivel": "integration",
+    "Datos (fixture)": "DS-02, DS-04"
+   },
+   {
+    "Escenario": "ESC-08",
+    "Prueba automatizada prevista": "new_customer_duplicate_id_rejected_and_no_order_no_jde",
+    "Nivel": "integration",
+    "Datos (fixture)": "DS-04"
+   },
+   {
+    "Escenario": "ESC-09",
+    "Prueba automatizada prevista": "partial_delivery_recalculates_bonus_proportionally",
+    "Nivel": "e2e",
+    "Datos (fixture)": "DS-05"
+   },
+   {
+    "Escenario": "ESC-10",
+    "Prueba automatizada prevista": "payment_split_by_currency_and_postdated_check_separate_receipt",
+    "Nivel": "integration",
+    "Datos (fixture)": "DS-06"
+   },
+   {
+    "Escenario": "ESC-11",
+    "Prueba automatizada prevista": "bank_deposit_offloads_cash_from_mobile_cashbox",
+    "Nivel": "integration",
+    "Datos (fixture)": "DS-06"
+   },
+   {
+    "Escenario": "ESC-12",
+    "Prueba automatizada prevista": "direct_sale_invoice_uses_rolling_warehouse_series_sequence",
+    "Nivel": "e2e",
+    "Datos (fixture)": "DS-07"
+   },
+   {
+    "Escenario": "ESC-13",
+    "Prueba automatizada prevista": "cedi_exit_rejected_without_solvency",
+    "Nivel": "integration",
+    "Datos (fixture)": "DS-08"
+   },
+   {
+    "Escenario": "ESC-14",
+    "Prueba automatizada prevista": "skipped_stop_requires_no_attention_reason",
+    "Nivel": "e2e",
+    "Datos (fixture)": "DS-08"
+   },
+   {
+    "Escenario": "ESC-15",
+    "Prueba automatizada prevista": "day_close_flushes_pending_queue_and_last_invoice_number",
+    "Nivel": "e2e",
+    "Datos (fixture)": "DS-07"
+   },
+   {
+    "Escenario": "ESC-16",
+    "Prueba automatizada prevista": "backoffice_reprocesses_retained_order_into_jde",
+    "Nivel": "integration",
+    "Datos (fixture)": "DS-05"
+   }
+  ],
+  "statement": "Como operativo de campo del Distribuidor (asesor de venta, gestor de entrega, gestor de cobro, agente de venta directa o supervisor), quiero una app móvil que me guíe por mi expedición diaria y me permita vender, entregar, cobrar, depositar y liquidar — con o sin conexión —, para cumplir la estrategia comercial, reducir errores de cálculo y dar al cliente una mejor experiencia de compra.",
+  "role": "operativo de campo del Distribuidor (asesor de venta, gestor de entrega, gestor de cobro, agente de venta directa o supervisor)"
+ },
+ "cps": [
+  {
+   "key": "CP0",
+   "name": "Intake",
+   "file": "cp0-intake.md",
+   "status": "draft",
+   "gate": [
+    {
+     "done": true,
+     "text": "Contexto y fuentes ubicados.",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "No-goals escritos.",
+     "blocked": false
+    },
+    {
+     "done": false,
+     "text": "Accountable preliminar definido (rol propuesto; falta nombrar persona).",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "Preguntas abiertas registradas (pueden seguir abiertas, no ignoradas).",
+     "blocked": false
+    }
+   ]
+  },
+  {
+   "key": "CP1",
+   "name": "SRS",
+   "file": "cp1-srs.md",
+   "status": "draft",
+   "gate": [
+    {
+     "done": true,
+     "text": "Problema escrito sin solucion.",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "Necesidades funcionales y no funcionales listadas.",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "Riesgos visibles.",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "Matriz de trazabilidad iniciada.",
+     "blocked": false
+    },
+    {
+     "done": false,
+     "text": "Aprobacion humana registrada (bloqueado: requiere PO; además Q-01 abierta).",
+     "blocked": true
+    }
+   ]
+  },
+  {
+   "key": "CP2",
+   "name": "Spec",
+   "file": "cp2-spec.md",
+   "status": "draft",
+   "gate": [
+    {
+     "done": true,
+     "text": "Requisitos funcionales y no funcionales con identificador (REQ-/NFR-).",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "Seccion de seguridad completada.",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "Criterios de aceptacion testeables, cada uno con su prueba nombrada.",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "Plan de pruebas inicial enlazado a requisitos.",
+     "blocked": false
+    },
+    {
+     "done": false,
+     "text": "Aprobacion humana del accountable (bloqueado: PO pendiente de nombrar; Q-01, Q-03, Q-05, Q-06, Q-13, Q-15 abiertas).",
+     "blocked": true
+    }
+   ]
+  },
+  {
+   "key": "CP3",
+   "name": "Plan",
+   "file": "cp3-implementation-plan.md",
+   "status": "draft",
+   "gate": [
+    {
+     "done": true,
+     "text": "Tareas por capa con owner y dependencias (F0/F1; F2–F4 en su refinamiento).",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "Cada criterio de aceptacion tiene su par test -> implementacion (T01–T10; resto por fase).",
+     "blocked": false
+    },
+    {
+     "done": false,
+     "text": "Contratos acordados y versionados (bloqueado: Q-03, Q-05, Q-06).",
+     "blocked": true
+    },
+    {
+     "done": true,
+     "text": "Branch y release target definidos.",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "Evidencia esperada declarada por gate.",
+     "blocked": false
+    },
+    {
+     "done": true,
+     "text": "Rollback descrito.",
+     "blocked": false
+    },
+    {
+     "done": false,
+     "text": "Autorización para codificar (bloqueado: historia LISTA + aprobación CP1/CP2).",
+     "blocked": true
+    }
+   ]
+  }
+ ],
+ "doc": {
+  "raci": [
+   {
+    "role": "Responsable",
+    "who": "equipo de desarrollo (android, backend, frontend, data) + QA"
+   },
+   {
+    "role": "Aprobador",
+    "who": "Product Owner del proyecto SFA (pendiente de nombrar)"
+   },
+   {
+    "role": "Consultado",
+    "who": "TI del Distribuidor (ERP JDE, WMS, BI, redes), Cartera y Cobro, Distribución, Fiscal/Contabilidad, Seguridad"
+   },
+   {
+    "role": "Informado",
+    "who": "Gerencia Comercial, equipos de campo (pilotos)"
+   }
+  ],
+  "layers": [
+   "android (app de campo, Kotlin, offline-first)",
+   "backend (servicios externos/internos/interoperabilidad)",
+   "frontend (BackOffice web)",
+   "data (esquema SFA, staging, ETL a OBIEE)",
+   "infra (despliegue, TLS, monitoreo, disponibilidad)"
+  ],
+  "fields": [
+   {
+    "field": "Número de pedido",
+    "type": "Texto",
+    "required": "Sí",
+    "description": "Código de empleado + aamm + día + hora + minuto + segundos",
+    "rule": "BR-05"
+   },
+   {
+    "field": "Número de recibo",
+    "type": "Texto",
+    "required": "Sí",
+    "description": "«SY» + código de empleado + aaaa + mm + día + hora + minuto + segundos",
+    "rule": "BR-05"
+   },
+   {
+    "field": "Cédula / RUC del cliente nuevo",
+    "type": "Texto",
+    "required": "Sí",
+    "description": "Se valida contra duplicados antes de registrar al cliente",
+    "rule": "BR-04"
+   },
+   {
+    "field": "Código temporal de cliente",
+    "type": "Texto",
+    "required": "Sí",
+    "description": "Lo asigna la app; el definitivo lo asigna JD Edwards",
+    "rule": "BR-04"
+   },
+   {
+    "field": "Fecha y hora de la actividad",
+    "type": "Fecha y hora",
+    "required": "Sí",
+    "description": "Se registra en toda actividad",
+    "rule": "BR-15"
+   },
+   {
+    "field": "Coordenada GPS",
+    "type": "Latitud / longitud",
+    "required": "Sí",
+    "description": "Se registra en toda actividad y en el seguimiento en segundo plano",
+    "rule": "BR-15"
+   },
+   {
+    "field": "Moneda del recibo",
+    "type": "Catálogo",
+    "required": "Sí",
+    "description": "Un recibo no mezcla monedas; cheques posfechados en recibo aparte",
+    "rule": "BR-06"
+   },
+   {
+    "field": "Motivo de entrega parcial / devolución",
+    "type": "Catálogo",
+    "required": "Sí, si se entrega menos",
+    "description": "Entregar menos de lo facturado exige motivo y genera devolución",
+    "rule": "BR-07"
+   },
+   {
+    "field": "Kilometraje de salida del CEDI",
+    "type": "Número",
+    "required": "Sí",
+    "description": "Lo registra el guarda al autorizar la salida",
+    "rule": "BR-09"
+   },
+   {
+    "field": "Serie de factura (venta directa)",
+    "type": "Texto",
+    "required": "Sí",
+    "description": "Serie única de la bodega rodante, secuencial desde el último número cargado",
+    "rule": "BR-14"
+   }
+  ],
+  "pdf": "sfa-rutas-2026-documento-requerimientos.pdf"
+ },
+ "phases": [
+  {
+   "Fase": "F0 Fundaciones",
+   "Contenido": "Monorepo/repos, CI, esquema base, registro de dispositivos, auth/roles, descarga operativa, BackOffice base (usuarios/roles/dispositivos), contrato e interfaz JDE de lectura, threat model",
+   "REQ cubiertos": "REQ-001..005 (parcial), 027, 029 (lectura)",
+   "Salida": "Login real end-to-end en piloto técnico"
+  },
+  {
+   "Fase": "F1 Preventa",
+   "Contenido": "Itinerario/expedición, clientes, orden de venta, motor de precios/impuestos (casos dorados JDE), sustitutos, sugeridos, voucher, cotización, envío a JDE, retenidos, modo offline completo",
+   "REQ cubiertos": "REQ-006..018, 028, 029",
+   "Salida": "Piloto de preventa en 1 ruta"
+  },
+  {
+   "Fase": "F2 Reparto y devoluciones",
+   "Contenido": "Entrega preventa, parciales + bonif. proporcional, hoja de alisto, devoluciones en ruta y fuera de ruta (WMS), impresiones",
+   "REQ cubiertos": "REQ-019..021, 030",
+   "Salida": "Piloto de reparto"
+  },
+  {
+   "Fase": "F3 Cobranza y liquidación",
+   "Contenido": "Cobro vencidas, multimoneda, depósitos, CEDI/solvencia, cierre de día, liquidación",
+   "REQ cubiertos": "REQ-022, 023, 025, 026",
+   "Salida": "Ciclo de valores completo"
+  },
+  {
+   "Fase": "F4 Venta directa, supervisión y BI",
+   "Contenido": "Venta directa, encuestas, inventario cliente, supervisión, estadísticas, ETL OBIEE",
+   "REQ cubiertos": "REQ-024, 031..033",
+   "Salida": "Paridad funcional total"
+  },
+  {
+   "Fase": "Fase 6 (transversal)",
+   "Contenido": "Desglose de tareas/subtareas por área, validación por líder de área + PO, asignación de persona por área y planeación con horas (manuales por ahora) — detalle en cp3-fase6-wbs-asignacion.md",
+   "REQ cubiertos": "todas",
+   "Salida": "Backlog ejecutable validado, asignado y planeado por fase"
+  }
+ ],
+ "tdd": [
+  {
+   "ID": "T01-test",
+   "AC / REQ": "AC-01 / REQ-001",
+   "Tarea": "Escribir device_registry_rejects_unregistered_device",
+   "Hecha cuando": "test FALLA: el endpoint aún acepta dispositivos no registrados"
+  },
+  {
+   "ID": "T01-impl",
+   "AC / REQ": "AC-01",
+   "Tarea": "Implementar gate de dispositivos en servicios externos",
+   "Hecha cuando": "test PASA; suite verde"
+  },
+  {
+   "ID": "T02-test",
+   "AC / REQ": "AC-02 / REQ-002,004",
+   "Tarea": "Escribir login_downloads_operational_data_and_filters_menu_by_role",
+   "Hecha cuando": "FALLA: no existe generación de datos operativos por rol"
+  },
+  {
+   "ID": "T02-impl",
+   "AC / REQ": "AC-02",
+   "Tarea": "Implementar login + generación/descarga de datos operativos",
+   "Hecha cuando": "PASA; suite verde"
+  },
+  {
+   "ID": "T03-test",
+   "AC / REQ": "AC-05 / REQ-017",
+   "Tarea": "Escribir tax_engine_applies_isc_after_discount_and_vat_after_isc con DS-02 (total esperado 1,213.25)",
+   "Hecha cuando": "FALLA: motor de impuestos inexistente"
+  },
+  {
+   "ID": "T03-impl",
+   "AC / REQ": "AC-05",
+   "Tarea": "Implementar motor de impuestos (ISC %/fijo tras descuento, IVA tras ISC, exentos/exonerados)",
+   "Hecha cuando": "PASA; suite verde"
+  },
+  {
+   "ID": "T04-test",
+   "AC / REQ": "AC-04 / REQ-006,017",
+   "Tarea": "Escribir pricing_engine_offline_equals_online_totals",
+   "Hecha cuando": "FALLA: no hay cálculo local"
+  },
+  {
+   "ID": "T04-impl",
+   "AC / REQ": "AC-04",
+   "Tarea": "Implementar cálculo local con datos operativos compartiendo la librería del motor",
+   "Hecha cuando": "PASA; suite verde"
+  },
+  {
+   "ID": "T05-test",
+   "AC / REQ": "AC-03 / REQ-013,017",
+   "Tarea": "Escribir order_line_resolves_price_discount_promo_online",
+   "Hecha cuando": "FALLA: servicio de disponibilidad/precio no existe"
+  },
+  {
+   "ID": "T05-impl",
+   "AC / REQ": "AC-03",
+   "Tarea": "Implementar servicio de disponibilidad/precio/promos",
+   "Hecha cuando": "PASA; suite verde"
+  },
+  {
+   "ID": "T06-test",
+   "AC / REQ": "AC-06 / REQ-014",
+   "Tarea": "Escribir order_keeps_line_and_logs_lost_sale_when_no_stock",
+   "Hecha cuando": "FALLA: la línea se cancela o no se registra venta perdida"
+  },
+  {
+   "ID": "T06-impl",
+   "AC / REQ": "AC-06",
+   "Tarea": "Implementar advertencia + registro de venta perdida",
+   "Hecha cuando": "PASA; suite verde"
+  },
+  {
+   "ID": "T07-test",
+   "AC / REQ": "AC-07 / REQ-015",
+   "Tarea": "Escribir backoffice_substitutes_article_and_recalculates",
+   "Hecha cuando": "FALLA: sin lógica de sustitutos"
+  },
+  {
+   "ID": "T07-impl",
+   "AC / REQ": "AC-07",
+   "Tarea": "Implementar sustitución con recálculo y advertencia",
+   "Hecha cuando": "PASA; suite verde"
+  },
+  {
+   "ID": "T08-test",
+   "AC / REQ": "AC-08 / REQ-011",
+   "Tarea": "Escribir new_customer_duplicate_id_rejected_and_no_order_no_jde",
+   "Hecha cuando": "FALLA: alta sin validación de duplicados ni regla de traslado"
+  },
+  {
+   "ID": "T08-impl",
+   "AC / REQ": "AC-08",
+   "Tarea": "Implementar validación de identificación + regla \"sin pedido no viaja a JDE\"",
+   "Hecha cuando": "PASA; suite verde"
+  },
+  {
+   "ID": "T09-test",
+   "AC / REQ": "AC-14 / REQ-009",
+   "Tarea": "Escribir skipped_stop_requires_no_attention_reason",
+   "Hecha cuando": "FALLA: la parada cierra sin motivo"
+  },
+  {
+   "ID": "T09-impl",
+   "AC / REQ": "AC-14",
+   "Tarea": "Implementar motivo obligatorio de no atención/salto",
+   "Hecha cuando": "PASA; suite verde"
+  },
+  {
+   "ID": "T10-test",
+   "AC / REQ": "AC-16 / REQ-028",
+   "Tarea": "Escribir backoffice_reprocesses_retained_order_into_jde (JDE doble/stub)",
+   "Hecha cuando": "FALLA: no existe cola de retenidos"
+  },
+  {
+   "ID": "T10-impl",
+   "AC / REQ": "AC-16",
+   "Tarea": "Implementar retención y reproceso de pedidos",
+   "Hecha cuando": "PASA; suite verde"
+  },
+  {
+   "ID": "T11..Tnn",
+   "AC / REQ": "AC-09..AC-13, AC-15",
+   "Tarea": "Pares de F2/F3/F4 (entrega parcial, cobranza, depósitos, venta directa, CEDI, cierre)",
+   "Hecha cuando": "Se generan en el CP3 de su fase con este mismo formato"
+  }
+ ],
+ "fase6": {
+  "status": "draft",
+  "people": [
+   {
+    "Área": "PM / Gobierno",
+    "Rol": "Product Owner / coordinador",
+    "Persona asignada (manual)": "pendiente"
+   },
+   {
+    "Área": "UX/UI",
+    "Rol": "Diseñador",
+    "Persona asignada (manual)": "pendiente"
+   },
+   {
+    "Área": "Android",
+    "Rol": "Dev Android",
+    "Persona asignada (manual)": "pendiente"
+   },
+   {
+    "Área": "Backend",
+    "Rol": "Dev Backend",
+    "Persona asignada (manual)": "pendiente"
+   },
+   {
+    "Área": "Frontend",
+    "Rol": "Dev Frontend (BackOffice web)",
+    "Persona asignada (manual)": "pendiente"
+   },
+   {
+    "Área": "Data",
+    "Rol": "Ingeniero de datos / DBA",
+    "Persona asignada (manual)": "pendiente"
+   },
+   {
+    "Área": "Infra / DevOps",
+    "Rol": "DevOps",
+    "Persona asignada (manual)": "pendiente"
+   },
+   {
+    "Área": "QA",
+    "Rol": "QA / automatización",
+    "Persona asignada (manual)": "pendiente"
+   },
+   {
+    "Área": "Seguridad",
+    "Rol": "Revisor de seguridad",
+    "Persona asignada (manual)": "pendiente"
+   },
+   {
+    "Área": "Cliente (Distribuidor)",
+    "Rol": "Contrapartes ERP/WMS/BI/Fiscal",
+    "Persona asignada (manual)": "pendiente"
+   }
+  ],
+  "planning": [
+   {
+    "Fase": "F0 Fundaciones",
+    "Horas totales (suma manual)": "pendiente",
+    "Personas": "pendiente",
+    "Fecha inicio": "pendiente",
+    "Fecha fin": "pendiente",
+    "Hito de salida": "Login e2e en piloto técnico",
+    "Aprobada por PO": "Pendiente"
+   },
+   {
+    "Fase": "F1 Preventa",
+    "Horas totales (suma manual)": "pendiente",
+    "Personas": "pendiente",
+    "Fecha inicio": "pendiente",
+    "Fecha fin": "pendiente",
+    "Hito de salida": "Piloto preventa en 1 ruta",
+    "Aprobada por PO": "Pendiente"
+   },
+   {
+    "Fase": "F2 Reparto",
+    "Horas totales (suma manual)": "pendiente",
+    "Personas": "pendiente",
+    "Fecha inicio": "pendiente",
+    "Fecha fin": "pendiente",
+    "Hito de salida": "Piloto de reparto",
+    "Aprobada por PO": "Pendiente"
+   },
+   {
+    "Fase": "F3 Cobranza",
+    "Horas totales (suma manual)": "pendiente",
+    "Personas": "pendiente",
+    "Fecha inicio": "pendiente",
+    "Fecha fin": "pendiente",
+    "Hito de salida": "Ciclo de valores completo",
+    "Aprobada por PO": "Pendiente"
+   },
+   {
+    "Fase": "F4 VD + BI",
+    "Horas totales (suma manual)": "pendiente",
+    "Personas": "pendiente",
+    "Fecha inicio": "pendiente",
+    "Fecha fin": "pendiente",
+    "Hito de salida": "Paridad funcional total",
+    "Aprobada por PO": "Pendiente"
+   }
+  ],
+  "gate": [
+   {
+    "done": false,
+    "text": "Todas las subtareas de la fase a planear en estado Validada (líder de área + PO).",
+    "blocked": false
+   },
+   {
+    "done": false,
+    "text": "Toda subtarea validada tiene persona asignada de su área en el tablero compartido de Onboarding V4 (sfa-rutas-2026, tarjeta «Responsables por área» del reporte; decisión D-04 de work/features/2026-12-03-v4-asignacion-responsables/decision-log.md).",
+    "blocked": false
+   },
+   {
+    "done": false,
+    "text": "Toda subtarea validada tiene horas registradas (manual).",
+    "blocked": false
+   },
+   {
+    "done": false,
+    "text": "Tabla de planeación de la fase llena y aprobada por el PO.",
+    "blocked": false
+   },
+   {
+    "done": false,
+    "text": "Bloqueantes externos de la fase con fecha compromiso del Distribuidor.",
+    "blocked": false
+   }
+  ]
+ },
+ "wbs": [
+  {
+   "id": "F0.PM-01",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Resolver bloqueantes del expediente",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.PM-01.1",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Confirmar build vs buy con el solicitante (Q-01)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.PM-01.2",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Sesión fiscal: requisitos de factura en campo DGI (Q-03)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.PM-01.3",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Inventario técnico de integración JDE con equipo ERP (Q-05)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.PM-01.4",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Inventario técnico WMS: API de devoluciones/retiros (Q-06)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.PM-01.5",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Obtener parametrización de redondeo de JDE (Q-13)",
+   "dep": "F0.PM-01.3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.PM-01.6",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Aprobar ruta de diseño UI por fases (Q-15)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.PM-02",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Gobierno del arranque",
+   "dep": "F0.PM-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.PM-02.1",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Nombrar accountable (PO) y registrar en CP0–CP3",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-02",
+   "leaf": true
+  },
+  {
+   "id": "F0.PM-02.2",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Revisión fila por fila de AC/ESC/DS del expediente con el PO",
+   "dep": "F0.PM-02.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-02",
+   "leaf": true
+  },
+  {
+   "id": "F0.PM-02.3",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Historia LISTA (aprobación citable + verify-story verde)",
+   "dep": "F0.PM-02.2",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-02",
+   "leaf": true
+  },
+  {
+   "id": "F0.PM-02.4",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Aprobación humana de CP1 y CP2",
+   "dep": "F0.PM-02.3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-02",
+   "leaf": true
+  },
+  {
+   "id": "F0.PM-02.5",
+   "phase": "F0",
+   "area": "PM",
+   "task": "Crear perfil del producto SFA (active_layers, verification.* por capa)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.PM-02",
+   "leaf": true
+  },
+  {
+   "id": "F0.UX-01",
+   "phase": "F0",
+   "area": "UX",
+   "task": "Diseño UI de Fase 1",
+   "dep": "F0.PM-01.6",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.UX-01.1",
+   "phase": "F0",
+   "area": "UX",
+   "task": "Login, registro de dispositivo y estados de error",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.UX-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.UX-01.2",
+   "phase": "F0",
+   "area": "UX",
+   "task": "Expedición, itinerario y pantalla de parada (asistente / sin asistente)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.UX-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.UX-01.3",
+   "phase": "F0",
+   "area": "UX",
+   "task": "Orden de venta: captura, totales con impuestos, advertencias (stock, sustituto)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.UX-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.UX-01.4",
+   "phase": "F0",
+   "area": "UX",
+   "task": "Voucher impreso y cotización (según Q-03/Q-04)",
+   "dep": "F0.PM-01.2",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.UX-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.UX-01.5",
+   "phase": "F0",
+   "area": "UX",
+   "task": "Aprobación del diseño F1 por el PO",
+   "dep": "F0.UX-01.1–4",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.UX-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.IN-01",
+   "phase": "F0",
+   "area": "IN",
+   "task": "Repos, CI y ambientes",
+   "dep": "F0.PM-02.5",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.IN-01.1",
+   "phase": "F0",
+   "area": "IN",
+   "task": "Crear repos sfa-mobile-android y sfa-backoffice con estructura base",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.IN-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.IN-01.2",
+   "phase": "F0",
+   "area": "IN",
+   "task": "Pipelines CI por capa (build + test + lint)",
+   "dep": "F0.IN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.IN-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.IN-01.3",
+   "phase": "F0",
+   "area": "IN",
+   "task": "Ambientes dev y QA (BackOffice + BD)",
+   "dep": "F0.IN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.IN-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.IN-01.4",
+   "phase": "F0",
+   "area": "IN",
+   "task": "TLS, certificados y gestión de secretos",
+   "dep": "F0.IN-01.3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.IN-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.DA-01",
+   "phase": "F0",
+   "area": "DA",
+   "task": "Esquema base del BackOffice",
+   "dep": "F0.IN-01.3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.DA-01.1",
+   "phase": "F0",
+   "area": "DA",
+   "task": "Tablas de usuarios, roles, permisos y dispositivos",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.DA-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.DA-01.2",
+   "phase": "F0",
+   "area": "DA",
+   "task": "Catálogos y parámetros de la app",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.DA-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.DA-01.3",
+   "phase": "F0",
+   "area": "DA",
+   "task": "Staging de interoperabilidad JDE (entrada/salida)",
+   "dep": "F0.PM-01.3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.DA-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.DA-01.4",
+   "phase": "F0",
+   "area": "DA",
+   "task": "Eventos/auditoría (fecha, hora, GPS) y migraciones versionadas",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.DA-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.BE-01",
+   "phase": "F0",
+   "area": "BE",
+   "task": "Servicios externos v1",
+   "dep": "F0.DA-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.BE-01.1",
+   "phase": "F0",
+   "area": "BE",
+   "task": "Gate de dispositivos registrados (par T01)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.BE-01.2",
+   "phase": "F0",
+   "area": "BE",
+   "task": "Login + emisión de sesión por rol (authz en servidor)",
+   "dep": "F0.BE-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.BE-01.3",
+   "phase": "F0",
+   "area": "BE",
+   "task": "Generación y descarga de datos operativos por rol (par T02)",
+   "dep": "F0.BE-01.2",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.BE-01.4",
+   "phase": "F0",
+   "area": "BE",
+   "task": "Cifrado del mensaje app↔BackOffice",
+   "dep": "F0.BE-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.BE-02",
+   "phase": "F0",
+   "area": "BE",
+   "task": "Interoperabilidad JDE (lectura)",
+   "dep": "F0.PM-01.3, F0.DA-01.3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.BE-02.1",
+   "phase": "F0",
+   "area": "BE",
+   "task": "Conector según mecanismo definido en Q-05",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.BE-02",
+   "leaf": true
+  },
+  {
+   "id": "F0.BE-02.2",
+   "phase": "F0",
+   "area": "BE",
+   "task": "Sincronización de catálogos, listas de precios y promociones",
+   "dep": "F0.BE-02.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.BE-02",
+   "leaf": true
+  },
+  {
+   "id": "F0.BE-02.3",
+   "phase": "F0",
+   "area": "BE",
+   "task": "Sincronización de itinerarios y solvencia (lectura)",
+   "dep": "F0.BE-02.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.BE-02",
+   "leaf": true
+  },
+  {
+   "id": "F0.FE-01",
+   "phase": "F0",
+   "area": "FE",
+   "task": "BackOffice web base",
+   "dep": "F0.BE-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.FE-01.1",
+   "phase": "F0",
+   "area": "FE",
+   "task": "Shell + autenticación del administrador",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.FE-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.FE-01.2",
+   "phase": "F0",
+   "area": "FE",
+   "task": "CRUD usuarios, roles y permisos",
+   "dep": "F0.FE-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.FE-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.FE-01.3",
+   "phase": "F0",
+   "area": "FE",
+   "task": "Registro y autorización de dispositivos",
+   "dep": "F0.FE-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.FE-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.FE-01.4",
+   "phase": "F0",
+   "area": "FE",
+   "task": "Parámetros y catálogos de la app",
+   "dep": "F0.FE-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.FE-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.AN-01",
+   "phase": "F0",
+   "area": "AN",
+   "task": "App Android base",
+   "dep": "F0.BE-01, F0.UX-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.AN-01.1",
+   "phase": "F0",
+   "area": "AN",
+   "task": "Proyecto Kotlin + arquitectura (capas, DI, navegación)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.AN-01.2",
+   "phase": "F0",
+   "area": "AN",
+   "task": "Login online/offline (últimas credenciales)",
+   "dep": "F0.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.AN-01.3",
+   "phase": "F0",
+   "area": "AN",
+   "task": "BD local cifrada + modelo de datos operativos",
+   "dep": "F0.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.AN-01.4",
+   "phase": "F0",
+   "area": "AN",
+   "task": "Descarga de datos operativos y shell de menú por rol",
+   "dep": "F0.AN-01.2–3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.SE-01",
+   "phase": "F0",
+   "area": "SE",
+   "task": "Seguridad F0",
+   "dep": "F0.BE-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.SE-01.1",
+   "phase": "F0",
+   "area": "SE",
+   "task": "Threat model (design/threat-model.md)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.SE-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.SE-01.2",
+   "phase": "F0",
+   "area": "SE",
+   "task": "Revisión de F0 (dispositivos, TLS, authz, BD cifrada)",
+   "dep": "F0.SE-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.SE-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.QA-01",
+   "phase": "F0",
+   "area": "QA",
+   "task": "QA F0",
+   "dep": "F0.IN-01.2",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F0.QA-01.1",
+   "phase": "F0",
+   "area": "QA",
+   "task": "Fixtures DS-01 y armado del ambiente de pruebas",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.QA-01",
+   "leaf": true
+  },
+  {
+   "id": "F0.QA-01.2",
+   "phase": "F0",
+   "area": "QA",
+   "task": "Pruebas T01-test y T02-test en RED (evidencia en cp4)",
+   "dep": "F0.QA-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F0.QA-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-01",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Motor de cálculo (paridad JDE)",
+   "dep": "F0.BE-02, Q-13",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F1.BE-01.1",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Descuentos por artículo y global por factura",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-01.2",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Impuestos: ISC % y fijo tras descuento, IVA tras ISC, exentos/exonerados (par T03)",
+   "dep": "F1.BE-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-01.3",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Bonificaciones (mismo artículo y alterno)",
+   "dep": "F1.BE-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-01.4",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Librería compartible para cálculo móvil offline (par T04, ADR-004)",
+   "dep": "F1.BE-01.2–3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-01.5",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Suite de casos dorados extraídos de JDE en CI",
+   "dep": "F1.BE-01.2–3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-02",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Servicios de pedido",
+   "dep": "F1.BE-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F1.BE-02.1",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Disponibilidad + precio/promo en línea (par T05)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-02",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-02.2",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Venta perdida sin stock (par T06)",
+   "dep": "F1.BE-02.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-02",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-02.3",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Sustitución automática con recálculo (par T07)",
+   "dep": "F1.BE-02.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-02",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-02.4",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Recepción de pedidos (idempotente, ADR-003) y envío a JDE",
+   "dep": "F0.BE-02",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-02",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-02.5",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Cola de pedidos retenidos + reproceso (par T10)",
+   "dep": "F1.BE-02.4",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-02",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-03",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Servicios de clientes",
+   "dep": "F0.BE-02",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F1.BE-03.1",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Alta con validación de cédula/RUC y código temporal (par T08)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-03",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-03.2",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Regla \"sin pedido el mismo día no viaja a JDE\"",
+   "dep": "F1.BE-03.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-03",
+   "leaf": true
+  },
+  {
+   "id": "F1.BE-03.3",
+   "phase": "F1",
+   "area": "BE",
+   "task": "Actualización de datos y coordenadas hacia JDE",
+   "dep": "F1.BE-03.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.BE-03",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-01",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Expedición e itinerario",
+   "dep": "F0.AN-01, F0.UX-01.2",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F1.AN-01.1",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Pantalla resumen de expedición",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-01.2",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Modo asistente: guía, saltos con motivo, reordenar saltadas",
+   "dep": "F1.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-01.3",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Modo sin asistente",
+   "dep": "F1.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-01.4",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Eventos con GPS + seguimiento en segundo plano",
+   "dep": "F1.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-01.5",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Motivo de no atención obligatorio (par T09)",
+   "dep": "F1.AN-01.2",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-01.6",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Navegación a parada vía Google Maps/Waze",
+   "dep": "F1.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-02",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Clientes en campo",
+   "dep": "F0.AN-01, F1.BE-03",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F1.AN-02.1",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Alta de cliente (formulario baseline + GPS)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-02.2",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Edición, captura de coordenadas y llamada",
+   "dep": "F1.AN-02.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-03",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Orden de venta",
+   "dep": "F1.BE-01.4, F0.UX-01.3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F1.AN-03.1",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Captura de líneas con totales en vivo (online/offline)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-03",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-03.2",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Pedido sugerido (4 modalidades)",
+   "dep": "F1.AN-03.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-03",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-03.3",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Advertencias: sin stock, sustituto, numeración BR-05",
+   "dep": "F1.AN-03.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-03",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-03.4",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Voucher impreso y cotización (correo/impresión)",
+   "dep": "F1.AN-03.1, Q-04",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-03",
+   "leaf": true
+  },
+  {
+   "id": "F1.AN-03.5",
+   "phase": "F1",
+   "area": "AN",
+   "task": "Mantenimiento de pedidos no enviados + cola offline/sync",
+   "dep": "F1.AN-03.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.AN-03",
+   "leaf": true
+  },
+  {
+   "id": "F1.FE-01",
+   "phase": "F1",
+   "area": "FE",
+   "task": "BackOffice de preventa",
+   "dep": "F1.BE-02",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F1.FE-01.1",
+   "phase": "F1",
+   "area": "FE",
+   "task": "Pantalla de pedidos retenidos y reproceso",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.FE-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.FE-01.2",
+   "phase": "F1",
+   "area": "FE",
+   "task": "Catálogos de preventa (sustitutos, sugeridos, consultas)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.FE-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.QA-01",
+   "phase": "F1",
+   "area": "QA",
+   "task": "QA F1",
+   "dep": "F1.BE-01.5",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F1.QA-01.1",
+   "phase": "F1",
+   "area": "QA",
+   "task": "Suite offline=online automatizada",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.QA-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.QA-01.2",
+   "phase": "F1",
+   "area": "QA",
+   "task": "e2e de preventa (ESC-02..ESC-08, ESC-14, ESC-16)",
+   "dep": "F1.AN-03",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.QA-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.QA-01.3",
+   "phase": "F1",
+   "area": "QA",
+   "task": "UAT de preventa en 1 ruta piloto (acta con PO)",
+   "dep": "F1.QA-01.2",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F1.QA-01",
+   "leaf": true
+  },
+  {
+   "id": "F1.UX-01",
+   "phase": "F1",
+   "area": "UX",
+   "task": "Diseño UI de Fase 2 (entrega, devoluciones, alisto)",
+   "dep": "F0.UX-01.5",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": true
+  },
+  {
+   "id": "F2.AN-01",
+   "phase": "F2",
+   "area": "AN",
+   "task": "Entrega de preventa",
+   "dep": "F1, F1.UX-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F2.AN-01.1",
+   "phase": "F2",
+   "area": "AN",
+   "task": "Detalle de mercadería y captura de cantidades (≤ facturado)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F2.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F2.AN-01.2",
+   "phase": "F2",
+   "area": "AN",
+   "task": "Entrega parcial: devolución con motivo + bonificación proporcional",
+   "dep": "F2.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F2.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F2.AN-01.3",
+   "phase": "F2",
+   "area": "AN",
+   "task": "Cobro contra entrega (contado) e impresiones (factura, comprobante, recibo)",
+   "dep": "F2.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F2.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F2.AN-01.4",
+   "phase": "F2",
+   "area": "AN",
+   "task": "Hoja de alisto (picking de camión) imprimible",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F2.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F2.AN-02",
+   "phase": "F2",
+   "area": "AN",
+   "task": "Devoluciones fuera de ruta (móvil)",
+   "dep": "F2.BE-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F2.AN-02.1",
+   "phase": "F2",
+   "area": "AN",
+   "task": "Solicitud de devolución (factura, producto, cantidad, motivo)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F2.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F2.AN-02.2",
+   "phase": "F2",
+   "area": "AN",
+   "task": "Recepción del retiro por el gestor + voucher",
+   "dep": "F2.AN-02.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F2.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F2.BE-01",
+   "phase": "F2",
+   "area": "BE",
+   "task": "Servicios de entrega y WMS",
+   "dep": "Q-06",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F2.BE-01.1",
+   "phase": "F2",
+   "area": "BE",
+   "task": "Recepción de entregas/devoluciones en ruta y recálculo de bonificación",
+   "dep": "F1.BE-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F2.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F2.BE-01.2",
+   "phase": "F2",
+   "area": "BE",
+   "task": "Interop WMS: solicitudes, órdenes de retiro, confirmaciones",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F2.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F2.BE-01.3",
+   "phase": "F2",
+   "area": "BE",
+   "task": "Flujo de aprobación en JDE y nota de crédito",
+   "dep": "F2.BE-01.2",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F2.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F2.FE-01",
+   "phase": "F2",
+   "area": "FE",
+   "task": "Monitoreo de entregas y devoluciones en BackOffice",
+   "dep": "F2.BE-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": true
+  },
+  {
+   "id": "F2.QA-01",
+   "phase": "F2",
+   "area": "QA",
+   "task": "e2e entrega parcial (ESC-09) + ciclo devolución + UAT reparto",
+   "dep": "F2.AN-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": true
+  },
+  {
+   "id": "F2.UX-01",
+   "phase": "F2",
+   "area": "UX",
+   "task": "Diseño UI de Fase 3 (cobranza, depósitos, CEDI, cierre)",
+   "dep": "F1.UX-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": true
+  },
+  {
+   "id": "F3.AN-01",
+   "phase": "F3",
+   "area": "AN",
+   "task": "Cobranza móvil",
+   "dep": "F2, F2.UX-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F3.AN-01.1",
+   "phase": "F3",
+   "area": "AN",
+   "task": "Cobro de facturas vencidas (parcial/total, medios de pago)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F3.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F3.AN-01.2",
+   "phase": "F3",
+   "area": "AN",
+   "task": "Recibo por moneda y cheque posfechado aparte (BR-06)",
+   "dep": "F3.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F3.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F3.AN-01.3",
+   "phase": "F3",
+   "area": "AN",
+   "task": "Estado de cuenta en línea",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F3.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F3.AN-01.4",
+   "phase": "F3",
+   "area": "AN",
+   "task": "Depósitos bancarios con descarga de caja rodante",
+   "dep": "F3.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F3.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F3.AN-02",
+   "phase": "F3",
+   "area": "AN",
+   "task": "CEDI y cierre de día",
+   "dep": "F3.BE-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F3.AN-02.1",
+   "phase": "F3",
+   "area": "AN",
+   "task": "Salida del CEDI: credenciales del guarda + kilometraje + solvencia",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F3.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F3.AN-02.2",
+   "phase": "F3",
+   "area": "AN",
+   "task": "Entrada al CEDI y entrada temporal",
+   "dep": "F3.AN-02.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F3.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F3.AN-02.3",
+   "phase": "F3",
+   "area": "AN",
+   "task": "Cierre de día: arqueo + envío de pendientes + última factura",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F3.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F3.BE-01",
+   "phase": "F3",
+   "area": "BE",
+   "task": "Servicios de valores",
+   "dep": "F1.BE-02",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F3.BE-01.1",
+   "phase": "F3",
+   "area": "BE",
+   "task": "Recibos, depósitos y numeración SY (BR-05)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F3.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F3.BE-01.2",
+   "phase": "F3",
+   "area": "BE",
+   "task": "Solvencia de expediciones (lectura/validación con Cartera y Cobro)",
+   "dep": "F0.BE-02.3",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F3.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F3.BE-01.3",
+   "phase": "F3",
+   "area": "BE",
+   "task": "Soporte de liquidación (cotejo, pendientes por usuario)",
+   "dep": "F3.BE-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F3.BE-01",
+   "leaf": true
+  },
+  {
+   "id": "F3.FE-01",
+   "phase": "F3",
+   "area": "FE",
+   "task": "BackOffice de Cartera y Cobro (solvencias, cotejo, asignación de cobros)",
+   "dep": "F3.BE-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": true
+  },
+  {
+   "id": "F3.QA-01",
+   "phase": "F3",
+   "area": "QA",
+   "task": "Integración multimoneda (ESC-10, ESC-11), solvencia (ESC-13), cierre (ESC-15) + UAT",
+   "dep": "F3.AN-01–02",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": true
+  },
+  {
+   "id": "F3.UX-01",
+   "phase": "F3",
+   "area": "UX",
+   "task": "Diseño UI de Fase 4 (venta directa, encuestas, supervisión)",
+   "dep": "F2.UX-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": true
+  },
+  {
+   "id": "F4.AN-01",
+   "phase": "F4",
+   "area": "AN",
+   "task": "Venta directa",
+   "dep": "F3, F3.UX-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F4.AN-01.1",
+   "phase": "F4",
+   "area": "AN",
+   "task": "Bodega rodante: inventario, traslados, arqueo",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F4.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F4.AN-01.2",
+   "phase": "F4",
+   "area": "AN",
+   "task": "Facturación con serie propia y secuencial (BR-14)",
+   "dep": "F4.AN-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F4.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F4.AN-01.3",
+   "phase": "F4",
+   "area": "AN",
+   "task": "Pago y envío de venta/recibo a JDE",
+   "dep": "F4.AN-01.2",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F4.AN-01",
+   "leaf": true
+  },
+  {
+   "id": "F4.AN-02",
+   "phase": "F4",
+   "area": "AN",
+   "task": "Mercadeo y supervisión",
+   "dep": "F1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F4.AN-02.1",
+   "phase": "F4",
+   "area": "AN",
+   "task": "Encuestas definidas en BackOffice",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F4.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F4.AN-02.2",
+   "phase": "F4",
+   "area": "AN",
+   "task": "Inventario del cliente (propio y competencia)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F4.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F4.AN-02.3",
+   "phase": "F4",
+   "area": "AN",
+   "task": "Funciones de supervisión de ruta",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F4.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F4.AN-02.4",
+   "phase": "F4",
+   "area": "AN",
+   "task": "Estadísticas de expedición y consultas generales",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F4.AN-02",
+   "leaf": true
+  },
+  {
+   "id": "F4.BE-01",
+   "phase": "F4",
+   "area": "BE",
+   "task": "Servicios de venta directa, encuestas, consultas definibles",
+   "dep": "F3.BE-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": true
+  },
+  {
+   "id": "F4.DA-01",
+   "phase": "F4",
+   "area": "DA",
+   "task": "ETL hacia Oracle BI",
+   "dep": "Q-07, modelo BI",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": false
+  },
+  {
+   "id": "F4.DA-01.1",
+   "phase": "F4",
+   "area": "DA",
+   "task": "Modelo de datos de indicadores (cuotas, eficiencia, efectividad, venta cruzada, recuperación)",
+   "dep": "—",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F4.DA-01",
+   "leaf": true
+  },
+  {
+   "id": "F4.DA-01.2",
+   "phase": "F4",
+   "area": "DA",
+   "task": "Pipeline ETL BackOffice → datawarehouse + validación con equipo BI",
+   "dep": "F4.DA-01.1",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": "F4.DA-01",
+   "leaf": true
+  },
+  {
+   "id": "F4.FE-01",
+   "phase": "F4",
+   "area": "FE",
+   "task": "Reportes y estadísticas de ruta en BackOffice",
+   "dep": "F4.BE-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": true
+  },
+  {
+   "id": "F4.QA-01",
+   "phase": "F4",
+   "area": "QA",
+   "task": "e2e venta directa (ESC-12) + regresión global + UAT paridad final (ESC-17)",
+   "dep": "F4.AN-01",
+   "validation": "Pendiente",
+   "hours": "",
+   "parent": null,
+   "leaf": true
+  }
+ ],
+ "areas": {
+  "PM": "PM / Gobierno",
+  "UX": "UX/UI",
+  "IN": "Infra / DevOps",
+  "DA": "Data",
+  "BE": "Backend",
+  "FE": "Frontend",
+  "AN": "Android",
+  "QA": "QA",
+  "SE": "Seguridad"
+ },
+ "phaseNames": {
+  "F0": "Fundaciones",
+  "F1": "Preventa",
+  "F2": "Reparto y devoluciones",
+  "F3": "Cobranza y liquidación",
+  "F4": "Venta directa, supervisión y BI"
+ },
+ "verify": {
+  "ran": true,
+  "items": [
+   "Readiness es \"en revision\"; debe ser LISTA (solo tras la aprobacion del PO)",
+   "Estado del diseno es \"no existe\"; debe ser Aprobado o No aplica",
+   "criterio AC-01 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-02 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-03 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-04 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-05 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-06 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-07 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-08 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-09 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-10 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-11 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-12 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-13 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-14 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-15 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "criterio AC-16 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "ningun criterio de aceptacion fue Aceptado por el PO",
+   "escenario ESC-01 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-02 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-03 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-04 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-05 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-06 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-07 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-08 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-09 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-10 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-11 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-12 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-13 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-14 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-15 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-16 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "escenario ESC-17 con Estado PO \"pendiente\" (debe ser Aceptado o Descartado)",
+   "Decision del PO es \"pendiente\"; debe ser Aprobada",
+   "fecha de aprobacion invalida: \"—\" (yyyy-mm-dd)"
+  ],
+  "result": "historia NO LISTA para desarrollo (38 pendiente(s))",
+  "ok": false
+ },
+ "links": {
+  "azureCreate": "https://dev.azure.com/MobileappsAmerica/agileNestCorp/_workitems/create/Epic?[System.Title]=Sistema%20de%20Tareas%20en%20Campo%20%28SFA%20Rutas%202026%29%20%C2%B7%20HU-SFA-2026-001&[System.Description]=%3Cp%3E%3Cb%3ESistema%20de%20Tareas%20en%20Campo%20%28SFA%20Rutas%202026%29%3C%2Fb%3E%20%28HU-SFA-2026-001%29.%20Requerimiento%20en%20Descubrimiento%3A%20analizado%20y%20en%20validaci%C3%B3n%20antes%20de%20desarrollo.%3C%2Fp%3E%3Cp%3EUn%20Sistema%20de%20Tareas%20en%20Campo%20%28SFA%29%20compuesto%20por%20una%20aplicaci%C3%B3n%20%20%20m%C3%B3vil%20Android%20para%20los%20operativos%20de%20campo%20%28asesor%20de%20venta%2C%20gestor%20de%20entrega%2C%20gestor%20de%20%20%20cobro%2C%20agente%20de%20venta%20directa%2C%20supervisor%20de%20ruta%29%20y%20un%20BackOffice%20web%20%28administraci%C3%B3n%20%2B%20%20%20servicios%29%2C%20integrado%20con%20el%20ERP%20JD%20Edwards%2C%20el%20WMS%20y%20Oracle%20BI%20del%20Distribuidor.%3C%2Fp%3E%3Cp%3EReadiness%3A%20EN%20REVISION.%20Preguntas%20bloqueantes%20abiertas%3A%20Q-01%2C%20Q-03%2C%20Q-05%2C%20Q-06%2C%20Q-13%2C%20Q-15.%3C%2Fp%3E%3Cp%3EReporte%3A%20https%3A%2F%2Fiamobilityappsinc.com%2Fdashboard%2Fenrich%2Fsfa%2F%3Cbr%3EExpediente%3A%20work%2Fstories%2F2026-12-01-sfa-rutas-2026.md%3C%2Fp%3E&[System.Tags]=SFA%20Rutas%202026%3B%20Descubrimiento",
+  "v4": "https://iamobilityappsinc.com/dashboard/onboarding-v4/",
+  "report": "https://iamobilityappsinc.com/dashboard/enrich/sfa/",
+  "azureProject": "MobileappsAmerica/agileNestCorp",
+  "azureType": "Epic"
+ },
+ "board": {
+  "id": "sfa-rutas-2026",
+  "api": "/dashboard/onboarding-v4/api/assignment-boards/sfa-rutas-2026"
+ },
+ "v4Case": null,
+ "docVersions": {
+  "template": "v1.1",
+  "current": {
+   "version": "v1",
+   "fecha": "2026-12-01",
+   "cambio": "Creacion",
+   "motivo": "Enriquecimiento desde los dos documentos fuente de dashboardma/Alvaro/",
+   "docHash": "sha256:07fee9070536eef45ca76dd097b51112a6c37c4c98f7724224cab7f5ff8d8e65",
+   "v4": null
+  },
+  "versions": [
+   {
+    "version": "v1",
+    "fecha": "2026-12-01",
+    "cambio": "Creacion",
+    "motivo": "Enriquecimiento desde los dos documentos fuente de dashboardma/Alvaro/",
+    "docHash": "sha256:07fee9070536eef45ca76dd097b51112a6c37c4c98f7724224cab7f5ff8d8e65",
+    "v4": null
+   }
+  ]
+ }
+}

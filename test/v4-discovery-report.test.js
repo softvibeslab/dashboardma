@@ -12,7 +12,7 @@ import {EcosystemService} from '../src/onboarding-v4/ecosystem-service.js';
 import {DiscoveryReportService} from '../src/onboarding-v4/discovery-report.js';
 import {createV4Server} from '../src/onboarding-v4/server.js';
 import {users as baseUsers,actor} from '../test-support/v4-fixture.js';
-import {syntheticAnalysis,caseWithAzure,readEmbeddedData} from '../test-support/v4-discovery-fixture.js';
+import {syntheticAnalysis,sectionResponses,caseWithAzure,readEmbeddedData} from '../test-support/v4-discovery-fixture.js';
 
 // Feature 2026-12-03-v4-reporte-descubrimiento — agente Hermes que genera y publica el
 // Reporte de descubrimiento en /dashboard/enrich/<id azure>/ tras la sesión corporativa.
@@ -24,8 +24,11 @@ const directory={schema:'onboarding.v4.team-directory.v1',revision:1,areas:[{id:
 function generated(payload){
  if(payload.intent==='ask'){
   const prompt=JSON.parse(payload.text);
-  const section=syntheticAnalysis[prompt.seccion];
+  const section=sectionResponses[prompt.seccion];
   assert.ok(section,'sección de análisis conocida: '+prompt.seccion);
+  // Contrato real del worker: la salida se corta en 2000 tokens; cada sección debe caber.
+  assert.ok(JSON.stringify(section).length<=7000,'sección compacta: '+prompt.seccion);
+  assert.ok(JSON.stringify(prompt).length<=2600,'prompt acotado: '+prompt.seccion);
   return {text:JSON.stringify(section),operations:[],citations:[payload.context.sources[0].id],toolTrace:[{status:'executed',sourceIds:payload.context.sources.map(s=>s.id)}],profile:{profileId:'onboarding-v4',profileRevision:'synthetic-native'},coverage:payload.context.coverage};
  }
  const prompt=JSON.parse(payload.documentary?.prompt||payload.diagnosis?.prompt||payload.text),stage=prompt.stage,ref=payload.context.sources[0].id,operations=[];

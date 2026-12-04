@@ -22,33 +22,31 @@ export const AREAS={PM:'PM / Gobierno',UX:'UX/UI',IN:'Infra / DevOps',DA:'Data',
 
 export const ANALYSIS_SECTIONS=['funcional','calidad','plan'];
 
-/** Prompts por sección: Hermes responde SOLO JSON con las columnas exactas de la plantilla. */
+/**
+ * Prompts por sección COMPACTA. Contrato real del worker Hermes: la salida se corta en
+ * 2000 tokens por llamada (`max_output_tokens`, onboarding-v4-hermes-broker/worker), así que
+ * el análisis se pide en 8 secciones chicas con topes de lista y se fusiona por grupo
+ * (funcional / calidad / plan). Cada prompt exige JSON compacto que quepa en ese presupuesto.
+ */
 export function analysisRequests(){
- const common='Eres el analista de descubrimiento. Lee authorized_context (requerimiento Azure, adjuntos extraídos, comentarios y propuestas del ecosistema). Responde ÚNICAMENTE un objeto JSON válido (sin markdown, sin texto fuera del JSON), en español. Todo es PROPUESTA de descubrimiento: no inventes hechos ni decisiones; lo incierto va como pregunta abierta. Usa exactamente las claves indicadas.';
+ const common='Analista de descubrimiento. Lee authorized_context (ticket Azure, adjuntos, comentarios, propuestas). Responde SOLO un objeto JSON válido COMPACTO (sin markdown, sin texto fuera del JSON, sin espacios de relleno), en español, usando EXACTAMENTE las claves del formato. Tu respuesta completa debe caber en 1800 tokens: sé breve y prioriza lo importante. Todo es PROPUESTA: no inventes hechos ni decisiones; lo incierto es pregunta abierta.';
  return [
-  {seccion:'funcional',prompt:{seccion:'funcional',task:common+' Entrega el análisis funcional del requerimiento.',
-   formato:{summary:'resumen ejecutivo ≤1200 caracteres (qué se pide, valor, estado del descubrimiento, faltantes clave)',statement:'historia: Como <rol> quiero <qué> para <valor>',role:'rol principal dentro de la aplicación',design:'estado del diseño UI (p. ej. "No existe", "Imágenes en el PDF del ticket")',
-    epics:['EP-01 …'],excluded:['fuera de alcance'],integrations:[{Elemento:'',Tipo:'','Cambio esperado':'',Responsable:''}],
-    roles:[{Rol:'','Que puede hacer':'','Que no puede hacer':''}],rules:[{ID:'BR-01',Regla:'',Fuente:'',Ejemplo:''}],
-    nfr:[{ID:'NFR-01',Atributo:'','Requisito medible':''}],risks:[{Tipo:'Riesgo|Dependencia',Descripcion:'',Mitigacion:'',Responsable:''}],
-    flow:{main:['pasos del proceso principal (≤8)'],alt:['flujos alternos y de error']},
-    designScreens:[{'Pantalla / componente':'','Existe en el diseno':'',Observaciones:''}],
-    questions:[{ID:'Q-01',Categoria:'','Pregunta o supuesto':'','Recomendacion IA':'','Impacto si se decide mal':'','Para quien':'',Bloquea:'Sí|No',Estado:'Abierta'}],
-    questionAreas:{'Q-01':{area:'AN|BE|FE|QA|UX|DA|IN|SE|PM',why:''}},
-    layers:['consideraciones de diseño de solución'],docFields:[{field:'',type:'',required:'',description:'',rule:'BR-xx'}],
-    todo:[{strong:'',text:'qué falta para arrancar desarrollo'}]}}},
-  {seccion:'calidad',prompt:{seccion:'calidad',task:common+' Entrega criterios de aceptación, escenarios de prueba (incluye TODOS los del requerimiento y los faltantes que detectes), datos de prueba simulados por escenario, matriz de cobertura y prueba automatizada prevista.',
-   formato:{ac:[{ID:'AC-01','Criterio (Dado / Cuando / Entonces)':'',Tipo:'Funcional|Negativo|Borde','Estado PO':'Propuesto IA'}],
-    esc:[{ID:'ESC-01','AC cubiertos':'AC-01',Tipo:'','Resultado esperado':'',Datos:'DS-01','Nivel de prueba':'UI|API|Unitaria','Estado PO':'Propuesto IA'}],
-    ds:[{ID:'DS-01',Descripcion:'datos SIMULADOS, nunca reales',Registros:1,'Validado PO':'Propuesto IA'}],
-    coverage:[{AC:'AC-01',Escenarios:'ESC-01, ESC-02',Estado:'Cubierto|Hueco declarado'}],
-    tests:[{Escenario:'ESC-01','Prueba automatizada prevista':'nombre del spec'}]}}},
-  {seccion:'plan',prompt:{seccion:'plan',task:common+' Propón el plan: fases, desglose de tareas (WBS, ≤40 subtareas hoja, horas de desarrollo asistido por IA y harness: el agente asiste código, pruebas y documentación; no infles horas manuales), pares TDD y planeación por fase.',
-   formato:{phases:[{Fase:'F0 Nombre',Contenido:'','REQ cubiertos':'',Salida:''}],phaseNames:{F0:'Nombre'},
-    wbs:[{id:'1',task:'',area:'AN|BE|FE|QA|UX|DA|IN|SE|PM',phase:'F0',dep:'—',leaf:false,parent:false,hours:''},{id:'1.1',task:'subtarea',area:'AN',phase:'F0',dep:'—',leaf:true,parent:true,hours:'4'}],
-    tdd:[{ID:'T01-test','AC / REQ':'AC-01',Tarea:'prueba que falla primero'},{ID:'T01-impl','AC / REQ':'AC-01',Tarea:'implementación que la pone en verde'}],
-    planning:[{Fase:'F0 Nombre','Horas totales (suma manual)':'','Fecha inicio':'Pendiente','Fecha fin':'Pendiente','Hito de salida':'','Aprobada por PO':'Pendiente'}],
-    fase6Status:'Propuesta IA',gate:[{text:'',done:false}]}}}];
+  {seccion:'resumen',group:'funcional',prompt:{seccion:'resumen',task:common+' Resumen del requerimiento.',
+   formato:{summary:'resumen ejecutivo ≤900 caracteres',statement:'Como <rol> quiero <qué> para <valor>',role:'rol principal',design:'estado del diseño UI',epics:['EP-01 … (≤5)'],excluded:['fuera de alcance (≤6)'],todo:[{strong:'',text:'qué falta para arrancar (≤5)'}]}}},
+  {seccion:'negocio',group:'funcional',prompt:{seccion:'negocio',task:common+' Reglas, actores e integraciones.',
+   formato:{integrations:[{Elemento:'',Tipo:'','Cambio esperado':'',Responsable:''}],roles:[{Rol:'','Que puede hacer':'','Que no puede hacer':''}],rules:[{ID:'BR-01',Regla:'',Fuente:'',Ejemplo:''}],nfr:[{ID:'NFR-01',Atributo:'','Requisito medible':''}],risks:[{Tipo:'Riesgo|Dependencia',Descripcion:'',Mitigacion:'',Responsable:''}],flow:{main:['pasos (≤8)'],alt:['flujos de error (≤5)']},nota:'≤10 reglas, ≤5 por el resto'}}},
+  {seccion:'preguntas',group:'funcional',prompt:{seccion:'preguntas',task:common+' Preguntas abiertas (≤8) y documento.',
+   formato:{questions:[{ID:'Q-01',Categoria:'','Pregunta o supuesto':'','Recomendacion IA':'','Impacto si se decide mal':'','Para quien':'',Bloquea:'Sí|No',Estado:'Abierta'}],questionAreas:{'Q-01':{area:'AN|BE|FE|QA|UX|DA|IN|SE|PM',why:''}},designScreens:[{'Pantalla / componente':'','Existe en el diseno':'',Observaciones:''}],layers:['consideraciones de solución (≤5)'],docFields:[{field:'',type:'',required:'',description:'',rule:'BR-xx'}]}}},
+  {seccion:'criterios',group:'calidad',prompt:{seccion:'criterios',task:common+' Criterios de aceptación (≤10) y cobertura.',
+   formato:{ac:[{ID:'AC-01','Criterio (Dado / Cuando / Entonces)':'',Tipo:'Funcional|Negativo|Borde','Estado PO':'Propuesto IA'}],coverage:[{AC:'AC-01',Escenarios:'ESC-01, ESC-02',Estado:'Cubierto|Hueco declarado'}]}}},
+  {seccion:'escenarios',group:'calidad',prompt:{seccion:'escenarios',task:common+' Escenarios de prueba: TODOS los del requerimiento y los faltantes que detectes (≤12), con su prueba automatizada prevista.',
+   formato:{esc:[{ID:'ESC-01','AC cubiertos':'AC-01',Tipo:'','Resultado esperado':'',Datos:'DS-01','Nivel de prueba':'UI|API|Unitaria','Estado PO':'Propuesto IA'}],tests:[{Escenario:'ESC-01','Prueba automatizada prevista':'nombre del spec'}]}}},
+  {seccion:'datos',group:'calidad',prompt:{seccion:'datos',task:common+' Datos de prueba SIMULADOS por escenario (≤8 juegos), nunca reales.',
+   formato:{ds:[{ID:'DS-01',Descripcion:'',Registros:1,'Validado PO':'Propuesto IA'}]}}},
+  {seccion:'fases',group:'plan',prompt:{seccion:'fases',task:common+' Fases propuestas (≤4) y planeación.',
+   formato:{phases:[{Fase:'F0 Nombre',Contenido:'','REQ cubiertos':'',Salida:''}],phaseNames:{F0:'Nombre'},planning:[{Fase:'F0 Nombre','Horas totales (suma manual)':'','Fecha inicio':'Pendiente','Fecha fin':'Pendiente','Hito de salida':'','Aprobada por PO':'Pendiente'}],fase6Status:'Propuesta IA',gate:[{text:'',done:false}]}}},
+  {seccion:'wbs',group:'plan',prompt:{seccion:'wbs',task:common+' Desglose de tareas (≤20 subtareas hoja; horas de desarrollo asistido por IA y harness, sin inflar esfuerzo manual) y pares TDD (≤8 pares).',
+   formato:{wbs:[{id:'1',task:'',area:'AN|BE|FE|QA|UX|DA|IN|SE|PM',phase:'F0',dep:'—',leaf:false,parent:false,hours:''},{id:'1.1',task:'subtarea',area:'AN',phase:'F0',dep:'—',leaf:true,parent:true,hours:'4'}],tdd:[{ID:'T01-test','AC / REQ':'AC-01',Tarea:''},{ID:'T01-impl','AC / REQ':'AC-01',Tarea:''}]}}}];
 }
 
 /** Extrae el primer objeto JSON del texto de Hermes (tolerante a texto alrededor). */
