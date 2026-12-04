@@ -37,6 +37,9 @@ revocación inmediata.
   (residual RSK-006); nota operativa de buenas prácticas al compartir links (RSK-004).
 - Evidencia: `cp4-validation.md` §1–§5, `evidence/uat-esc11.md`, `evidence/screenshots/`
   (15 capturas), `evidence/uat-run.mjs` (runner reproducible).
+- Commit: `a99f94e` — "feat(people,v4): external people with guest link access to V4
+  questions" (rama `feat/v4-azure-import-enriquecimiento-inicial`, 48 archivos; commit
+  selectivo: la rama contiene trabajo de otras features que NO forma parte de este cierre).
 
 ## 3. Decisions Recorded
 

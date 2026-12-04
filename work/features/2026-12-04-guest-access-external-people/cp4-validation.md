@@ -97,10 +97,10 @@ evidencia ejecutada de las secciones 1–4.
   `SESSION_SECRET` inyectado); inputs validados en todas las rutas nuevas; logs/auditoría sin
   token ni correos; barrido manual de secretos/correos reales sobre el diff: limpio. RSK-006
   corregido con evidencia (D-11).
-- **Trackable — PARCIAL.** Spec aprobada + ADR-001 + decision log (D-01..D-11) + risk register
-  enlazados; evidencia en este documento. Pendientes: commit con referencia a la historia (se
-  hará cuando el usuario lo pida, la rama `feat/v4-azure-import-enriquecimiento-inicial` tiene
-  trabajo mezclado de otras features) y `cp5-closure.md` tras UAT.
+- **Trackable — PASA (completado 2026-12-04, post-gate).** Spec aprobada + ADR-001 + decision
+  log (D-01..D-11) + risk register enlazados; evidencia en este documento. Commit selectivo
+  `a99f94e` con referencia a la historia y la feature (la rama tiene trabajo de otras features,
+  excluido del commit); `cp5-closure.md` en borrador a la espera del visto bueno del PO.
 
 **Veredicto del gate: APROBADO para pasar a UAT; el cierre (CP5) queda bloqueado por el UAT
 ESC-11 del PO y el commit.**
