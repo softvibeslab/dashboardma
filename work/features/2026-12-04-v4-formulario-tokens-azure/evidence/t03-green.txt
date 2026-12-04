@@ -1,0 +1,12 @@
+✔ restart rebuilds the connection without calling Azure and recalculates readers for new identities (86.031666ms)
+✔ a different key marks stored tokens unreadable without breaking V4 (16.173333ms)
+✔ runtime reads V4_SECRETS_KEY as 32 base64 bytes and refuses a malformed key (0.524209ms)
+✔ createV4ServerFromEnv wires the token form with the private key and the current token as legacy (5.742292ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 240.642291

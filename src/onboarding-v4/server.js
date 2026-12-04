@@ -23,6 +23,7 @@ import {buildGuide,caseFacts,parseAzureInput,createRateLimiter} from './guide.js
 import {ScopedAzureIntake} from './azure-intake.js';
 import {AzureConnections,sameAzureResource} from './azure-connections.js';
 import {azureScope} from '../onboarding-v3/azure-links.js';
+import {AzureCredentials,AZURE_TOKEN_ORGANIZATIONS} from './azure-credentials.js';
 import {AttachmentService} from './attachments.js';
 import {ContextFileService} from './context-files.js';
 import {handleContextRoutes} from './context-routes.js';
@@ -82,7 +83,8 @@ const markdown=state=>{
 
 /** An isolated, single-writer V4 application. Integrations are injected and never auto-run. */
 const REPORT_DENIED_PAGE='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sin acceso al reporte</title></head><body style="font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;line-height:1.5"><h1>No tienes acceso a este reporte</h1><p>Pide acceso a un administrador o coordinador de Onboarding V4.</p></body></html>';
-export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,azureConnections,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs,contextExtractor,contextUrlCapture,contextUrlDeniedHosts=[],adminAllowlist=[],reportAccess:reportAccessOptions={},questionNotificationOptions={},documentConnectionOptions={}}={}){
+const TOKEN_UNAVAILABLE_PAGE='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Link no disponible</title><link rel="stylesheet" href="__V4_BASE__/azure-token.css"></head><body><main class="token-page"><h1>Este link ya no está disponible</h1><p>Pide un link nuevo a la persona que administra Onboarding V4.</p></main></body></html>';
+export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,azureConnections,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs,contextExtractor,contextUrlCapture,contextUrlDeniedHosts=[],adminAllowlist=[],azureCredentials=null,reportAccess:reportAccessOptions={},questionNotificationOptions={},documentConnectionOptions={}}={}){
  if(!/^\/[a-zA-Z0-9/_-]+$/.test(basePath))throw Error('V4_BASE_PATH inválido.');
  basePath=basePath.replace(/\/$/,'');
  if(!['sso','local-review'].includes(authMode))throw Error('V4_AUTH_MODE inválido.');
@@ -133,7 +135,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
   catch(error){if(error.status!==403)throw error;projected.ecosystem={canEnrich:false,jobs:[],details:[],checkpoints:[],caseRevision:state.revision};}
   return projected;
  };
- const attachments=new AttachmentService({azureIntake:attachmentConnector,catalog,readCase:get,...(azureConnections?{resolveConnector:(state,actor,source)=>azureConnections.connector(actor,azureConnections.forSource(actor,source))}:{})});
+ const attachments=new AttachmentService({azureIntake:attachmentConnector,catalog,readCase:get,resolveConnector:(state,actor,source)=>azureConnections?azureConnections.connector(actor,azureConnections.forSource(actor,source)):attachmentConnector});
  // Brief del caso (E4): resumen persistente ≤ 4 KB que el catálogo antepone al contexto.
  const briefs=new BriefService({store});
  const questions=new QuestionService({caseStore:store,catalog,profile:track('diagnosis'),users,teamDirectory:directory,view,briefs});
@@ -171,6 +173,12 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
   if(!(await reportAccess.canView(state.id,{user:actor,admin:actor.admin===true})))fail(403,'report-forbidden','No tienes acceso a este reporte.');
  }})});
  const shareLimit=rateLimiter({limit:30,windowMs:60000});
+ // Tokens Azure por link público (feature 2026-12-04-v4-formulario-tokens-azure, ADR-015).
+ // Precedencia (ADR-015): con al menos un token guardado, el registro sale SOLO de lo guardado + token heredado;
+ // si no hay nada guardado, se usa el registro en archivo y, sin él, el token heredado. Se reconstruye al arrancar (sin red) y tras cada guardado.
+ const fileAzureConnections=azureConnections,tokenLimit=rateLimiter({limit:30,windowMs:60000});
+ const rebuildAzure=()=>{azureConnections=azureCredentials?.connections(users)||fileAzureConnections;};
+ const azureReady=azureCredentials?azureCredentials.load().then(rebuildAzure).catch(()=>{azureConnections=fileAzureConnections;}):Promise.resolve();
  const receipt=(state,type,input,actor)=>{
   requestId(input.clientRequestId);const payloadHash=hash({type,input});
   const prev=(state.requestReceipts||[]).find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);
@@ -197,6 +205,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
    res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');
    const url=new URL(req.url,'http://localhost');
+   await azureReady;
    // Reporte de descubrimiento publicado: /dashboard/enrich/<id azure>/ tras la MISMA sesión.
    // Solo ids numéricos exactos (enrich/sfa y similares siguen en su servicio estático).
    if(/^\/dashboard\/enrich\/[0-9]{1,10}$/.test(url.pathname)){res.writeHead(301,{location:url.pathname+'/'});return res.end();}
@@ -245,6 +254,24 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
    if(req.method==='GET'&&/^\/api\/cases\/[a-fA-F0-9-]+\/sources\/[^/]+\/items\/[1-9]\d*\/attachments\/(?:0|[1-9]\d*)$/.test(route))res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
    const origin=publicOrigin||`http://${req.headers.host}`;
    if(['POST','PUT'].includes(req.method)&&req.headers.origin!==origin)fail(403,'origin','Origen no permitido.');
+   // Página pública de carga de tokens Azure (ADR-015): sin sesión, un solo uso, sin indexación.
+   const tokenRoute=route.match(/^\/azure-token\/([^/]+)(\/info)?$/);
+   if(tokenRoute){
+    res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('Cache-Control','no-store');
+    const forwarded=String(req.headers['x-forwarded-for']||'').split(',').map(x=>x.trim()).filter(Boolean),ip=forwarded.at(-1)||req.socket.remoteAddress||'unknown';
+    const page=async()=>{res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(Buffer.from((await readFile(path.join(root,'public/onboarding-v4/azure-token.html'))).toString().replaceAll('__V4_BASE__',basePath)));};
+    const unavailable=()=>{res.writeHead(404,{'content-type':'text/html; charset=utf-8'});res.end(TOKEN_UNAVAILABLE_PAGE.replaceAll('__V4_BASE__',basePath));};
+    if(!tokenLimit(ip)){res.writeHead(429,{'content-type':'text/html; charset=utf-8','retry-after':'60'});return res.end(TOKEN_UNAVAILABLE_PAGE.replaceAll('__V4_BASE__',basePath));}
+    const code=tokenRoute[1],available=()=>{try{azureCredentials.live(code);return true;}catch{return false;}};
+    if(req.method==='GET'&&!tokenRoute[2])return azureCredentials&&available()?page():unavailable();
+    if(!azureCredentials)fail(404,'link-unavailable','Este link ya no está disponible.');
+    if(req.method==='GET')return send(res,200,azureCredentials.linkInfo(code));
+    if(req.method==='POST'&&!tokenRoute[2]){
+     azureCredentials.live(code);const result=await azureCredentials.submit(code,await parseBody(req),{ip});
+     if(result.completed)rebuildAzure();return send(res,200,result);
+    }
+    fail(405,'method','Método no permitido.');
+   }
    if(route.startsWith('/guest/api/')){
     await questions.ready;const cookie=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('v4_guest='))?.slice(9);
     if(route==='/guest/api/session'&&req.method==='POST'){
@@ -282,6 +309,16 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     if(route==='/api/guest-invitations'&&req.method==='POST'){const result=await guests.invite(actor,await parseBody(req));if(result.url)result.url=result.url.replace('/dashboard/onboarding-v4',basePath);return send(res,result.replay?200:201,result);}
     const invitationRevoke=route.match(/^\/api\/guest-invitations\/([a-f0-9-]+)\/revoke$/i);if(invitationRevoke&&req.method==='POST')return send(res,200,await guests.revoke(actor,invitationRevoke[1],await parseBody(req)));
     if(route==='/api/team-directory-status'&&req.method==='GET'){const directory=await questions.directory.load();return send(res,200,{revision:directory.revision,contentHash:teamDirectoryHash(directory)});}
+    // Tokens Azure (ADR-015): solo admins V4. El código del link se muestra una sola vez.
+    if(route==='/api/admin/azure-credentials'||route.startsWith('/api/admin/azure-credentials/')){
+     if(!actor.admin)fail(403,'forbidden','Solo administradores de V4 gestionan los tokens de Azure.');
+     if(route==='/api/admin/azure-credentials'&&req.method==='GET')return send(res,200,azureCredentials?azureCredentials.status():{enabled:false,organizations:[],links:[]});
+     if(!azureCredentials)fail(503,'azure-credentials-disabled','La carga de tokens Azure no está disponible.');
+     if(route==='/api/admin/azure-credentials/links'&&req.method==='POST'){const {link,code}=await azureCredentials.createLink(await parseBody(req),actor);return send(res,201,{link,url:`${origin}${basePath}/azure-token/${code}`});}
+     const revoke=route.match(/^\/api\/admin\/azure-credentials\/links\/([a-f0-9-]{36})\/revoke$/i);
+     if(revoke&&req.method==='POST'){await parseBody(req);return send(res,200,await azureCredentials.revokeLink(revoke[1],actor));}
+     fail(404,'not-found','Ruta no disponible.');
+    }
     // Accesos a reportes publicados (feature 2026-12-04-v4-accesos-reportes, ADR-014): solo admins V4 y coordinadores.
     if(route==='/api/report-access'||route.startsWith('/api/report-access/')){
      if(!reportAccess.canManage(actor))fail(403,'forbidden','Solo administradores y coordinadores gestionan accesos a reportes.');
@@ -650,7 +687,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/accesos-reportes':'report-access.html','/report-access.js':'report-access.js','/report-access.css':'report-access.css','/app.js':'app.js','/guest/':'guest/index.html','/guest/index.html':'guest/index.html','/guest/app.js':'guest/app.js','/guest/styles.css':'guest/styles.css','/azure-target-ui.js':'azure-target-ui.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/analysis-panel.js':'analysis-panel.js','/report.js':'report.js','/planning-ui.js':'planning-ui.js','/planning.css':'planning.css','/context-profile-ui.js':'context-profile-ui.js','/document-connection-ui.js':'document-connection-ui.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/accesos-reportes':'report-access.html','/report-access.js':'report-access.js','/report-access.css':'report-access.css','/azure-token.js':'azure-token.js','/azure-token.css':'azure-token.css','/admin-azure.js':'admin-azure.js','/app.js':'app.js','/guest/':'guest/index.html','/guest/index.html':'guest/index.html','/guest/app.js':'guest/app.js','/guest/styles.css':'guest/styles.css','/azure-target-ui.js':'azure-target-ui.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/analysis-panel.js':'analysis-panel.js','/report.js':'report.js','/planning-ui.js':'planning-ui.js','/planning.css':'planning.css','/context-profile-ui.js':'context-profile-ui.js','/document-connection-ui.js':'document-connection-ui.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);
@@ -671,11 +708,13 @@ export async function createV4ServerFromEnv(env=process.env){
  if(config.inheritance.enabled&&config.authMode==='sso'&&!config.usersFile)throw Error('La herencia V3 requiere un archivo de identidades autorizado.');
  const users=config.usersFile?JSON.parse(await readFile(config.usersFile,'utf8')):[];
  let azureConnections;if(config.azureConnectionsFile){const registry=JSON.parse(await readFile(config.azureConnectionsFile,'utf8'));const connectors=new Map();azureConnections=new AzureConnections({registry,connectorFactory:(c,project)=>{if(!/^V4_AZURE_PAT_[A-Z0-9_]+$/.test(c.secretRef||''))throw Object.assign(Error('Referencia de credencial Azure inválida.'),{status:503,code:'azure-config'});const key=c.id+'|'+project+'|'+c.secretRef;if(!connectors.has(key))connectors.set(key,new ScopedAzureIntake({organization:c.organization,project,token:env[c.secretRef]||'',importPolicy:'project',allowedProject:project}));return connectors.get(key);}});}
+ const legacyOrganization='https://dev.azure.com/'+azureScope.organization,legacyConnection=AZURE_TOKEN_ORGANIZATIONS.find(o=>o.organization.toLowerCase()===legacyOrganization.toLowerCase());
+ const azureCredentials=new AzureCredentials({dataDir:config.dataDir||path.join(root,'data/onboarding-v4'),key:config.secretsKey,organizations:AZURE_TOKEN_ORGANIZATIONS,legacy:legacyConnection&&config.azureEnv.V2_AZURE_PAT?{connectionId:legacyConnection.id,organization:legacyOrganization,project:azureScope.project,token:config.azureEnv.V2_AZURE_PAT}:null});
  const documentaryAI=new DocumentaryAI({model:config.documentary.model,transport:brokerTransport({...config.documentary,expectedModel:config.documentary.model})});
  const chatProfile=config.chat.enabled?new HermesProfileClient({socketPath:config.chat.socketPath,key:config.chat.key}):undefined;
  const knowledgeCatalog=new KnowledgeCatalog(config.chat.catalogFile?{filePath:config.chat.catalogFile}:{});
  const teamDirectory=new TeamDirectory(config.teamDirectoryFile?{filePath:config.teamDirectoryFile}:{});await teamDirectory.load();
- return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),azureConnections,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,contextExtractor:new ContextExtractorClient({socketPath:config.contextExtractorSocket}),contextUrlDeniedHosts:config.contextUrlDeniedHosts,adminAllowlist:config.adminAllowlist,reportAccess:config.orgAccess});
+ return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),azureConnections,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,contextExtractor:new ContextExtractorClient({socketPath:config.contextExtractorSocket}),contextUrlDeniedHosts:config.contextUrlDeniedHosts,adminAllowlist:config.adminAllowlist,azureCredentials,reportAccess:config.orgAccess});
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

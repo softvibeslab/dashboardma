@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Conectar Azure DevOps · Onboarding V4</title>
+  <link rel="stylesheet" href="__V4_BASE__/azure-token.css">
+  <script type="module" src="__V4_BASE__/azure-token.js"></script>
+</head>
+<body>
+  <main class="token-page" id="token-root" data-base="__V4_BASE__">
+    <p class="eyebrow">MobilityApps · Onboarding V4</p>
+    <h1>Conectar Azure DevOps con Onboarding V4</h1>
+    <p class="lead">Onboarding V4 necesita un token de solo lectura por organización para importar requerimientos, comentarios y adjuntos de Azure DevOps. Sigue los pasos y pega el token abajo.</p>
+    <p class="expires" data-expires hidden></p>
+
+    <section class="card" aria-labelledby="steps-title">
+      <h2 id="steps-title">Cómo crear el token</h2>
+      <ol class="steps">
+        <li>Entra a la organización con tu cuenta corporativa: <span data-org-links>dev.azure.com</span>.</li>
+        <li>Arriba a la derecha, abre <strong>User settings</strong> (ícono de persona con engrane) y elige <strong>Personal access tokens</strong>.</li>
+        <li>Haz clic en <strong>+ New Token</strong>. Nombre: <code>Onboarding V4</code>. En <strong>Organization</strong> elige la organización que vas a conectar.</li>
+        <li>En <strong>Expiration</strong> elige la vigencia más larga que permita la política de tu organización (por ejemplo, 90 días). Cuando venza, pide un link nuevo.</li>
+        <li>En <strong>Scopes</strong> elige <strong>Custom defined</strong> y marca solo estos dos permisos de lectura:
+          <ul>
+            <li><strong>Work Items</strong> → <strong>Read</strong></li>
+            <li><strong>Project and Team</strong> → <strong>Read</strong> (si no aparece, pulsa <em>Show all scopes</em> al final de la lista)</li>
+          </ul>
+        </li>
+        <li>Pulsa <strong>Create</strong> y copia el token. Azure lo muestra una sola vez.</li>
+        <li>Pégalo abajo en el campo de su organización y pulsa <strong>Validar y guardar</strong>.</li>
+      </ol>
+      <p class="note">Si tu cuenta pertenece a las dos organizaciones, puedes crear un solo token con <strong>Organization: All accessible organizations</strong> y pegarlo en ambos campos.</p>
+    </section>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Pega los tokens</h2>
+      <form id="token-form" autocomplete="off" novalidate>
+        <div id="token-fields"></div>
+        <button type="submit" id="token-submit">Validar y guardar</button>
+        <p class="message" id="token-message" role="status" aria-live="polite"></p>
+      </form>
+      <ul class="results" id="token-results" aria-live="polite"></ul>
+      <div class="done" id="token-done" hidden>
+        <h3>Listo</h3>
+        <p>La conexión quedó activa en Onboarding V4. Este link ya no se puede volver a usar; puedes cerrar esta página.</p>
+      </div>
+    </section>
+
+    <section class="card security" aria-labelledby="security-title">
+      <h2 id="security-title">Seguridad</h2>
+      <ul>
+        <li>El token viaja cifrado (HTTPS) y se guarda cifrado en el servidor de Onboarding V4. Nadie lo puede volver a ver, ni siquiera los administradores.</li>
+        <li>Esta página no guarda el token en tu navegador y borra los campos después de enviarlos.</li>
+        <li>El link sirve una sola vez y vence. No lo compartas.</li>
+        <li>Nunca envíes el token por chat ni por correo. Si lo hiciste, revócalo en Azure DevOps y crea otro.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
