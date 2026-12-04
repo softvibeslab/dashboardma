@@ -1,0 +1,26 @@
+✖ V4 question workspace browser flow with explicit protocol fixtures (1374.548792ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1467.746792
+
+✖ failing tests:
+
+test at test/v4-questions-browser.test.js:12:1
+✖ V4 question workspace browser flow with explicit protocol fixtures (1374.548792ms)
+  AssertionError [ERR_ASSERTION]: AI 409 refreshes the operative revision
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-browser.test.js:80:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

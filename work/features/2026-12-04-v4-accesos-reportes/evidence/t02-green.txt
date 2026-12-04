@@ -1,0 +1,11 @@
+✔ panel list and detail are for admins and coordinators only and never expose emails (116.345458ms)
+✔ changing a policy applies immediately, records history and rejects stale revisions and unknown people (87.843584ms)
+✔ admins and coordinators create, list and revoke external links from the panel (78.679666ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 393.349708

@@ -1,0 +1,17 @@
+✔ chat history keeps at most six recent complete turns without changing saved messages (0.974083ms)
+✔ chat history counts UTF8 and JSON escaping and retains the exact newest turn (0.254958ms)
+✔ chat history respects the exact serialized boundary without cutting a human instruction (0.100292ms)
+✔ an oversized latest turn produces an empty inference window instead of an older or truncated conversation (0.095208ms)
+✔ chat history excludes unanswered failed turns before, between and after complete exchanges (0.103417ms)
+▶ HTTP chat continues after a 32000-byte answer while the complete answer remains readable
+  ✔ HTTP inference discloses its reduced conversation window without modifying the durable context capture (1.371583ms)
+✔ HTTP chat continues after a 32000-byte answer while the complete answer remains readable (229.892333ms)
+✔ Hermes budgets the actual serialized context across history and tool rounds (178.717042ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 334.7145

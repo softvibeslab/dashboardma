@@ -1,0 +1,27 @@
+{
+  "result": "published",
+  "sourceRevision": "b911161538eec84c01ef0cac402a0fa745efaa35",
+  "image": "dashboardma-onboarding-v4:b911161538eec84c01ef0cac402a0fa745efaa35",
+  "imageId": "sha256:443574a687832864a28360c46467ab2a389d95cbafe165598d1882d346061201",
+  "backup": "/root/.config/dashboardma-onboarding-v4/backups/context-cutover-20261127T140450Z",
+  "v3Unchanged": true,
+  "existingCasesUnchanged": 1,
+  "teamMemberships": 0,
+  "profile": {
+    "profileId": "onboarding-v4",
+    "profileRevision": "6d42dd53a884c02f3202d865a4c8206b4b4b73f461c6a6c5a70833518a65201b",
+    "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+    "model": "gpt-6.1-sol",
+    "modelMode": "real-provider",
+    "activeRuns": 0
+  },
+  "checks": {
+    "ssoConfigured": true,
+    "azureConfigured": true,
+    "documentaryReady": true,
+    "publicSmoke": "PASS 7/7",
+    "assetsAndAuth": "PASS 9/9",
+    "localTests": "PASS 225/225",
+    "realProvider": "PASS synthetic isolated native broker"
+  }
+}

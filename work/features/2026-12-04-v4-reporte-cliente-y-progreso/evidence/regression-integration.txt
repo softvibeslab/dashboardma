@@ -1,0 +1,12 @@
+# Regresión integración (producción + reuniones) · 2026-12-04T10:44:35Z · HEAD 8d7c158
+# check:v4 exit 0 · check:people exit 0
+# node --test --test-concurrency=3 --test-reporter=tap test/v4*.test.js
+# tests 653
+# pass 653
+# fail 0
+# cancelled 0
+# duration_ms 47641.745292
+# npm run test:people
+ℹ tests 30
+ℹ pass 30
+ℹ fail 0

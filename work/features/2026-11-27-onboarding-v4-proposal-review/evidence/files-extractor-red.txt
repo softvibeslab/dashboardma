@@ -1,0 +1,71 @@
+✖ real extractor reads SQL UTF8 with stable line localizer and rejects invalid bytes (43.918667ms)
+✖ HTML extraction includes readable body, ignores script/style and external resources (29.75125ms)
+✖ DOCX paragraphs/tables and XLSX cell/formula extraction are actual bounded parsers (67.795084ms)
+✔ original hash mismatch and ZIP traversal fail without extracted fragments (62.537625ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.106667
+
+✖ failing tests:
+
+test at test/v4-context-extractor.test.js:14:1
+✖ real extractor reads SQL UTF8 with stable line localizer and rejects invalid bytes (43.918667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'unsupported'
+  - 'ready'
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-extractor.test.js:15:90)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unsupported',
+    expected: 'ready',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-context-extractor.test.js:18:1
+✖ HTML extraction includes readable body, ignores script/style and external resources (29.75125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'unsupported'
+  - 'ready'
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-extractor.test.js:20:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unsupported',
+    expected: 'ready',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-context-extractor.test.js:26:1
+✖ DOCX paragraphs/tables and XLSX cell/formula extraction are actual bounded parsers (67.795084ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'unsupported'
+  - 'ready'
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-extractor.test.js:27:68)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unsupported',
+    expected: 'ready',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

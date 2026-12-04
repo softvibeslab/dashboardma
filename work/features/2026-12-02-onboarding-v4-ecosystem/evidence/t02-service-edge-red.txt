@@ -1,0 +1,59 @@
+✔ eight bounded stages produce a complete reviewable proposal without saving functional fields (61.672584ms)
+✔ exact human selection applies fields, details and area questions once and retains scenario dependency (53.522375ms)
+✔ scenario selection requires its criterion and does not partially save on failure (44.324083ms)
+✔ failed stage requires explicit resume and never repeats completed stages (49.024833ms)
+✔ changed human functional or selected source makes old proposal obsolete without overwriting (47.725167ms)
+✔ unread citations and out-of-stage operations fail without admitting fabricated content (17.298917ms)
+✔ shared readers cannot access private jobs or apply another actors proposal (44.129709ms)
+✔ restart interrupts jobs durably and explicit resume retains completed results (3.197625ms)
+✔ profile failure and invalid input do not reserve a job or perform inference (1.986ms)
+✔ details-only incorporation invalidates existing functional acceptance and discloses hypotheses (46.132042ms)
+✔ private artifact is literal reviewable markdown with versioned methodology and no context bodies (40.073791ms)
+✔ canonical method bundle fits all eight native input budgets (104.133916ms)
+✖ details with an already managed question still invalidate functional approval (152.387542ms)
+✖ three failed attempts stop resuming and keep successful stages (68.419834ms)
+✔ edits during inference reject the captured result and stop remaining stages (22.2475ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 13
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 865.248292
+
+✖ failing tests:
+
+test at test/v4-ecosystem-service.test.js:135:1
+✖ details with an already managed question still invalidate functional approval (152.387542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:140:70)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-service.test.js:143:1
+✖ three failed attempts stop resuming and keep successful stages (68.419834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:146:76)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

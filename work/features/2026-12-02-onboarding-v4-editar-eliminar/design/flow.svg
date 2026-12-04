@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" font-family="system-ui, sans-serif" font-size="13">
+ <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d352d"/></marker></defs>
+ <style>.b{fill:#fff;stroke:#c9d6c7}.d{fill:#f1f5ed;stroke:#196449}.s{fill:#f6f8f3;stroke:#c9d6c7;stroke-dasharray:4 3}.t{fill:#1d352d}.m{fill:#5f6f66;font-size:11px}.l{stroke:#1d352d;stroke-width:1.2;fill:none;marker-end:url(#a)}</style>
+ <text x="20" y="26" font-size="16" class="t">Flujo — Editar y eliminar (datos sintéticos)</text>
+ <text x="20" y="56" class="t" font-weight="600">A · Archivo o enlace del requerimiento</text>
+ <rect class="b" x="20" y="70" width="170" height="44" rx="8"/><text x="36" y="97" class="t">Menú «⋯» (editor)</text>
+ <rect class="b" x="240" y="62" width="200" height="34" rx="8"/><text x="254" y="84" class="t">Renombrar → nombre nuevo</text>
+ <rect class="b" x="240" y="104" width="200" height="34" rx="8"/><text x="254" y="126" class="t">Reemplazar → versión/captura</text>
+ <rect class="b" x="240" y="146" width="200" height="34" rx="8"/><text x="254" y="168" class="t">Eliminar de V4 → confirmar</text>
+ <path class="l" d="M190,86 C215,80 220,79 240,79"/><path class="l" d="M190,92 H240 V121"/><path class="l" d="M190,100 C215,140 220,163 240,163"/>
+ <rect class="s" x="490" y="140" width="460" height="48" rx="8"/><text x="506" y="160" class="t">Retiro lógico: fuera de lista y selección · job cancelado</text><text x="506" y="178" class="m">no se publica resultado tardío · evidencia histórica conservada · cita «fuente eliminada»</text>
+ <path class="l" d="M440,163 H490"/>
+ <rect class="s" x="490" y="62" width="460" height="64" rx="8"/><text x="506" y="84" class="t">Revisión + recibo idempotente + historial (actor, fecha)</text><text x="506" y="102" class="m">403 sin editor · 409 revisión obsoleta</text><text x="506" y="118" class="m">renombrar no cambia versiones, hashes ni selección</text>
+ <path class="l" d="M440,79 H490"/><path class="l" d="M440,121 H490"/>
+ <text x="20" y="250" class="t" font-weight="600">B · Funcionalidad (requerimiento)</text>
+ <rect class="b" x="20" y="264" width="170" height="44" rx="8"/><text x="36" y="291" class="t">Menú «⋯» en la fila</text>
+ <rect class="b" x="240" y="256" width="220" height="34" rx="8"/><text x="254" y="278" class="t">Editar título e iniciativa</text>
+ <rect class="d" x="240" y="306" width="220" height="50" rx="8"/><text x="254" y="328" class="t">Eliminar: ¿es quien lo creó?</text><text x="254" y="346" class="m">createdBy === actor (BR-05)</text>
+ <path class="l" d="M190,280 C215,275 222,273 240,273"/><path class="l" d="M190,295 C215,320 222,331 240,331"/>
+ <rect class="s" x="510" y="256" width="440" height="34" rx="8"/><text x="526" y="278" class="t">Mutación funcional existente (revisión, recibos, historial)</text>
+ <path class="l" d="M460,273 H510"/>
+ <rect class="s" x="510" y="306" width="440" height="50" rx="8"/><text x="526" y="328" class="t">Sí: borrado lógico → oculto en bandejas, búsqueda, guía</text><text x="526" y="346" class="m">link directo: «fue eliminado» · re-importar Azure crea uno nuevo</text>
+ <path class="l" d="M460,325 H510"/><text x="470" y="318" class="m">sí</text>
+ <rect class="b" x="510" y="380" width="440" height="40" rx="8"/><text x="526" y="405" class="t">No: sin opción en la interfaz; 403 por API; nada cambia</text>
+ <path class="l" d="M350,356 V400 H510"/><text x="360" y="392" class="m">no</text>
+</svg>

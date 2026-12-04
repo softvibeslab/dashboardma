@@ -1,8 +1,9 @@
+import {contextProfileHash} from './context-profile-contract.js';
 import {createHash} from 'node:crypto';
 import {contextReferenceDependency} from './context-state.js';
 import {ecosystemDetailDependency} from './ecosystem-details.js';
 const canonical=value=>Array.isArray(value)?value.map(canonical):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().filter(k=>value[k]!==undefined).map(k=>[k,canonical(value[k])])):value;
-export const questionDetail=(state,id)=>state.questionDetails&&Object.hasOwn(state.questionDetails,id)?state.questionDetails[id]:undefined;
+export const questionDetail=(state,id)=>state.questionDetails&&Object.hasOwn(state.questionDetails,id)&&!state.questionDetails[id].coordinationOnly?state.questionDetails[id]:undefined;
 export const questionValueHash=value=>createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
 export const normalizedQuestion=text=>String(text).normalize('NFKC').toLocaleLowerCase().replace(/[¿?¡!.,;:]+/g,' ').replace(/\s+/g,' ').trim();
 export const stableQuestionId=(caseId,text)=>'Q-'+questionValueHash({caseId,text:normalizedQuestion(text)}).slice(0,24);
@@ -25,7 +26,8 @@ export function questionDependencies(state,sourceRefs=[]){
  const {values,aliases}=sourceContents(state),result=new Map(),prefix=`case.${state.id}.`;
  for(const ref of sourceRefs){
   if(typeof ref!=='string')continue;
-  if(ref.startsWith(prefix)){const field=ref.slice(prefix.length);if(field==='questions'||!Object.hasOwn(state.functional,field))continue;result.set('field:'+field,{kind:'field',field,contentHash:questionValueHash(state.functional[field])});}
+  if(ref===prefix+'context-profile'){result.set('context-profile',{kind:'context-profile',sourceId:ref,contentHash:contextProfileHash(state)});}
+  else if(ref.startsWith(prefix)){const field=ref.slice(prefix.length);if(field==='questions'||!Object.hasOwn(state.functional,field))continue;result.set('field:'+field,{kind:'field',field,contentHash:questionValueHash(state.functional[field])});}
   else if(ecosystemDetailDependency(state,ref)){const dependency=ecosystemDetailDependency(state,ref);result.set(dependency.sourceId,dependency);}
   else if(contextReferenceDependency(state,ref)){const dependency=contextReferenceDependency(state,ref);result.set(dependency.sourceId,dependency);}
   else{const sourceId=aliases.get(ref)||logicalSource(ref);if(values.has(sourceId))result.set('source:'+sourceId,{kind:'source',sourceId,locator:ref,contentHash:values.get(sourceId)});}
@@ -33,6 +35,7 @@ export function questionDependencies(state,sourceRefs=[]){
  return [...result.values()];
 }
 function dependencyHash(state,dependency){
+ if(dependency.kind==='context-profile')return contextProfileHash(state);
  if(dependency.kind==='ecosystem-detail')return ecosystemDetailDependency(state,dependency.sourceId)?.contentHash||null;
  if(dependency.kind==='context-source')return contextReferenceDependency(state,dependency.locator||dependency.sourceId)?.contentHash||null;
  if(dependency.kind==='field')return Object.hasOwn(state.functional,dependency.field)&&dependency.field!=='questions'?questionValueHash(state.functional[dependency.field]):null;
@@ -58,11 +61,20 @@ export function invalidateQuestion(detail,reason,at){
 /** Called by the existing domain before committing edits/imports; prevents A→B→A revival. */
 export function syncQuestionChanges(before,next,at){
  for(const [id,detail]of Object.entries(next.questionDetails||{})){
+  if(detail.coordinationOnly)continue;
   const old=before.functional.questions.find(q=>q.id===id),current=next.functional.questions.find(q=>q.id===id);
   const changed=!old||!current||questionContentHash(old)!==questionContentHash(current)||questionAnswerHash(old)!==questionAnswerHash(current);
   const dependencies=detail.confirmation?.dependencies||detail.dependencies||[];
-  const sourceChanged=dependencies.some(d=>dependencyHash(before,d)!==dependencyHash(next,d));
-  if(changed||sourceChanged){detail.questionVersion=(detail.questionVersion||1)+1;invalidateQuestion(detail,changed?'Cambió la pregunta, su responsable o respuesta.':'Cambió una fuente utilizada en la respuesta.',at);}
+  const profileChanged=contextProfileHash(before)!==contextProfileHash(next);
+  const sourceChanged=profileChanged||dependencies.some(d=>dependencyHash(before,d)!==dependencyHash(next,d));
+  if(changed||sourceChanged){detail.questionVersion=(detail.questionVersion||1)+1;invalidateQuestion(detail,changed?'Cambió la pregunta, su responsable o respuesta.':profileChanged?'Cambió el contexto de negocio del requerimiento.':'Cambió una fuente utilizada en la respuesta.',at);}
  }
  return next;
+}
+
+export const questionCoordination=(state,id)=>state.questionDetails?.[id]?.coordination||null;
+export function questionDueStatus(state,question,{now=Date.now(),upcomingMs=86400000}={}){
+ if(questionIsConfirmed(state,question))return 'completed';
+ const due=Date.parse(questionCoordination(state,question.id)?.dueAt);if(!Number.isFinite(due))return 'undated';
+ return due<=now?'overdue':due-now<=upcomingMs?'due-soon':'scheduled';
 }

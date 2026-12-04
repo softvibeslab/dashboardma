@@ -1,0 +1,29 @@
+✖ integrated planning and immutable report versions preserve drafts and fit 1440/390 viewports (4671.839708ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4732.963333
+
+✖ failing tests:
+
+test at test/v4-meeting-planning-browser.test.js:15:1
+✖ integrated planning and immutable report versions preserve drafts and fit 1440/390 viewports (4671.839708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  401 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-planning-browser.test.js:67:127)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

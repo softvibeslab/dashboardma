@@ -1,0 +1,34 @@
+✖ area-dependent assignees stay consistent in questions and proposal review (901.488042ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3942.437167
+
+✖ failing tests:
+
+test at test/v4-area-assignees-browser.test.js:45:1
+✖ area-dependent assignees stay consistent in questions and proposal review (901.488042ms)
+  AssertionError [ERR_ASSERTION]: QA offers only its eligible members, including secondary memberships
+  + actual - expected
+
+    [
+      'multi',
+  +   'no-area',
+      'qa-only'
+    ]
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-area-assignees-browser.test.js:72:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'multi', 'no-area', 'qa-only' ],
+    expected: [ 'multi', 'qa-only' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

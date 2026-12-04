@@ -1,0 +1,25 @@
+✔ ecosystem stage control renders server percentage, requirements and direct next action (1.269042ms)
+✔ ecosystem percentage remains unevaluated when server has no evaluable requirements (0.147583ms)
+✔ ecosystem content escapes source text and checkpoint approval follows server capability (0.320625ms)
+✔ proposal review exposes exact selections, prior values, evidence and pending sources (0.301875ms)
+✔ Hermes activity follows ecosystem stages and explains application only after a receipt (1.228833ms)
+✔ Hermes explains ecosystem-only details from persisted receipt without claiming functional edits (0.233667ms)
+✔ observed ecosystem request resolves an uncertain start without retaining a false unknown status (0.188042ms)
+✔ accepted ecosystem detail distinguishes a stale version from its evidence basis (0.111167ms)
+✔ Hermes recognizes a confirmed resume after its POST response was lost (0.190417ms)
+✔ Hermes activity tracks accepted async work until its persisted terminal state (1.233792ms)
+✔ Hermes activity explains only persisted changed fields and newly added questions (0.412625ms)
+✔ Hermes activity isolates cases, ignores old results, and resets on identity changes (0.183375ms)
+✔ Hermes activity distinguishes unknown network outcome, failure, cancelled and recovery (0.248792ms)
+✔ one diagnostic graph job is not duplicated by the two projections (0.12975ms)
+✔ a polling failure reports uncertainty and an observed result resolves it (0.091208ms)
+✔ late responses from a previous identity cannot repopulate activity (0.084208ms)
+✔ an older in-flight read cannot turn a finished task back into running (0.071875ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.079

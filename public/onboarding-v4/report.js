@@ -40,3 +40,23 @@ export function printReport(audience){
  window.addEventListener('afterprint',clear);
  window.print();
 }
+
+const safeReportUrl=url=>typeof url==='string'&&/^\/dashboard\/enrich\/(?:[1-9]\d{0,9}\/|cases\/[a-fA-F0-9-]{36}\/(?:versions\/[a-fA-F0-9-]{36}\/)?)$/.test(url)?url:null;
+const publicationLabel=status=>({running:'Generando',published:'Publicada',failed:'Falló'}[status]||'Anterior');
+export function renderReportVersionHistory(data,{canEdit=false,selectedId=data.latestPublishedId}={}){
+ const reports=array(data.reports),selected=reports.find(r=>r.id===selectedId&&r.status==='published')||reports.find(r=>r.status==='published'),url=safeReportUrl(selected?.versionUrl||selected?.url),running=reports.some(r=>r.status==='running');
+ return `<section class="panel no-print" data-report-history><h3>Versiones publicadas</h3><p class="hint">Cada versión conserva su contenido. La publicación interna no aprueba el funcional y puede generarse sin Azure.</p><p data-report-history-message aria-live="polite"></p>${reports.length?`<label>Versión del reporte <select data-report-version>${reports.filter(r=>r.status==='published').map(r=>`<option value="${esc(r.id)}" ${r.id===selected?.id?'selected':''}>Versión ${esc(r.version||'anterior')} · ${r.current?'vigente':'anterior'}${r.legacy?' · archivo legado':''}</option>`).join('')}</select></label>${url?`<p><a class="button" data-report-open href="${esc(url)}" target="_blank" rel="noopener">Abrir esta versión ↗</a></p>`:'<p class="hint">No hay archivo inmutable disponible para esta versión.</p>'}<ul>${reports.map(r=>`<li>Versión ${esc(r.version||'anterior')} · ${esc(publicationLabel(r.status))}${r.finishedAt?' · '+esc(new Date(r.finishedAt).toLocaleString('es')):''}${r.status==='failed'?' · '+esc(r.errorCode||'error'):''}</li>`).join('')}</ul>`:'<p>Aún no hay versiones publicadas.</p>'}${canEdit?`<button class="button primary" type="button" data-report-history-generate ${running?'disabled':''}>${running?'Generando reporte…':'Generar nueva versión'}</button>`:''}<p class="hint">Los intentos fallidos no reemplazan la última versión publicada. Acceso sujeto a los permisos del expediente.</p></section>`;
+}
+
+/** request accepts /api/cases/... and a JSON object body; caller supplies the authenticated transport. */
+export async function mountReportVersions(host,{caseId,request,canEdit=false,onChanged=()=>{},onError=()=>{}}){
+ const base=`/api/cases/${encodeURIComponent(caseId)}`;let data={reports:[],latestPublishedId:null},selected=null,timer=null,destroyed=false,busy=false,pendingId=null;
+ const show=()=>{if(!destroyed)host.innerHTML=renderReportVersionHistory(data,{canEdit,selectedId:selected||data.latestPublishedId});};
+ const message=text=>{const target=host.querySelector('[data-report-history-message]');if(target)target.textContent=text;};
+ const refresh=async()=>{if(destroyed)return;data=await request(base+'/discovery-reports');if(!data.reports.some(r=>r.id===selected))selected=data.latestPublishedId;show();clearTimeout(timer);if(data.reports.some(r=>r.status==='running'))timer=setTimeout(()=>refresh().catch(e=>{message(e.message);onError(e);}),1500);};
+ const change=event=>{if(event.target.matches('[data-report-version]')){selected=event.target.value;show();}};
+ const click=event=>{if(!event.target.closest('[data-report-history-generate]'))return;event.preventDefault();event.stopPropagation();if(busy)return;busy=true;pendingId||=crypto.randomUUID();const button=host.querySelector('[data-report-history-generate]');if(button)button.disabled=true;void(async()=>{try{await request(base+'/discovery-report',{method:'POST',body:{clientRequestId:pendingId}});pendingId=null;await refresh();await onChanged();}catch(error){message(error.message||'No se pudo generar el reporte.');onError(error);if(button?.isConnected)button.disabled=false;}finally{busy=false;}})();};
+ host.addEventListener('change',change);host.addEventListener('click',click);
+ try{await refresh();}catch(error){host.innerHTML=`<section class="panel"><p role="alert">${esc(error.message||'No se pudo cargar el historial.')}</p></section>`;onError(error);}
+ return {refresh,destroy(){destroyed=true;clearTimeout(timer);host.removeEventListener('change',change);host.removeEventListener('click',click);}};
+}

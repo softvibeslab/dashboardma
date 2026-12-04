@@ -1,0 +1,31 @@
+✔ question workspace orders the current area first without deriving it from roles (3.605084ms)
+✔ suggestion is distinct from human response and does not confirm or autofill it (0.437708ms)
+✔ diagnosis explains incomplete coverage and preserves question proposals for explicit adoption (0.406041ms)
+✔ rendering escapes source/user content and unknown suggestions are honest (0.222041ms)
+✔ manual local rows remain editable and do not expose server actions before being saved (0.400917ms)
+✔ managed questions retain text editing without bypassing assignment or answer actions (199.38125ms)
+✔ unread sources and server analysis permissions remain explicit (0.339333ms)
+✔ legacy answers disclose first adoption and saved drafts are not confirmations (2.518417ms)
+✔ new manual questions offer only previously eligible assignees with display-name fallback (7.976125ms)
+✔ question edit permission overrides generic editor controls without removing assigned response actions (0.725834ms)
+✔ V4 question workspace browser flow with explicit protocol fixtures (16560.699834ms)
+✔ V4 queue renders actionable independent cases and escapes source text (4.439708ms)
+✔ V4 empty queue is honest and offers creation without seeded examples (0.2585ms)
+✔ V4 question owner can answer without editor privilege (2.292416ms)
+✔ V4 review and handoff actions require server permissions (1.68625ms)
+✔ V4 mutation envelope uses reviewed revision and never grants roles (8.155333ms)
+✔ V4 version comparison reports changed human fields, safe URLs reject executable schemes (2.874333ms)
+✔ V4 inference uses execution ID without an extra mutation receipt field (0.367917ms)
+✔ V4 manual case has no inference action even with a configured adapter (3.023166ms)
+✔ V4 criterion discussion stays current after an unrelated functional edit (71.385959ms)
+✔ V4 editor without coordination cannot change a question assignee from the form (10.121541ms)
+✔ V4 failed generation explains safe codes and keeps unknown details private (0.623ms)
+✔ V4 preview and proposals disclose partial context with escaped source references (0.993292ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17192.941208

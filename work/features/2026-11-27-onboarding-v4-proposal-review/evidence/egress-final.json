@@ -1,0 +1,52 @@
+{
+  "revision": "e8a5f1d40cc07bd5f83bb5b044c62066732d10a8",
+  "container": "v4-context-egress-canary-final",
+  "scriptSha256": "2babe15dcb53aea7cea4c420084da44b999b8be320f15977796adb068ea0cddb",
+  "checks": {
+    "applyIdempotent": true,
+    "incomingHttpIPv4": true,
+    "publicDnsHttps": {
+      "dnsResolved": true,
+      "httpStatus": 200
+    },
+    "directMetadata80": {
+      "connected": false,
+      "code": "ECONNREFUSED",
+      "elapsedMs": 5,
+      "rejectCounterDelta": 1
+    },
+    "localIpv6Gateway22": {
+      "connected": false,
+      "code": "ECONNREFUSED",
+      "elapsedMs": 1053,
+      "inputRejectCounterDelta": 2,
+      "neighborSolicitationCounterDelta": 1,
+      "neighborAdvertisementCounterDelta": 1,
+      "directTcpRejectionVerified": true
+    },
+    "incomingHttpIPv6": {
+      "passed": true,
+      "curlExit": 0
+    },
+    "ipv6NeighborControlPackets": 3,
+    "incomingEstablishedCounter": 4
+  },
+  "policyHash": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775",
+  "cleanup": {
+    "containerAbsent": true,
+    "receiptAbsent": true,
+    "allFilterRulesRestored": true,
+    "protectedServicesUnchanged": true,
+    "errors": []
+  },
+  "filterRuleHashesBefore": {
+    "iptables": "78e9f7c287499c76690835a0d3ee0b05ef7124b50bb0e12fe93bc9d9220223c1",
+    "ip6tables": "34fe448d12e3e9cb549767ef5d6ac802173c95adfd3dc8cb37dfafdb65e20212"
+  },
+  "filterRuleHashesAfter": {
+    "iptables": "78e9f7c287499c76690835a0d3ee0b05ef7124b50bb0e12fe93bc9d9220223c1",
+    "ip6tables": "34fe448d12e3e9cb549767ef5d6ac802173c95adfd3dc8cb37dfafdb65e20212"
+  },
+  "result": "PASS",
+  "previousObservationResolved": "NS/NA with hop limit 255 restores IPv6 neighbor discovery; the subsequent direct gateway TCP attempt is rejected while incoming IPv6 HTTP replies work."
+}

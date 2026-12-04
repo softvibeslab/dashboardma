@@ -1,0 +1,19 @@
+✔ v2 external directory is explicit and preserves legacy identity fingerprint (1.160833ms)
+✔ guest tokens are hashed one-time-visible and reveal only assigned questions (25.032875ms)
+✔ guest drafts stay private and submission is attributed pending review with version guards (22.366625ms)
+✔ revocation, rotation, disabling and reassignment cut access on the next request (29.485333ms)
+✔ coordination only grants named active external people and preserves functional version (0.624875ms)
+✔ rotated and expired invitations invalidate previously exchanged sessions (40.108625ms)
+✔ dual outbox deduplicates concurrent evaluation and never retries uncertain channels (27.177709ms)
+✔ disabled and unapproved policies send nothing; missing authorized destinations are pending configuration (11.155334ms)
+✔ changed assignment cancels queued reminders and safe failure never repeats the successful channel (9.690375ms)
+✔ dry run remains visibly simulated and restart marks sending unknown (5.037875ms)
+✔ confirmed questions cancel both queued channels and safe retries do not repeat success (29.60325ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162.556834

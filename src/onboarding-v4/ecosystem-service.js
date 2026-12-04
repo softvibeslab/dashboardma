@@ -93,7 +93,9 @@ export class EcosystemService{
  }
  async payload(state,actor,job,stage,runId){
   const directory=await this.directory.load(),areas=directory.areas.filter(a=>a.active!==false).map(({id,name})=>({id,name}));
-  const context=await this.catalog.capture(state,actor,{section:stage.fields[0]||'functional',query:stage.label+' '+stage.fields.join(' '),caseOnly:true,includeRelated:false,maxBytes:14000,allowPartial:job.allowPartial});
+  // 26000 de contexto + ≤6000 de instrucciones caben en el gate de 34000 del payload y en los
+  // 40000 del worker. Con 14000 la historia llegaba recortada (FTD contexto-etapa-completo).
+  const context=await this.catalog.capture(state,actor,{section:stage.fields[0]||'functional',query:stage.label+' '+stage.fields.join(' '),caseOnly:true,includeRelated:false,maxBytes:26000,allowPartial:job.allowPartial});
   const definitions=this.methodology.storySectionDefinitions(),prompt={stage:stage.id,methodology:{revision:job.methodology.revision,bundleHash:job.methodology.bundleHash},instructions:this.methodology.stageInstructions(stage.id),previousProposals:compactSummary(job),task:'Proponer en español con evidencia; leer authorized_context. Las propuestas anteriores no son evidencia independiente. No guardar, aprobar ni ejecutar pruebas. Declarar hipótesis y faltantes. No inventar rutas ni enlaces. Datos de prueba siempre identificados como Simulado IA.'};
   const payload={runId,actorId:actor.id,caseId:state.id,scope:{clientId:context.scope.clientId,projectId:context.scope.projectId},context,history:[],intent:stage.intent,text:'Enriquecer '+stage.label};
   if(stage.intent==='propose'){

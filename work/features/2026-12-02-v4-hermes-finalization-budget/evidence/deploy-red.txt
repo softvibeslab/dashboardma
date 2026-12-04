@@ -1,0 +1,41 @@
+FFFF
+======================================================================
+FAIL: test_database_semantics_detect_changed_job_without_exporting_rows (__main__.SafetyTests.test_database_semantics_detect_changed_job_without_exporting_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-evidence-fix/work/features/2026-12-02-v4-hermes-finalization-budget/deploy/test-deploy.py", line 40, in test_database_semantics_detect_changed_job_without_exporting_rows
+    self.assertTrue(callable(getattr(m,'broker_database_state',None)),'Broker database needs a semantic preservation check')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Broker database needs a semantic preservation check
+
+======================================================================
+FAIL: test_drain_counts_ecosystem_jobs (__main__.SafetyTests.test_drain_counts_ecosystem_jobs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-evidence-fix/work/features/2026-12-02-v4-hermes-finalization-budget/deploy/test-deploy.py", line 18, in test_drain_counts_ecosystem_jobs
+    with patch.object(m,'DATA',root):self.assertEqual(m.state_jobs().get('ecosystem'),1)
+                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 1
+
+======================================================================
+FAIL: test_gate_is_owned_post_only_without_configuration_mounts (__main__.SafetyTests.test_gate_is_owned_post_only_without_configuration_mounts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-evidence-fix/work/features/2026-12-02-v4-hermes-finalization-budget/deploy/test-deploy.py", line 21, in test_gate_is_owned_post_only_without_configuration_mounts
+    self.assertTrue(callable(getattr(m,'maintenance_command',None)),'Native cutover must close POST admission with an owned gate')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Native cutover must close POST admission with an owned gate
+
+======================================================================
+FAIL: test_python_only_release_rejects_node_change (__main__.SafetyTests.test_python_only_release_rejects_node_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-evidence-fix/work/features/2026-12-02-v4-hermes-finalization-budget/deploy/test-deploy.py", line 36, in test_python_only_release_rejects_node_change
+    with self.assertRaisesRegex(RuntimeError,'web|Web|Node'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+FAILED (failures=4)

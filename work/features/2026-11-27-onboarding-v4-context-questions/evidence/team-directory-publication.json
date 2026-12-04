@@ -1,0 +1,38 @@
+{
+  "status": "verified",
+  "candidate": "/root/.config/dashboardma-onboarding-v4/team-configurations/20261127T142657Z",
+  "backup": "/root/.config/dashboardma-onboarding-v4/backups/team-directory-20261127T142820Z",
+  "image": "sha256:443574a687832864a28360c46467ab2a389d95cbafe165598d1882d346061201",
+  "drained": {
+    "documentary": 0,
+    "context": 0,
+    "chat": 0
+  },
+  "identityCount": 11,
+  "areaCount": 9,
+  "membershipCount": 11,
+  "directoryRevision": 1,
+  "newMembersRoles": [],
+  "verifiedAt": "2026-11-27T14:28:57.329106+00:00",
+  "checks": {
+    "identities": 11,
+    "memberships": 11,
+    "areas": 9,
+    "directoryRevision": 1,
+    "allAreaProfilesResolved": true,
+    "hermesAvailable": true,
+    "azureSsoConfigured": true,
+    "anonymousDenied": true
+  },
+  "v3Preserved": true,
+  "v3RolesPreserved": true,
+  "knowledgeCatalogPreserved": true,
+  "volumeBytesPreserved": true,
+  "filesPreserved": 4,
+  "v4StartedAt": "2026-11-27T14:28:32.268008478Z",
+  "publicSmoke": {
+    "ok": true,
+    "checks": 7
+  },
+  "azureInteractiveLogin": "not-performed"
+}

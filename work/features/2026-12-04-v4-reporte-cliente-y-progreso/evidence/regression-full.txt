@@ -1,0 +1,11 @@
+# Regresión V4 tras arreglos TRUST 5 · 2026-12-04T06:45:00Z · base HEAD 0275f84 + cambios T07
+# npm run check:v4 → exit 0
+# node --test --test-reporter=tap test/v4*.test.js
+# tests 554
+# suites 0
+# pass 554
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21187.897458

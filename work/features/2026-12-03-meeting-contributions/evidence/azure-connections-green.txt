@@ -1,0 +1,12 @@
+✔ Azure connections expose only authorized public destinations and immediately honor revocation (0.938209ms)
+✔ Azure targets require explicit selection or a pinned legacy default (0.087417ms)
+✔ Azure URL is parsed locally and conflicting or unauthorized targets are rejected (0.531458ms)
+✔ same work item ID is resolved independently in each organization and rechecked before reads (0.306917ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.91575

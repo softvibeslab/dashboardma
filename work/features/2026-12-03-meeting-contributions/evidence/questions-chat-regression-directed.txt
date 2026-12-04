@@ -1,0 +1,16 @@
+▶ V4 contextual chat Chrome interactions and draft preservation
+  ✔ opens accessible popup, preserves composer through main renders and fits mobile (73.475ms)
+  ✔ asks with saved context by default and never submits an unsaved draft implicitly (85.077542ms)
+  ✔ generates reviewable changes and applies only selected operations while preserving local edits (128.185333ms)
+  ✔ captures an explicitly included draft and keeps later edits out of that snapshot (13.196375ms)
+  ✔ late response remains in originating case and pending chat text survives navigation (1343.456875ms)
+  ✔ stale apply gives an explicit error without losing composer or functional changes (97.093625ms)
+✔ V4 contextual chat Chrome interactions and draft preservation (3500.985666ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3654.596583

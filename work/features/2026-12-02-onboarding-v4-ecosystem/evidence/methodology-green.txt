@@ -1,0 +1,14 @@
+✔ ecosystem methodology verifies the pinned canonical resources and independent metadata (16.557833ms)
+✔ methodology exposes all 24 canonical sections and eight bounded generation stages (19.881625ms)
+✔ a modified source resource fails integrity before it can become instructions (34.295167ms)
+✔ editing both a resource and its manifest cannot impersonate the compiled revision (16.246708ms)
+✔ methodology rejects symbolic resources and arbitrary resource paths (20.114584ms)
+✔ CP3 to CP5 resources preserve evidence and approval requirements (8.226292ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.87225

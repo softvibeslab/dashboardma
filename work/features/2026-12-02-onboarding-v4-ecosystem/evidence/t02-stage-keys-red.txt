@@ -1,0 +1,45 @@
+✔ eight bounded stages produce a complete reviewable proposal without saving functional fields (59.502208ms)
+✔ exact human selection applies fields, details and area questions once and retains scenario dependency (56.691625ms)
+✔ scenario selection requires its criterion and does not partially save on failure (44.091959ms)
+✔ failed stage requires explicit resume and never repeats completed stages (48.818875ms)
+✔ changed human functional or selected source makes old proposal obsolete without overwriting (44.612708ms)
+✔ unread citations and out-of-stage operations fail without admitting fabricated content (17.308208ms)
+✔ shared readers cannot access private jobs or apply another actors proposal (45.764792ms)
+✔ restart interrupts jobs durably and explicit resume retains completed results (3.467166ms)
+✔ profile failure and invalid input do not reserve a job or perform inference (2.931791ms)
+✔ details-only incorporation invalidates existing functional acceptance and discloses hypotheses (43.77375ms)
+✔ private artifact is literal reviewable markdown with versioned methodology and no context bodies (38.120834ms)
+✔ canonical method bundle fits all eight native input budgets (96.033875ms)
+✔ details with an already managed question still invalidate functional approval (137.393167ms)
+✔ three failed attempts stop resuming and keep successful stages (23.59825ms)
+✔ edits during inference reject the captured result and stop remaining stages (9.941166ms)
+✖ stage-local operation keys cannot collide while assembling scenario references (39.896375ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 777.352291
+
+✖ failing tests:
+
+test at test/v4-ecosystem-service.test.js:157:1
+✖ stage-local operation keys cannot collide while assembling scenario references (39.896375ms)
+  AssertionError [ERR_ASSERTION]: {"code":"invalid-output","message":"Hermes devolvió una etapa que no cumple el contrato. Revisa o reanuda la tarea."}
+  + actual - expected
+  
+  + 'failed'
+  - 'completed'
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-service.test.js:159:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'failed',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

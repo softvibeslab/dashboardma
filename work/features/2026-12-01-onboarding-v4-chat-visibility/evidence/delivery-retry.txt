@@ -1,0 +1,10 @@
+Delivery browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-delivery-browser-Zebh4D pages: 11
+✔ delivery template renders saved history for readers and prints complete multipage content (1252.13125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4332.601584

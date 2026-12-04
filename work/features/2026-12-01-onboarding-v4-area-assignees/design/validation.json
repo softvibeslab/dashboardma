@@ -1,0 +1,211 @@
+{
+  "generatedAt": "2026-12-01T17:47:00.931Z",
+  "scope": "Offline synthetic design only",
+  "checks": [
+    {
+      "scenario": "qa",
+      "width": 1280,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "backend",
+      "width": 1280,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "multi",
+      "width": 1280,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "empty",
+      "width": 1280,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "none",
+      "width": 1280,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "stale",
+      "width": 1280,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "qa",
+      "width": 390,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "backend",
+      "width": 390,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "multi",
+      "width": 390,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "empty",
+      "width": 390,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "none",
+      "width": 390,
+      "overflow": false,
+      "missingImages": 0
+    },
+    {
+      "scenario": "stale",
+      "width": 390,
+      "overflow": false,
+      "missingImages": 0
+    }
+  ],
+  "interactions": [
+    {
+      "name": "1280 qa options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "1280 backend options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "1280 multi options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "1280 empty options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "1280 none options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "1280 stale options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "1280 changing area clears incompatible person",
+      "passed": true
+    },
+    {
+      "name": "1280 multi-area person is retained",
+      "passed": true
+    },
+    {
+      "name": "1280 save is explicit",
+      "passed": true
+    },
+    {
+      "name": "1280 empty area allows its inbox",
+      "passed": true
+    },
+    {
+      "name": "1280 no-area individual assignment preserved",
+      "passed": true
+    },
+    {
+      "name": "1280 historical mismatch stays informational",
+      "passed": true
+    },
+    {
+      "name": "1280 empty historical area supports explicit inbox choice",
+      "passed": true
+    },
+    {
+      "name": "390 qa options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "390 backend options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "390 multi options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "390 empty options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "390 none options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "390 stale options are eligible for selected area",
+      "passed": true
+    },
+    {
+      "name": "390 changing area clears incompatible person",
+      "passed": true
+    },
+    {
+      "name": "390 multi-area person is retained",
+      "passed": true
+    },
+    {
+      "name": "390 save is explicit",
+      "passed": true
+    },
+    {
+      "name": "390 empty area allows its inbox",
+      "passed": true
+    },
+    {
+      "name": "390 no-area individual assignment preserved",
+      "passed": true
+    },
+    {
+      "name": "390 historical mismatch stays informational",
+      "passed": true
+    },
+    {
+      "name": "390 empty historical area supports explicit inbox choice",
+      "passed": true
+    }
+  ],
+  "captures": [
+    "wireframe-desktop.png",
+    "wireframe-empty.png",
+    "wireframe-stale.png",
+    "wireframe-mobile.png",
+    "flow.png"
+  ],
+  "externalRequests": 0,
+  "visualReview": {
+    "result": "PASS",
+    "reviewed": [
+      "wireframe-desktop.png",
+      "wireframe-mobile.png",
+      "wireframe-stale.png",
+      "flow.png"
+    ],
+    "observations": [
+      "Selectores nativos compactos con botones visibles en escritorio/móvil.",
+      "Backend ofrece Mateo y Alex; no muestra Elena ni Sam sin área.",
+      "Histórico incompatible en área sin candidatos permite Dejar en la bandeja del área como elección local explícita.",
+      "Diagrama legible y sin desbordamientos horizontales."
+    ]
+  },
+  "localLinks": {
+    "checked": 6,
+    "missing": []
+  }
+}

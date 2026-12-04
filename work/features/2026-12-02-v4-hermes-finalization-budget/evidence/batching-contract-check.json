@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "checks": 13,
+  "caseObjectUnchanged": true,
+  "inferences": 0,
+  "writes": 0,
+  "cases": [
+    {
+      "name": "one array for all proposed list items",
+      "result": "accepted"
+    },
+    {
+      "name": "three append operations on one simple-list field",
+      "result": "rejected"
+    },
+    {
+      "name": "set and append on the same simple-list field",
+      "result": "rejected"
+    },
+    {
+      "name": "repeated scalar field",
+      "result": "rejected"
+    },
+    {
+      "name": "criteria: multiple new rows",
+      "result": "accepted"
+    },
+    {
+      "name": "criteria: distinct existing rows",
+      "result": "accepted"
+    },
+    {
+      "name": "criteria: repeated existing row",
+      "result": "rejected"
+    },
+    {
+      "name": "scenarios: multiple new rows",
+      "result": "accepted"
+    },
+    {
+      "name": "scenarios: distinct existing rows",
+      "result": "accepted"
+    },
+    {
+      "name": "scenarios: repeated existing row",
+      "result": "rejected"
+    },
+    {
+      "name": "questions: multiple new rows",
+      "result": "accepted"
+    },
+    {
+      "name": "questions: distinct existing rows",
+      "result": "accepted"
+    },
+    {
+      "name": "questions: repeated existing row",
+      "result": "rejected"
+    }
+  ]
+}

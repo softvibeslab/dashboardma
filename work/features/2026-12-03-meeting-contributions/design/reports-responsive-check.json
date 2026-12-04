@@ -1,0 +1,168 @@
+{
+  "method": "Chrome headless CDP Emulation.setDeviceMetricsOverride; deviceScaleFactor=1; mobile=true at 390",
+  "result": "passed",
+  "scope": "Design only, not production application tests",
+  "checks": [
+    {
+      "width": 390,
+      "height": 1000,
+      "tab": "report",
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 390,
+      "height": 1000,
+      "tab": "planning",
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 390,
+      "height": 1000,
+      "tab": "delivery",
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 390,
+      "height": 1000,
+      "tab": "states",
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 768,
+      "height": 1100,
+      "tab": "report",
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 768,
+      "height": 1100,
+      "tab": "planning",
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 768,
+      "height": 1100,
+      "tab": "delivery",
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 768,
+      "height": 1100,
+      "tab": "states",
+      "innerWidth": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 1280,
+      "height": 1100,
+      "tab": "report",
+      "innerWidth": 1280,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyWidth": 1280,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 1280,
+      "height": 1100,
+      "tab": "planning",
+      "innerWidth": 1280,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyWidth": 1280,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 1280,
+      "height": 1100,
+      "tab": "delivery",
+      "innerWidth": 1280,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyWidth": 1280,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 1280,
+      "height": 1100,
+      "tab": "states",
+      "innerWidth": 1280,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyWidth": 1280,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 1440,
+      "height": 1100,
+      "tab": "report",
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 1440,
+      "height": 1100,
+      "tab": "planning",
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 1440,
+      "height": 1100,
+      "tab": "delivery",
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "unexpectedOverflow": []
+    },
+    {
+      "width": 1440,
+      "height": 1100,
+      "tab": "states",
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "unexpectedOverflow": []
+    }
+  ],
+  "exceptions": []
+}

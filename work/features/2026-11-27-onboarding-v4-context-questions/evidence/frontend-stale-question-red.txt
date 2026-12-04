@@ -1,0 +1,57 @@
+✔ question workspace orders the current area first without deriving it from roles (2.465708ms)
+✔ suggestion is distinct from human response and does not confirm or autofill it (0.339709ms)
+✔ diagnosis explains incomplete coverage and preserves question proposals for explicit adoption (0.348458ms)
+✔ rendering escapes source/user content and unknown suggestions are honest (0.185583ms)
+✔ manual local rows remain editable and do not expose server actions before being saved (0.214333ms)
+✔ managed questions retain text editing without bypassing assignment or answer actions (11.660208ms)
+✔ unread sources and server analysis permissions remain explicit (0.296292ms)
+✔ legacy answers disclose first adoption and saved drafts are not confirmations (0.2575ms)
+✔ new manual questions offer only previously eligible assignees with display-name fallback (0.996083ms)
+✖ question edit permission overrides generic editor controls without removing assigned response actions (0.740708ms)
+✖ V4 question workspace browser flow with explicit protocol fixtures (4339.026625ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4419.38025
+
+✖ failing tests:
+
+test at test/v4-question-workspace-ui.test.js:55:1
+✖ question edit permission overrides generic editor controls without removing assigned response actions (0.740708ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /data-field="questions\./. Input:
+
+  '<section class="question-workspace panel"><div class="panel-title"><div><h2>Las preguntas que aclaran el alcance</h2><p class="hint">Tu área: QA · 2 preguntas bloqueantes en todo el requerimiento</p></div><span class="number">2</span></div><div class="question-area-tabs" aria-label="Filtrar preguntas por área"><button type="button" data-action="question-area" data-area="qa" class="active" aria-pressed="true">Mi área · QA <span>(1)</span></button><button type="button" data-action="question-area" data-area="product" class="" aria-pressed="false">Producto <span>(1)</span></button><button type="button" data-action="question-area" data-area="all" class="" aria-pressed="false">Todas (2)</button></div><div class="question-filters"><button type="button" class="button small" data-action="question-all-blocking">Ver todas las bloqueantes (2)</button><label class="checkbox-label"><input type="checkbox" data-question-filter="mine" >Asignadas a mí (1)</label><label class="checkbox-label"><input type="checkbox" data-question-filter="blocking" >Solo bloqueantes</label></div><div class="question-workspace-list"><article class="question question-workspace-card" data-question-card="Q-Q"><div class="question-meta"><span class="criterion-id">Q-Q</span><span class="badge">QA</span><span class="badge blocked">Bloqueante</span><span class="badge ">Pendiente de respuesta</span></div><h3>Comportamiento sin conexión</h3><p class="hint">Definir el criterio.</p><details class="question-edit" ><summary>Editar pregunta</summary><label class="field">Pregunta<textarea rows="2" data-field="questions.1.text">Comportamiento sin conexión</textarea></label><label class="checkbox-label"><input type="checkbox" data-field="questions.1.blocking" checked>Bloquea el avance mientras no tenga una respuesta válida</label></details><form data-form="question-assign" data-id="Q-Q" class="question-assignment"><label class="field">Área responsable<select name="areaId" data-question-area="Q-Q"><option value="">Sin área</option><option value="qa" selected>QA</option><option value="product" >Producto</option><option value="backend" >Backend</option></select></label><label class="field">Persona responsable<select name="ownerId"><option value="">Bandeja del área · sin persona</option><option value="qa-user" selected>Persona QA</option></select></label><button class="button small">Guardar asignación</button></form><section class="question-suggestion"><div class="question-suggestion-title"><strong>✦ Respuesta sugerida por Hermes</strong><span class="badge">Propuesta IA · sin confirmar</span></div><p class="read-text">Permitir un reintento manual.</p><p class="question-hypothesis">La fuente no define esta regla; el equipo debe validarla.</p><div class="button-row"><button type="button" class="button primary small" data-action="question-copy-suggestion" data-question-id="Q-Q" >Usar como borrador</button><button type="button" class="button small" data-action="question-ask" data-question-id="Q-Q">Consultar a Hermes</button></div></section><form data-form="question-response" data-id="Q-Q" class="question-response"><label class="field">Tu respuesta<textarea name="answer" rows="3" maxlength="12000" placeholder="Escribe o adapta la respuesta que vas a confirmar…"></textarea></label><label class="field">Fundamento<textarea name="rationale" rows="2" maxlength="12000" placeholder="Indica la fuente o explica la decisión"></textarea></label><div class="button-row"><button class="button small" name="intent" value="draft" >Guardar borrador</button><button class="button primary small" name="intent" value="confirm" disabled>Confirmar respuesta</button></div><p class="hint">Guardar un borrador conserva tu edición. Confirmar registra tu decisión; la aceptación funcional es un paso posterior.</p></form></article></div><div class="button-row"><button type="button" class="button small" data-action="add-question">＋ Añadir pregunta</button><button type="button" class="button primary small" data-action="save-functional">Guardar preguntas</button></div></section>'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-workspace-ui.test.js:57:56)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="question-workspace panel"><div class="panel-title"><div><h2>Las preguntas que aclaran el alcance</h2><p class="hint">Tu área: QA · 2 preguntas bloqueantes en todo el requerimiento</p></div><span class="number">2</span></div><div class="question-area-tabs" aria-label="Filtrar preguntas por área"><button type="button" data-action="question-area" data-area="qa" class="active" aria-pressed="true">Mi área · QA <span>(1)</span></button><button type="button" data-action="question-area" data-area="product" class="" aria-pressed="false">Producto <span>(1)</span></button><button type="button" data-action="question-area" data-area="all" class="" aria-pressed="false">Todas (2)</button></div><div class="question-filters"><button type="button" class="button small" data-action="question-all-blocking">Ver todas las bloqueantes (2)</button><label class="checkbox-label"><input type="checkbox" data-question-filter="mine" >Asignadas a mí (1)</label><label class="checkbox-label"><input type="checkbox" data-question-filter="blocking" >Solo bloqueantes</label></div><div class="question-workspace-list"><article class="question question-workspace-card" data-question-card="Q-Q"><div class="question-meta"><span class="criterion-id">Q-Q</span><span class="badge">QA</span><span class="badge blocked">Bloqueante</span><span class="badge ">Pendiente de respuesta</span></div><h3>Comportamiento sin conexión</h3><p class="hint">Definir el criterio.</p><details class="question-edit" ><summary>Editar pregunta</summary><label class="field">Pregunta<textarea rows="2" data-field="questions.1.text">Comportamiento sin conexión</textarea></label><label class="checkbox-label"><input type="checkbox" data-field="questions.1.blocking" checked>Bloquea el avance mientras no tenga una respuesta válida</label></details><form data-form="question-assign" data-id="Q-Q" class="question-assignment"><label class="field">Área responsable<select name="areaId" data-question-area="Q-Q"><option value="">Sin área</option><option value="qa" selected>QA</option><option value="product" >Producto</option><option value="backend" >Backend</option></select></label><label class="field">Persona responsable<select name="ownerId"><option value="">Bandeja del área · sin persona</option><option value="qa-user" selected>Persona QA</option></select></label><button class="button small">Guardar asignación</button></form><section class="question-suggestion"><div class="question-suggestion-title"><strong>✦ Respuesta sugerida por Hermes</strong><span class="badge">Propuesta IA · sin confirmar</span></div><p class="read-text">Permitir un reintento manual.</p><p class="question-hypothesis">La fuente no define esta regla; el equipo debe validarla.</p><div class="button-row"><button type="button" class="button primary small" data-action="question-copy-suggestion" data-question-id="Q-Q" >Usar como borrador</button><button type="button" class="button small" data-action="question-ask" data-question-id="Q-Q">Consultar a Hermes</button></div></section><form data-form="question-response" data-id="Q-Q" class="question-response"><label class="field">Tu respuesta<textarea name="answer" rows="3" maxlength="12000" placeholder="Escribe o adapta la respuesta que vas a confirmar…"></textarea></label><label class="field">Fundamento<textarea name="rationale" rows="2" maxlength="12000" placeholder="Indica la fuente o explica la decisión"></textarea></label><div class="button-row"><button class="button small" name="intent" value="draft" >Guardar borrador</button><button class="button primary small" name="intent" value="confirm" disabled>Confirmar respuesta</button></div><p class="hint">Guardar un borrador conserva tu edición. Confirmar registra tu decisión; la aceptación funcional es un paso posterior.</p></form></article></div><div class="button-row"><button type="button" class="button small" data-action="add-question">＋ Añadir pregunta</button><button type="button" class="button primary small" data-action="save-functional">Guardar preguntas</button></div></section>',
+    expected: /data-field="questions\./,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/v4-questions-browser.test.js:12:1
+✖ V4 question workspace browser flow with explicit protocol fixtures (4339.026625ms)
+  AssertionError [ERR_ASSERTION]: 409 must refresh the current view without discarding the response draft
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-browser.test.js:90:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

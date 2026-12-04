@@ -1,0 +1,10 @@
+✔ V4 actual HTTP chat and documentary flow in Chrome (4816.760291ms)
+✔ Chrome verifies ecosystem progress, guided drafts, durable review, checkpoint forms and mobile dialogs (7522.295708ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7584.988708

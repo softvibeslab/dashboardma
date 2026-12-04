@@ -1,0 +1,16 @@
+✔ V4 HTTP isolates sessions, routes, input origins and private exports (51.848791ms)
+✔ V4 HTTP creates independent durable cases with idempotent creation and contextual filters (32.147584ms)
+✔ V4 HTTP enforces independent reviews and immutable accepted handoff; old acceptance cannot revive (34.207875ms)
+✔ V4 HTTP serializes conflicting writes and keeps comments non-authoritative (18.814583ms)
+✔ V4 HTTP SSO consumes exact signed identities without local fallback (5.384584ms)
+✔ V4 HTTP GET does not infer or read Azure and absent integrations remain explicit (10.053125ms)
+✔ V4 functional export preserves scenarios, declarations and acceptance evidence (10.276417ms)
+✔ V4 HTTP binds idempotency to decoded question targets (13.236542ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.767708

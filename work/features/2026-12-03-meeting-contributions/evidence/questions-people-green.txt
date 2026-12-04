@@ -1,0 +1,22 @@
+✔ external save publishes v2 without changing Azure bindings and normalized email stays private (19.399667ms)
+✔ external directory rejects duplicate emails unknown identities roles and stale mutations (12.173667ms)
+✔ external disable publishes ineligibility without deleting contribution identity (20.937792ms)
+✔ same canonical edits reach the running V4 loader while legacy metadata and identity permissions remain intact (60.659333ms)
+✔ Equipo aliases preserve corporate auth and expose exact binding status without private IDs (33.50075ms)
+✔ semantic changes advance projection once; notes and idempotent retries do not invalidate its revision (36.351833ms)
+✔ binding mismatch keeps last good projection and safe pending status; explicit repair recovers (9.959583ms)
+✔ failed publication still saves People; GET retries without duplicating canonical history (12.187417ms)
+✔ published areas cannot be deleted, archiving keeps memberships, and identity roles remain unchanged (13.827ms)
+✔ duplicate or orphan bindings fail closed without overwriting the published directory (5.130125ms)
+✔ missing canonical state cannot replace a previously published directory with an empty projection (3.169333ms)
+✔ unlinked people remain editable without auto-enrollment or a false per-person V4 link (2.921ms)
+✔ publish retry requires coordinator, exact origin and explicit revision confirmation (4.308625ms)
+✔ restart recovers a persisted change before projection despite an orphan legacy lock, without duplicate history (13.139208ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 185.176917

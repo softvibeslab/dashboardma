@@ -1,0 +1,42 @@
+
+> mobilityapps-control-tower@0.1.0 test:people
+> node --test test/people.test.js test/people-simple*.test.js test/people-v4*.test.js test/people-external.test.js
+
+✔ external save publishes v2 without changing Azure bindings and normalized email stays private (18.941542ms)
+✔ external directory rejects duplicate emails unknown identities roles and stale mutations (25.058291ms)
+✔ external disable publishes ineligibility without deleting contribution identity (34.571292ms)
+✔ Equipo browser: search, multiple areas, principal, legacy preservation, conflict, archive, XSS, mobile and reader (1291.940084ms)
+✔ area-only save preserves organizational fields and audits the exact primary area (6.186959ms)
+✔ one area becomes primary, no area clears primary, and several require a valid choice (9.836375ms)
+✔ legacy save retains primary and unknown fields; replacing its primary among several requires a choice (4.283042ms)
+✔ archived areas may be retained or removed but cannot become new memberships (8.706542ms)
+✔ area-only input cannot grant roles, invent identities or bypass confirmation and revisions (5.926417ms)
+✔ concurrent area-only saves admit one revision and preserve the other caller from lost updates (9.879666ms)
+✔ publication remains inside the canonical queue and happens after durable state changes (9.943375ms)
+✔ same canonical edits reach the running V4 loader while legacy metadata and identity permissions remain intact (90.38025ms)
+✔ Equipo aliases preserve corporate auth and expose exact binding status without private IDs (33.653292ms)
+✔ semantic changes advance projection once; notes and idempotent retries do not invalidate its revision (46.223209ms)
+✔ binding mismatch keeps last good projection and safe pending status; explicit repair recovers (9.636375ms)
+✔ failed publication still saves People; GET retries without duplicating canonical history (29.518375ms)
+✔ published areas cannot be deleted, archiving keeps memberships, and identity roles remain unchanged (30.549542ms)
+✔ duplicate or orphan bindings fail closed without overwriting the published directory (19.74375ms)
+✔ missing canonical state cannot replace a previously published directory with an empty projection (3.934958ms)
+✔ unlinked people remain editable without auto-enrollment or a false per-person V4 link (3.649792ms)
+✔ publish retry requires coordinator, exact origin and explicit revision confirmation (4.425959ms)
+✔ restart recovers a persisted change before projection despite an orphan legacy lock, without duplicate history (12.775416ms)
+✔ self-service areas (v4): configure own areas from all active areas; disabled and unbound fail closed (170.829041ms)
+✔ coordinator confirms business area and organization responsibilities with audit and optimistic revisions (43.571833ms)
+✔ serves independent Spanish users surface and private APIs fail closed (10.405208ms)
+✔ shows only explicitly linked access roles, never matches an email or grants QA automatically (4.336292ms)
+✔ validation rejects source edits and invented identities; disappeared identities keep history and can only retire (28.708291ms)
+✔ area update/delete and concurrent saves preserve history without lost updates (29.096917ms)
+✔ malformed private source fails closed without leaking contents (7.656417ms)
+✔ directory includes every Azure snapshot identity and preserves freshness without RBAC filtering (1.764458ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1378.247917

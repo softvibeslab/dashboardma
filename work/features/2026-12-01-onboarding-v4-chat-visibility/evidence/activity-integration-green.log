@@ -1,0 +1,12 @@
+✔ Hermes question chat keeps its conversation and controls visible in narrow and short viewports (3713.759167ms)
+V4 generation browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-generation-browser-M1zqa5
+✔ V4 Chrome generates bounded summary and enrichment only after confirmation and preserves the human draft (2040.061292ms)
+✔ V4 question workspace browser flow with explicit protocol fixtures (5910.909209ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6002.290416

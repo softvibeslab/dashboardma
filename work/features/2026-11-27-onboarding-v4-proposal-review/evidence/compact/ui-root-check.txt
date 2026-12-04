@@ -1,0 +1,22 @@
+✔ page source context can omit Azure attachments when the compact workspace owns the only list (1.276916ms)
+✔ custom source rows exclude Azure fields/comments and offer explicit inclusion (0.384584ms)
+✔ selected sources offer removal without deleting originals; unread sources cannot be added (0.134166ms)
+✔ compact Azure helper lists exactly fourteen attachments and keeps original viewer bindings (0.37125ms)
+✔ context offers the mounted file and graph workspace for manual cases (1.426125ms)
+✔ summary selection hides reviewed-summary inclusion until enrichment is chosen (0.139834ms)
+✔ documentary binding carries selection revision and explicit partial consent (0.40475ms)
+✔ history provides explicit reopen for a proposal and explains obsolete execution (1.061291ms)
+✔ selected registered and OCR partial sources require consent; excluded sources do not (0.191334ms)
+✔ source inventory preserves explicit registered URL, immutable capture date and literal names (0.766791ms)
+✔ OCR coverage reports only actual engine units and scale, never confidence about facts (0.146625ms)
+✔ graph projects only server edges, explicit basis and equivalent textual list (0.369083ms)
+✔ point filters preserve explicit no-area and never derive areas from actor roles (0.173542ms)
+✔ only the initiating tab same-case completed proposal opens once and receipt retains shared IDs (0.1835ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.775292

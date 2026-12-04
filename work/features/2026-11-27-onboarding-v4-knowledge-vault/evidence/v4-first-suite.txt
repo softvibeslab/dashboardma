@@ -1,0 +1,384 @@
+
+> mobilityapps-control-tower@0.1.0 test:v4
+> node --test test/v4*.test.js
+
+✔ V4 readiness rejects a validly signed broker serving a different model (1.894834ms)
+✔ V4 model-bound readiness still requires the admitted schema and runtime (0.26025ms)
+✔ V2 and V3 transports preserve legacy readiness when no expected model is supplied (0.122833ms)
+✔ Optional readiness model binding does not modify inference route payload or result binding (0.53075ms)
+V4 browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-team-browser-ZZkwNy
+✔ V4 real-browser team flow: separate cases, functional editing, questions, independent review, handoff, conflict and mobile (10233.526291ms)
+▶ V4 contextual chat Chrome interactions and draft preservation
+  ✔ opens accessible popup, preserves composer through main renders and fits mobile (91.4345ms)
+  ✔ asks with saved context by default and never submits an unsaved draft implicitly (78.115875ms)
+  ✖ generates reviewable changes and applies only selected operations while preserving local edits (7093.640458ms)
+  ✔ captures an explicitly included draft and keeps later edits out of that snapshot (15.9575ms)
+  ✔ late response remains in originating case and pending chat text survives navigation (1317.348375ms)
+  ✔ stale apply gives an explicit error without losing composer or functional changes (18.502125ms)
+✖ V4 contextual chat Chrome interactions and draft preservation (12351.421625ms)
+✔ completion produces a proposal without mutating the case, with server IDs and captured evidence (10.205666ms)
+✖ explicit selected apply persists once and replay rejects payload changes (5.7595ms)
+✔ missing explicit instruction, empty selection, foreign actor and stale proposal cannot write (0.970417ms)
+✔ typed operations reject arbitrary paths, protected metadata and unverified references (0.316708ms)
+✖ Azure references must be captured as read evidence and proposed collections must fit final domain limits (0.304875ms)
+✔ scenario dependencies must be selected and server-generated criterion IDs remain stable (2.482834ms)
+✔ editing existing rows preserves assignments and answers and reserves IDs for new questions (0.757834ms)
+✔ partial application consumes selection and external evidence remains outside Azure snapshots (0.408959ms)
+✔ chat requires authentication and advertises actual profile without inference (77.826708ms)
+✔ manual case can converse and propose without mutating saved functional; explicit apply saves once (529.589958ms)
+✔ chat messages and sessions are private even when two editors can view the same case (35.91675ms)
+✔ replayed message returns original run without duplicate inference, payload mismatch conflicts (216.532416ms)
+✔ stale functional proposal does not overwrite human edits and receipt is durable across restart (189.752583ms)
+✔ default context omits unsent drafts, errors are bounded and no blind retry occurs (109.976959ms)
+✔ invalid message fields are rejected before provider and profile unavailability is truthful (22.636ms)
+✔ cancelling a running turn keeps a terminal cancelled run and does not publish late output (309.63675ms)
+✔ profile client refuses unavailable or fixture profiles and never selects a default profile (22.159334ms)
+✔ profile transport binds results to run actor case and context and sends only Unix authenticated requests (6.667208ms)
+✔ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (567.691042ms)
+✔ durable chat records are atomic, private and recoverable after reopening (35.874167ms)
+✔ single writer serializes concurrent updates and queue survives a failed operation (306.797792ms)
+✔ path traversal, symlinks and corrupt records never escape the private store (28.48875ms)
+✔ chat draft selection excludes assignments, answers and server metadata before hashing (2.503417ms)
+✔ chat draft digest is canonical and measures the submitted snapshot (8.421042ms)
+✔ V4 bounds large UTF8 summary sources through the real broker without changing original evidence (799.766292ms)
+✔ V4 bounds large UTF8 enrich sources through the real broker without changing original evidence (440.494542ms)
+✔ V4 keeps small snapshots and documentary hashes unchanged (1.460083ms)
+✔ V4 rejects citations to omitted content and preserves stable attachment identifiers (207.630083ms)
+✔ V4 budgets seeds and reviewed summaries and keeps current proposals adoptable (1598.609875ms)
+✔ V4 refuses oversized reviewed derivatives without truncating human guidance or sending a request (294.497834ms)
+✔ Public V4 verification accepts compatible SSO config HTML assets and anonymous JSON 401 responses (36.861542ms)
+✔ Generic Microsoft redirects never count as a deployed V4 and never expose redirect details (0.991333ms)
+✔ Foreign JSON 401 errors do not satisfy the V4 authentication contract (0.738292ms)
+✔ V4 diagnostics distinguish invalid config, missing V4 HTML, invalid assets and private auth failures (0.793875ms)
+✔ Malformed JSON, HTML disguised as CSS and network errors fail without exposing server content (1.228917ms)
+✔ V4 verification bounds response bodies and reports an aborted request without leaking errors (3.314375ms)
+✔ Custom V4 base paths are checked exactly and unsafe origins never trigger a request (0.807291ms)
+▶ V4 real-browser draft recovery and concurrent editing
+  ✔ saving one form and rerendering preserve other answers and comments (406.738625ms)
+  ✔ typing after the submitted snapshot remains visible and unsaved after its acknowledgement (102.267708ms)
+  ✔ 409 merges non-overlapping edits and permits a deliberate retry against the compared revision (152.764166ms)
+  ✔ overlapping conflict cannot advance without an explicit field choice (153.695417ms)
+  ✔ continuing to edit after a conflict recomputes the combination from the latest local draft (502.046042ms)
+  ✔ a conflicting local question cannot replace another persons newer answer (655.08ms)
+  ✔ an editor cannot restore a superseded criterion reviewer while resolving a text conflict (430.648125ms)
+  ✔ saved functional edits retain pending comments with their original subject until explicit reanchoring (531.72625ms)
+✔ V4 real-browser draft recovery and concurrent editing (6336.65925ms)
+✔ V4 three-way merge combines non-overlapping functional and declaration changes (3.48825ms)
+✔ V4 three-way merge exposes overlapping arrays and declarations and requires explicit choices (0.86425ms)
+✔ V4 merges compare human content and omit stale server metadata without deleting current answers (0.18475ms)
+✔ V4 acknowledges only the submitted snapshot and keeps later human edits pending (0.198542ms)
+V4 generation browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-generation-browser-2cwur3
+✔ V4 Chrome generates bounded summary and enrichment only after confirmation and preserves the human draft (10276.911958ms)
+✔ dedicated profile loads its own SOUL and eight versioned skills without private memory (18.060209ms)
+✔ V4 HTTP Azure import refresh and request replay preserve separate human cases (278.90975ms)
+✔ V4 HTTP duplicate-ticket imports reserve request IDs against later payload changes (68.324833ms)
+✔ V4 HTTP completes AI ledger and explicitly adopts selected fields with idempotent replay (61.977125ms)
+✔ V4 HTTP source-bound seed and reviewed summary flow through real documentary adapters (82.702833ms)
+✔ V4 HTTP late AI output is obsolete after an edit and cannot cross into another case (59.429958ms)
+✔ V4 HTTP execution identifiers cannot be reused for a different case (127.371917ms)
+✔ V4 HTTP preserves actionable generation failure codes without raw provider errors (145.380584ms)
+✔ V4 HTTP isolates sessions, routes, input origins and private exports (96.035125ms)
+✔ V4 HTTP creates independent durable cases with idempotent creation and contextual filters (167.957333ms)
+✔ V4 HTTP enforces independent reviews and immutable accepted handoff; old acceptance cannot revive (133.191333ms)
+✔ V4 HTTP serializes conflicting writes and keeps comments non-authoritative (47.9135ms)
+✔ V4 HTTP SSO consumes exact signed identities without local fallback (6.956667ms)
+✔ V4 HTTP GET does not infer or read Azure and absent integrations remain explicit (30.765834ms)
+✔ V4 functional export preserves scenarios, declarations and acceptance evidence (32.634875ms)
+✔ V4 HTTP binds idempotency to decoded question targets (135.484083ms)
+✔ V4 reports unconfigured integrations and keeps manual cases usable without inventing AI (1.502125ms)
+✔ V4 reads only the admitted Azure scope and never follows an untrusted item URL (0.357875ms)
+✔ V4 imports immutable source DTOs with canonical hashes and only extracted source references (6.105291ms)
+✔ V4 refresh keeps source evidence and proposal validity when only Azure capture timestamps change (7.252125ms)
+✔ V4 refresh still records real revisions, comments, attachment metadata and arbitrary business timestamps (3.795208ms)
+✔ V4 preview is read only, strips metadata-only content and checks source integrity (0.317041ms)
+✔ V4 generates scoped proposals and never applies output or approves human content (0.579167ms)
+✔ V4 namespaces broker execution IDs by case and actor while preserving local IDs and payload evidence (0.831167ms)
+✔ V4 never consumes a V3 broker journal entry for the same local execution UUID (194.951875ms)
+✔ V4 rejects invented citations, wrong actors and stale request revisions before output adoption (4.018ms)
+✔ V4 adoption accepts only selected generated fields and rejects tampering cross-case or stale functional content (13.169958ms)
+✔ V4 projects source-bound seeds and includes a summary only after an explicit review (6.272334ms)
+✔ V4 preserves state after provider failure and validates citations after bounding oversized sources (14.83575ms)
+✔ V4 integration DTOs persist through the real model without bypassing authorship or functional versions (1.440917ms)
+✔ searches current project before authorized complementary sources and excludes foreign graphs (17.297541ms)
+✔ editor role does not bypass missing project grants or contradictory bindings (1.795667ms)
+✔ unmapped manual cases use authorized human fields and do not widen to all projects (1.056041ms)
+✔ draft inclusion is explicit, hash bound, never persists and rejects authority fields (7.856875ms)
+✔ source version or revoked grant invalidates captured context while irrelevant catalog changes do not (59.93125ms)
+✔ missing extractors and unread attachments are coverage rather than invented source text (1.282334ms)
+✔ catalog validates duplicate bindings, source grants and approval metadata (0.382458ms)
+✔ bounded selection declares partial coverage and retains relevant late information (16.535875ms)
+✔ v4 creates independent authenticated drafts and validates strict payloads (5.293958ms)
+✔ v4 requires assigned owners and lets only the exact question owner answer (5.608958ms)
+✔ v4 accepts functional scope independently before technical work and enforces assigned reviewers (3.980375ms)
+✔ v4 binds criterion reviews to exact versions and never revives A B A decisions (4.269042ms)
+✔ v4 comments preserve exact subject versions without invalidating acceptance (2.93825ms)
+✔ v4 rejects stale writes and forged server fields with exact idempotent replay (1.920875ms)
+✔ v4 rejects invalid criteria references, fake executed QA and unsafe IDs (2.416458ms)
+✔ v4 source refresh preserves human scope and blocks until explicit reconciliation (3.205166ms)
+✔ v4 capabilities derive from configured actor and exact assignments without leaking private identity fields (1.708833ms)
+✔ v4 no-op source imports remain idempotent after later case activity (0.67125ms)
+✔ v4 criterion epochs support valid IDs that coincide with object property names (0.557791ms)
+✔ v4 initial import preserves the exact pre-import history subject (0.454125ms)
+✔ v4 advances only affected criterion versions when their source binding changes (0.874334ms)
+✔ v4 records server answer authorship when an editor saves their own answer in the functional form (0.400792ms)
+✔ documentary buttons call native profile for manual requirement and retain reviewed output shape (14.27025ms)
+✔ profile documentary evidence remains external and selection changes only proposed fields (2.164292ms)
+✔ native documentary proposal becomes stale after human edit and unavailable profile never falls back (3.90875ms)
+✔ V4 runtime stays isolated unless inheritance is explicitly enabled (4.743125ms)
+✔ V4 opt-in inherits only the named integration settings in existing adapter shapes (4.043416ms)
+✔ V4 explicit empty values override every inherited key and disable integrations (0.4075ms)
+✔ V4 own values win individually and report only settings actually inherited (0.181708ms)
+✔ V4 never inherits V3 storage routes ports local mode or synthetic review identities (0.167083ms)
+✔ V4 synthetic startup remains disconnected even when V3 inheritance is requested (0.309542ms)
+✔ V4 reads an explicit allowlist without enumerating env or consulting inherited properties (1.000708ms)
+✔ V4 explicit runtime inheritance uses existing signed identities and keeps V3 state intact (102.516459ms)
+✔ V4 runtime inheritance fails closed without a configured corporate identity file (0.580416ms)
+✔ V4 configuration preflight rejects identities the running server would reject and redacts secrets (97.493ms)
+✔ v4 stores independent case files atomically and preserves them across new store instances (52.982959ms)
+✔ v4 serial writer survives rejection and prevents lost updates (118.004791ms)
+✔ v4 store rejects paths, symlinks, corrupted identity and capacity overflow without touching other data (9524.107125ms)
+✔ V4 inherited source projection strips active markup and decodes readable paragraphs without mutating input (2.179333ms)
+✔ V4 canonical source link accepts only the server-bound Azure project and item URL (0.583625ms)
+✔ V4 Contexto is the default first step and distinguishes read source, partial comments and unread attachments (56.986667ms)
+✔ V4 summary presents cited groups and attachment limits instead of raw JSON as primary content (0.424375ms)
+✔ V4 reviewed summary and saved guidance are bound to current documentary source and latest summary (0.188125ms)
+✔ V4 instruction is an explicit editable guidance action and inclusion requires exact reviewed summary (2.323041ms)
+✔ V4 proposal incorporation becomes unavailable when saved guidance changes after generation (0.774709ms)
+✔ V4 enrichment proposal becomes unavailable if its included reviewed summary is superseded (0.123584ms)
+✔ V4 queue renders actionable independent cases and escapes source text (1.576ms)
+✔ V4 empty queue is honest and offers creation without seeded examples (0.149417ms)
+✔ V4 question owner can answer without editor privilege (0.359792ms)
+✔ V4 review and handoff actions require server permissions (0.343417ms)
+✔ V4 mutation envelope uses reviewed revision and never grants roles (0.423333ms)
+✔ V4 version comparison reports changed human fields, safe URLs reject executable schemes (0.481458ms)
+✔ V4 inference uses execution ID without an extra mutation receipt field (0.893375ms)
+✔ V4 manual case has no inference action even with a configured adapter (0.590833ms)
+✔ V4 criterion discussion stays current after an unrelated functional edit (0.15775ms)
+✔ V4 editor without coordination cannot change a question assignee from the form (0.179083ms)
+✔ V4 failed generation explains safe codes and keeps unknown details private (0.136708ms)
+✔ V4 preview and proposals disclose partial context with escaped source references (0.292834ms)
+ℹ tests 151
+ℹ suites 0
+ℹ pass 147
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12519.394625
+
+✖ failing tests:
+
+test at test/v4-chat-browser.test.js:79:11
+✖ generates reviewable changes and applies only selected operations while preserving local edits (7093.640458ms)
+  Error: Browser wait: document.querySelector("[data-chat-status]").textContent.includes("guardad")
+  Saltar al contenido
+  m
+  ·
+  mobilityapps
+  ESPACIO DEL EQUIPO V4
+
+  TRABAJO COMPARTIDO
+
+  ◈
+  Mi trabajo
+  ↗
+  ▦
+  Equipo
+  ↗
+  Primero, un alcance claro.
+
+  Refinamos juntos. Revisamos cada criterio. Entregamos una versión acordada.
+
+  AS
+  Analista sintético
+  Revisión local sintética
+   Onboarding / Requerimiento
+  Espacio interno compartido
+  Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.
+  ← Volver al equipo
+
+  EXPEDIENTE FUNCIONAL
+
+  Caso Alpha sintético
+  En preparación
+  Funcional v1
+  b4515573
+  Analista sintético
+  1
+  Contexto
+  Conocer la fuente
+  2
+  Funcional
+  Definir el alcance
+  3
+  Preguntas
+  Aclarar con el equipo
+  4
+  Revisión
+  Revisar y acordar
+  5
+  Entrega
+  Preparar el relevo
+  Historial ↗
+
+  Paso 2 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.
+
+  Lo que queremos resolver
+  01
+
+  Formato funcional provisional del equipo. Escribe para quien necesita entender y revisar la funcionalidad.
+
+  Título de la funcionalidad
+  Iniciativa o contexto
+  Necesidad y resultado esperado¿Qué necesita conseguir la persona y por qué? Anota el objetivo funcional.
+  Alcance y recorrido
+  02
+  IncluyeUn elemento por línea.
+  Fuera de alcance
+  Personas y actores
+  Proceso de negocioUn paso por línea, en el orden del recorrido.
+  Reglas y contexto
+  03
+  Reglas de negocio
+  No aplica a esta funcionalidad
+  Precondiciones
+  No aplica a esta funcionalidad
+  Dependencias
+  No aplica a esta funcionalidad
+  Maquetas y referencias
+  No aplica a esta funcionalidad
+  Criterios de aceptación
+  04
+
+  Una condición verificable por criterio. El resultado esperado hace posible revisarlo con el equipo.
+
+  Todavía no hay criterios. Añade al menos uno antes de solicitar revisión.
+
+  ＋ Añadir criterio
+  Escenarios planificados
+  05
+
+  Describen lo que se comprobará. No representan pruebas ejecutadas.
+
+  ＋ Añadir escenario
+
+  Tienes cambios sin guardar
+
+  Actualizar
+  Guardar ficha
+  En este expediente
+  RESPONSABLE FUNCIONAL
+  Analista sintético
+  ACEPTACIÓN FUNCIONAL
+  Sin asignar
+  SIGUIENTE ACCIÓN
+  Completa el título y la necesidad funcional.
+  ÚLTIMA ACTUALIZACIÓN
+  27 nov 2026, 7:34 a.m.
+  Asignar responsables
+  Un acuerdo antes de construir
+
+  Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.
+
+  ← Contexto
+  Continuar a Preguntas →
+  MobilityApps · Equipo
+  Del requerimiento al acuerdo funcional.
+  ✦
+  Preguntar a Hermes
+  TU ASISTENTE DE TRABAJO
+  Hermes
+  ×
+  Caso Alpha sintético
+  Ficha actual · proyecto pendiente de clasificación
+  b4515573 · functional · revisión 0
+  Tú
+
+  ¿Qué falta?
+
+  Hermes
+
+  Respuesta de b4515573-8ba8-4c65-b030-b27dc1deff3d con contexto guardado.
+
+  Tú
+
+  Enriquece el funcional
+
+  Hermes
+
+  Respuesta de b4515573-8ba8-4c65-b030-b27dc1deff3d con contexto guardado.
+
+  Propuesta sintética para revisar
+  Por revisar
+  Usar esta propuesta al pedir «aplica estos cambios»
+  Necesidad · sustituir
+  Necesidad sugerida
+
+  Aclarar necesidad
+
+  Comparar con la ficha guardada
+  Iniciativa · sustituir
+  Iniciativa sugerida
+
+  Completar contexto
+
+  Comparar con la ficha guardada
+  Aplicar selección
+
+  Respuesta disponible
+
+  Nueva conversación
+  ¿Qué falta?
+  Resumir contexto
+  Completar sección
+  Enriquecer funcional
+  Ver conexiones
+  Incluir mis cambios sin guardar
+  Mensaje para Hermes
+  Las propuestas se guardan cuando tú lo indiques.
+  Enviar ↑
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-browser.test.js:25:133)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-browser.test.js:82:133)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-browser.test.js:79:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at test/v4-chat-contract.test.js:18:1
+✖ explicit selected apply persists once and replay rejects payload changes (5.7595ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  undefined !== 1
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-contract.test.js:20:160)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-contract.test.js:38:1
+✖ Azure references must be captured as read evidence and proposed collections must fit final domain limits (0.304875ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-contract.test.js:41:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

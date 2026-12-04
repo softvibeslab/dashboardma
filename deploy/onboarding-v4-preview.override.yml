@@ -12,6 +12,14 @@ services:
       traefik.http.routers.dashboardma-onboarding-v4.tls: 'true'
       traefik.http.routers.dashboardma-onboarding-v4.tls.certresolver: letsencrypt
       traefik.http.routers.dashboardma-onboarding-v4.service: dashboardma-onboarding-v4
+      # Reporte de descubrimiento publicado: SOLO ids numéricos; /dashboard/enrich/sfa y
+      # cualquier ruta no numérica siguen en el servicio estático existente (control-tower).
+      traefik.http.routers.dashboardma-onboarding-v4-enrich.rule: 'Host(`iamobilityappsinc.com`) && PathRegexp(`^/dashboard/enrich/[0-9]+(/|$)`)'
+      traefik.http.routers.dashboardma-onboarding-v4-enrich.priority: '12001'
+      traefik.http.routers.dashboardma-onboarding-v4-enrich.entrypoints: https
+      traefik.http.routers.dashboardma-onboarding-v4-enrich.tls: 'true'
+      traefik.http.routers.dashboardma-onboarding-v4-enrich.tls.certresolver: letsencrypt
+      traefik.http.routers.dashboardma-onboarding-v4-enrich.service: dashboardma-onboarding-v4
       traefik.http.services.dashboardma-onboarding-v4.loadbalancer.server.port: '4194'
 networks:
   coolify:

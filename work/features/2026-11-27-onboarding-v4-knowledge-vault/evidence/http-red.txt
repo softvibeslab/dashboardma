@@ -1,0 +1,169 @@
+✖ chat requires authentication and advertises actual profile without inference (28.903208ms)
+✖ manual case can converse and propose without mutating saved functional; explicit apply saves once (9.244458ms)
+✖ chat messages and sessions are private even when two editors can view the same case (11.390792ms)
+✖ replayed message returns original run without duplicate inference, payload mismatch conflicts (5.66925ms)
+✖ stale functional proposal does not overwrite human edits and receipt is durable across restart (5.794833ms)
+✖ default context omits unsent drafts, errors are bounded and no blind retry occurs (7.518584ms)
+✖ invalid message fields are rejected before provider and profile unavailability is truthful (7.247833ms)
+✖ cancelling a running turn keeps a terminal cancelled run and does not publish late output (2.941958ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.835708
+
+✖ failing tests:
+
+test at test/v4-chat-http.test.js:26:1
+✖ chat requires authentication and advertises actual profile without inference (28.903208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  404 !== 200
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:29:65)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-http.test.js:31:1
+✖ manual case can converse and propose without mutating saved functional; explicit apply saves once (9.244458ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 201
+
+      at Object.session (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:19:145)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:32:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-http.test.js:42:1
+✖ chat messages and sessions are private even when two editors can view the same case (11.390792ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 201
+
+      at Object.session (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:19:145)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:43:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-http.test.js:47:1
+✖ replayed message returns original run without duplicate inference, payload mismatch conflicts (5.66925ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 201
+
+      at Object.session (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:19:145)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:48:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-http.test.js:54:1
+✖ stale functional proposal does not overwrite human edits and receipt is durable across restart (5.794833ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 201
+
+      at Object.session (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:19:145)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:55:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-http.test.js:61:1
+✖ default context omits unsent drafts, errors are bounded and no blind retry occurs (7.518584ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 201
+
+      at Object.session (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:19:145)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:62:152)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-http.test.js:66:1
+✖ invalid message fields are rejected before provider and profile unavailability is truthful (7.247833ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 201
+
+      at Object.session (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:19:145)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:67:54)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-http.test.js:70:1
+✖ cancelling a running turn keeps a terminal cancelled run and does not publish late output (2.941958ms)
+  AssertionError [ERR_ASSERTION]: {"error":{"code":"not-found","message":"Acción no disponible."}}
+
+  404 !== 201
+
+      at Object.session (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:19:145)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-http.test.js:71:177)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

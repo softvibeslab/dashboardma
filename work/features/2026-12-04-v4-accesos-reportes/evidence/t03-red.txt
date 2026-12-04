@@ -1,0 +1,112 @@
+✖ report access page: restrict, share, revoke, responsive; link only for managers; org reader sees report without errors (11460.560292ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11568.87975
+
+✖ failing tests:
+
+test at test/v4-report-access-browser.test.js:11:1
+✖ report access page: restrict, share, revoke, responsive; link only for managers; org reader sees report without errors (11460.560292ms)
+  Error: Browser wait: !!document.querySelector("#reportAccessLink:not([hidden])")
+  Saltar al contenido
+  ESPACIO DEL EQUIPO V4
+  
+  TRABAJO COMPARTIDO
+  
+  ◈
+  Mi trabajo
+  ↗
+  ▦
+  Equipo
+  ↗
+  Primero, un alcance claro.
+  
+  Refinamos juntos. Revisamos cada criterio. Entregamos una versión acordada.
+  
+  CS
+  Coordinación sintética
+  Sesión interna
+   Onboarding / Equipo
+  Espacio interno compartido
+  Mi siguiente paso
+  1
+  
+  EL EQUIPO, EN SINTONÍA
+  
+  De la idea al acuerdo.
+  
+  Cada funcionalidad, sus responsables y el siguiente paso. Un lugar para definir lo que vamos a entregar.
+  
+  Importar de Azure
+  ＋ Nuevo requerimiento
+  Funcionalidades encontradas
+  2
+  ▦
+  En revisión · esta página
+  0
+  ◷
+  Con pendientes · esta página
+  2
+  ◇
+  Funcionalidades
+  Mi trabajo
+  Equipo
+  Buscar
+  Etapa
+  Todas las etapas
+  En preparación
+  En revisión
+  Con observaciones
+  Aceptada
+  Responsable
+  Sin asignar
+  Analista sintético
+  Administración sintética
+  Coordinación sintética
+  Edición sintética
+  Persona autorizada sintética
+  Sin Azure
+  Filtrar
+  FUNCIONALIDAD
+  ETAPA
+  SIGUIENTE ACCIÓN
+  b5c8dcc0
+  Rutas de reparto
+  En preparación
+  Asigna un aprobador funcional independiente del responsable y autor.
+  ⋯
+  ↗
+  c3fd3fe1
+  Exhibición de productos
+  En preparación
+  Asigna un aprobador funcional independiente del responsable y autor.
+  ⋯
+  ↗
+  1–2 de 2 · espacio interno compartido
+  Anterior
+  Siguiente
+  MobilityApps · Equipo
+  Del requerimiento al acuerdo funcional.
+  ✦
+  Preguntar a Hermes
+  Hola, Coordinación
+  ×
+  
+  Esto es lo que te toca ahora, en orden de prioridad.
+  
+  ◎
+  Configura tus áreas para ver primero lo que te toca.
+  Ir
+  Traer de Azure
+  Crear requerimiento
+  Ocultar por ahora
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-accesos-reportes/test/v4-report-access-browser.test.js:24:132)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-accesos-reportes/test/v4-report-access-browser.test.js:33:40)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

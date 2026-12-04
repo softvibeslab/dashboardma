@@ -1,0 +1,5 @@
+Verificando gobierno del ecosistema: /Users/rogergv/Documents/SoftvibesLab/px-onboarding-mob-gen
+Validando perfil: /Users/rogergv/Documents/SoftvibesLab/dashboardma/team-bootstrap/project-profile.local.yml
+Validando iniciativa: /Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-attachment-release/work/features/2026-11-27-onboarding-v4-attachment-viewer
+OK: adapters sincronizados con la fuente neutral (16 agentes, 13 skills, 6 rules, 7 bloques multi-herramienta).
+OK: metodologia y plantillas de gobierno completas.

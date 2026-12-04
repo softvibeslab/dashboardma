@@ -1,0 +1,17 @@
+✔ delivery follows the three template blocks and displays the saved enriched story (26.966583ms)
+✔ delivery identifies Azure and V4 separately and never turns project IDs into customer names (1.281834ms)
+✔ delivery preserves explicit non-applicability and exposes uncaptured technical fields honestly (0.471584ms)
+✔ current acceptance is visible to readers without handoff permission and never inferred from workflow alone (4.864958ms)
+✔ a later return decision supersedes an earlier matching acceptance (0.457584ms)
+✔ documentary control shows real R/A assignments and acceptance evidence without manufactured signatures (2.377625ms)
+✔ version control uses version audit events rather than the timestamp and actor archiving an old snapshot (0.785792ms)
+✔ delivery annexes retain scope, complete planned scenarios, questions and saved source references (0.978ms)
+✔ all document content stays escaped and executable links remain plain text (1.172416ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.334125

@@ -1,0 +1,33 @@
+✔ checkpoint generation never approves and only the independent human can decide (38.531542ms)
+✔ a checkpoint decision binds the exact visible artifact including newly opened questions (10.053125ms)
+✔ CP1 traceability changes invalidate the artifact even when need and scope are identical (11.732417ms)
+✔ checkpoint approval cannot revive when a changed need returns to its previous text (18.655917ms)
+✔ technical plan requires approved CP2, exact revision and real reference-shaped data (30.270084ms)
+✔ CP4 requires actual registered categories and a reviewer independent of evidence registration (63.041125ms)
+✔ future evidence timestamps are rejected even inside the next minute (14.649ms)
+✔ evidence references cannot preserve embedded credentials (14.1805ms)
+✔ registered failed evidence blocks CP4 and source-relevant changes stale later checkpoints (25.49725ms)
+✔ story export includes all 24 sections and CP0 to CP5 without fabricating approval or test execution (3.437584ms)
+✔ checkpoint receipts are idempotent and reject reused request ids with changed payload (4.669ms)
+✔ five stage percentages come from saved requirements and empty questions are unevaluated (40.17025ms)
+✔ context review is authenticated, bound, idempotent and invalidated when the source changes (39.905209ms)
+✔ checkpoint acceptance needs independent human and exact artifact, never generated evidence (40.33425ms)
+✔ progress excludes justified non-applicable requirements and floors completed applicable checks (6.15075ms)
+✔ a manual context can complete without Azure and its review cannot revive after A-B-A (2.164542ms)
+✔ partial selected sources require a reasoned review and selection A-B-A invalidates it (1.73625ms)
+✔ question progress distinguishes legacy text, confirmed decisions and invalidation (3.8705ms)
+✔ existing confirmed questions do not conceal an outdated diagnosis (0.980875ms)
+✔ existing confirmed questions do not conceal a new blocking proposal (1.207125ms)
+✔ saved acceptance cannot give review or delivery a complete gate while new functional requirements are missing (1.041083ms)
+✔ a real current handoff increases delivery completion and becomes pending when the functional changes (2.535958ms)
+✔ open criterion observations stay visible and a real resolution clears them (1.3ms)
+✔ no question inventory or diagnosis reports unevaluated instead of a fabricated 100 percent (0.537542ms)
+✔ critical guidance follows declared dependencies and never invents an order between independent questions (0.944708ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 297.225417

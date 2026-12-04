@@ -1,0 +1,32 @@
+✔ upload stores immutable original, extracts asynchronously, exposes version and fragments (21.470417ms)
+✔ upload replay is stable; changed bytes with same request id conflict (12.038541ms)
+✔ file versions preserve prior originals and selected replacement; exclusion is reversible (20.147ms)
+✔ mutations require case access, editor role, revision and known fields before storing (3.433041ms)
+✔ oversized, empty and unsupported uploads reject without reserving a source (4.727708ms)
+✔ URL registration never fetches; explicit capture creates version and requires-access is truthful (11.670458ms)
+✔ capture stores content and refresh is versioned without network on reads (18.28675ms)
+✔ grant revoked during extraction prevents publication and unauthorized readers see nothing (12.78675ms)
+✔ original corruption is rejected before bytes are served (8.275875ms)
+✔ restart marks reserved jobs interrupted and only an explicit retry runs extraction (21.90775ms)
+✔ source quota includes registered URLs and rejected upload does not leave a manifest (26.457666ms)
+✔ capture replay never refetches and prior capture can be selected explicitly (20.274666ms)
+✔ omitted extractor units cannot be announced as complete reading (15.418ms)
+✔ recovery removes only unreferenced own version folders and preserves originals and symlinks (15.449542ms)
+✔ failed extraction pins worker identity and retry rejects a different configuration without touching originals (9.299333ms)
+✔ unavailable worker has no reservation; first available retry reserves and validates output identity (13.894375ms)
+✔ new excluded upload preserves effective context until explicit selection and is not retrieved (12.252584ms)
+✔ new URL registration and repeated excluded captures preserve selection and effective hash (14.3595ms)
+✔ versions of excluded files stay excluded without changing another saved selection (16.193959ms)
+✔ selected URL refresh replaces only its source id and retains other saved choices in order (18.469167ms)
+✔ legacy absent selection is frozen before introducing a source while existing choices remain unchanged (17.673542ms)
+✔ context HTTP exposes selected sources and denies access before any file retrieval (47.863208ms)
+✔ context HTTP keeps an upload outside Hermes until explicit selection and serves its original under existing permissions (33.076542ms)
+✔ HTTP context file and URL flow yields cited graph, proposal review points and one assigned question (139.755083ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 389.924167

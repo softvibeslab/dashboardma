@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/api/login",
+  "status": 403,
+  "code": "local-disabled",
+  "writes": 0,
+  "maintenanceRemoved": true
+}

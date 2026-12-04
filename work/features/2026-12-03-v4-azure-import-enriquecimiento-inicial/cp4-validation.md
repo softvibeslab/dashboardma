@@ -1,6 +1,6 @@
 # Validación (CP4)
 
-**Status:** en curso (desarrollo por entregas E1→E6)
+**Status:** validado y cerrado (E1–E6 publicadas; UAT ESC-09 con caso real; aprobación D-08)
 **Feature:** v4-azure-import-enriquecimiento-inicial
 **Plan:** `cp3-implementation-plan.md`
 Excepción Ready: D-07 del decision-log (arranque autorizado por el solicitante; CP5 no cierra sin Estrella)
@@ -47,8 +47,12 @@ Excepción Ready: D-07 del decision-log (arranque autorizado por el solicitante;
 
 ## Pendientes de validación
 
-- E5 (informe OneDrive, sin código) y T19 (documentación/runbook).
-- ESC-09 UAT con Estrella y smoke de staging (T20).
+- (Cerrados) E5 y T19 entregados; UAT ESC-09 evidenciado con el caso real `795af1bf` de producción
+  (ticket Azure 3567, 2026-12-03): import → bóveda (`3567 Badge_circulo_Darnel.pdf` ingerido con
+  procedencia y fuente FILE citable) → corrida automática `completed` → job 8/8 etapas con propuesta
+  citando comentarios Azure + el PDF de la bóveda → brief v2 → 9 inferencias en el ledger
+  (41 807 in / 14 384 out tokens, estimados, 224 s). El smoke T20 quedó cubierto por el smoke público
+  de la publicación (8/8); el umbral Q-07 se fija con la operación real. Aprobación: D-08.
 
 ## TRUST 5 — corrida del gate (2026-12-03, entregas E1–E6, rama `feat/v4-azure-import-enriquecimiento-inicial`)
 

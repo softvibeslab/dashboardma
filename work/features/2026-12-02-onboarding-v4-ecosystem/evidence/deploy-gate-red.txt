@@ -1,0 +1,65 @@
+test_drain_times_out_without_stopping_web (__main__.MaintenanceTests.test_drain_times_out_without_stopping_web) ... FAIL
+test_drain_waits_for_active_jobs_and_hermes (__main__.MaintenanceTests.test_drain_waits_for_active_jobs_and_hermes) ... FAIL
+test_gate_removal_uses_owned_id_and_preserves_unrelated_container (__main__.MaintenanceTests.test_gate_removal_uses_owned_id_and_preserves_unrelated_container) ... FAIL
+test_gate_uses_old_image_without_private_mounts_and_only_routes_v4_post (__main__.MaintenanceTests.test_gate_uses_old_image_without_private_mounts_and_only_routes_v4_post) ... FAIL
+test_public_probe_does_not_accept_a_login_response_from_old_web (__main__.MaintenanceTests.test_public_probe_does_not_accept_a_login_response_from_old_web) ... FAIL
+test_public_probe_requires_503_marker_and_uninterrupted_get (__main__.MaintenanceTests.test_public_probe_requires_503_marker_and_uninterrupted_get) ... FAIL
+
+======================================================================
+FAIL: test_drain_times_out_without_stopping_web (__main__.MaintenanceTests.test_drain_times_out_without_stopping_web)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-web-deploy.py", line 60, in test_drain_times_out_without_stopping_web
+    self.assertTrue(callable(getattr(deploy, 'wait_drained', None)))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_drain_waits_for_active_jobs_and_hermes (__main__.MaintenanceTests.test_drain_waits_for_active_jobs_and_hermes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-web-deploy.py", line 50, in test_drain_waits_for_active_jobs_and_hermes
+    self.assertTrue(callable(getattr(deploy, 'wait_drained', None)), 'bounded polling drain is implemented')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : bounded polling drain is implemented
+
+======================================================================
+FAIL: test_gate_removal_uses_owned_id_and_preserves_unrelated_container (__main__.MaintenanceTests.test_gate_removal_uses_owned_id_and_preserves_unrelated_container)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-web-deploy.py", line 70, in test_gate_removal_uses_owned_id_and_preserves_unrelated_container
+    self.assertTrue(callable(getattr(deploy, 'remove_maintenance', None)))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_gate_uses_old_image_without_private_mounts_and_only_routes_v4_post (__main__.MaintenanceTests.test_gate_uses_old_image_without_private_mounts_and_only_routes_v4_post)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-web-deploy.py", line 14, in test_gate_uses_old_image_without_private_mounts_and_only_routes_v4_post
+    self.assertTrue(callable(getattr(deploy, 'maintenance_command', None)), 'maintenance container command is implemented')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : maintenance container command is implemented
+
+======================================================================
+FAIL: test_public_probe_does_not_accept_a_login_response_from_old_web (__main__.MaintenanceTests.test_public_probe_does_not_accept_a_login_response_from_old_web)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-web-deploy.py", line 44, in test_public_probe_does_not_accept_a_login_response_from_old_web
+    self.assertTrue(callable(getattr(deploy, 'verify_maintenance', None)))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_public_probe_requires_503_marker_and_uninterrupted_get (__main__.MaintenanceTests.test_public_probe_requires_503_marker_and_uninterrupted_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/work/features/2026-12-02-onboarding-v4-ecosystem/deploy/test-web-deploy.py", line 36, in test_public_probe_requires_503_marker_and_uninterrupted_get
+    self.assertTrue(callable(getattr(deploy, 'verify_maintenance', None)), 'public admission verification is implemented')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : public admission verification is implemented
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=6)

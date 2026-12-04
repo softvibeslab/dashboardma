@@ -1,0 +1,24 @@
+▶ V4 contextual chat Chrome interactions and draft preservation
+  ✔ opens accessible popup, preserves composer through main renders and fits mobile (59.411625ms)
+  ✔ asks with saved context by default and never submits an unsaved draft implicitly (76.925333ms)
+  ✔ generates reviewable changes and applies only selected operations while preserving local edits (135.247959ms)
+  ✔ captures an explicitly included draft and keeps later edits out of that snapshot (8.44925ms)
+  ✔ late response remains in originating case and pending chat text survives navigation (1311.389167ms)
+  ✔ stale apply gives an explicit error without losing composer or functional changes (82.063792ms)
+✔ V4 contextual chat Chrome interactions and draft preservation (2756.158916ms)
+✔ completion produces a proposal without mutating the case, with server IDs and captured evidence (4.72175ms)
+✔ explicit selected apply persists once and replay rejects payload changes (4.1525ms)
+✔ missing explicit instruction, empty selection, foreign actor and stale proposal cannot write (0.816584ms)
+✔ typed operations reject arbitrary paths, protected metadata and unverified references (0.481417ms)
+✔ Azure references must be captured as read evidence and proposed collections must fit final domain limits (0.540584ms)
+✔ scenario dependencies must be selected and server-generated criterion IDs remain stable (2.484959ms)
+✔ editing existing rows preserves assignments and answers and reserves IDs for new questions (2.115541ms)
+✔ partial application consumes selection and external evidence remains outside Azure snapshots (1.570958ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2863.483125

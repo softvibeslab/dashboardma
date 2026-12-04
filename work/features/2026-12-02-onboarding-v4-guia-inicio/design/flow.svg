@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="system-ui, sans-serif" font-size="13">
+ <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d352d"/></marker></defs>
+ <style>.b{fill:#fff;stroke:#c9d6c7}.d{fill:#f1f5ed;stroke:#196449}.s{fill:#f6f8f3;stroke:#c9d6c7;stroke-dasharray:4 3}.t{fill:#1d352d}.m{fill:#5f6f66;font-size:11px}.l{stroke:#1d352d;stroke-width:1.2;fill:none;marker-end:url(#a)}</style>
+ <text x="20" y="26" font-size="16" class="t">Flujo — Guía «Tu siguiente paso» y asistente de Azure (datos sintéticos)</text>
+ <rect class="b" x="20" y="48" width="150" height="44" rx="8"/><text x="36" y="75" class="t">Login + Mis áreas</text>
+ <rect class="s" x="210" y="48" width="200" height="44" rx="8"/><text x="224" y="68" class="t">GET /api/guide/state</text><text x="224" y="84" class="m">solo expedientes con rol (BR-02)</text>
+ <rect class="d" x="450" y="42" width="190" height="56" rx="8"/><text x="466" y="66" class="t">¿Tiene pendientes?</text><text x="466" y="84" class="m">prioridad BR-01</text>
+ <rect class="b" x="690" y="30" width="280" height="56" rx="8"/><text x="706" y="54" class="t">Panel: hasta 3 sugerencias + «Ir»</text><text x="706" y="72" class="m">abre expediente en la pestaña correcta</text>
+ <rect class="b" x="690" y="110" width="280" height="56" rx="8"/><text x="706" y="134" class="t">Panel: «Traer de Azure» / «Crear»</text><text x="706" y="152" class="m">sin rol editor: aviso, sin importar</text>
+ <path class="l" d="M170,70 H210"/><path class="l" d="M410,70 H450"/>
+ <path class="l" d="M640,60 H690"/><text x="648" y="52" class="m">sí</text>
+ <path class="l" d="M640,84 C665,90 670,130 690,136"/><text x="650" y="118" class="m">no</text>
+ <rect class="b" x="690" y="200" width="280" height="56" rx="8"/><text x="706" y="224" class="t">Número o link del ticket</text><text x="706" y="242" class="m">BR-03: id · dev.azure.com · visualstudio.com · título</text>
+ <path class="l" d="M830,166 V200"/>
+ <rect class="s" x="420" y="200" width="230" height="56" rx="8"/><text x="436" y="222" class="t">POST /api/guide/azure/lookup</text><text x="436" y="240" class="m">editor · 10/min · política Azure vigente</text>
+ <path class="l" d="M690,228 H650"/>
+ <rect class="d" x="420" y="290" width="230" height="60" rx="8"/><text x="436" y="314" class="t">¿Resultado?</text><text x="436" y="332" class="m">1 · varios · 0 · ya importado · ajeno</text>
+ <path class="l" d="M535,256 V290"/>
+ <rect class="b" x="700" y="290" width="270" height="56" rx="8"/><text x="716" y="312" class="t">Tarjeta: Importar / Buscar otro</text><text x="716" y="330" class="m">«importar» escrito = botón (BR-04)</text>
+ <path class="l" d="M650,318 H700"/><text x="660" y="310" class="m">1</text>
+ <rect class="b" x="20" y="290" width="350" height="70" rx="8"/><text x="36" y="312" class="t">Mensajes</text><text x="36" y="330" class="m">varios: «¿Cuál? Elige» · 0: «No encontré…» · ajeno: 422</text><text x="36" y="348" class="m">ya importado: «Ya lo tienes: abrir» · 503: crear manual · 429</text>
+ <path class="l" d="M420,320 H370"/>
+ <rect class="s" x="700" y="380" width="270" height="56" rx="8"/><text x="716" y="402" class="t">POST /api/cases/import-azure</text><text x="716" y="420" class="m">idempotente; retoma si existe (BR-05)</text>
+ <path class="l" d="M835,346 V380"/>
+ <rect class="b" x="700" y="470" width="270" height="56" rx="8"/><text x="716" y="492" class="t">Abre expediente + siguiente paso</text><text x="716" y="510" class="m">la guía sigue acompañando</text>
+ <path class="l" d="M835,436 V470"/>
+</svg>

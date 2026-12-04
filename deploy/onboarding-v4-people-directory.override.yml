@@ -1,6 +1,4 @@
 # Mount the parent directory so atomic publications are visible without restarting V4.
-# The mount is read-only: V4 writes the guest audit log to its writable data dir by default
-# (override with V4_GUEST_AUDIT_FILE), never next to the published files.
 services:
   onboarding-v4:
     environment:

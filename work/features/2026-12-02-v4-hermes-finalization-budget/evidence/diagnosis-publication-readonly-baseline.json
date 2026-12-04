@@ -1,0 +1,134 @@
+{
+  "schema": "onboarding.v4.native-publication-readonly.v1",
+  "at": "2026-12-02T16:58:27.713379+00:00",
+  "release": "c0ad2fe6ef8423747a838a7259f0c14fc8267d1d",
+  "status": "PASS",
+  "checks": {
+    "caseBytesUnchanged": true,
+    "caseMatchesBeforePublication": true,
+    "caseRevisionPreserved": true,
+    "functionalVersionPreserved": true,
+    "twoConfirmationsPreserved": true,
+    "webImagePreserved": true,
+    "webHealthy": true,
+    "scriptsMatchReviewedRelease": true,
+    "hermesHealthyIdle": true,
+    "profileModelRuntimePreserved": true,
+    "extractorHealthy": true,
+    "gateAbsent": true,
+    "deploymentReportedPreservation": true
+  },
+  "caseAlias": "real-case-under-review",
+  "caseBytes": 835477,
+  "caseSha256": "04a59b4bdf9f9ba22f2afec9b1917c3cabfeac59fed68b5a1782d7b4d40e2340",
+  "revision": 47,
+  "functionalVersion": 7,
+  "confirmedQuestions": 2,
+  "brokerDatabaseSha256": "209485895161e2af4f023fee7040bd3c4c3af9022484fe745376f5e8cb608ed9",
+  "web": {
+    "image": "dashboardma-onboarding-v4:a7869eb97304f82c08c32c61886e96d1221a5d82",
+    "imageId": "sha256:310b15b1cbffc839e544bd2c6b12c529a8d3063d72fe4c342b7bfc200680f0b8",
+    "health": "healthy"
+  },
+  "nativeScriptHashes": {
+    "onboarding-v4-hermes-broker.py": "fcd817d5f1d552ad365dd24f36bd6f1cf0cf6fd9c5b258393ccb5cefc1420060",
+    "onboarding-v4-hermes-worker.py": "de0b1b61fd57ae3f375ce4b49c15be8d208d63f52bba9640bc694a41a1a1da25"
+  },
+  "health": {
+    "hermes": {
+      "available": true,
+      "activeRuns": 0,
+      "profileId": "onboarding-v4",
+      "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+      "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+      "model": "gpt-6.1-sol"
+    },
+    "extractor": {
+      "available": true,
+      "identity": {
+        "id": "v4-native-context",
+        "version": "1",
+        "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+      }
+    }
+  },
+  "latestJobStatus": "completed",
+  "latestDiagnosisStatus": "failed",
+  "applyReceipts": 1,
+  "latestStageAttempts": 3,
+  "stages": [
+    {
+      "id": "functional-overview",
+      "status": "completed",
+      "attempts": 3
+    },
+    {
+      "id": "scope",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "id": "rules",
+      "status": "completed",
+      "attempts": 2
+    },
+    {
+      "id": "acceptance",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "id": "business-context",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "id": "quality-security",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "id": "implementation-handoff",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "id": "questions",
+      "status": "completed",
+      "attempts": 1
+    }
+  ],
+  "deployment": {
+    "published": true,
+    "revision": "c0ad2fe6ef8423747a838a7259f0c14fc8267d1d",
+    "webRevision": "a7869eb97304f82c08c32c61886e96d1221a5d82",
+    "nativeBaseRevision": "8c4de364fadd8f09b07eacfcc2750d9fa65808c5",
+    "nativeOnly": true,
+    "at": "2026-12-02T16:58:14.533684+00:00",
+    "changedScriptCount": 1,
+    "dataPreserved": true,
+    "backupVerified": true,
+    "fileCount": 19,
+    "dataManifestHash": "84318de09debb1398002ddd63ca0357d7f5be6f7a5e1df1436173776373a74a7",
+    "brokerDatabase": {
+      "rows": 71,
+      "logicalHash": "af6904cdf8b924aa8b5d4ee5ced53d97113c4f54e06f3e811e77783a255ce7c9",
+      "schemaHash": "03b4b69e072855be7127db0308e60237a366b3a2979f7f4172de8d30c381fb07",
+      "semanticsPreserved": true,
+      "bytesPreserved": true,
+      "metadataChanged": false
+    },
+    "privateConfigurationPreserved": true,
+    "otherServicesPreserved": true,
+    "extractorPreserved": true,
+    "profilePreserved": true,
+    "runtimePreserved": true,
+    "healthy": true
+  },
+  "actions": {
+    "inferences": 0,
+    "caseWrites": 0,
+    "jobWrites": 0,
+    "serviceRestarts": 0
+  }
+}

@@ -1,0 +1,29 @@
+✖ HTTP import binds the full Azure target, preserves refresh target and enforces revoked grants (59.969083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.792417
+
+✖ failing tests:
+
+test at test/v4-azure-multiorg-http.test.js:5:1
+✖ HTTP import binds the full Azure target, preserves refresh target and enforces revoked grants (59.969083ms)
+  AssertionError [ERR_ASSERTION]: connection grants cannot bypass catalog project grants
+
+  200 !== 403
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-azure-multiorg-http.test.js:19:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

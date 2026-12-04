@@ -1,0 +1,101 @@
+✔ team directory keeps organizational membership distinct from roles, validates and filters candidates (5.528167ms)
+✔ private directory reads current revisions and rejects symbolic files (6.695708ms)
+✔ area assignment creates a queue without granting access and claim has one eligible owner (4.514708ms)
+✔ human draft is private, does not become an answer and does not change functional binding (2.08ms)
+✔ only explicit owner confirmation resolves a managed blocker and records provenance (5.103041ms)
+✔ legacy responses retain legacy gate until explicitly managed without inventing a confirmation (1.384541ms)
+✖ first draft activates the managed gate and supersedes prior approval; subsequent drafts preserve its binding (2.674208ms)
+✔ managed response and owner cannot be forged through legacy functional or answer endpoints (1.053459ms)
+✔ question changes invalidate confirmation permanently while unrelated fields do not (2.741125ms)
+✖ adoption reuses normalized duplicate IDs and manages inherited answers without overwriting them (1.386292ms)
+✔ adopting a duplicate managed question preserves its confirmed decision and metadata (0.919125ms)
+✖ team directory rejects revision rollback and different contents under the same revision (4.656416ms)
+✔ specific field evidence invalidates only affected confirmations and excludes questions aggregate (1.011333ms)
+✔ area-first sorting keeps global blockers visible and does not infer membership from qa role (0.529542ms)
+✔ shared question adoption rejects external refs and tracks suggestion-only local evidence (1.236708ms)
+✔ source content changes invalidate only relevant confirmations and A B A cannot revive them (1.64725ms)
+✖ editor may update unrelated functional content while a managed question waits in an area queue (0.363834ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 13
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.2955
+
+✖ failing tests:
+
+test at test/v4-question-domain.test.js:41:1
+✖ first draft activates the managed gate and supersedes prior approval; subsequent drafts preserve its binding (2.674208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - false
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-domain.test.js:44:59)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-question-domain.test.js:56:1
+✖ adoption reuses normalized duplicate IDs and manages inherited answers without overwriting them (1.386292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  undefined !== 'qa'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-domain.test.js:58:424)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'qa',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-question-domain.test.js:66:1
+✖ team directory rejects revision rollback and different contents under the same revision (4.656416ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-domain.test.js:67:361)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/v4-question-domain.test.js:91:1
+✖ editor may update unrelated functional content while a managed question waits in an area queue (0.363834ms)
+  Error: No tienes permiso o asignación para esta acción.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:11:79)
+      at forbidden (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:13:21)
+      at file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:77:72
+      at Array.map (<anonymous>)
+      at normalizeFunctional (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:72:44)
+      at applyAction (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/src/onboarding-v4/model.js:152:47)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-question-domain.test.js:92:69)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18) {
+    status: 403,
+    code: 'forbidden'
+  }

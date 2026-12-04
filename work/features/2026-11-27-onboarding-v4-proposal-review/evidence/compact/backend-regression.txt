@@ -1,0 +1,17 @@
+✔ excluding immutable evidence requires reconfirmation and reselecting does not revive it (5.72075ms)
+✔ historical URL capture is explicitly selectable after failed refresh without silent fallback (1.249125ms)
+✔ graph contains exact provenance and paginated fragment inspector with all endpoints (119.434375ms)
+✔ graph omits private proposal points for other authorized readers and reprojects without inference (123.773792ms)
+✔ diagnosis recovery rereads under store serialization and preserves concurrent file recovery (3.760833ms)
+✔ case-only retrieval reads selected own fragments including matching final fragment (12.494458ms)
+✔ explicit exclusion prevents reading own sources and invalidates prior binding (8.481791ms)
+✔ revalidation rereads immutable evidence and refuses changed fragment content (6.941084ms)
+✔ current recorded citations give bounded priority to original fragments during enrichment (20.969416ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 337.080042

@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "config.sso",
+      "ok": true,
+      "status": 200,
+      "detail": "Configuración V4 y modo SSO verificados."
+    },
+    {
+      "name": "routing.index",
+      "ok": true,
+      "status": 200,
+      "detail": "HTML de V4 identificado por su título."
+    },
+    {
+      "name": "assets.app.js",
+      "ok": true,
+      "status": 200,
+      "detail": "Asset disponible con contenido y MIME compatibles."
+    },
+    {
+      "name": "assets.context.js",
+      "ok": true,
+      "status": 200,
+      "detail": "Asset disponible con contenido y MIME compatibles."
+    },
+    {
+      "name": "assets.styles.css",
+      "ok": true,
+      "status": 200,
+      "detail": "Asset disponible con contenido y MIME compatibles."
+    },
+    {
+      "name": "private-auth.access",
+      "ok": true,
+      "status": 401,
+      "detail": "Acceso anónimo rechazado con HTTP 401 y código authentication."
+    },
+    {
+      "name": "private-auth.cases",
+      "ok": true,
+      "status": 401,
+      "detail": "Acceso anónimo rechazado con HTTP 401 y código authentication."
+    },
+    {
+      "name": "exact-asset.app.js",
+      "ok": true,
+      "status": 200,
+      "sha256": "eeeb1b378fe628f575775e27bf48da700d94901c242ec738155d350b7fc8f808"
+    },
+    {
+      "name": "exact-asset.context.js",
+      "ok": true,
+      "status": 200,
+      "sha256": "d3d70d51fcd4bc40a05697f39c7f009c47f94c9012c1ff16be856821c5b8bd18"
+    },
+    {
+      "name": "exact-asset.attachment-viewer.js",
+      "ok": true,
+      "status": 200,
+      "sha256": "dc21061e65abb781b0772a68098e6a38be3ef6756cc31f86efa9b48448832f39"
+    },
+    {
+      "name": "exact-asset.attachment-viewer.css",
+      "ok": true,
+      "status": 200,
+      "sha256": "1a119650a63d870f9867db24f8598d88140d933efaf1920c7e6d19bf6a133b18"
+    },
+    {
+      "name": "exact-asset.index.html",
+      "ok": true,
+      "status": 200,
+      "sha256": "46432b697ff3032167a952515c17a4712ba5c3ac39ad982b39e603ee9c8a4371"
+    },
+    {
+      "name": "attachments.anonymous-denied",
+      "status": 401,
+      "ok": true
+    }
+  ]
+}

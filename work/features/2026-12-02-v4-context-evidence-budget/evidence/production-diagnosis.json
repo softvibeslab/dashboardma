@@ -1,0 +1,33 @@
+{
+  "beforeRevision": 36,
+  "afterRevision": 38,
+  "functionalVersionUnchanged": true,
+  "functionalUnchanged": true,
+  "questionDetailsUnchanged": true,
+  "sourcesUnchanged": true,
+  "selectionUnchanged": true,
+  "extraFilesUnchanged": true,
+  "changedTopLevelFields": [
+    "updatedAt",
+    "audit",
+    "revision",
+    "ecosystem",
+    "requestReceipts"
+  ],
+  "rawBrokerStatus": "completed",
+  "pipelineStatus": "failed",
+  "stage": "functional-overview",
+  "attempts": 1,
+  "validationErrorCode": "invalid-output",
+  "rootCause": "Capture budget consumed by selection bindings and retrieval metadata; no readable sources in the inference context.",
+  "contextBytes": 13679,
+  "bindingBytes": 9763,
+  "bindingSourcesBytes": 9307,
+  "retrievalBytes": 1607,
+  "readableSources": 0,
+  "omittedSources": 71,
+  "omittedFragments": 4,
+  "contextHashMatchedOriginal": true,
+  "noReplayGeneration": true,
+  "noReplayProductionWrites": true
+}

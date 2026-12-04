@@ -1,0 +1,21 @@
+✔ a valid team.my-areas proposal is validated against the directory and exposed to the chat (161.742166ms)
+✔ invalid team.my-areas outputs fail closed: archived area, third-party shape, mixed operations, several without primary (380.543709ms)
+✔ ask intent never produces a team areas proposal even if the model returns one (73.929417ms)
+✔ profile client refuses unavailable or fixture profiles and never selects a default profile (17.498208ms)
+✔ profile transport binds results to run actor case and context and sends only Unix authenticated requests (4.834125ms)
+✔ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (105.990667ms)
+✔ native transport accepts diagnosis with bound output and rejects chat-shaped output (18.313125ms)
+✔ diagnosis broker validates its intent, executed source reads and unchanged budgets (90.408958ms)
+✔ profile explains diagnosis and separates human confirmations from model suggestions (0.907291ms)
+✔ Hermes finalization disables further tools on the measured Responses wire (86.060292ms)
+✔ dedicated profile loads its own SOUL and eight versioned skills without private memory (13.518334ms)
+✔ Hermes budgets the actual serialized context across history and tool rounds (163.624708ms)
+✔ question context is exposed by the authorized read tool with bounded provenance (60.643959ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 739.908083

@@ -1,0 +1,301 @@
+✖ integrated planning and immutable report versions preserve drafts and fit 1440/390 viewports (8385.542458ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8445.779208
+
+✖ failing tests:
+
+test at test/v4-meeting-planning-browser.test.js:15:1
+✖ integrated planning and immutable report versions preserve drafts and fit 1440/390 viewports (8385.542458ms)
+  Error: Browser wait: document.querySelector("[data-plan-metrics]")?.textContent.includes("5 h")
+  Saltar al contenido
+  ESPACIO DEL EQUIPO V4
+
+  TRABAJO COMPARTIDO
+
+  ◈
+  Mi trabajo
+  ↗
+  ▦
+  Equipo
+  ↗
+  Primero, un alcance claro.
+
+  Refinamos juntos. Revisamos cada criterio. Entregamos una versión acordada.
+
+  AS
+  Analista sintético
+  Revisión local sintética
+   Onboarding / Requerimiento
+  Espacio interno compartido
+  Mi siguiente paso
+  1
+  Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.
+  ← Volver al equipo
+
+  EXPEDIENTE FUNCIONAL
+
+  Prospecto sintético · catálogo de ejemplo
+  En preparación
+  Descubrimiento · sin Azure
+  Funcional v1
+  8875a366
+  Analista sintético
+  1
+  Contexto
+  Conocer la fuente
+  75%
+  2
+  Funcional
+  Definir el alcance
+  12%
+  3
+  Preguntas
+  Aclarar con el equipo
+  Pendiente de evaluar
+  4
+  Revisión
+  Revisar y acordar
+  20%
+  5
+  Entrega
+  Preparar el relevo
+  0%
+  Reporte ↗
+  Historial ↗
+
+  Paso 5 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.
+
+  Entrega · 0%
+
+  0 de 3 requisitos cumplidos · Bloqueado
+
+  Checkpoints
+  Bloqueantes · 3
+
+  Funcional aceptado para el relevo
+
+  Pendiente de completar.
+
+  Sin área · Analista sintético
+
+  Ir al pendiente
+  Tu próximo paso
+
+  Funcional aceptado para el relevo
+
+  Continuar con Hermes
+  Qué falta completar · 3
+  Ruta crítica · Cadena de bloqueo
+
+  WBS revisada
+
+  Revisar tareas no aprueba el alcance funcional. Guarda la estructura antes de estimar.
+
+  Guardado. Los cambios conservan su revisión y trazabilidad.
+
+  Descartar cambios sin guardar
+  1 · Tareas por área
+  T-f5f2827f
+  Quitar
+  Tarea
+  Área
+  Selecciona área
+  Frontend
+  Responsable
+  Sin asignar
+  Analista sintético
+  Agrupar dentro de
+  Sin agrupador
+  Depende de
+  Agregar tarea
+  Guardar WBS propuesta
+  Revisión humana de la WBS
+  Motivo de la decisión
+  Aceptar estructura
+  Devolver
+  2 · Horas manuales
+
+  4 h capturadas · 1 de 1 tareas hoja
+
+  Tarea	Horas	Fundamento
+  Título pendiente de guardar
+  T-f5f2827f
+
+
+  Vacío significa no estimado. Los agrupadores no se suman dos veces.
+
+  Guardar horas manuales
+  Subtotal DEV · PERT + unitarias 10%
+
+  Método verificado en el PDF DEV. El ajuste de dependencias se confirma aparte. Captura decimales con punto (ejemplo: 1.50).
+
+  Título pendiente de guardar
+  Optimista (h)
+  Más probable (h)
+  Pesimista (h)
+  Dependencias técnicas
+  Por confirmar
+  No aplica · requiere motivo
+  Horas confirmadas
+  Horas de ajuste
+  Motivo del ajuste
+  Ya hay tareas separadas de pruebas unitarias; revisar posible doble conteo
+  Calcular subtotal DEV
+  Resultado DEV
+  Tarea	PERT	Unitarias 10%	Subtotal	Ajuste	Total
+  Título pendiente de guardar	2.17	0.22	2.38	por confirmar	Pendiente
+
+  Subtotal capturado: 2.38 h · Total: pendiente de estimaciones / dependencias
+
+  Se calcula sin redondeos intermedios. No se aplica un 5% automático ni se convierten horas en días. La captura manual de esfuerzo permanece separada.
+
+  3 · Fechas manuales
+
+  Las fechas son manuales. El cronograma automático sigue pendiente de su calculadora y reglas verificadas.
+
+  Tarea	Inicio	Fin	Sprint / referencia
+  Título pendiente de guardar
+  Guardar fechas manuales
+  Borrador de entrega Azure
+
+  Solo prepara y descarga la vista previa. No crea ni modifica tickets.
+
+  Paquete funcional vigente
+  Selecciona un paquete vigente
+  Preparar borrador local
+
+  Requiere aceptación funcional, WBS revisada y ticket vinculado. Si falta un paquete, prepáralo en Entrega.
+
+  Documento de requerimientos
+
+  Consulta la historia enriquecida con el formato del documento de requerimientos. La ficha muestra el contenido guardado y sus pendientes; la entrega técnica conserva la versión aceptada.
+
+  Descargar ficha (.md)
+  Imprimir / Guardar PDF
+
+  La entrega requiere aceptación funcional vigente y permiso de preparación.
+
+  BORRADOR — PENDIENTE DE ACEPTACIÓN
+
+  Cliente: No registrado en V4
+  Proyecto de origen: No registrado en V4
+
+  Prospecto sintético · catálogo de ejemplo
+
+  Documento de requerimientos · Versión funcional 0
+
+  I. Especificación funcional
+  ID	Rol (dentro de la aplicación)	Épica / iniciativa	Nombre
+  Caso V4: 8875a366-340c-4353-b46d-6cfcb0535c54
+
+  Pendiente de definir
+
+    No registrada	Prospecto sintético · catálogo de ejemplo
+  Historia
+  Consultar un catálogo de ejemplo y validar el alcance antes de vincular Azure.
+  Criterios de aceptación
+
+  No hay criterios registrados.
+
+  A. Diagrama de proceso de negocio
+
+  Pendiente de definir
+
+  B. Dependencias y precondiciones
+  Dependencias
+
+  Pendiente de definir
+
+  Precondiciones
+
+  Pendiente de definir
+
+  C. Reglas de negocio
+
+  Pendiente de definir
+
+  D. Maquetas y prototipos
+
+  Pendiente de definir
+
+  II. Especificación técnica
+  A. Consideraciones de diseño de solución
+
+  Pendiente de análisis técnico. V4 no captura todavía el diseño de solución.
+
+  B. Descripción de la estructura de datos
+  Campo	Tipo	Obligatorio	Descripción	Tamaño	Observaciones
+
+
+  Pendiente de análisis técnico. No hay estructura de datos registrada en V4.
+
+  III. Control documental
+  A. Firmas de aceptación de diseño de requerimiento
+
+  La evidencia corresponde a la aceptación funcional registrada en V4; el diseño técnico está pendiente.
+
+  Nombre	RACI	Fecha y firma
+  Analista sintético	Responsable	Firma no registrada
+  No registrado	Aprobador	Aceptación vigente pendiente
+  Firma no registrada
+  No registrado	Consultado	Firma no registrada
+  No registrado	Informado	Firma no registrada
+  B. Control de versiones
+  Versión	Fecha	Realizado por	Resumen del cambio registrado
+  0 · Actual	4 dic 2026, 12:04 a.m.	Analista sintético	Creación del requerimiento
+  Anexos del requerimiento
+  Alcance incluido
+
+  Pendiente de definir
+
+  Fuera de alcance
+
+  Pendiente de definir
+
+  Escenarios de prueba
+
+  No hay escenarios registrados.
+
+  Preguntas y respuestas
+
+  No hay preguntas registradas.
+
+  Referencias guardadas
+
+  No hay fuentes importadas registradas.
+
+  Entregas preparadas
+
+  Aún no se ha preparado una entrega.
+
+  En este expediente
+  RESPONSABLE FUNCIONAL
+  Analista sintético
+  ACEPTACIÓN FUNCIONAL
+  Sin asignar
+  SIGUIENTE ACCIÓN
+  Asigna un aprobador funcional independiente del responsable y autor.
+  ÚLTIMA ACTUALIZACIÓN
+  4 dic 2026, 12:04 a.m.
+  Asignar responsables
+  Un acuerdo antes de construir
+
+  Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.
+
+  ← Revisión
+  Consultar historial →
+  MobilityApps · Equipo
+  Del requerimiento al acuerdo funcional.
+  ✦
+  Hermes · No disponible
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-planning-browser.test.js:36:133)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-planning-browser.test.js:57:211)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

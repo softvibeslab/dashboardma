@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "stage": "before",
+  "expectedAttachments": 14,
+  "viewports": [
+    {
+      "width": 1440,
+      "horizontalOverflow": false,
+      "azureLists": 0,
+      "azureRows": 0,
+      "sourceRows": 0,
+      "oldCheckboxes": 54,
+      "duplicateCards": 14,
+      "uploadBelowAzure": false,
+      "workspaceHeight": 5659,
+      "listHeight": null
+    },
+    {
+      "width": 390,
+      "horizontalOverflow": false,
+      "azureLists": 0,
+      "azureRows": 0,
+      "sourceRows": 0,
+      "oldCheckboxes": 54,
+      "duplicateCards": 14,
+      "uploadBelowAzure": false,
+      "workspaceHeight": 7616,
+      "listHeight": null
+    }
+  ],
+  "mutations": 0,
+  "humanMicrosoftLogin": false
+}

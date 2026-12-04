@@ -23,9 +23,10 @@ export async function parseContextUpload(req){
  return {input,file:{name:parts.get('file').filename,bytes:parts.get('file').body}};
 }
 
-export async function handleContextRoutes({req,res,url,id,tail,actor,service,send,parseBody}){
+export async function handleContextRoutes({req,res,url,id,tail,actor,service,profileService,findingsService,send,parseBody}){
  if(!tail.startsWith('/context'))return false;
  let match;
+ if(req.method==='GET'&&['/context/profile','/context/findings'].includes(tail)){if(url.search)fail(400,'context-query','No se admiten parámetros adicionales.');const target=tail==='/context/profile'?profileService:findingsService;if(!target)return false;send(res,200,await target.project(id,actor));return true;}
  if(tail==='/context'&&req.method==='GET'){if(url.search)fail(400,'context-query','No se admiten parámetros adicionales.');send(res,200,await service.project(id,actor));return true;}
  if((match=tail.match(/^\/context\/(files|urls)\/([a-f0-9-]+)\/(versions|captures)\/([1-9]\d*)\/content$/))&&req.method==='GET'){
   res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
@@ -35,6 +36,9 @@ export async function handleContextRoutes({req,res,url,id,tail,actor,service,sen
   res.writeHead(200,{'content-type':result.contentType,'content-disposition':result.disposition,'content-length':result.body.length,'cache-control':'private, no-store','x-content-type-options':'nosniff'});res.end(result.body);return true;
  }
  if(req.method!=='POST')return false;if(url.search)fail(400,'context-query','No se admiten parámetros adicionales.');
+ if(tail==='/context/profile'&&profileService){send(res,200,await profileService.save(id,actor,await parseBody(req)));return true;}
+ if(tail==='/context/findings/review'&&findingsService){send(res,200,await findingsService.review(id,actor,await parseBody(req)));return true;}
+ if((match=tail.match(/^\/context\/(files|urls)\/([a-f0-9-]+)\/promote$/))){send(res,200,await service.promote(id,actor,match[1]==='files'?'file':'url',match[2],await parseBody(req)));return true;}
  if(tail==='/context/files'||(match=tail.match(/^\/context\/files\/([a-f0-9-]+)\/versions$/))){
   await service.get(id,actor,{edit:true});const {input,file}=await parseContextUpload(req);send(res,202,await service.upload(id,actor,input,file,match?.[1]||null));return true;
  }

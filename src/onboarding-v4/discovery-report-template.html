@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  /* Estilo Equipo (public/people/styles.css) como tema por defecto */
+  --navy: #162e50;
+  --font-head: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --page: #f2f6fb; --surface-1: #ffffff; --surface-2: #eef3fa; --title: #182033;
+  --text-primary: #182033; --text-secondary: #526178;
+  --grid: #dbe4f0; --axis: #bfcee3; --border: #bfcee3;
+  --accent: #1d4ed8; --accent-track: #d8e5fa;
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d; --neutral: #9c9c9c;
+  --good-ink: #ffffff; --warning-ink: #0b0b0b; --serious-ink: #0b0b0b; --critical-ink: #ffffff; --neutral-ink: #ffffff;
+  --seq-0: #84b9f3; --seq-1: #519ced; --seq-2: #2370cd; --seq-3: #1757ac; --seq-4: #0e3d7e;
+  --seq-ink-0: #0b0b0b; --seq-ink-1: #0b0b0b; --seq-ink-2: #ffffff; --seq-ink-3: #ffffff; --seq-ink-4: #ffffff;
+}
+/* Tema claro por defecto; el oscuro solo con el botón «Tema» */
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --navy: #0a1628;
+  --page: #050b16; --surface-1: #0a1628; --surface-2: #11223d; --title: #ffffff;
+  --text-primary: #eef3fb; --text-secondary: #9fb0c8;
+  --grid: #1c2f4d; --axis: #2c4468; --border: rgba(255,255,255,0.10);
+  --accent: #5aa5ff; --accent-track: #16325a;
+  --neutral: #5c6b80;
+  --seq-0: #1757ac; --seq-1: #2370cd; --seq-2: #338ced; --seq-3: #6aabf1; --seq-4: #b6d5f8;
+  --seq-ink-0: #ffffff; --seq-ink-1: #ffffff; --seq-ink-2: #0b0b0b; --seq-ink-3: #0b0b0b; --seq-ink-4: #0b0b0b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font-head, system-ui, sans-serif); }
+.viz-root { font-family: var(--font-head); background: var(--page); color: var(--text-primary); min-height: 100vh; font-size: 14px; line-height: 1.5; }
+.viz-root ::selection { background: #caddff; color: #142e68; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 4px 24px 64px; }
+/* Brand bar: navy como el header de Equipo; heading sobre el fondo claro */
+.brandbar { background: var(--navy); color: #fff; }
+.brandbar .in { max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brandbar img { height: 28px; width: auto; display: block; }
+.brandbar .tag { font-family: var(--font-ui); font-size: 14px; color: #d7e3f6; }
+.hero { background: transparent; }
+header.top { max-width: 1280px; margin: 0 auto; padding: 26px 24px 24px; display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+.hero .eyebrow { font-family: var(--font-ui); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.hero h1 { font-size: clamp(26px, 3vw, 34px); line-height: 1.2; margin: 0 0 8px; font-weight: 700; color: var(--title); letter-spacing: -.02em; }
+.hero .meta { color: var(--text-secondary); font-size: 14px; }
+h1 { font-size: 22px; margin: 0 0 4px; font-weight: 700; }
+h2 { font-size: 17px; margin: 0 0 4px; font-weight: 700; color: var(--title); }
+h3 { font-size: 14px; margin: 0 0 8px; font-weight: 700; }
+.sub { color: var(--text-secondary); }
+.small { font-size: 12px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button, select, input { font: inherit; color: inherit; }
+.btn { font-family: var(--font-ui); font-weight: 600; background: var(--surface-1); border: 1px solid #8b9bb1; border-radius: 6px; padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background .2s ease; }
+.btn:hover { background: #e6eefb; color: #142e68; }
+.btn-primary { color: #fff; border: 1px solid var(--accent); background: var(--accent); }
+.btn-primary:hover { background: #1a3eae; border-color: #1a3eae; color: #fff; }
+.btn-ghost { color: var(--accent); background: var(--surface-1); border: 1px solid var(--accent); }
+.btn-ghost:hover { background: var(--accent-track); }
+.btn-sm { padding: 4px 12px; font-size: 12px; }
+.btn:focus-visible, .tab:focus-visible, .heat td.cell:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+nav.tabs { display: flex; gap: 4px; margin: 20px 0 16px; border-bottom: 1px solid var(--grid); overflow-x: auto; }
+.tab { font-family: var(--font-ui); background: none; border: 0; padding: 10px 14px; cursor: pointer; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom: 3px solid var(--accent); font-weight: 600; }
+.tab:hover { color: var(--accent); }
+.tab .count { font-size: 11px; background: var(--surface-2); border-radius: 10px; padding: 1px 6px; margin-left: 4px; }
+section.panel[hidden] { display: none; }
+.grid { display: grid; gap: 12px; }
+.g6 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+.card { background: var(--surface-1); border: 1px solid var(--axis); border-radius: 8px; padding: 18px; }
+.panel > * + * { margin-top: 12px; }
+.tile .label { color: var(--text-secondary); font-size: 12px; }
+.tile .value { font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1.15; margin: 4px 0; }
+.tile .value small { font-size: 15px; color: var(--text-secondary); font-weight: 500; }
+.pill { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; }
+.pill .ic { width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex: none; }
+.pill.good .ic { background: var(--good); color: var(--good-ink); }
+.pill.warning .ic { background: var(--warning); color: var(--warning-ink); }
+.pill.serious .ic { background: var(--serious); color: var(--serious-ink); }
+.pill.critical .ic { background: var(--critical); color: var(--critical-ink); }
+.pill.neutral .ic { background: var(--neutral); color: var(--neutral-ink); }
+.pill.big { font-size: 14px; font-weight: 600; }
+.pill.big .ic { width: 20px; height: 20px; font-size: 12px; }
+.meter { height: 8px; border-radius: 4px; background: var(--accent-track); overflow: hidden; margin-top: 8px; }
+.meter > span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.step { position: relative; }
+.step .k { font-size: 12px; color: var(--text-secondary); font-weight: 600; letter-spacing: .02em; }
+.step .n { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.step ul { margin: 10px 0 0; padding-left: 0; list-style: none; }
+.step li { font-size: 12px; margin-top: 6px; display: flex; gap: 6px; align-items: flex-start; }
+.step li .pill { flex: none; }
+.step.future { opacity: .7; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.t th { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 12px; padding: 8px; border-bottom: 1px solid var(--axis); position: sticky; top: 0; background: var(--surface-1); }
+table.t td { padding: 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+table.t tr.parent td { font-weight: 600; background: var(--surface-2); }
+table.t td.id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: nowrap; }
+table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tscroll { max-height: 640px; overflow: auto; }
+.indent { padding-left: 18px; display: inline-block; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; }
+.filters select, .filters input[type="search"] { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+.filters input[type="search"] { min-width: 220px; }
+.heat { border-collapse: separate; border-spacing: 2px; width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.heat th.rowh { width: 130px; }
+.heat thead th:last-child { width: 64px; }
+.heat th { font-size: 12px; color: var(--text-secondary); font-weight: 600; padding: 6px 8px; text-align: center; }
+.heat th.rowh { text-align: left; white-space: nowrap; }
+.heat td { text-align: center; height: 36px; border-radius: 4px; font-weight: 600; font-size: 13px; }
+.heat td.cell { cursor: pointer; }
+.heat td.cell:hover { filter: brightness(1.08); box-shadow: 0 0 0 2px var(--text-primary) inset; }
+.heat td.zero { color: var(--text-secondary); background: var(--surface-2); font-weight: 400; cursor: default; }
+.heat td.tot { color: var(--text-primary); background: none; }
+.heat tr.totrow td { color: var(--text-primary); }
+.legend-scale { display: flex; gap: 2px; align-items: center; margin-top: 10px; font-size: 12px; color: var(--text-secondary); }
+.legend-scale span.sw { width: 36px; height: 10px; border-radius: 2px; display: inline-block; }
+.legend-scale .lbls { display: flex; gap: 2px; }
+.legend-scale .lbls span { width: 36px; text-align: center; }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0,0,0,.18); border-radius: 8px; padding: 8px 10px; font-size: 12px; z-index: 20; display: none; max-width: 260px; }
+#tip strong { font-size: 16px; display: block; }
+.callout { border-left: 3px solid var(--critical); padding: 10px 14px; background: var(--surface-2); border-radius: 0 8px 8px 0; }
+.callout.info { border-left-color: var(--accent); }
+ol.todo { margin: 8px 0 0; padding-left: 20px; }
+ol.todo li { margin: 6px 0; }
+.viz-root a { color: var(--accent); }
+.viz-root a.btn-primary { color: #fff; }
+ul.plain { margin: 6px 0 0; padding-left: 18px; }
+ul.plain li { margin: 3px 0; }
+.qcard .head { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 6px; }
+.qcard .q { font-weight: 600; margin-bottom: 8px; }
+.qcard.blk { border-left: 3px solid var(--critical); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.chip { font-family: var(--font-ui); font-size: 12px; color: var(--text-secondary); background: var(--surface-2); border: 1px solid var(--axis); border-radius: 4px; padding: 2px 7px; }
+.agroup + .agroup { margin-top: 18px; }
+.agroup h3 { gap: 10px; margin-bottom: 10px; font-size: 15px; }
+table.matrix td.mcell { cursor: pointer; border-radius: 6px; }
+table.matrix td.mcell:hover, table.matrix td.mcell.on { background: var(--accent-track); }
+table.matrix td.zero { color: var(--text-secondary); cursor: default; }
+table.matrix tfoot th, table.matrix tfoot td { font-weight: 700; border-top: 1px solid var(--axis); border-bottom: 0; padding: 8px; }
+table.matrix td .pill { justify-content: flex-end; }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; font-size: 13px; }
+.kv dt { color: var(--text-secondary); }
+.kv dd { margin: 0; }
+.empty { color: var(--text-secondary); padding: 16px; text-align: center; }
+/* Tablero de asignación compartido (Onboarding V4) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.board-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; min-height: 26px; font-size: 14px; }
+.board-status:empty { display: none; }
+.owner { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--grid); }
+.owner-h { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.owner-meta { margin-top: 6px; gap: 6px; }
+.owner select, .t select { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; max-width: 100%; }
+.owner select:disabled, .t select:disabled { opacity: .7; cursor: not-allowed; }
+footer { margin-top: 32px; color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--grid); padding-top: 14px; }
+footer .by { font-family: var(--font-ui); font-weight: 600; color: var(--accent); }
+footer code { font-size: 11px; }
+/* Documento de requerimientos: plantilla marca blanca v1.1 (sin marca de MobilityApps) */
+.doc-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; }
+.doc-vmeta { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; margin: 0 0 10px; }
+.doc-versions summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.doc-versions [data-doc-vrow] { font-size: 13px; color: var(--text-secondary); padding: 3px 0 3px 14px; }
+.doc-versions [data-doc-vrow] b { color: var(--text-primary); }
+.doc-v4-banner { background: #fdf3dd; border: 1px solid #e3c270; border-left: 4px solid #b97f10; border-radius: 6px; color: #4a3a12; padding: 10px 12px; margin: 0 0 12px; font-size: 13.5px; }
+[data-theme="dark"] .doc-v4-banner { background: #2d2410; border-color: #6b561f; color: #ecd9a0; }
+.doc-v4-banner a { color: inherit; font-weight: 600; }
+.reqdoc { page: reqdoc; background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.4; max-width: 920px; margin: 0 auto; padding: 36px 44px; border: 1px solid var(--border); border-radius: 8px; }
+.reqdoc .doc-head { text-align: center; font-weight: 700; margin-bottom: 20px; }
+.reqdoc h2 { font-family: inherit; font-size: 16px; font-weight: 700; color: #111; margin: 22px 0 10px; }
+.reqdoc h3 { font-family: inherit; font-size: 14px; font-weight: 400; color: #111; margin: 18px 0 6px; }
+.reqdoc h3 .k { font-size: 16px; margin-right: 2px; }
+.reqdoc h4 { font-family: inherit; font-size: 13px; color: #111; margin: 12px 0 4px; }
+.reqdoc p, .reqdoc li { color: #111; }
+.reqdoc .note { color: #444; font-size: 12px; margin: 4px 0 8px; }
+.reqdoc table.dt { width: 100%; border-collapse: collapse; margin: 8px 0 12px; }
+.reqdoc .dt th { background: #a6a6a6; color: #111; font-weight: 700; text-align: center; border: 1px solid #333; padding: 6px 8px; }
+.reqdoc .dt td { border: 1px solid #333; padding: 6px 8px; vertical-align: top; color: #111; }
+.reqdoc .dt td ul { margin: 0; padding-left: 16px; }
+.reqdoc .dt td[data-doc="id"], .reqdoc [data-doc="criterios"] td:first-child { white-space: nowrap; }
+.reqdoc .dt td.sign { height: 52px; min-width: 160px; }
+.reqdoc .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 4px; margin: 8px 0; }
+.reqdoc .flow-step { flex: 1 1 150px; max-width: 200px; border: 1px solid #333; border-radius: 6px; padding: 8px; background: #f3f5f8; font-size: 12px; }
+.reqdoc .flow-step .n { font-weight: 700; margin-bottom: 4px; }
+.reqdoc .flow-arrow { align-self: center; font-size: 18px; color: #333; }
+@page reqdoc { size: A4; margin: 20mm 16mm 18mm; @top-center { content: "__DOC_HEADER__"; font: 700 10pt Arial, Helvetica, sans-serif; } @bottom-center { content: "Documento de requerimientos | Plantilla v1.1 · Documento __DOC_VERSION__ | Página " counter(page) " de " counter(pages); font: 9pt Arial, Helvetica, sans-serif; } }
+@media print {
+  .reqdoc { border: 0; border-radius: 0; padding: 0; max-width: none; }
+  .reqdoc tr, .reqdoc .flow-step { break-inside: avoid; }
+  .reqdoc h2, .reqdoc h3, .reqdoc h4 { break-after: avoid; }
+  body[data-print="doc"] .brandbar, body[data-print="doc"] .hero, body[data-print="doc"] nav.tabs, body[data-print="doc"] footer,
+  body[data-print="doc"] #tip, body[data-print="doc"] section.panel:not(#p-documento), body[data-print="doc"] [data-doc-actions],
+  body[data-print="doc"] .reqdoc .doc-head { display: none !important; }
+  body[data-print="doc"] #p-documento { display: block !important; }
+  body[data-print="doc"], body[data-print="doc"] .viz-root, body[data-print="doc"] .wrap, body[data-print="doc"] #p-documento { background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+}
+@media print { .viz-root, .brandbar, .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; } nav.tabs, .filters, #themeBtn { display: none; } section.panel[hidden] { display: block !important; } .tscroll { max-height: none; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="brandbar"><div class="in">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALEAAAAlCAYAAAAN3giQAAAAtGVYSWZJSSoACAAAAAYAEgEDAAEAAAABAAAAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAEwIDAAEAAAABAAAAaYcEAAEAAABmAAAAAAAAAEgAAAABAAAASAAAAAEAAAAGAACQBwAEAAAAMDIxMAGRBwAEAAAAAQIDAACgBwAEAAAAMDEwMAGgAwABAAAA//8AAAKgBAABAAAAsQAAAAOgBAABAAAAJQAAAAAAAAA3Tgp0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAHRUlEQVR4nO1djXXbNhAG3AygCVppgUZZoJUWSOwFYmuBKFkgfu4CqbqA7SwQOQtIyQJWu4DdLmC9DNDLO/q75AwDIKBIpGTje0+PEnkkDsDd4X5A25iCghVARAMimhHRDTULbu+UiLqr8F1QUIGIXtF24DXzY2/ZKihIAyzglTq1NMa8N8Zcms1jaIz5zRjTdc4VFKQDS7ngkog6pmElQruCWZPtFzwA0Hcf+Kotv5QVR/Fx0wYPBTsM+o7TlvmYCCN7bTJSsNP41HL733zwIsQFO48ixAU7jyLEBTuPPeWo36SkSxCVCro/WvHJoP9ARH31+4iITlJoG0o5lSi5ZUvMCWsW4H6d4CHRzPSNAcrVyWz3joJtUKh5TBic9pHvWw26zbV2xWg1nevdlBDPISAHNfSHOC5Mg7DWLq21Q2vtdSL9gbV26pwer5svItqHsrzBqbrx2xYMcJQ02asfeRhWxVPnc8doeK6/jjwvy+A8wXEJwXxZM9kDCPx/ZvewCWvzAscpvr8komNWOrPduGaDQESf1rR6DCE7Gl9EluB2HjnXWY7+DDyP3cGRtZZpsgK7i9iSqFwJpgsCy9Q7+KUzfO8mavIMx30PzX7qsqdpwQ8P4ADtyKerfPNuzCr4LIOamI9YIdg/5zb3Y3ypNt+hvzxOR4GqVC79azWOFV2gb6Jk11g9Ppr1Q7ebbFnRN773OPUeLcRnNUuinJ9GGGBt5GDtXyyx/Pmbz+Gai6oObozpGWMmxpiRMebcGMMT9tahfZdhTccZtEO0G0KoXVH2DzguIBzicvkwQr+OUSwYod9DT5DLbb7IoL/EOJ4rup5Pqay1lTvILpe1diy/1wzeqCN4lnGfCO8geZXQJUTZHxrJSlRVEiI6d7MTsHjeerq6prMLzCQFrFwH9N864T67JjvB/XADO73z6h5vK1ybuddUKdSrQLh2HnnekdN2Ej3drjyNbIRRmSnN67nekONmr9S56MYdzKlGsE+a1s0Te10KCBoz9LlGg058wRfOiaXVmPusAHzKSROBEni7Dmg9W7F7fhkmR+IDDbHKEui5WEZijhOPFeeA9jCBvgPXYBvwj/ouYyqGqs7iuy4EG7paV8QV4mlgj6YbzZrAhAddDbgrz0065s6StEl8DuxLHUOZXIgy3rGSCESWkX4uI0EfT7A7YbEAUdNPs5bfzUIUmfEMCi8r00WCL2xys0p7HqvEE+H6r4eIaL2aJMtnLCrHtZwMAfPSVP7y1O2zWIBAn4W2Chr1R4QrV6AwPsvU4FWPtb39PkQs0farOzxvwtuvjmLGLHFoxQkFp9GyM1ulKhnOP3BkRmLpjtRCRO4kNTIZ4gI5gifBUShLI8LvfuQZq7pCOYq71H2w1j5DADhrWZhFVvoqqKvSej5ijGlM6UPuWVCIZ86SKQ/3BhhAqpXtpuZQIexN+nnvHZfiecA9EovRswHIarZCJayTWtABuu4Ja+2ZtbanhDlYVGhgm2ZHFVK0r+yiLp0WHct7Qgy/7lr5o+JKzBOWwmi+NbPS129YiGfiJsAysP/qa78K6GqErQqQM/OjWeV80C9C11mYoZTjFsrKmi9p25tpUEFyDJ2YNQ7tYvuoIkNfFB6yZLF866Fn0PuRAe7XaG8uohMpSgoBPgy4EhJ8xFYlnXNPTthnjLOmX8QIoGi5scg64OMr1LfUMeI3rDuxsrMvwnylshHRKp0qCnAe8IMbDEEw9j0ZgCWWvANt2aCd44Q3WbP8Rx6EGndGXArm9yRSZo4KG7dBRHMYAt1mVc201t6xKujvsae/TP/WWvtHjJ6wArqrA843sWGLrez/OgNDRMzzz0KgZEIUXOfY5RxDVyMl0SDwxmZPQlaJiJa4iZmKpc7kHmacgxkud85RqWP8jufcEVRAXvXmIGSBe56iI96cs8IUS+UEz3jqCoeDig70jF889DN85gGBYEVknzPFzZlAGY7UHgG+7wuKJNz3K/SXnzvxPJd//5RA38UYXiMwv4KCsyH4a9N7OeC6nDnnvBbWWjuK/XZK6lzSr02xWfHF3I6q7Y8+Da+uRaLNfUSlXP1b+Pxp/QyVAZF7zjz8dAOCxYLCgcxMuQRei4sVYVjDF69CF5gY95p3rEJw6VkYOehy+ssCN/X1F33qOf300jPg/vVBdwO6tcYVXCHD15FvjNb8Ny3eWGu9m4Qg7K2+rLq1wMsBG0lNhUrYuSXvNkGesvMany1bEQT9VcrOjxqYmLVbr4Jk6IJHsLiWGtg9OsDVGO/QxvYHBbqfavNu7ioIDyDvPptt+r28nOdjJ18j7wlugzuB/c+CWgHW7sQ6+Sh4BKDvmKzRD5YtmjepFUb9N+HKX8UsyAL2m8temd6q6TtkpwYq179I9YElc9PGS8sFDwB0d9P7ZdObjOBm6c31p8USF6wSAM88VbUm/jabFMJ0pZZz4gUFecALqduANnboFTwU0G0xht+ta+N/drBL8y0d9xWk5BEraSNaDQAAAABJRU5ErkJggg==" alt="MobilityApps" width="143" height="30">
+  <span class="tag">Reporte de descubrimiento</span>
+</div></div>
+<div class="hero">
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="hdrId"></div>
+      <h1 id="hdrTitle"></h1>
+      <div class="meta" id="hdrMeta"></div>
+    </div>
+    <div class="row">
+      <span id="hdrReadiness"></span>
+      <button class="btn btn-ghost" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro">◐ Tema</button>
+    </div>
+  </header>
+</div>
+<div class="wrap">
+
+  <nav class="tabs" role="tablist" aria-label="Secciones del dashboard" id="tabs"></nav>
+
+  <section class="panel" id="p-resumen" role="tabpanel"></section>
+  <section class="panel" id="p-bloqueantes" role="tabpanel" hidden></section>
+  <section class="panel" id="p-tareas" role="tabpanel" hidden></section>
+  <section class="panel" id="p-calidad" role="tabpanel" hidden></section>
+  <section class="panel" id="p-fases" role="tabpanel" hidden></section>
+  <section class="panel" id="p-reglas" role="tabpanel" hidden></section>
+  <section class="panel" id="p-documento" role="tabpanel" hidden></section>
+
+  <footer id="foot"></footer>
+</div>
+<div id="tip" role="tooltip"></div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+/* Copia para el cliente (ADR-013): sin pestañas internas, personas, horas ni tablero. */
+const CLIENT = DATA.client || null;
+
+/* ---------- helpers (all text via textContent) ---------- */
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (k === 'style') n.style.cssText = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+const ICONS = { good: '✓', warning: '…', serious: '!', critical: '✕', neutral: '–' };
+function pill(kind, label, big) {
+  return el('span', { class: 'pill ' + kind + (big ? ' big' : '') },
+    el('span', { class: 'ic', 'aria-hidden': 'true', text: ICONS[kind] }), el('span', { text: label }));
+}
+function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function poKind(v) {
+  const n = norm(v);
+  if (n.startsWith('acept') || n.startsWith('aprob') || n.startsWith('valid') || n === 'si') return 'good';
+  if (n.startsWith('descart')) return 'neutral';
+  if (n.startsWith('ajust')) return 'serious';
+  return 'warning';
+}
+function meter(done, total) {
+  const pct = total ? Math.round(done / total * 100) : 0;
+  return el('div', { class: 'meter', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': done, 'aria-label': done + ' de ' + total },
+    el('span', { style: 'width:' + pct + '%' }));
+}
+function tile(label, value, total, note, extra) {
+  return el('div', { class: 'card tile' },
+    el('div', { class: 'label', text: label }),
+    el('div', { class: 'value' }, String(value), total != null ? el('small', { text: ' / ' + total }) : null),
+    total != null ? meter(Number(value) || 0, total) : null,
+    note ? el('div', { class: 'sub small', style: 'margin-top:6px', text: note }) : null,
+    extra || null);
+}
+function table(rows, cols, opts = {}) {
+  if (!rows.length) return el('div', { class: 'empty', text: opts.empty || 'Sin registros.' });
+  const thead = el('thead', null, el('tr', null, cols.map(c => el('th', { text: c.label, class: c.num ? 'num' : null }))));
+  const tbody = el('tbody', null, rows.map(r => el('tr', { class: opts.rowClass ? opts.rowClass(r) : null },
+    cols.map(c => { const v = c.render ? c.render(r) : (r[c.key] || ''); return el('td', { class: c.cls || (c.num ? 'num' : null) }, v); }))));
+  return el('div', { class: opts.scroll ? 'tscroll' : null }, el('table', { class: 't' }, thead, tbody));
+}
+function isBlocking(q) { return norm(q['Bloquea']).startsWith('si'); }
+function isOpen(q) { const e = norm(q['Estado']); return !e || e.startsWith('abiert'); }
+
+/* ---------- derived numbers ---------- */
+const S = DATA.story;
+const TX = DATA.texts || {};
+const leaves = DATA.wbs.filter(w => w.leaf);
+const validated = leaves.filter(w => poKind(w.validation) === 'good').length;
+const withHours = leaves.filter(w => parseFloat(w.hours) > 0);
+const hoursTotal = withHours.reduce((a, w) => a + parseFloat(w.hours), 0);
+const openQ = S.questions.filter(isOpen);
+const blockOpen = openQ.filter(isBlocking);
+const acAccepted = S.ac.filter(a => poKind(a['Estado PO']) === 'good').length;
+const escAccepted = S.esc.filter(a => poKind(a['Estado PO']) === 'good').length;
+const readyKind = /^lista/i.test(S.readiness) ? 'good' : 'critical';
+
+/* ---------- tablero de asignación compartido (Onboarding V4, ADR-012) ---------- */
+const READONLY = 'Solo lectura: no estás en la lista de asignadores de este tablero.';
+const BOARD = (() => {
+  const cfg = DATA.board || null, subs = [];
+  const B = { state: cfg ? 'loading' : 'off', view: null, msg: '', busy: false };
+  let idxView = null, idx = new Map();
+  B.on = fn => subs.push(fn);
+  const KEYS = ['data-owner-reset', 'data-area-owner', 'data-item-owner', 'data-filter-owner'];
+  function emit() {
+    // Re-render conservando el foco del teclado en el mismo control.
+    const a = document.activeElement, k = a && a.getAttribute ? KEYS.find(x => a.hasAttribute(x)) : null, v = k ? a.getAttribute(k) : null;
+    subs.forEach(fn => fn());
+    if (!k || document.activeElement !== document.body) return;
+    const sel = x => '[' + x + '="' + CSS.escape(v) + '"]';
+    const n = document.querySelector(sel(k)) || (k === 'data-owner-reset' ? document.querySelector(sel('data-item-owner')) : null);
+    if (n && !n.disabled) n.focus();
+  }
+  async function req(url, opts) {
+    const r = await fetch(url, Object.assign({ credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' } }, opts));
+    let body = null; try { body = await r.json(); } catch (e) { body = null; }
+    return { ok: r.ok, status: r.status, body: body || {} };
+  }
+  B.load = async note => {
+    if (!cfg) return;
+    B.state = 'loading'; B.msg = ''; emit();
+    let r = null; try { r = await req(cfg.api); } catch (e) { r = null; }
+    if (r && r.ok) { B.view = r.body; B.state = 'ready'; B.msg = note || ''; }
+    else {
+      B.view = null; B.state = 'error';
+      B.msg = r && r.status === 401 ? 'Inicia sesión en Onboarding V4 para ver y asignar responsables.'
+        : r && r.status === 403 ? 'Tu usuario no tiene acceso a Onboarding V4.' : 'No se pudieron cargar las asignaciones.';
+    }
+    emit();
+  };
+  B.act = async body => {
+    if (!B.canEdit()) return;
+    B.busy = true; B.msg = 'Guardando…'; emit();
+    let r = null;
+    try {
+      r = await req(cfg.api + '/actions', { method: 'POST', headers: { accept: 'application/json', 'content-type': 'application/json' },
+        body: JSON.stringify(Object.assign({ expectedRevision: B.view.revision, clientRequestId: crypto.randomUUID() }, body)) });
+    } catch (e) { r = null; }
+    B.busy = false;
+    if (r && r.ok) { B.view = r.body; B.msg = 'Guardado.'; emit(); return; }
+    const err = (r && r.body.error) || {};
+    if (err.code === 'stale-revision') return B.load('Alguien actualizó las asignaciones; revisa y vuelve a intentar.');
+    B.msg = 'No se guardó: ' + (err.message || 'sin conexión con Onboarding V4.');
+    emit();
+  };
+  B.canEdit = () => !!B.view && B.view.canAssign && B.state === 'ready' && !B.busy;
+  B.item = key => { if (idxView !== B.view) { idx = new Map((B.view ? B.view.items : []).map(i => [i.key, i])); idxView = B.view; } return idx.get(key) || null; };
+  B.area = code => (B.view ? B.view.areas.find(a => a.code === code) : null) || null;
+  B.taskOwner = id => { const i = B.item('task:' + id); return i ? i.owner : null; };
+  B.personCount = () => B.view ? leaves.filter(w => B.taskOwner(w.id)).length : null;
+  B.pending = () => B.state === 'loading' ? 'Cargando asignaciones…' : 'No disponible';
+  B.flags = o => !o ? [] : !o.inDirectory ? [pill('serious', 'Ya no está en Equipo')] : !o.inArea ? [pill('warning', 'Fuera del área')] : [];
+  B.when = at => { try { return new Date(at).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return at; } };
+  // Selector de persona: primero las del área de Equipo, luego el resto.
+  B.select = (attrs, owner, teamAreaId, first) => {
+    const people = B.view.people, o = p => el('option', { value: p.actorId, text: p.name });
+    const inArea = people.filter(p => p.areaIds.includes(teamAreaId)), rest = people.filter(p => !p.areaIds.includes(teamAreaId));
+    const s = el('select', Object.assign({ disabled: !B.canEdit() }, attrs), el('option', { value: '', text: first }),
+      inArea.length ? el('optgroup', { label: 'Personas del área' }, inArea.map(o)) : null,
+      rest.length ? el('optgroup', { label: 'Resto de Equipo' }, rest.map(o)) : null);
+    if (owner && !people.some(p => p.actorId === owner.actorId)) s.append(el('option', { value: owner.actorId, text: owner.name + ' (ya no está en Equipo)' }));
+    s.value = owner ? owner.actorId : '';
+    return s;
+  };
+  // Estado del tablero en un contenedor aria-live, uno por panel.
+  B.status = () => {
+    const box = el('div', { class: 'board-status', 'data-board-status': '', 'aria-live': 'polite' });
+    let sig = null;
+    const draw = () => {
+      if (B.state === 'off') return;
+      const next = [B.state, !!B.view, B.view && B.view.canAssign, B.msg].join('|');
+      if (next === sig) return; sig = next;
+      if (!B.view && B.state === 'loading') return box.replaceChildren(el('span', { class: 'sub', text: 'Cargando asignaciones…' }));
+      if (!B.view) return box.replaceChildren(pill('warning', 'No disponible'), el('span', { text: B.msg }),
+        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', 'data-board-retry': '', text: 'Reintentar', onclick: () => B.load() }));
+      box.replaceChildren(...[B.view.canAssign ? pill('good', 'Puedes asignar responsables') : el('strong', { text: READONLY }),
+        B.msg ? el('span', { text: B.msg }) : null].filter(Boolean));
+    };
+    B.on(draw); draw();
+    return box;
+  };
+  return B;
+})();
+// Nodo que se vuelve a construir cuando cambia el tablero.
+function liveNode(make) { let node = make(); BOARD.on(() => { const n = make(); if (node.parentNode) node.replaceWith(n); node = n; }); return node; }
+function personTile(label, note) {
+  const n = BOARD.personCount();
+  const t = tile(label, n == null ? '—' : n, n == null ? null : leaves.length, n == null ? BOARD.pending() : note);
+  t.dataset.kpi = 'with-person';
+  return t;
+}
+
+/* ---------- header ---------- */
+document.getElementById('hdrId').textContent = S.id + (S.lane ? ' · ' + S.lane : '');
+document.getElementById('hdrTitle').textContent = S.title;
+document.getElementById('hdrMeta').textContent = 'Solicitante: ' + S.solicitante + ' · PO: ' + S.po + ' · Expediente del ' + S.fecha;
+document.getElementById('hdrReadiness').append(pill(readyKind, 'Readiness: ' + S.readiness, true));
+
+/* ---------- tabs ---------- */
+const TABS = [
+  ['resumen', 'Resumen', null],
+  ['bloqueantes', 'Bloqueantes y preguntas', blockOpen.length],
+  ['tareas', TX.tabTareas || 'Tareas (Fase 6)', leaves.length],
+  ['calidad', 'Criterios y pruebas', S.ac.length],
+  ['fases', 'Fases', DATA.phases.length],
+  ['reglas', 'Reglas, roles y riesgos', S.rules.length],
+  ['documento', 'Documento de requerimientos', null],
+];
+if (CLIENT) for (const k of ['bloqueantes', 'reglas']) TABS.splice(TABS.findIndex(t => t[0] === k), 1);
+const tabsEl = document.getElementById('tabs');
+function selectTab(id) {
+  for (const [k] of TABS) {
+    document.getElementById('p-' + k).hidden = k !== id;
+    document.getElementById('t-' + k).setAttribute('aria-selected', k === id);
+  }
+  history.replaceState(null, '', '#' + id);
+}
+for (const [k, label, count] of TABS) {
+  tabsEl.append(el('button', { class: 'tab', id: 't-' + k, role: 'tab', 'aria-controls': 'p-' + k, type: 'button', onclick: () => selectTab(k) },
+    label, count != null ? el('span', { class: 'count', text: count }) : null));
+}
+
+/* ---------- RESUMEN ---------- */
+(function () {
+  const p = document.getElementById('p-resumen');
+  const v = DATA.verify;
+  p.append(el('div', { class: 'grid g6' },
+    CLIENT ? null : tile('Pendientes de verify-story', v.ran ? v.items.length : '—', null, v.ran ? v.result : 'No se ejecutó el verificador'),
+    CLIENT ? null : tile('Preguntas bloqueantes abiertas', blockOpen.length, null, openQ.length + ' de ' + S.questions.length + ' preguntas siguen abiertas'),
+    tile('Criterios aceptados por el PO', acAccepted, S.ac.length, escAccepted + ' de ' + S.esc.length + ' escenarios aceptados'),
+    tile('Subtareas validadas', validated, leaves.length, 'Las valida el líder de área y luego el PO'),
+    CLIENT ? null : liveNode(() => personTile('Subtareas con persona', 'Toman la persona de su área (Onboarding V4)')),
+    CLIENT ? null : tile('Horas planeadas', hoursTotal ? hoursTotal.toLocaleString('es') + ' h' : '0 h', null, withHours.length + ' de ' + leaves.length + ' subtareas con horas (manual)')
+  ));
+
+  // CP pipeline
+  const steps = el('div', { class: 'steps' });
+  for (const cp of DATA.cps) {
+    const done = cp.gate.filter(g => g.done).length;
+    const blocked = cp.gate.some(g => g.blocked);
+    const kind = done === cp.gate.length ? 'good' : blocked ? 'critical' : 'warning';
+    const label = done === cp.gate.length ? 'Gate completo' : blocked ? 'Bloqueado' : 'En curso';
+    steps.append(el('div', { class: 'card step' },
+      el('div', { class: 'k', text: cp.key + ' · ' + cp.status }),
+      el('div', { class: 'n', text: cp.name }),
+      pill(kind, label + ' · ' + done + '/' + cp.gate.length),
+      meter(done, cp.gate.length),
+      el('ul', null, cp.gate.filter(g => !g.done).map(g =>
+        el('li', null, pill(g.blocked ? 'critical' : 'warning', ''), el('span', { text: g.text }))))));
+  }
+  const f6 = DATA.fase6, f6done = f6.gate.filter(g => g.done).length;
+  steps.append(el('div', { class: 'card step' },
+    el('div', { class: 'k', text: (TX.fase6Name || 'Fase 6') + ' · ' + f6.status }),
+    el('div', { class: 'n', text: TX.fase6Sub || 'Tareas, asignación y horas' }),
+    pill(f6done === f6.gate.length ? 'good' : 'warning', 'Gate ' + f6done + '/' + f6.gate.length),
+    meter(f6done, f6.gate.length),
+    el('ul', null, el('li', null, liveNode(() => el('span', { class: 'sub', text: validated + '/' + leaves.length + ' validadas · ' + (BOARD.view ? BOARD.personCount() : '—') + ' con persona · ' + withHours.length + ' con horas' }))))));
+  for (const [k, n] of (DATA.showFutureCps === false ? [] : [['CP4', 'Implementación y validación'], ['CP5', 'Cierre']])) {
+    steps.append(el('div', { class: 'card step future' },
+      el('div', { class: 'k', text: k }), el('div', { class: 'n', text: n }),
+      pill('neutral', 'No iniciado'), meter(0, 1),
+      el('ul', null, el('li', null, el('span', { class: 'sub', text: 'Requiere historia LISTA y CP1/CP2 aprobados' })))));
+  }
+  const routeCard = (el('div', { class: 'card' }, el('h2', { text: TX.routeTitle || 'Ruta del ciclo CP0 → CP5' }),
+    el('div', { class: 'sub small', style: 'margin-bottom:12px', text: TX.routeNote || 'Los gates se detienen en las aprobaciones humanas.' }), steps));
+
+  // What's missing
+  const todo = el('ol', { class: 'todo' });
+  if (blockOpen.length) todo.append(el('li', null, el('strong', { text: 'Responder las preguntas bloqueantes: ' }),
+    blockOpen.map(q => q.ID + ' (' + q['Categoria'] + ')').join(', ') + '.'));
+  for (const t of DATA.todo || []) todo.append(el('li', null, t.strong ? el('strong', { text: t.strong + ' ' }) : null, t.text || ''));
+  const todoGrid = (el('div', { class: 'grid g2' },
+    el('div', { class: 'card' }, el('h2', { text: 'Qué falta para arrancar desarrollo' }), todo),
+    el('div', { class: 'card' }, el('h2', { text: 'Pendientes de verify-story por tipo' }),
+      (() => {
+        const groups = {};
+        for (const it of v.items) {
+          const g = /^criterio|ningun criterio/i.test(it) ? 'Criterios de aceptación' : /^escenario/i.test(it) ? 'Escenarios de prueba'
+            : /diseno/i.test(it) ? 'Diseño' : 'Aprobación del PO y Readiness';
+          groups[g] = (groups[g] || 0) + 1;
+        }
+        const rows = Object.entries(groups).sort((a, b) => b[1] - a[1]);
+        const max = Math.max(1, ...rows.map(r => r[1]));
+        return el('div', null, rows.map(([g, n]) => el('div', { style: 'margin-top:10px' },
+          el('div', { class: 'row', style: 'justify-content:space-between' }, el('span', { text: g }), el('strong', { text: n })),
+          el('div', { class: 'meter' }, el('span', { style: 'width:' + Math.round(n / max * 100) + '%' })))),
+          el('div', { class: 'sub small', style: 'margin-top:12px', text: TX.verifyNote || 'Todos los pendientes son decisiones del PO.' }));
+      })())));
+
+  // Next step: Azure -> V4
+  const nextCard = !DATA.next ? null : (el('div', { class: 'card' }, el('h2', { text: DATA.next.title }),
+    el('ol', { class: 'todo' }, DATA.next.items.map(it => el('li', null,
+      it.href ? el('a', { href: it.href, target: '_blank', rel: 'noopener', text: it.text }) : el('strong', { text: it.text || '' }),
+      it.tail ? ' ' + it.tail : '')))));
+  // Scope
+  const scopeGrid = (el('div', { class: 'grid g2' },
+    el('div', { class: 'card' }, el('h2', { text: 'Qué se va a construir' }),
+      el('p', { class: 'sub', text: S.summary }),
+      el('h3', { text: 'Épicas (' + S.epics.length + ')' }), el('ul', { class: 'plain' }, S.epics.map(e => el('li', { text: e })))),
+    el('div', { class: 'card' }, el('h2', { text: 'Integraciones y contratos' }),
+      table(S.integrations, [{ key: 'Elemento', label: 'Elemento' }, { key: 'Tipo', label: 'Tipo' }, { key: 'Responsable', label: 'Responsable' }]),
+      el('h3', { style: 'margin-top:14px', text: 'Fuera de alcance' }), el('ul', { class: 'plain' }, S.excluded.map(e => el('li', { text: e }))))));
+  // Orden pedido por el PO (2026-12-03): KPIs, alcance e integraciones, qué falta, ruta CP0→CP5.
+  p.append(...(CLIENT ? [scopeGrid] : [scopeGrid, todoGrid, routeCard]));
+  if (nextCard) p.append(nextCard);
+})();
+
+/* ---------- BLOQUEANTES ---------- */
+(function () {
+  const p = document.getElementById('p-bloqueantes');
+  const QA = S.questionAreas || {};
+  const areaOf = q => (QA[q.ID] && QA[q.ID].area) || '';
+  const areaName = c => DATA.areas[c] || c || 'Sin área';
+  const prioOf = q => isBlocking(q) ? 'Bloqueante' : 'No bloqueante';
+  const areaCodes = Object.keys(DATA.areas).filter(c => S.questions.some(q => areaOf(q) === c));
+  if (S.questions.some(q => !areaOf(q))) areaCodes.push('');
+  const opt = (v, t) => el('option', { value: v, text: t });
+  const sel = (label, all, opts) => el('select', { 'aria-label': label }, opt('*', all), opts);
+  const fArea = sel('Área', 'Todas las áreas', areaCodes.map(c => opt(c, areaName(c))));
+  const fPrio = sel('Prioridad', 'Toda prioridad', ['Bloqueante', 'No bloqueante'].map(v => opt(v, v)));
+  const fCat = sel('Tema', 'Todos los temas', [...new Set(S.questions.map(q => q['Categoria']))].sort().map(c => opt(c, c)));
+  const fState = sel('Estado', 'Todo estado', [...new Set(S.questions.map(q => q['Estado'] || 'Abierta'))].sort().map(c => opt(c, c)));
+  const fWho = sel('Responde', 'Responde: todos', [...new Set(S.questions.map(q => q['Para quien']))].sort().map(c => opt(c, c)));
+  const fOwner = el('select', { 'aria-label': 'Responsable', 'data-filter-owner': '' });
+  const ownerOf = q => { const i = BOARD.item('question:' + q.ID); return i && i.owner ? i.owner.actorId : ''; };
+  function ownerOptions() {
+    const keep = fOwner.value || '*', seen = new Map();
+    for (const q of S.questions) { const i = BOARD.item('question:' + q.ID); if (i && i.owner) seen.set(i.owner.actorId, i.owner.name); }
+    fOwner.replaceChildren(opt('*', 'Responsable: todos'), opt('-', 'Sin responsable'),
+      ...[...seen].sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([id, name]) => opt(id, name)));
+    fOwner.value = keep === '*' || keep === '-' || seen.has(keep) ? keep : '*';
+    fOwner.disabled = !BOARD.view;
+  }
+  const fText = el('input', { type: 'search', placeholder: 'Buscar en preguntas…', 'aria-label': 'Buscar en preguntas' });
+  const fGroup = el('input', { type: 'checkbox', checked: true });
+  const selects = [fArea, fPrio, fCat, fState, fWho, fOwner];
+  const matrixBox = el('div'), list = el('div'), countLbl = el('span', { class: 'sub small' });
+  const match = (q, skip) => (skip === 'area' || fArea.value === '*' || areaOf(q) === fArea.value)
+    && (skip === 'prio' || fPrio.value === '*' || prioOf(q) === fPrio.value)
+    && (fCat.value === '*' || q['Categoria'] === fCat.value)
+    && (fState.value === '*' || (q['Estado'] || 'Abierta') === fState.value)
+    && (fWho.value === '*' || q['Para quien'] === fWho.value)
+    && (fOwner.value === '*' || !BOARD.view || (fOwner.value === '-' ? !ownerOf(q) : ownerOf(q) === fOwner.value))
+    && (!fText.value || norm(Object.values(q).join(' ')).includes(norm(fText.value)));
+  // Responsable interno: por defecto el líder del área (#tareas); los asignadores lo pueden cambiar.
+  function ownerBlock(q) {
+    const key = 'question:' + q.ID, box = el('div', { class: 'owner', 'data-q-owner': q.ID }, el('div', { class: 'owner-h', text: 'Responsable interno' }));
+    if (!BOARD.view) { box.append(el('span', { class: 'sub', text: BOARD.pending() })); return box; }
+    const it = BOARD.item(key);
+    if (!it) { box.append(el('span', { class: 'sub', text: 'Esta pregunta no está en el tablero.' })); return box; }
+    const area = BOARD.area(it.area), leader = area && area.owner, manual = !!(it.owner && it.owner.source === 'manual'), id = 'own-q-' + q.ID;
+    box.append(el('label', { for: id, class: 'sr-only', text: 'Responsable interno de ' + q.ID }),
+      BOARD.select({ id, 'data-item-owner': key, onchange: e => BOARD.act({ action: 'set-item-owner', itemKey: key, actorId: e.target.value || null }) },
+        manual ? it.owner : null, area ? area.teamAreaId : '', 'Líder del área: ' + (leader ? leader.name : 'sin asignar')),
+      el('div', { class: 'row owner-meta' },
+        it.owner ? el('strong', { text: it.owner.name }) : el('span', { class: 'sub', text: 'Sin responsable' }),
+        it.owner ? pill(manual ? 'warning' : 'neutral', manual ? 'cambiado' : 'líder del área') : null,
+        BOARD.flags(it.owner),
+        manual && BOARD.canEdit() ? el('button', { class: 'btn btn-ghost btn-sm', type: 'button', 'data-owner-reset': key, text: 'Volver al líder',
+          onclick: () => BOARD.act({ action: 'set-item-owner', itemKey: key, actorId: null }) }) : null));
+    return box;
+  }
+  function qcard(q) {
+    const blk = isBlocking(q), open = isOpen(q), a = QA[q.ID];
+    return el('div', { class: 'card qcard' + (blk ? ' blk' : '') },
+      el('div', { class: 'head' }, el('strong', { text: q.ID + ' · ' + q['Categoria'] }),
+        el('span', { class: 'row' }, pill(blk ? 'critical' : 'neutral', prioOf(q)), pill(open ? 'warning' : 'good', q['Estado'] || 'Abierta'))),
+      el('div', { class: 'chips' }, el('span', { class: 'chip', title: a ? 'Propuesto IA: ' + a.why : '', text: areaName(areaOf(q)) })),
+      el('div', { class: 'q', text: q['Pregunta o supuesto'] }),
+      el('dl', { class: 'kv' },
+        el('dt', { text: 'Recomendación' }), el('dd', { text: q['Recomendacion IA'] }),
+        el('dt', { text: 'Si sale mal' }), el('dd', { text: q['Impacto si se decide mal'] }),
+        el('dt', { text: 'Responde' }), el('dd', { text: q['Para quien'] }),
+        el('dt', { text: 'Decisión' }), el('dd', { text: q['Respuesta / decision'] || '—' })),
+      ownerBlock(q));
+  }
+  function renderMatrix() {
+    const base = S.questions.filter(q => match(q, 'area') && match(q, 'prio'));
+    const rows = areaCodes.map(c => {
+      const qs = base.filter(q => areaOf(q) === c);
+      return { c, b: qs.filter(isBlocking).length, n: qs.filter(q => !isBlocking(q)).length };
+    }).filter(r => r.b + r.n);
+    const cell = (r, prio, n) => el('td', {
+      class: 'num mcell' + (n ? '' : ' zero') + (fArea.value === r.c && fPrio.value === prio ? ' on' : ''),
+      tabindex: n ? '0' : null, role: n ? 'button' : null,
+      'aria-label': n ? areaName(r.c) + ', ' + prio + ': ' + n + ' preguntas. Filtrar' : null,
+      onclick: n ? () => { const same = fArea.value === r.c && fPrio.value === prio; fArea.value = same ? '*' : r.c; fPrio.value = same ? '*' : prio; render(); } : null,
+      onkeydown: n ? e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } : null
+    }, n ? (prio === 'Bloqueante' ? pill('critical', String(n)) : String(n)) : '·');
+    const tb = el('tbody', null, rows.map(r => el('tr', null,
+      el('th', { scope: 'row', class: 'rowh', text: areaName(r.c) }), cell(r, 'Bloqueante', r.b), cell(r, 'No bloqueante', r.n),
+      el('td', { class: 'num tot', text: String(r.b + r.n) }))));
+    const tb2 = rows.reduce((t, r) => [t[0] + r.b, t[1] + r.n], [0, 0]);
+    matrixBox.replaceChildren(rows.length ? el('table', { class: 't matrix' },
+      el('thead', null, el('tr', null, el('th', { text: 'Área' }), el('th', { class: 'num', text: 'Bloqueante' }), el('th', { class: 'num', text: 'No bloqueante' }), el('th', { class: 'num', text: 'Total' }))),
+      tb, el('tfoot', null, el('tr', null, el('th', { text: 'Total' }), el('td', { class: 'num', text: String(tb2[0]) }), el('td', { class: 'num', text: String(tb2[1]) }), el('td', { class: 'num', text: String(tb2[0] + tb2[1]) }))))
+      : el('div', { class: 'empty', text: 'Sin preguntas para este filtro.' }));
+  }
+  function render() {
+    renderMatrix();
+    const rows = S.questions.filter(q => match(q)).sort((x, y) => (isBlocking(y) - isBlocking(x)) || x.ID.localeCompare(y.ID));
+    countLbl.textContent = rows.length + ' de ' + S.questions.length + ' preguntas · ' + rows.filter(isBlocking).length + ' bloqueantes';
+    list.replaceChildren();
+    if (!rows.length) { list.append(el('div', { class: 'empty', text: 'Sin preguntas para este filtro.' })); return; }
+    if (!fGroup.checked) { list.append(el('div', { class: 'grid g3' }, rows.map(qcard))); return; }
+    for (const c of areaCodes) {
+      const qs = rows.filter(q => areaOf(q) === c);
+      if (!qs.length) continue;
+      const nb = qs.filter(isBlocking).length;
+      list.append(el('div', { class: 'agroup' },
+        el('h3', { class: 'row' }, el('span', { text: areaName(c) }), el('span', { class: 'sub small', text: qs.length + ' pregunta' + (qs.length > 1 ? 's' : '') }), nb ? pill('critical', nb + ' bloqueante' + (nb > 1 ? 's' : '')) : null),
+        el('div', { class: 'grid g3' }, qs.map(qcard))));
+    }
+  }
+  selects.forEach(x => x.addEventListener('change', render)); fText.addEventListener('input', render); fGroup.addEventListener('change', render);
+  const clear = el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Limpiar filtros',
+    onclick: () => { selects.forEach(x => { x.value = '*'; }); fText.value = ''; render(); } });
+  p.append(el('div', { class: 'callout' },
+    el('strong', { text: blockOpen.length + ' preguntas bloquean el desarrollo. ' }),
+    TX.blockNote || 'Mientras sigan abiertas, el alcance y la cotización llevan más contingencia.'));
+  p.append(el('div', { class: 'grid g2' },
+    el('div', { class: 'card' }, el('h2', { text: 'Preguntas por área y prioridad' }),
+      el('div', { class: 'sub small', style: 'margin-bottom:8px', text: 'Haz clic en una cifra para filtrar. El área es una propuesta de IA (sección 17 del expediente); el PO puede cambiarla.' }), matrixBox),
+    el('div', { class: 'card' }, el('h2', { text: 'Cómo leer esta vista' }),
+      el('ul', { class: 'plain' },
+        el('li', null, el('strong', { text: 'Área: ' }), 'equipo interno que da seguimiento y absorbe el impacto (mismas áreas de la Fase 6).'),
+        el('li', null, el('strong', { text: 'Prioridad: ' }), 'Bloqueante si impide cerrar contratos o arrancar desarrollo; No bloqueante si se puede resolver en paralelo.'),
+        el('li', null, el('strong', { text: 'Responde: ' }), 'quién del cliente o del PO tiene la respuesta.'),
+        el('li', null, el('strong', { text: 'Responsable interno: ' }), 'persona de MobilityApps que da seguimiento. Por defecto es el líder del área elegido en Tareas; los asignadores lo pueden cambiar y volver al líder. Se guarda en Onboarding V4.')))));
+  p.append(BOARD.status());
+  p.append(el('div', { class: 'filters' }, fArea, fPrio, fCat, fState, fWho, fOwner, fText,
+    el('label', { class: 'row' }, fGroup, 'Agrupar por área'), clear, countLbl));
+  p.append(list);
+  ownerOptions();
+  render();
+  BOARD.on(() => { ownerOptions(); render(); });
+})();
+
+/* ---------- TAREAS (FASE 6) ---------- */
+(function () {
+  const p = document.getElementById('p-tareas');
+  const phases = Object.keys(DATA.phaseNames);
+  const areaKeys = Object.keys(DATA.areas).sort((a, b) => leaves.filter(w => w.area === b).length - leaves.filter(w => w.area === a).length);
+  const tip = document.getElementById('tip');
+
+  if (!CLIENT) p.append(BOARD.status());
+  p.append(el('div', { class: 'grid g6' },
+    tile('Subtareas validadas', validated, leaves.length, 'Estado: Pendiente → Validada / Ajustar / Descartada'),
+    CLIENT ? null : liveNode(() => personTile('Con persona asignada', 'Toman la persona elegida para su área')),
+    CLIENT ? null : tile('Con horas registradas', withHours.length, leaves.length, 'Horas manuales; luego calculadora de contexto'),
+    CLIENT ? null : tile('Horas totales', hoursTotal.toLocaleString('es') + ' h', null, 'Suma de horas manuales registradas'),
+    tile('Tareas padre', DATA.wbs.length - leaves.length, null, 'Agrupan las ' + leaves.length + ' subtareas')));
+
+  // Responsables por área: la persona elegida atiende todas las tareas y subtareas del área.
+  const areaHolder = el('div');
+  function renderAreas() {
+    if (!BOARD.view) return areaHolder.replaceChildren(el('div', { class: 'empty', text: BOARD.pending() }));
+    const rows = BOARD.view.areas.map(a => {
+      const id = 'own-area-' + a.code, ws = DATA.wbs.filter(w => w.area === a.code);
+      return el('tr', { 'data-area': a.code },
+        el('th', { scope: 'row', class: 'rowh', text: DATA.areas[a.code] || a.label }),
+        el('td', null, a.teamAreaName || pill('serious', 'Área no encontrada en Equipo')),
+        el('td', null, el('label', { for: id, class: 'sr-only', text: 'Persona responsable de ' + (DATA.areas[a.code] || a.label) }),
+          BOARD.select({ id, 'data-area-owner': a.code, onchange: e => BOARD.act({ action: 'set-area-owner', areaCode: a.code, actorId: e.target.value || null }) },
+            a.owner, a.teamAreaId, 'Sin asignar'), ' ', BOARD.flags(a.owner)),
+        el('td', { class: 'num', text: String(ws.filter(w => !w.leaf).length) }),
+        el('td', { class: 'num', text: String(ws.filter(w => w.leaf).length) }),
+        el('td', { class: 'small', text: a.lastChange ? a.lastChange.actorName + ' · ' + BOARD.when(a.lastChange.at) : '—' }));
+    });
+    areaHolder.replaceChildren(el('div', { class: 'tscroll' }, el('table', { class: 't', 'data-board-areas': '' },
+      el('thead', null, el('tr', null, ['Área', 'Área de Equipo', 'Persona', 'Tareas', 'Subtareas', 'Último cambio'].map((h, i) => el('th', { class: i === 3 || i === 4 ? 'num' : null, text: h })))),
+      el('tbody', null, rows))));
+  }
+  if (!CLIENT) p.append(el('div', { class: 'card' }, el('h2', { text: 'Responsables por área' }),
+    el('div', { class: 'sub small', style: 'margin-bottom:8px', text: 'La persona elegida atiende todas las tareas y subtareas del área y, por defecto, sus preguntas en Bloqueantes. Se guarda en Onboarding V4 y la ven todos.' }),
+    areaHolder));
+  renderAreas();
+
+  // heatmap
+  const bin = n => n <= 0 ? -1 : n <= 2 ? 0 : n <= 4 ? 1 : n <= 7 ? 2 : n <= 10 ? 3 : 4;
+  const heat = el('table', { class: 'heat' });
+  heat.append(el('thead', null, el('tr', null, el('th', { class: 'rowh', text: 'Área' }),
+    phases.map(f => el('th', { title: DATA.phaseNames[f] }, f, el('div', { class: 'small', style: 'font-weight:400', text: DATA.phaseNames[f] }))),
+    el('th', { text: 'Total' }))));
+  const tb = el('tbody');
+  for (const a of areaKeys) {
+    const tr = el('tr', null, el('th', { class: 'rowh', text: DATA.areas[a] }));
+    for (const f of phases) {
+      const n = leaves.filter(w => w.area === a && w.phase === f).length, b = bin(n);
+      if (b < 0) { tr.append(el('td', { class: 'zero', text: '—', 'aria-label': DATA.areas[a] + ' ' + f + ': sin subtareas' })); continue; }
+      const td = el('td', { class: 'cell', tabindex: 0, role: 'button', text: n,
+        style: 'background:var(--seq-' + b + ');color:var(--seq-ink-' + b + ')',
+        'aria-label': DATA.areas[a] + ', ' + f + ' ' + DATA.phaseNames[f] + ': ' + n + ' subtareas. Activar para filtrar la tabla.' });
+      const show = (x, y) => {
+        tip.replaceChildren(el('strong', { text: n + ' subtareas' }), el('div', { text: DATA.areas[a] + ' · ' + f + ' ' + DATA.phaseNames[f] }),
+          el('div', { class: 'sub', text: 'Clic para filtrar la tabla' }));
+        tip.style.display = 'block'; tip.style.left = Math.min(x + 14, innerWidth - 280) + 'px'; tip.style.top = (y + 14) + 'px';
+      };
+      td.addEventListener('pointermove', e => show(e.clientX, e.clientY));
+      td.addEventListener('pointerleave', () => tip.style.display = 'none');
+      td.addEventListener('focus', () => { const r = td.getBoundingClientRect(); show(r.right, r.top); });
+      td.addEventListener('blur', () => tip.style.display = 'none');
+      const go = () => { fPhase.value = f; fArea.value = a; renderWbs(); wbsCard.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      td.addEventListener('click', go);
+      td.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      tr.append(td);
+    }
+    tr.append(el('td', { class: 'tot', text: leaves.filter(w => w.area === a).length }));
+    tb.append(tr);
+  }
+  tb.append(el('tr', { class: 'totrow' }, el('th', { class: 'rowh', text: 'Total' }),
+    phases.map(f => el('td', { class: 'tot', text: leaves.filter(w => w.phase === f).length })), el('td', { class: 'tot', text: leaves.length })));
+  heat.append(tb);
+  const scale = el('div', { class: 'legend-scale' }, el('span', { style: 'margin-right:8px', text: 'Subtareas por celda' }),
+    el('div', null, el('div', { class: 'row', style: 'gap:2px' }, [0, 1, 2, 3, 4].map(i => el('span', { class: 'sw', style: 'background:var(--seq-' + i + ')' }))),
+      el('div', { class: 'lbls' }, ['1–2', '3–4', '5–7', '8–10', '11+'].map(t => el('span', { text: t })))));
+  p.append(el('div', { class: 'card' }, el('h2', { text: 'Subtareas por área y fase' }),
+    el('div', { class: 'sub small', style: 'margin-bottom:10px', text: TX.heatNote || 'Haz clic en una celda para ver sus subtareas.' }),
+    heat, scale));
+
+  // filters + WBS table
+  const fPhase = el('select', { 'aria-label': 'Fase' }, el('option', { value: '', text: 'Todas las fases' }), phases.map(f => el('option', { value: f, text: f + ' ' + DATA.phaseNames[f] })));
+  const fArea = el('select', { 'aria-label': 'Área' }, el('option', { value: '', text: 'Todas las áreas' }), areaKeys.map(a => el('option', { value: a, text: DATA.areas[a] })));
+  const fVal = el('select', { 'aria-label': 'Validación' }, el('option', { value: '', text: 'Toda validación' }), ['Pendiente', 'Validada', 'Ajustar', 'Descartada'].map(v => el('option', { value: v, text: v })));
+  // Persona (D-03): personas con subtareas en el tablero, más «Sin asignar».
+  const fPerson = el('select', { 'aria-label': 'Persona', 'data-wbs-person': '' });
+  function personOptions() {
+    const keep = fPerson.value, seen = new Map();
+    for (const w of leaves) { const o = BOARD.taskOwner(w.id); if (o) seen.set(o.actorId, o.name); }
+    fPerson.replaceChildren(el('option', { value: '', text: 'Toda persona' }), el('option', { value: '-', text: 'Sin asignar' }),
+      ...[...seen].sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([id, name]) => el('option', { value: id, text: name })));
+    fPerson.value = keep === '' || keep === '-' || seen.has(keep) ? keep : '';
+    fPerson.disabled = !BOARD.view;
+  }
+  const fText = el('input', { type: 'search', placeholder: 'Buscar ID, tarea, dependencia o persona…', 'aria-label': 'Buscar' });
+  const counter = el('span', { class: 'sub small' });
+  const holder = el('div');
+  const clearBtn = el('button', { class: 'btn', type: 'button', text: 'Limpiar', onclick: () => { fPhase.value = fArea.value = fVal.value = fPerson.value = fText.value = ''; renderWbs(); } });
+  function renderWbs() {
+    const q = norm(fText.value);
+    const ownerName = w => { const o = BOARD.taskOwner(w.id); return o ? o.name : ''; };
+    const match = w => (!fPhase.value || w.phase === fPhase.value) && (!fArea.value || w.area === fArea.value)
+      && (!fVal.value || norm(w.validation) === norm(fVal.value)) && (!q || norm(w.id + ' ' + w.task + ' ' + w.dep + ' ' + ownerName(w)).includes(q))
+      && (!fPerson.value || !BOARD.view || (fPerson.value === '-' ? !BOARD.taskOwner(w.id) : (BOARD.taskOwner(w.id) || {}).actorId === fPerson.value));
+    const hitLeaves = new Set(leaves.filter(match).map(w => w.id));
+    const rows = DATA.wbs.filter(w => w.leaf ? hitLeaves.has(w.id) : DATA.wbs.some(c => c.leaf && c.id.startsWith(w.id + '.') && hitLeaves.has(c.id)));
+    counter.textContent = hitLeaves.size + ' de ' + leaves.length + ' subtareas';
+    holder.replaceChildren(table(rows, [
+      { label: 'ID', cls: 'id', render: r => r.id },
+      { label: 'Tarea / subtarea', render: r => r.parent ? el('span', { class: 'indent', text: r.task }) : r.task },
+      { label: 'Área', render: r => DATA.areas[r.area] },
+      { label: 'Depende de', render: r => r.dep === '—' ? '' : r.dep },
+      CLIENT ? null : { label: 'Persona', render: r => {
+        if (!r.leaf) return '';
+        if (!BOARD.view) return el('span', { class: 'sub', text: '—' });
+        const o = BOARD.taskOwner(r.id);
+        return o ? el('span', null, o.name, ' ', BOARD.flags(o)) : el('span', { class: 'sub', text: 'sin asignar' });
+      } },
+      { label: 'Validación', render: r => pill(poKind(r.validation), r.validation) },
+      CLIENT ? null : { label: 'Horas', num: true, render: r => r.hours || (r.leaf ? '—' : '') },
+    ].filter(Boolean), { scroll: true, rowClass: r => r.leaf && r.parent ? null : 'parent', empty: 'Ninguna subtarea coincide con el filtro.' }));
+  }
+  for (const c of [fPhase, fArea, fVal, fPerson]) c.addEventListener('change', renderWbs);
+  fText.addEventListener('input', renderWbs);
+  const wbsCard = el('div', { class: 'card' }, el('h2', { text: 'Desglose de tareas (WBS)' }),
+    el('div', { class: 'filters', style: 'margin-top:10px' }, fPhase, fArea, fVal, CLIENT ? null : fPerson, fText, clearBtn, counter), holder);
+  p.append(wbsCard);
+  personOptions();
+  renderWbs();
+  BOARD.on(() => { renderAreas(); personOptions(); renderWbs(); });
+
+  const f6 = DATA.fase6;
+  if (!CLIENT) p.append(el('div', null,
+    el('div', { class: 'card' }, el('h2', { text: 'Planeación por fase' }),
+      el('div', { class: 'sub small', style: 'margin-bottom:8px', text: 'Se llena cuando todas las subtareas de la fase están validadas, asignadas y con horas.' }),
+      table(f6.planning, [{ key: 'Fase', label: 'Fase' },
+        { label: 'Horas', num: true, render: r => /pendiente/i.test(r['Horas totales (suma manual)']) ? '—' : r['Horas totales (suma manual)'] },
+        { label: 'Fechas', render: r => /pendiente/i.test(r['Fecha inicio']) ? '—' : r['Fecha inicio'] + ' → ' + r['Fecha fin'] },
+        { key: 'Hito de salida', label: 'Hito de salida' },
+        { label: 'PO', render: r => pill(poKind(r['Aprobada por PO']), r['Aprobada por PO']) }]),
+      el('h3', { style: 'margin-top:14px', text: 'Gate de la Fase 6' }),
+      el('ul', { class: 'plain', style: 'list-style:none;padding:0' }, f6.gate.map(g => el('li', { class: 'row', style: 'flex-wrap:nowrap;align-items:flex-start' },
+        pill(g.done ? 'good' : 'warning', ''), el('span', { text: g.text })))))));
+})();
+
+/* ---------- CALIDAD ---------- */
+(function () {
+  const p = document.getElementById('p-calidad');
+  const cov = Object.fromEntries(S.coverage.filter(c => /^AC-/.test(c.AC)).map(c => [c.AC, c]));
+  const testByEsc = Object.fromEntries(S.tests.map(t => [t['Escenario'], t['Prueba automatizada prevista']]));
+  const gap = S.coverage.find(c => /hueco/i.test(c['Estado'] || ''));
+  p.append(el('div', { class: 'grid g6' },
+    tile('Criterios aceptados', acAccepted, S.ac.length, 'Todos propuestos por IA'),
+    tile('Escenarios aceptados', escAccepted, S.esc.length, TX.escNote || 'Propuestos por IA; los acepta el PO'),
+    tile('Datos de prueba validados', S.ds.filter(d => poKind(d['Validado PO']) === 'good').length, S.ds.length, 'Simulados por IA, sin datos reales'),
+    tile('Pares TDD definidos', DATA.tdd.filter(t => /-test$/.test(t.ID)).length, null, TX.tddNote || 'RED → GREEN por comportamiento')));
+  if (gap) p.append(el('div', { class: 'callout info', style: 'margin-top:12px' }, el('strong', { text: 'Hueco declarado: ' }), gap.AC));
+  p.append(el('div', { class: 'card' }, el('h2', { text: 'Criterios de aceptación' }),
+    table(S.ac, [
+      { label: 'ID', cls: 'id', render: r => r.ID },
+      { label: 'Criterio (Dado / Cuando / Entonces)', render: r => r['Criterio (Dado / Cuando / Entonces)'] },
+      { key: 'Tipo', label: 'Tipo' },
+      { label: 'Escenarios', render: r => (cov[r.ID] || {})['Escenarios'] || '—' },
+      { label: 'Prueba automatizada', render: r => { const e = ((cov[r.ID] || {})['Escenarios'] || '').split(',')[0].trim(); return el('code', { class: 'small', text: testByEsc[e] || '—' }); } },
+      { label: 'Estado PO', render: r => pill(poKind(r['Estado PO']), r['Estado PO']) },
+    ], { scroll: true })));
+  p.append(el('div', { class: 'card' }, el('h2', { text: 'Escenarios de prueba' }),
+    table(S.esc, [
+      { label: 'ID', cls: 'id', render: r => r.ID }, { key: 'AC cubiertos', label: 'AC' }, { key: 'Tipo', label: 'Tipo' },
+      { key: 'Resultado esperado', label: 'Resultado esperado' }, { key: 'Datos', label: 'Datos' }, { key: 'Nivel de prueba', label: 'Nivel' },
+      { label: 'Estado PO', render: r => pill(poKind(r['Estado PO']), r['Estado PO']) },
+    ], { scroll: true })));
+  p.append(el('div', { class: 'grid g2' },
+    el('div', { class: 'card' }, el('h2', { text: 'Datos de prueba (simulados)' }),
+      table(S.ds, [{ label: 'ID', cls: 'id', render: r => r.ID }, { key: 'Descripcion', label: 'Descripción' }, { key: 'Registros', label: 'Reg.', num: true },
+        { label: 'Validado PO', render: r => pill(poKind(r['Validado PO']), r['Validado PO']) }])),
+    el('div', { class: 'card' }, el('h2', { text: 'Pares TDD (RED → GREEN)' }),
+      table(DATA.tdd, [{ label: 'ID', cls: 'id', render: r => r.ID }, { key: 'AC / REQ', label: 'AC / REQ' }, { key: 'Tarea', label: 'Tarea' }], { scroll: true }))));
+})();
+
+/* ---------- FASES ---------- */
+(function () {
+  const p = document.getElementById('p-fases');
+  const plan = Object.fromEntries(DATA.fase6.planning.map(r => [r['Fase'].split(' ')[0], r]));
+  const cards = el('div', { class: 'grid g3' });
+  for (const ph of DATA.phases) {
+    const key = (ph['Fase'].match(/^F\d/) || [''])[0];
+    const ls = leaves.filter(w => w.phase === key);
+    const byArea = Object.keys(DATA.areas).map(a => [DATA.areas[a], ls.filter(w => w.area === a).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+    const pr = plan[key];
+    cards.append(el('div', { class: 'card' },
+      el('div', { class: 'row', style: 'justify-content:space-between' }, el('h2', { text: ph['Fase'] }),
+        key ? pill(ls.length && ls.every(w => poKind(w.validation) === 'good') ? 'good' : 'warning', ls.filter(w => poKind(w.validation) === 'good').length + '/' + ls.length + ' validadas') : pill('neutral', 'Transversal')),
+      el('p', { class: 'sub', text: ph['Contenido'] }),
+      el('dl', { class: 'kv' },
+        el('dt', { text: 'REQ' }), el('dd', { text: ph['REQ cubiertos'] }),
+        el('dt', { text: 'Salida' }), el('dd', { text: ph['Salida'] }),
+        key ? [el('dt', { text: 'Subtareas' }), el('dd', { text: ls.length + ' · ' + byArea.map(([a, n]) => a + ' ' + n).join(', ') })] : null,
+        pr && !CLIENT ? [el('dt', { text: 'Horas' }), el('dd', { text: /pendiente/i.test(pr['Horas totales (suma manual)']) ? 'Sin planear' : pr['Horas totales (suma manual)'] })] : null)));
+  }
+  p.append(el('div', { class: 'callout info', style: 'margin-bottom:12px' },
+    TX.phasesNote || 'Fases propuestas; cada fase refina sus historias antes de implementar.'));
+  p.append(cards);
+})();
+
+/* ---------- REGLAS ---------- */
+(function () {
+  const p = document.getElementById('p-reglas');
+  p.append(el('div', { class: 'card' }, el('h2', { text: 'Reglas de negocio' }),
+    table(S.rules, [{ label: 'ID', cls: 'id', render: r => r.ID }, { key: 'Regla', label: 'Regla' }, { key: 'Fuente', label: 'Fuente' }, { key: 'Ejemplo', label: 'Ejemplo' }], { scroll: true })));
+  p.append(el('div', { class: 'grid g2' },
+    el('div', { class: 'card' }, el('h2', { text: 'Roles' }),
+      table(S.roles, [{ key: 'Rol', label: 'Rol' }, { key: 'Que puede hacer', label: 'Puede' }, { key: 'Que no puede hacer', label: 'No puede' }], { scroll: true })),
+    el('div', { class: 'card' }, el('h2', { text: 'Requisitos no funcionales' }),
+      table(S.nfr, [{ label: 'ID', cls: 'id', render: r => r.ID }, { key: 'Atributo', label: 'Atributo' }, { key: 'Requisito medible', label: 'Requisito medible' }], { scroll: true }))));
+  p.append(el('div', { class: 'card' }, el('h2', { text: 'Dependencias y riesgos' }),
+    table(S.risks, [
+      { label: 'Tipo', render: r => pill(/riesgo/i.test(r['Tipo']) ? 'serious' : 'neutral', r['Tipo']) },
+      { key: 'Descripcion', label: 'Descripción' }, { key: 'Mitigacion', label: 'Mitigación' }, { key: 'Responsable', label: 'Responsable' }])));
+})();
+
+/* ---------- DOCUMENTO DE REQUERIMIENTOS (plantilla marca blanca v1.1) ---------- */
+(function () {
+  const p = document.getElementById('p-documento'), D = DATA.doc || {};
+  const thead = cols => el('thead', null, el('tr', null, cols.map(c => el('th', { text: c }))));
+  const dtable = (attr, cols, rows) => el('table', { class: 'dt', 'data-doc': attr }, thead(cols),
+    el('tbody', null, rows.map(r => el('tr', null, r.map(c => el('td', null, c == null || c === '' ? '—' : c))))));
+  const sec = (k, t) => el('h3', null, el('span', { class: 'k', text: k + '.' }), ' ' + t);
+  const openBlocking = S.questions.filter(q => isBlocking(q) && isOpen(q));
+  const steps = [];
+  S.flow.main.forEach((t, i) => {
+    if (i) steps.push(el('div', { class: 'flow-arrow', 'aria-hidden': 'true', text: '→' }));
+    steps.push(el('div', { class: 'flow-step' }, el('div', { class: 'n', text: 'Paso ' + (i + 1) }), t));
+  });
+  const printDoc = () => { document.body.dataset.print = 'doc'; try { window.print(); } finally { delete document.body.dataset.print; } };
+  p.append(el('div', { class: 'doc-actions', 'data-doc-actions': '' },
+    el('button', { class: 'btn btn-primary', type: 'button', 'data-doc-print': '', text: 'Imprimir / Guardar como PDF', onclick: printDoc }),
+    D.pdf ? el('a', { class: 'btn btn-ghost', href: D.pdf, download: '', 'data-doc-pdf': '', text: '⤓ Descargar PDF del documento' }) : null,
+    el('span', { class: 'sub small', text: TX.docNote || 'Formato: plantilla marca blanca de documento de requerimientos v1.1.' })));
+  /* Versionado del documento (FTD 2026-12-03-sfa-doc-versionado): la versión sale de la
+     sección 23 del expediente vía doc-versions.json; el PDF de cada versión anterior queda en versions/. */
+  const DV = DATA.docVersions;
+  if (DV) {
+    const vmeta = el('div', { class: 'doc-vmeta', 'data-doc-actions': '' },
+      el('span', { class: 'chip', 'data-doc-version': '', text: 'Documento ' + DV.current.version + ' · ' + DV.current.fecha + ' · Plantilla ' + DV.template }));
+    const hist = el('details', { class: 'doc-versions', 'data-doc-versions': '' },
+      el('summary', { text: 'Versiones (' + DV.versions.length + ')' }));
+    DV.versions.slice().reverse().forEach(v => hist.append(el('div', { 'data-doc-vrow': '' },
+      el('b', { text: v.version }), ' · ' + v.fecha + ' · ' + [v.cambio, v.motivo].filter(Boolean).join(': ') + ' · ',
+      v.docHash && !v.pdf ? el('a', { href: D.pdf, download: '', text: 'PDF (vigente)' })
+        : v.pdf ? el('a', { href: v.pdf, download: '', text: 'PDF archivado' })
+          : el('span', { class: 'sub small', text: 'sin PDF archivado (anterior al versionado)' }))));
+    vmeta.append(hist);
+    p.append(vmeta);
+    const slot = el('div', { class: 'doc-v4-banner', 'data-doc-actions': '', 'data-doc-v4-banner': '', role: 'status', 'aria-live': 'polite' });
+    slot.hidden = true;
+    p.append(slot);
+    /* Novedades del caso en Onboarding V4: compara el digest sellado al emitir la versión
+       vigente contra el estado vivo del caso, con la sesión SSO del usuario (patrón ADR-012).
+       Sin sesión, sin caso vinculado o sin red: silencio, el documento sigue siendo válido. */
+    (async () => {
+      const seal = DV.current.v4, c = DATA.v4Case;
+      const done = () => { slot.dataset.checked = '1'; };
+      if (!seal || !c || !window.crypto || !crypto.subtle) return done();
+      try {
+        const [cRes, xRes] = await Promise.all([
+          fetch(c.api + '/cases/' + c.id, { headers: { accept: 'application/json' } }),
+          fetch(c.api + '/cases/' + c.id + '/context', { headers: { accept: 'application/json' } })]);
+        if (!cRes.ok || !xRes.ok) return done();
+        const cv = await cRes.json(), ctx = await xRes.json(), k = cv['case'] || {};
+        const open = ((k.functional || {}).questions || []).filter(q => !String(q.answer || '').trim()).map(q => q.id);
+        const items = (ctx.sources || []).filter(s => (s.kind === 'file' || s.kind === 'url') && s.selected && !s.retired)
+          .map(s => s.id + '@' + s.version + ':' + s.contentHash).sort();
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(items.join('\n')));
+        const ctxHash = 'sha256:' + [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+        const news = [];
+        if (typeof k.functionalVersion === 'number' && typeof seal.functionalVersion === 'number' && k.functionalVersion > seal.functionalVersion)
+          news.push('la versión funcional pasó de ' + seal.functionalVersion + ' a ' + k.functionalVersion);
+        const answered = (seal.openQuestions || []).filter(id => !open.includes(id));
+        if (answered.length) news.push(answered.length + ' pregunta(s) respondida(s): ' + answered.join(', '));
+        const added = open.filter(id => !(seal.openQuestions || []).includes(id));
+        if (added.length) news.push(added.length + ' pregunta(s) nueva(s): ' + added.join(', '));
+        if (seal.contextHash && ctxHash !== seal.contextHash) news.push('el contexto del caso se actualizó');
+        if (news.length) {
+          slot.append(el('b', { text: 'El caso en Onboarding V4 tiene novedades desde la versión ' + DV.current.version + ' del documento: ' }),
+            news.join('; ') + '. ',
+            el('a', { href: c.url, target: '_blank', rel: 'noopener', text: 'Abrir el caso en V4' }),
+            ' y, tras validar los cambios en el expediente (sección 23), emitir la versión nueva con build.py.');
+          slot.hidden = false;
+        }
+        done();
+      } catch (err) { done(); }
+    })();
+  }
+  p.append(el('article', { class: 'reqdoc', 'aria-label': 'Documento de requerimientos' },
+    el('div', { class: 'doc-head', 'data-doc-header': '', text: (D.header || S.title) }),
+    el('h2', { text: 'I. Especificación Funcional' }),
+    el('table', { class: 'dt' }, thead(['ID', 'Rol (dentro de la aplicación)', 'Épica', 'Nombre']),
+      el('tbody', null,
+        el('tr', null, el('td', { 'data-doc': 'id', text: S.id }), el('td', { 'data-doc': 'rol', text: S.role }),
+          el('td', { 'data-doc': 'epica' }, el('ul', null, S.epics.map(e => el('li', { text: e })))), el('td', { 'data-doc': 'nombre', text: S.title })),
+        el('tr', null, el('th', { colspan: 4, text: 'Historia' })),
+        el('tr', null, el('td', { colspan: 4, 'data-doc': 'historia', text: S.statement })))),
+    dtable('criterios', ['ID', 'Criterios de Aceptación.'], S.ac.map(a => [a.ID, a['Criterio (Dado / Cuando / Entonces)']])),
+    sec('A', 'Diagrama de proceso de negocio'),
+    el('p', { class: 'note', text: TX.flowNote || 'Flujo horizontal del proceso principal.' }),
+    el('div', { class: 'flow', 'data-doc': 'flujo' }, steps),
+    el('h4', { text: 'Flujos alternos y de error' }),
+    el('ul', { 'data-doc': 'flujo-alterno' }, S.flow.alt.map(t => el('li', { text: t }))),
+    sec('B', 'Dependencias y precondiciones'),
+    dtable('dependencias', ['Tipo', 'Descripción', 'Mitigación / recomendación', 'Responsable'],
+      S.risks.filter(r => /^dependencia/i.test(r['Tipo'])).map(r => [r['Tipo'], r['Descripcion'], r['Mitigacion'], r['Responsable']])
+        .concat(openBlocking.map(q => ['Bloqueante (pregunta abierta ' + q.ID + ')', q['Pregunta o supuesto'], q['Recomendacion IA'], q['Para quien']]))),
+    sec('C', 'Reglas de negocio'),
+    el('ol', { 'data-doc': 'reglas' }, S.rules.map(r => el('li', null, el('strong', { text: r.ID + '. ' }), r['Regla']))),
+    sec('D', 'Maquetas y Prototipos'),
+    el('p', null, S.designNote || ('Estado del diseño: ' + S.design + '.')),
+    dtable('maquetas', ['Pantalla / componente', 'Existe en el diseño', 'Observaciones'],
+      S.designScreens.map(d => [d['Pantalla / componente'], d['Existe en el diseno'], d['Observaciones']])),
+    el('h2', { text: 'II. Especificación Técnica' }),
+    sec('A', 'Consideraciones de Diseño de solución'),
+    el('ul', null, (D.layers || []).map(t => el('li', { text: t }))),
+    dtable('integraciones', ['Elemento', 'Tipo', 'Cambio esperado', 'Responsable'],
+      S.integrations.map(r => [r['Elemento'], r['Tipo'], r['Cambio esperado'], r['Responsable']])),
+    sec('B', 'Descripción de la estructura de datos'),
+    el('p', { class: 'note', text: 'Propuesto IA: campos que exigen las reglas de negocio del expediente. Tipos, tamaños y el modelo completo se confirman en CP3.' }),
+    dtable('datos', ['Campo', 'Tipo', 'Obligatorio', 'Descripción', 'Tamaño', 'Observaciones'],
+      (D.fields || []).map(f => [f.field, f.type, f.required, f.description, 'Por definir (CP3)', 'Propuesto IA · ' + f.rule])),
+    el('h2', { text: 'III. Control documental' }),
+    sec('A', 'Firmas de aceptación de diseño de requerimiento.'),
+    el('table', { class: 'dt', 'data-doc': 'firmas' }, thead(['Nombre', 'RACI', 'Fecha y Firma']),
+      el('tbody', null, (D.raci || []).map(r => el('tr', null, el('td', { text: r.who }), el('td', { text: r.role }), el('td', { class: 'sign' }))))),
+    sec('B', 'Control de versiones'),
+    dtable('versiones', ['Versión', 'Fecha', 'Realizado por', 'Resumen de cambio con respecto a versión anterior'],
+      S.revisions.map(r => [r['Version'], r['Fecha'], '—', [r['Cambio'], r['Motivo']].filter(Boolean).join(': ')]))));
+})();
+
+/* ---------- footer, theme, initial tab ---------- */
+document.getElementById('foot').append(
+  el('div', { class: 'by', text: 'MobilityApps · Reporte de descubrimiento · iamobilityappsinc.com' }),
+  el('div', { text: 'Generado ' + DATA.generated + (TX.genNote ? ' · ' + TX.genNote : '') }),
+  el('div', null, 'Fuentes: ', (DATA.sources || []).flatMap((s, i) => [i ? ', ' : '', el('code', { text: s })]),
+    TX.regenNote ? '. ' + TX.regenNote : ''));
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme === 'dark';
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+const start = location.hash.slice(1);
+// ?print=doc: modo impresión del documento (lo usa build.py para generar su PDF).
+if (new URLSearchParams(location.search).get('print') === 'doc') document.body.dataset.print = 'doc';
+if (CLIENT) {
+  for (const k of ['bloqueantes', 'reglas']) document.getElementById('p-' + k).remove();
+  const until = new Date(CLIENT.expiresAt).toLocaleDateString('es-MX', { timeZone: 'UTC', day: '2-digit', month: '2-digit', year: 'numeric' });
+  tabsEl.before(el('div', { class: 'callout info', 'data-client-banner': '', style: 'margin-top:16px',
+    text: 'Versión para el cliente · válida hasta el ' + until + ' · contenido «Propuesto IA» pendiente de aprobación.' }));
+}
+selectTab(TABS.some(t => t[0] === start) ? start : 'resumen');
+BOARD.load();
+</script>
+</body>
+</html>

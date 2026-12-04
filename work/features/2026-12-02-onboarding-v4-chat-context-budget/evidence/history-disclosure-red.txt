@@ -1,0 +1,92 @@
+✔ chat history keeps at most six recent complete turns without changing saved messages (0.880041ms)
+✔ chat history counts UTF8 and JSON escaping and retains the exact newest turn (0.217458ms)
+✔ chat history respects the exact serialized boundary without cutting a human instruction (0.078417ms)
+✔ an oversized latest turn produces an empty inference window instead of an older or truncated conversation (0.079667ms)
+✖ chat history excludes unanswered failed turns before, between and after complete exchanges (0.824625ms)
+▶ HTTP chat continues after a 32000-byte answer while the complete answer remains readable
+  ✖ HTTP inference discloses its reduced conversation window without modifying the durable context capture (0.262917ms)
+✖ HTTP chat continues after a 32000-byte answer while the complete answer remains readable (176.227ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.662375
+
+✖ failing tests:
+
+test at test/v4-chat-history-budget.test.js:49:1
+✖ chat history excludes unanswered failed turns before, between and after complete exchanges (0.824625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+
+    [
+      {
+  +     content: 'Primer intento sin respuesta',
+  +     role: 'user'
+  +   },
+  +   {
+        content: 'Pregunta 1: conserva la instrucción completa.',
+        role: 'user'
+      },
+      {
+        content: 'Respuesta 1',
+  ...
+      {
+  +     content: 'Intento intermedio fallido',
+  +     role: 'user'
+  +   },
+  +   {
+        content: 'Pregunta 2: conserva la instrucción completa.',
+        role: 'user'
+      },
+      {
+        content: 'Respuesta 2',
+        role: 'assistant'
+      },
+  +   {
+  +     content: 'Último intento fallido',
+  +     role: 'user'
+  +   }
+    ]
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:53:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { role: 'user', content: 'Primer intento sin respuesta' }, { role: 'user', content: 'Pregunta 1: conserva la instrucción completa.' }, { role: 'assistant', content: 'Respuesta 1' }, { role: 'user', content: 'Intento intermedio fallido' }, { role: 'user', content: 'Pregunta 2: conserva la instrucción completa.' }, { role: 'assistant', content: 'Respuesta 2' }, { role: 'user', content: 'Último intento fallido' } ],
+    expected: [ { role: 'user', content: 'Pregunta 1: conserva la instrucción completa.' }, { role: 'assistant', content: 'Respuesta 1' }, { role: 'user', content: 'Pregunta 2: conserva la instrucción completa.' }, { role: 'assistant', content: 'Respuesta 2' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-chat-history-budget.test.js:114:10
+✖ HTTP inference discloses its reduced conversation window without modifying the durable context capture (0.262917ms)
+  AssertionError [ERR_ASSERTION]: Omitting prior conversation must disclose partial context to the model.
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:115:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at TestContext.test (node:internal/test_runner/test:377:20)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/test/v4-chat-history-budget.test.js:114:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

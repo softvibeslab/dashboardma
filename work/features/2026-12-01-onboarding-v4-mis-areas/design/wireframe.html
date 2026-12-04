@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe — Onboarding de áreas, Mis áreas y propuesta del agente (datos sintéticos)</title>
+<style>
+  :root{
+    --surface:#ffffff; --border:#c9c9c2; --ink:#20211d; --muted:#6b6c64;
+    --select:#7a7f3a; --select-bg:#f0f1e4; --primary:#2a2b26; --danger:#8a3b2e;
+    --bg:#f6f6f2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px}
+  h1{font-size:18px} h2{font-size:15px;margin:0 0 4px}
+  .note{color:var(--muted);font-size:12px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start}
+  .frame{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+  .frame h2{border-bottom:1px solid var(--border);padding-bottom:8px}
+  .state{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 6px}
+  .modal{border:1px solid var(--border);border-radius:10px;padding:16px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .modal h3{margin:0 0 4px;font-size:16px}
+  .modal p{margin:0 0 12px;color:var(--muted)}
+  .areas{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+  .area{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+  .area.sel{border-color:var(--select);background:var(--select-bg)}
+  .area input{accent-color:var(--select)}
+  .primary-pick{border-top:1px dashed var(--border);padding-top:10px;margin-bottom:12px}
+  .primary-pick label{display:inline-flex;align-items:center;gap:6px;margin-right:12px}
+  .actions{display:flex;gap:10px;justify-content:flex-end}
+  button{font:inherit;border-radius:8px;padding:9px 14px;border:1px solid var(--border);background:var(--surface);cursor:default}
+  .btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .btn-ghost{color:var(--muted)}
+  .sidebar{width:260px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:10px;min-height:280px}
+  .nav{color:var(--muted)} .nav div{padding:6px 8px}
+  .identity{margin-top:auto;border:1px solid var(--border);border-radius:8px;padding:8px;display:flex;align-items:center;gap:10px;cursor:default}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--select-bg);color:var(--select);display:grid;place-items:center;font-weight:600}
+  .who b{display:block;font-size:13px}.who span{font-size:11px;color:var(--muted)}
+  .menu{border:1px solid var(--border);border-radius:8px;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.08);width:232px;margin-top:8px}
+  .menu header{padding:10px 12px;border-bottom:1px solid var(--border)}
+  .menu header b{display:block}.menu header span{font-size:12px;color:var(--muted)}
+  .menu .item{padding:10px 12px}
+  .menu .item.focus{background:var(--select-bg);color:var(--select)}
+  .menu .item.quiet{color:var(--muted);border-top:1px solid var(--border)}
+  .chatcard{border:1px solid var(--border);border-radius:8px;padding:12px}
+  .chatcard .tag{font-size:11px;color:var(--select);background:var(--select-bg);border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:8px}
+  .chatcard dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+  .chatcard dt{color:var(--muted)} .chatcard dd{margin:0}
+  .err{color:var(--danger);font-size:12px;margin:0 0 10px}
+  .ok{color:var(--select);font-size:12px;margin:0 0 10px}
+  .mobile{max-width:390px}
+</style>
+</head>
+<body>
+<h1>Onboarding de áreas · Mis áreas · propuesta del agente</h1>
+<p class="note">Wireframe estático con datos sintéticos (example.com). Tokens del wireframe aprobado de Equipo. Historia: work/stories/2026-12-01-onboarding-v4-mis-areas.md.</p>
+
+<div class="grid">
+
+  <section class="frame">
+    <h2>1 · Modal de bienvenida (primera sesión)</h2>
+    <div class="state">Estado: selección múltiple con principal</div>
+    <div class="modal" role="dialog" aria-labelledby="w1t">
+      <h3 id="w1t">Bienvenido, Ana Prueba</h3>
+      <p>Elige tus áreas para ver primero las preguntas y el trabajo que te tocan.</p>
+      <div class="areas">
+        <label class="area sel"><input type="checkbox" checked> Product</label>
+        <label class="area sel"><input type="checkbox" checked> Backend</label>
+        <label class="area"><input type="checkbox"> QA</label>
+      </div>
+      <div class="primary-pick">
+        <strong>Área principal</strong><br>
+        <label><input type="radio" name="p" checked> Product</label>
+        <label><input type="radio" name="p"> Backend</label>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost">Ahora no</button>
+        <button class="btn-primary">Guardar</button>
+      </div>
+    </div>
+    <div class="state">Estado: sin binding</div>
+    <div class="modal">
+      <h3>Bienvenido, Ana Prueba</h3>
+      <p class="err">Tu usuario aún no está vinculado al directorio del equipo. Pide acceso al coordinator para elegir tus áreas.</p>
+      <div class="actions"><button class="btn-primary">Entendido</button></div>
+    </div>
+    <div class="state">Estado: error al guardar / reintento</div>
+    <div class="modal">
+      <h3>Bienvenido, Ana Prueba</h3>
+      <p class="err">No se pudo guardar (la información cambió en otro lugar). Tu selección sigue aquí: revisa y vuelve a intentar.</p>
+      <div class="actions"><button class="btn-ghost">Ahora no</button><button class="btn-primary">Reintentar</button></div>
+    </div>
+  </section>
+
+  <section class="frame">
+    <h2>2 · Menú de identidad (sidebar)</h2>
+    <div class="state">Bloque actual → botón con menú</div>
+    <div class="sidebar">
+      <div class="nav"><div>Equipo</div><div>Mis casos</div><div>Expedientes</div></div>
+      <div class="identity" aria-expanded="true">
+        <div class="avatar">AP</div>
+        <div class="who"><b>Ana Prueba</b><span>Sesión interna</span></div>
+      </div>
+      <div class="menu" role="menu">
+        <header><b>Ana Prueba</b><span>ana.prueba@example.com</span></header>
+        <div class="item focus" role="menuitem">Mis áreas</div>
+        <div class="item quiet" role="menuitem">Cerrar sesión</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="frame">
+    <h2>3 · Editor "Mis áreas" (precargado)</h2>
+    <div class="state">Estado: éxito tras guardar</div>
+    <div class="modal">
+      <h3>Mis áreas</h3>
+      <p>Membresía actual: Product (principal), Backend.</p>
+      <div class="areas">
+        <label class="area sel"><input type="checkbox" checked> Product</label>
+        <label class="area"><input type="checkbox"> Backend</label>
+        <label class="area sel"><input type="checkbox" checked> QA</label>
+      </div>
+      <div class="primary-pick">
+        <strong>Área principal</strong><br>
+        <label><input type="radio" name="q" checked> Product</label>
+        <label><input type="radio" name="q"> QA</label>
+      </div>
+      <p class="ok">Guardado. Tus áreas ya se reflejan en V4.</p>
+      <div class="actions"><button class="btn-ghost">Cerrar</button><button class="btn-primary">Guardar</button></div>
+    </div>
+  </section>
+
+  <section class="frame">
+    <h2>4 · Propuesta del agente en el chat</h2>
+    <div class="state">Tarjeta de propuesta (patrón existente)</div>
+    <div class="chatcard">
+      <span class="tag">Propuesta · Mis áreas</span>
+      <dl>
+        <dt>Áreas</dt><dd>Product, QA</dd>
+        <dt>Principal</dt><dd>QA</dd>
+        <dt>Solicitado</dt><dd>«cámbiame a QA como principal»</dd>
+      </dl>
+      <div class="actions"><button class="btn-ghost">Descartar</button><button class="btn-primary">Aplicar</button></div>
+    </div>
+    <div class="state">Rechazo: tercero / área archivada</div>
+    <div class="chatcard">
+      <p class="err">Solo puedo proponer cambios de tus propias áreas. Para otras personas usa Equipo o pide apoyo al coordinator.</p>
+    </div>
+  </section>
+
+  <section class="frame mobile">
+    <h2>5 · Móvil 390px</h2>
+    <div class="state">Modal a ancho completo, sin desbordamiento; foco visible</div>
+    <div class="modal">
+      <h3>Bienvenido, Ana Prueba</h3>
+      <div class="areas">
+        <label class="area sel"><input type="checkbox" checked> Product</label>
+        <label class="area"><input type="checkbox"> Backend</label>
+        <label class="area"><input type="checkbox"> QA</label>
+      </div>
+      <div class="actions"><button class="btn-ghost">Ahora no</button><button class="btn-primary">Guardar</button></div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

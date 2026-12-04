@@ -1,0 +1,23 @@
+✔ v2 external directory is explicit and preserves legacy identity fingerprint (1.234708ms)
+✔ guest tokens are hashed one-time-visible and reveal only assigned questions (38.389625ms)
+✔ guest drafts stay private and submission is attributed pending review with version guards (49.706625ms)
+✔ revocation, rotation, disabling and reassignment cut access on the next request (55.810833ms)
+✔ coordination only grants named active external people and preserves functional version (0.827ms)
+✔ message contract accepts scoped ask or propose without a functional draft (0.710125ms)
+✔ question chat validates the target before inference and rejects other sections or unsaved drafts (29.309042ms)
+✔ question chat uses only the same shared question history and never writes an answer (268.020541ms)
+✔ copy availability is recalculated after reassignment or source edits without hiding history (60.817792ms)
+✔ old private or stale question context is excluded even if the questionId matches (194.012291ms)
+✔ question citations require executed reads and invalid traces never create a copyable answer (59.0085ms)
+✔ a late answer is obsolete after its question changes and cannot update the case (55.866042ms)
+✔ document results match questions with verified citations and never confirm answers (43.7825ms)
+✔ unread citations fail without creating proposals (23.112791ms)
+✔ late document result becomes obsolete when selected question changes (24.807708ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 709.967583

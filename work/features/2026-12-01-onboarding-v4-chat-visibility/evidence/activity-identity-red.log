@@ -1,0 +1,38 @@
+✔ Hermes activity tracks accepted async work until its persisted terminal state (2.227916ms)
+✔ Hermes activity explains only persisted changed fields and newly added questions (0.546125ms)
+✔ Hermes activity isolates cases, ignores old results, and resets on identity changes (0.195084ms)
+✔ Hermes activity distinguishes unknown network outcome, failure, cancelled and recovery (0.590709ms)
+✔ one diagnostic graph job is not duplicated by the two projections (0.238583ms)
+✔ a polling failure reports uncertainty and an observed result resolves it (0.15175ms)
+✖ late responses from a previous identity cannot repopulate activity (1.029833ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.173667
+
+✖ failing tests:
+
+test at test/v4-hermes-activity.test.js:34:1
+✖ late responses from a previous identity cannot repopulate activity (1.029833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  2 !== 0
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-hermes-activity.test.js:35:267)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

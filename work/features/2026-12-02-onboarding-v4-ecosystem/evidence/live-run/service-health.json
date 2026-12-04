@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-02T13:32:26.942Z",
+  "hermes": {
+    "available": true,
+    "profileId": "onboarding-v4",
+    "profileRevision": "bc4c509dc0fcda9eae6ddfbb88da44447cdfbe58196bb28b7b9919cd4a179e60",
+    "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+    "modelMode": "real-provider",
+    "capabilities": {
+      "ask": true,
+      "propose": true,
+      "documentary": true,
+      "diagnose": true,
+      "tools": ["authorized_context", "search_project_knowledge", "search_related_knowledge", "read_authorized_source", "v4_job_status"],
+      "binaryExtraction": false,
+      "ocr": false
+    }
+  },
+  "extractor": {"available": true},
+  "generationAttempts": 0,
+  "caseWrites": 0
+}

@@ -1,0 +1,588 @@
+                                            VERSIÓN FUNCIONAL ACEPTADA
+
+                                                Cliente: No registrado en V4
+                                            Proyecto de origen: Proyecto sintético
+
+
+                                  Historia sintética de entrega
+                                      Documento de requerimientos · Versión funcional 2
+
+
+
+
+I. Especificación funcional
+
+            ID             Rol (dentro de la                Épica / iniciativa                            Nombre
+                              aplicación)
+
+
+ Azure #2468                                         Iniciativa sintética                 Historia sintética de entrega
+                      Persona solicitante
+ Caso V4:                                            Iniciativa registrada; no confirma
+ 44444444-4444-                                      una épica de Azure.
+ 4444-8444-
+ 444444444444
+
+
+ Historia
+
+ NEED_SEGMENT_001 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_002 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_003 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_004 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_005 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_006 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_007 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_008 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_009 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_010 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_011 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_012 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_013 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_014 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_015 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_016 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_017 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_018 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_019 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_020 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_021 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_022 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_023 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_024 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_025 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_026 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_027 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_028 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_029 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_030 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_031 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+
+        ID                Rol (dentro de la            Épica / iniciativa                      Nombre
+                             aplicación)
+
+NEED_SEGMENT_032 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_033 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_034 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_035 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_036 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_037 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_038 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_039 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_040 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_041 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_042 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_043 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_044 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_045 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_046 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_047 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_048 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_049 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_050 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_051 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_052 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_053 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_054 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_055 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_056 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_057 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_058 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_059 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_060 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_061 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_062 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_063 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_064 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_065 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_066 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_067 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_068 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_069 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_070 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_071 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_072 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_073 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_074 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_075 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_076 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_077 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_078 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_079 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_080 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+NEED_SEGMENT_081 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+
+          ID               Rol (dentro de la             Épica / iniciativa                     Nombre
+                              aplicación)
+
+ NEED_SEGMENT_082 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_083 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_084 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_085 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_086 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_087 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_088 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_089 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_090 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_091 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_092 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_093 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_094 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_095 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_096 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_097 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_098 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_099 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_100 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_101 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_102 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_103 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_104 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_105 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_106 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_107 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_108 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_109 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_110 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_111 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_112 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_113 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_114 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_115 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_116 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_117 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_118 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_119 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_SEGMENT_120 La persona consulta el contexto de su solicitud y comprueba el resultado registrado.
+ NEED_FINAL_2468
+
+
+Criterios de aceptación
+
+
+         ID                                    Criterios de aceptación y resultado esperado
+
+
+ AC-01              CRITERION_SEGMENT_001 La consulta conserva la información acordada y permite revisar la solicitud
+                    completa.
+                    CRITERION_SEGMENT_002 La consulta conserva la información acordada y permite revisar la solicitud
+                    completa.
+                    CRITERION_SEGMENT_003 La consulta conserva la información acordada y permite revisar la solicitud
+
+ID                             Criterios de aceptación y resultado esperado
+
+     completa.
+     CRITERION_SEGMENT_004 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_005 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_006 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_007 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_008 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_009 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_010 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_011 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_012 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_013 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_014 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_015 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_016 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_017 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_018 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_019 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_020 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_021 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_022 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_023 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_024 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_025 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_026 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_027 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_028 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+
+ID                             Criterios de aceptación y resultado esperado
+
+     CRITERION_SEGMENT_029 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_030 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_031 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_032 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_033 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_034 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_035 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_036 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_037 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_038 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_039 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_040 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_041 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_042 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_043 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_044 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_045 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_046 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_047 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_048 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_049 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_050 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_051 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_052 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_053 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_054 La consulta conserva la información acordada y permite revisar la solicitud
+
+ID                             Criterios de aceptación y resultado esperado
+
+     completa.
+     CRITERION_SEGMENT_055 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_056 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_057 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_058 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_059 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_060 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_061 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_062 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_063 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_064 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_065 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_066 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_067 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_068 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_069 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_070 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_071 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_072 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_073 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_074 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_075 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_076 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_077 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_078 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_079 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+
+ID                             Criterios de aceptación y resultado esperado
+
+     CRITERION_SEGMENT_080 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_081 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_082 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_083 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_084 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_085 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_086 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_087 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_088 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_089 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_090 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_091 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_092 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_093 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_094 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_095 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_096 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_097 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_098 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_099 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_100 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_101 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_102 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_103 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_104 La consulta conserva la información acordada y permite revisar la solicitud
+     completa.
+     CRITERION_SEGMENT_105 La consulta conserva la información acordada y permite revisar la solicitud
+
+         ID                                          Criterios de aceptación y resultado esperado
+
+                       completa.
+                       CRITERION_SEGMENT_106 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_107 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_108 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_109 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_110 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_111 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_112 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_113 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_114 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_115 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_116 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_117 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_118 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_119 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+                       CRITERION_SEGMENT_120 La consulta conserva la información acordada y permite revisar la solicitud
+                       completa.
+
+                       Resultado esperado: El resultado muestra todo el contenido. CRITERION_FINAL_2468
+
+                       Referencias: SRC-01
+
+
+
+A. Diagrama de proceso de negocio
+Secuencia registrada del proceso.
+
+
+
+  1. Abrir consulta                  2. Introducir el                3. Revisar el                  4. Paso largo sin
+                                     identificador                   resultado                      espacios:
+                                                                                                    referenciareferenciare
+                                                                                                    ferenciareferenciarefe
+                                                                                                    renciareferenciarefere
+                                                                                                    nciareferenciareferen
+                                                                                                    ciareferenciareferenci
+                                                                                                    areferenciareferenciar
+                                                                                                    eferenciareferenciaref
+                                                                                                    erenciareferenciarefer
+
+                                                                                              enciareferenciarefere
+                                                                                              nciareferenciareferen
+                                                                                              ciareferenciareferenci
+                                                                                              areferenciareferenciar
+                                                                                              eferenciareferenciaref
+                                                                                              erenciareferenciarefer
+                                                                                              enciareferenciarefere
+                             →                           →                              →     nciareferenciareferen
+                                                                                              ciareferenciareferenci
+                                                                                              areferenciareferenciar
+                                                                                              eferenciareferenciaref
+                                                                                              erenciareferenciarefer
+                                                                                              enciareferenciarefere
+                                                                                              nciareferenciareferen
+                                                                                              ciareferenciareferenci
+                                                                                              areferenciareferenciar
+                                                                                              eferenciareferenciaref
+                                                                                              erenciareferenciarefer
+                                                                                              enciareferenciarefere
+                                                                                              nciareferenciareferen
+                                                                                              ciareferenciareferenci
+                                                                                              areferenciareferenciar
+                                                                                              eferenciareferenciaref
+                                                                                              erenciareferenciarefer
+                                                                                              encia
+
+
+B. Dependencias y precondiciones
+
+Dependencias
+
+
+   Catálogo de solicitudes
+
+Precondiciones
+
+
+   La sesión está iniciada
+
+C. Reglas de negocio
+
+   Solo se presentan coincidencias autorizadas
+
+D. Maquetas y prototipos
+
+   Campo de búsqueda y listado de resultados
+   Referencia textual larga:
+   prototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototi
+   poprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprot
+   otipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipopr
+
+    ototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipo
+    prototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototi
+    poprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprototipoprot
+    otipoprototipoprototipoprototipo
+
+
+II. Especificación técnica
+
+A. Consideraciones de diseño de solución
+Pendiente de análisis técnico. V4 no captura todavía el diseño de solución.
+
+B. Descripción de la estructura de datos
+
+
+       Campo                    Tipo               Obligatorio            Descripción               Tamaño            Observaciones
+
+ Pendiente de análisis técnico. No hay estructura de datos registrada en V4.
+
+
+
+
+III. Control documental
+
+A. Firmas de aceptación de diseño de requerimiento
+
+La evidencia corresponde a la aceptación funcional registrada en V4; el diseño técnico está pendiente.
+
+
+               Nombre                             RACI                                         Fecha y firma
+
+ Responsable sintético                   Responsable                 Firma no registrada
+
+ Aprobador sintético                     Aprobador                   Aceptación registrada en V4 · 1 dic 2026, 8:00 a.m.
+                                                                     Firma no registrada
+
+ No registrado                           Consultado                  Firma no registrada
+
+ No registrado                           Informado                   Firma no registrada
+
+
+B. Control de versiones
+
+
+    Versión                 Fecha                     Realizado por                        Resumen del cambio registrado
+
+ 2 · Actual       1 dic 2026, 7:30 a.m.         Responsable sintético           Actualización de la ficha funcional
+
+
+
+
+Anexos del requerimiento
+
+Alcance incluido
+
+    Consultar solicitudes
+
+Fuera de alcance
+
+    Modificar solicitudes
+
+Escenarios de prueba
+
+
+
+SC-01 · Criterio AC-01
+Planificado · ejecución no registrada
+
+Precondiciones: Solicitud simulada disponible
+
+ 1. Abrir consulta
+ 2. Buscar la solicitud simulada
+
+Resultado esperado: Se presenta el registro
+
+Datos de prueba: SIMULADO IA: solicitud A. SCENARIO_FINAL_2468
+
+
+Preguntas y respuestas
+
+
+
+Q-01 · ¿Se puede editar la solicitud?
+
+Bloqueante · Responsable: Responsable sintético
+
+Respuesta guardada: No, solo se permite consultar. ANSWER_FINAL_2468
+
+Fundamento: Alcance acordado para el ejemplo sintético
+
+
+Referencias guardadas
+
+    SRC-01 · Fuente sintética SOURCE_FINAL_2468
+    Versión 3 · Snapshot de origen · Azure #2468

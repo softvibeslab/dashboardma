@@ -1,0 +1,11 @@
+✔ organization-wide default: org accounts read, guests and other tenants do not, no session goes to login (116.708833ms)
+✔ restricted report: listed person, admins and coordinators read; everyone else gets 403 on alias and version URLs (92.219167ms)
+✔ without tenant or domains configured nobody qualifies as organization (safe default) (69.130209ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 374.408166

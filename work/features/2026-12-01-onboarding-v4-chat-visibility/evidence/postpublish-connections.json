@@ -1,0 +1,16 @@
+{
+  "hermes": {
+    "available": true,
+    "activeRuns": 0,
+    "profileId": "onboarding-v4"
+  },
+  "extractor": {
+    "available": true,
+    "identity": {
+      "id": "v4-native-context",
+      "version": "1",
+      "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+    }
+  },
+  "at": "2026-12-01T19:02:44.021260+00:00"
+}

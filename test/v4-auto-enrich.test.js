@@ -227,9 +227,9 @@ test('http_import_triggers_auto_enrichment_only_for_new_cases',async t=>{
  assert.equal(state.autoEnrichRuns[0].errorCode,'profile-unavailable');
  assert.equal(state.vaultIngests.length,1,'la bóveda corre aunque Hermes no esté');
  assert.equal((await req(`/cases/${caseId}`)).status,200,'el expediente queda usable');
- // Retoma (link-existing) del mismo ticket: NO re-dispara.
- const retoma=await req('/cases/import-azure',{method:'POST',who:'ba',body:{clientRequestId:randomUUID(),workItemId:902}});
- assert.equal(retoma.body.case.id,caseId);
+ // Retoma autorizada (mismo creador): NO re-dispara. Otro actor sin grant se prueba en v4-discovery-azure-http.
+ const retoma=await req('/cases/import-azure',{method:'POST',who:'dev',body:{clientRequestId:randomUUID(),workItemId:902}});
+ assert.equal(retoma.status,200,JSON.stringify(retoma.body));assert.equal(retoma.body.case.id,caseId);
  await new Promise(r=>setTimeout(r,50));
  assert.equal((await stored(caseId)).autoEnrichRuns.length,1,'una retoma no vuelve a disparar');
  // azure-refresh re-analiza la bóveda sin duplicar ni crear corridas nuevas de enriquecimiento.

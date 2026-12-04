@@ -2,6 +2,13 @@
 
 Iniciada: 2026-12-04
 
+> **SUPERSEDED (2026-12-04):** la feature se cerró con UAT aprobada, pero al integrarse con la
+> base de producción V4 (PR #1) el PO decidió conservar la implementación ya desplegada
+> (`question-guests.js`, invitación por pregunta con revisión de propuestas) y retirar el
+> código de esta. El expediente se conserva como histórico; ver la última fila del
+> `decision-log.md`. Mejoras diferenciales (auditoría JSONL, rate limiting, cookie HMAC
+> HttpOnly) = candidato a FTD de endurecimiento sobre `question-guests`.
+
 Capas activas: backend,frontend.
 
 **Historia:** `../../stories/2026-12-01-personas-foraneas-acceso-invitado.md` (LISTA, v2 aprobada 2026-12-04)

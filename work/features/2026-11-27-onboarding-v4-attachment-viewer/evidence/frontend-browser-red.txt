@@ -1,0 +1,164 @@
+✖ V4 attachment viewer reads originals without changing drafts or AI coverage in Chromium (7525.374334ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7609.242958
+
+✖ failing tests:
+
+test at test/v4-attachment-viewer-browser.test.js:19:1
+✖ V4 attachment viewer reads originals without changing drafts or AI coverage in Chromium (7525.374334ms)
+  Error: Browser wait: !!document.querySelector(".attachment-viewer-pdf")
+  Saltar al contenido
+  m
+  ·
+  mobilityapps
+  ESPACIO DEL EQUIPO V4
+
+  TRABAJO COMPARTIDO
+
+  ◈
+  Mi trabajo
+  ↗
+  ▦
+  Equipo
+  ↗
+  Primero, un alcance claro.
+
+  Refinamos juntos. Revisamos cada criterio. Entregamos una versión acordada.
+
+  AS
+  Analista sintético
+  Revisión local sintética
+   Onboarding / Requerimiento
+  Espacio interno compartido
+  Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.
+  ← Volver al equipo
+
+  EXPEDIENTE FUNCIONAL
+
+  Requerimiento sintético de adjuntos
+  En preparación
+  Funcional v1
+  e0bf1cfc
+  Analista sintético
+  1
+  Contexto
+  Conocer la fuente
+  2
+  Funcional
+  Definir el alcance
+  3
+  Preguntas
+  Aclarar con el equipo
+  4
+  Revisión
+  Revisar y acordar
+  5
+  Entrega
+  Preparar el relevo
+  Historial ↗
+
+  Paso 1 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.
+
+  EL CONTEXTO, ANTES DEL ACUERDO
+
+  Qué recibimos de Azure
+  Solo lectura
+  Requerimiento sintético de adjuntos
+
+  #8101 · Tipo no informado · Estado no informado · revisión 3
+
+  Abrir requerimiento en Azure ↗
+  Descripción original
+
+  Ejemplo para revisar archivos sin modificar el alcance.
+
+  Criterios originales
+
+  No registrado en la fuente
+
+  LECTURA REGISTRADA
+  27 nov 2026, 7:00 a.m.
+  RECURSOS DEL SNAPSHOT
+  0/0 hijos leídos · 0 comentarios · 5 adjuntos
+
+  Vista de la fuente conservada, sin análisis IA. Leer o navegar no modifica Azure ni acepta el alcance.
+
+  Recursos y límites de lectura
+  Comentarios de Azure · 0 leídos
+  Requerimientos hijos · 0 de 0 leídos
+  Adjuntos · 5
+  guia-de-pruebas.md
+  Markdown · Origen #8101
+  Lectura IA: Texto extraído · revisar límites
+  Ver archivo
+  Descargar original
+  Abrir origen en Azure ↗
+  Ver texto extraído
+  Revisar texto extraído del snapshot
+  diseno.pdf
+  PDF · Origen #8101
+  Lectura IA: Contenido no leído · solo metadatos
+  Ver archivo
+  Descargar original
+  Abrir origen en Azure ↗
+  diagrama.png
+  PNG · Origen #8101
+  Lectura IA: Contenido no leído · solo metadatos
+  Ver archivo
+  Descargar original
+  Abrir origen en Azure ↗
+  casos.xlsx
+  Excel · Origen #8101
+  Lectura IA: Contenido no leído · solo metadatos
+
+  Sin vista previa en V4. Puedes descargar el original.
+
+  Descargar original
+  Abrir origen en Azure ↗
+  no-disponible.txt
+  Texto · Origen #8101
+  Lectura IA: Contenido no leído · solo metadatos
+  Ver archivo
+  Descargar original
+  Abrir origen en Azure ↗
+
+  Ver un archivo no cambia su estado de lectura por Hermes. Solo el texto extraído está disponible como contexto; el original se consulta al abrirlo o descargarlo.
+
+  Evidencia original del snapshot
+  Actualizar fuente de Azure
+  Consulta explícita de solo lectura.
+  Entender y enriquecer con IA No disponible
+
+  Se requiere una conexión de IA disponible para este expediente. Puedes continuar trabajando manualmente.
+
+  Versiones de resúmenes y guía · 0
+  En este expediente
+  RESPONSABLE FUNCIONAL
+  Analista sintético
+  ACEPTACIÓN FUNCIONAL
+  Sin asignar
+  SIGUIENTE ACCIÓN
+  Asigna un aprobador funcional independiente del responsable y autor.
+  ÚLTIMA ACTUALIZACIÓN
+  27 nov 2026, 11:34 a.m.
+  Asignar responsables
+  Un acuerdo antes de construir
+
+  Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.
+
+  Continuar a Funcional →
+  MobilityApps · Equipo
+  Del requerimiento al acuerdo funcional.
+  ✦
+  Preguntar a Hermes
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachment-viewer-browser.test.js:46:151)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachment-viewer-browser.test.js:74:26)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

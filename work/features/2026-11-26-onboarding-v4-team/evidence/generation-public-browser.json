@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "url": "https://iamobilityappsinc.com/dashboard/onboarding-v4/",
+  "login": {
+    "text": "Ingresar con mi cuenta",
+    "origin": "https://iamobilityappsinc.com",
+    "path": "/dashboard/auth/login",
+    "returnTo": "/dashboard/onboarding-v4",
+    "tokenField": false,
+    "localNotice": false
+  },
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "runtimeExceptionsBeforeLogin": 0,
+  "providerOrigin": "https://login.microsoftonline.com",
+  "interactiveCorporateSessionVerified": false
+}

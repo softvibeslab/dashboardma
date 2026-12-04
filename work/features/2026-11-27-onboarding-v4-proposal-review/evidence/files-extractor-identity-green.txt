@@ -1,0 +1,40 @@
+✔ real extractor reads SQL UTF8 with stable line localizer and rejects invalid bytes (229.68875ms)
+✔ HTML extraction includes readable body, ignores script/style and external resources (84.047042ms)
+✔ DOCX paragraphs/tables and XLSX cell/formula extraction are actual bounded parsers (271.393042ms)
+✔ original hash mismatch and ZIP traversal fail without extracted fragments (128.020125ms)
+✔ long text locators reflect their actual lines and CSV truncation is partial with cell counts (208.434458ms)
+✔ Unix HTTP server binds without DNS and renamed macro-enabled Office is rejected (272.739208ms)
+✔ actual Tesseract reads synthetic PNG and scanned PDF with page and confidence provenance (1716.805042ms)
+✔ Unicode fragments stay within the downstream JavaScript character budget without truncating source (100.398875ms)
+✔ upload stores immutable original, extracts asynchronously, exposes version and fragments (19.850667ms)
+✔ upload replay is stable; changed bytes with same request id conflict (9.855167ms)
+✔ file versions preserve prior originals and selected replacement; exclusion is reversible (14.49025ms)
+✔ mutations require case access, editor role, revision and known fields before storing (2.523209ms)
+✔ oversized, empty and unsupported uploads reject without reserving a source (4.358667ms)
+✔ URL registration never fetches; explicit capture creates version and requires-access is truthful (8.468ms)
+✔ capture stores content and refresh is versioned without network on reads (16.048125ms)
+✔ grant revoked during extraction prevents publication and unauthorized readers see nothing (10.426458ms)
+✔ original corruption is rejected before bytes are served (7.19325ms)
+✔ restart marks reserved jobs interrupted and only an explicit retry runs extraction (14.100875ms)
+✔ source quota includes registered URLs and rejected upload does not leave a manifest (31.557375ms)
+✔ capture replay never refetches and prior capture can be selected explicitly (16.218125ms)
+✔ omitted extractor units cannot be announced as complete reading (6.297917ms)
+✔ recovery removes only unreferenced own version folders and preserves originals and symlinks (8.549292ms)
+✔ failed extraction pins worker identity and retry rejects a different configuration without touching originals (8.208333ms)
+✔ unavailable worker has no reservation; first available retry reserves and validates output identity (13.08075ms)
+✔ public URL parser preserves document query and rejects credentials, private hosts, IP forms and schemes (5.290959ms)
+✔ address policy rejects local, metadata, reserved and IPv4-in-IPv6 forms (0.286333ms)
+✔ IPv6 policy applies CIDRs independent of zero-padding and compressed spelling (0.117125ms)
+✔ mixed public/private DNS is blocked before transport (0.639084ms)
+✔ CNAME to internal host is blocked before transport (0.201ms)
+✔ capture pins approved IP and does not send credentials; redirects revalidate before request (0.2405ms)
+✔ requires-access on HTTP403 or login HTML, no invented captured content (1.750833ms)
+✔ real bytes captured once with original/final URL and deadline enforced (22.569167ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3065.853042

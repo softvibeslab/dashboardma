@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "identity": "synthetic",
+  "productionCaseWrites": 0,
+  "profileId": "onboarding-v4",
+  "profileRevision": "6d42dd53a884c02f3202d865a4c8206b4b4b73f461c6a6c5a70833518a65201b",
+  "hermesCommit": "ae2a81ccc00e9b7c06301523e5bb09608397149c",
+  "modelMode": "real-provider",
+  "isolation": {
+    "hostHomeHidden": true,
+    "hostWorkspacesHidden": true,
+    "credentialsHidden": true,
+    "networkDisabled": true,
+    "runtimeReadOnly": true,
+    "profileReadOnly": true,
+    "capabilitiesDropped": true
+  },
+  "results": [
+    {
+      "intent": "propose",
+      "status": "completed",
+      "explicitApply": true,
+      "idempotentReplay": true,
+      "operations": 1
+    },
+    {
+      "intent": "summary",
+      "status": "completed",
+      "profileId": "onboarding-v4"
+    },
+    {
+      "intent": "enrich",
+      "status": "completed",
+      "profileId": "onboarding-v4"
+    }
+  ]
+}

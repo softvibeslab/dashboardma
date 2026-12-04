@@ -1,0 +1,12 @@
+✔ profile client refuses unavailable or fixture profiles and never selects a default profile (13.699375ms)
+✔ profile transport binds results to run actor case and context and sends only Unix authenticated requests (3.340042ms)
+✔ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (128.638ms)
+✔ dedicated profile loads its own SOUL and eight versioned skills without private memory (8.130333ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 214.528958

@@ -1,0 +1,123 @@
+✖ V4 question workspace browser flow with explicit protocol fixtures (8111.892542ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8193.93125
+
+✖ failing tests:
+
+test at test/v4-questions-browser.test.js:12:1
+✖ V4 question workspace browser flow with explicit protocol fixtures (8111.892542ms)
+  Error: Browser wait: !!document.querySelector("[data-question-card=Q-Q]")
+  undefined
+  Saltar al contenido
+  m
+  ·
+  mobilityapps
+  ESPACIO DEL EQUIPO V4
+
+  TRABAJO COMPARTIDO
+
+  ◈
+  Mi trabajo
+  ↗
+  ▦
+  Equipo
+  ↗
+  Primero, un alcance claro.
+
+  Refinamos juntos. Revisamos cada criterio. Entregamos una versión acordada.
+
+  AS
+  Analista sintético
+  Revisión local sintética
+   Onboarding / Requerimiento
+  Espacio interno compartido
+  Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.
+  Versión del equipo cargada.
+  ← Volver al equipo
+
+  EXPEDIENTE FUNCIONAL
+
+  Caso Alpha sintético
+  En preparación
+  Funcional v1
+  6e1996e2
+  Analista sintético
+  1
+  Contexto
+  Conocer la fuente
+  2
+  Funcional
+  Definir el alcance
+  3
+  Preguntas
+  Aclarar con el equipo
+  4
+  Revisión
+  Revisar y acordar
+  5
+  Entrega
+  Preparar el relevo
+  Historial ↗
+
+  Paso 1 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.
+
+  PUNTO DE PARTIDA
+
+  Una idea que el equipo puede definir
+
+  Este requerimiento se creó manualmente. Empieza con la necesidad, el alcance y las condiciones que permiten comprobar el resultado.
+
+  No hay fuentes externas leídas. Puedes completar la ficha funcional y registrar las preguntas del equipo.
+  Entender y enriquecer con IA Disponible
+
+  Hermes trabaja con la ficha y las fuentes disponibles. Revisa el resumen, orienta el análisis y elige qué incorporar.
+
+  Tu guía para el análisis
+  Indicaciones para el análisis
+
+  No hay guía guardada para esta fuente.
+
+  Guardar indicaciones
+
+  La sugerencia se convierte en texto editable. No se guarda ni se genera automáticamente.
+
+  Tipo de ayuda
+  Resumir contexto
+  Enriquecer funcional
+  Incluir el resumen revisado al enriquecer
+
+  Primero revisa el último resumen contra la fuente. Solo esa versión puede incluirse como contexto revisado.
+
+  Ver contexto que se enviará
+  Generar propuesta
+  Versiones de resúmenes y guía · 0
+  En este expediente
+  RESPONSABLE FUNCIONAL
+  Analista sintético
+  ACEPTACIÓN FUNCIONAL
+  Sin asignar
+  SIGUIENTE ACCIÓN
+  Completa el título y la necesidad funcional.
+  ÚLTIMA ACTUALIZACIÓN
+  27 nov 2026, 8:43 a.m.
+  Asignar responsables
+  Un acuerdo antes de construir
+
+  Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.
+
+  Continuar a Funcional →
+  MobilityApps · Equipo
+  Del requerimiento al acuerdo funcional.
+  ✦
+  Preguntar a Hermes
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-browser.test.js:24:133)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-questions-browser.test.js:60:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

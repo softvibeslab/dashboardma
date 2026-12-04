@@ -1,0 +1,69 @@
+✖ report access page: restrict, share, revoke, responsive; link only for managers; org reader sees report without errors (12155.111459ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12326.691333
+
+✖ failing tests:
+
+test at test/v4-report-access-browser.test.js:11:1
+✖ report access page: restrict, share, revoke, responsive; link only for managers; org reader sees report without errors (12155.111459ms)
+  Error: Browser wait: !!document.querySelector("[data-active-links-warning]:not([hidden])")
+  ONBOARDING V4 · ADMINISTRACIÓN
+  
+  Accesos a reportes
+  ← Volver a Onboarding V4
+  
+  Por defecto, cualquier cuenta de la organización ve los reportes publicados. Restringe un reporte para que solo lo vean las personas que elijas; administradores y coordinadores siempre lo ven. Para personas externas, crea un link seguro con caducidad.
+  
+  Buscar
+  Rutas de reparto
+  #3676 · versión 1 · publicado 04/12/2026
+  Toda la organización
+  0 links activos
+  Gestionar
+  Exhibición de productos
+  #3675 · versión 1 · publicado 04/12/2026
+  Toda la organización
+  1 link activo
+  Gestionar
+  Exhibición de productos
+  ×
+  Abrir reporte ↗
+  ¿Quién puede ver este reporte?
+  Acceso al reporte
+  Toda la organización
+  Cualquier cuenta corporativa de la organización.
+  Solo personas autorizadas
+  Solo las personas elegidas, además de administradores y coordinadores.
+  Administración sintética
+  Analista sintético
+  Coordinación sintética
+  Edición sintética
+  Persona autorizada sintética
+  Guardar
+  Cancelar
+  
+  Compartir con personas externas
+  
+  Link seguro: muestra la versión publicada para cliente, caduca y se puede revocar. No pide inicio de sesión.
+  
+  Vigencia (días)
+  Crear link
+  Link creado. Solo se muestra ahora:
+  http://127.0.0.1:54696/dashboard/onboarding-v4/compartido/zn6hz27P5Ljd9PhnYY6V2qYaHWIVAN-j9BwLjYViP3o
+  Copiar
+  Activo · vence 09/12/2026 · creado 04/12/2026 por Coordinación sintética
+  Revocar
+  Historial
+  
+  Sin cambios todavía: el reporte está con el acceso por defecto.
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-accesos-reportes/test/v4-report-access-browser.test.js:24:132)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-accesos-reportes/test/v4-report-access-browser.test.js:43:2)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

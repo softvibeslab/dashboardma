@@ -1,0 +1,16 @@
+✔ native transport accepts diagnosis with bound output and rejects chat-shaped output (38.4095ms)
+✔ diagnosis broker validates its intent, executed source reads and unchanged budgets (253.661709ms)
+✔ profile explains diagnosis and separates human confirmations from model suggestions (3.6545ms)
+✔ diagnosis validates evidence, hypotheses, unknown answers and exact output shape (14.569625ms)
+✔ native diagnosis captures only shareable context, omits answer drafts and never mutates questions (3.067542ms)
+✔ partial coverage and pending human questions cannot be called sufficient (2.735583ms)
+✔ diagnosis IDs are stable, changes invalidate, and another authorized actor can review (2.575584ms)
+✔ diagnosis results are rejected when profile cites a source without executed read evidence (0.916334ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 386.292

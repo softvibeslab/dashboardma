@@ -20,25 +20,37 @@ import {profileDocumentaryIntegrations} from './profile-documentary.js';
 import {QuestionService} from './question-service.js';
 import {TeamDirectory,teamDirectoryHash,areaProfile} from './team-directory.js';
 import {buildGuide,caseFacts,parseAzureInput,createRateLimiter} from './guide.js';
-import {GuestAccess} from './guest-access.js';
-import {GuestService} from './guest-service.js';
+import {ScopedAzureIntake} from './azure-intake.js';
+import {AzureConnections,sameAzureResource} from './azure-connections.js';
 import {azureScope} from '../onboarding-v3/azure-links.js';
 import {AttachmentService} from './attachments.js';
 import {ContextFileService} from './context-files.js';
 import {handleContextRoutes} from './context-routes.js';
 import {ContextExtractorClient} from './context-extractor.js';
 import {ContextUrlCapture} from './context-url.js';
+import {DocumentConnectionService} from './document-connections.js';
+import {handleDocumentConnectionRoutes} from './document-connection-routes.js';
+import {ContextProfileService} from './context-profile.js';
+import {ContextFindingsService} from './context-findings.js';
 import {ContextGraphService} from './context-graph.js';
 import {ProposalReviewService} from './proposal-review.js';
 import {contextDependencyHash,assertContextReady} from './context-state.js';
 import {EcosystemService} from './ecosystem-service.js';
 import {handleEcosystemRoutes} from './ecosystem-routes.js';
+import {AssignmentBoards} from './assignment-boards.js';
 import {VaultIngestService} from './vault-ingest.js';
 import {EnrichConfigService} from './enrich-config.js';
 import {AutoEnrichService} from './auto-enrich.js';
 import {UsageLedger,withUsageTracking,usageReport} from './usage-ledger.js';
 import {BriefService} from './case-brief.js';
 import {artifactHtml} from './artifact-html.js';
+import {PlanningService} from './planning.js';
+import {QuestionGuestService} from './question-guests.js';
+import {QuestionNotificationService} from './question-notifications.js';
+import {ReportAccess} from './report-access.js';
+import {DiscoveryReportService} from './discovery-report.js';
+import {DiscoveryShares,SHARE_UNAVAILABLE_PAGE,rateLimiter} from './discovery-shares.js';
+import {analysisProgress} from './analysis-progress.js';
 import {buildStageProgress} from './stage-progress.js';
 import {projectCheckpoints,applyCheckpointAction,ecosystemArtifacts} from './checkpoint-domain.js';
 
@@ -69,7 +81,8 @@ const markdown=state=>{
 };
 
 /** An isolated, single-writer V4 application. Integrations are injected and never auto-run. */
-export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs,contextExtractor,contextUrlCapture,contextUrlDeniedHosts=[],adminAllowlist=[],guestAccessFile,guestAuditFile}={}){
+const REPORT_DENIED_PAGE='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sin acceso al reporte</title></head><body style="font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;line-height:1.5"><h1>No tienes acceso a este reporte</h1><p>Pide acceso a un administrador o coordinador de Onboarding V4.</p></body></html>';
+export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),users=[],basePath='/dashboard/onboarding-v4',authMode='sso',sessionSecret='',publicOrigin='',integrations,azureIntake,azureConnections,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,chatDeadlineMs,contextExtractor,contextUrlCapture,contextUrlDeniedHosts=[],adminAllowlist=[],reportAccess:reportAccessOptions={},questionNotificationOptions={},documentConnectionOptions={}}={}){
  if(!/^\/[a-zA-Z0-9/_-]+$/.test(basePath))throw Error('V4_BASE_PATH inválido.');
  basePath=basePath.replace(/\/$/,'');
  if(!['sso','local-review'].includes(authMode))throw Error('V4_AUTH_MODE inválido.');
@@ -87,16 +100,27 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const directory=teamDirectory instanceof TeamDirectory?teamDirectory:new TeamDirectory(teamDirectory?{directory:teamDirectory}:{});
  const services=profile?profileDocumentaryIntegrations({base:baseServices,profile:track('documentary'),catalog,teamDirectory:directory}):baseServices;
  const identities=users.map(publicUser);
+ const authorizeAzure=async(state,actor)=>{await catalog.resolve(state,actor);if(azureConnections)for(const source of state.sourceSnapshots||[])if(source.snapshot?.root)azureConnections.forSource(actor,source);};
+ const authorizeAzureTarget=(actor,target)=>catalog.resolve({id:randomUUID(),createdBy:actor.id,assignments:{},functional:{},sourceSnapshots:[{snapshot:{organization:target.organization,project:target.project}}]},actor);
+ const azureRead=async(actor,target)=>{await authorizeAzureTarget(actor,target);return azureConnections?azureConnections.read(actor,target):services.read(target.workItemId);};
+ const azureSearch=async(actor,target,q)=>{await authorizeAzureTarget(actor,target);const result=await (azureConnections?azureConnections.search(actor,target,q):services.search(q));await authorizeAzureTarget(actor,target);if(azureConnections)azureConnections.resolve(actor,target);return result;};
+ const azureTarget=(actor,input={})=>{
+  if(azureConnections)return azureConnections.resolve(actor,input);
+  if(input.connectionId!==undefined||input.project!==undefined){if(typeof input.connectionId!=='string'||typeof input.project!=='string')fail(400,'azure-target-required','Selecciona conexión y proyecto juntos.');if(input.connectionId!=='legacy'||input.project.toLowerCase()!==azureScope.project.toLowerCase())fail(403,'azure-target-forbidden','No tienes acceso a este destino Azure.');}
+  return {connectionId:'legacy',organization:'https://dev.azure.com/'+azureScope.organization,project:azureScope.project,...(input.workItemId?{workItemId:input.workItemId}:{})};
+ };
+ const boards=new AssignmentBoards({dataDir,teamDirectory:directory,users:identities});
  const loginUrl='/dashboard/auth/login?returnTo='+encodeURIComponent(basePath);
  const send=(res,status,value)=>{res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store'});res.end(JSON.stringify(value));};
  const get=async id=>{if(!uuid.test(id))fail(404,'not-found','Expediente no encontrado.');const state=await store.read(id);if(!state)fail(404,'not-found','Expediente no encontrado.');return state;};
- const integrationStatus=async()=>{let a;try{a=await services.available();}catch{a={azure:false,ai:false};}return {azure:{enabled:Boolean(a.azure),mode:'read-only'},ai:{enabled:Boolean(a.ai),mode:'documentary-proposals',...(a.profileId?{profileId:a.profileId}:{})}};};
+ const integrationStatus=async()=>{let a;try{a=await services.available();}catch{a={azure:false,ai:false};}return {azure:{enabled:azureConnections?true:Boolean(a.azure),mode:'read-only'},ai:{enabled:Boolean(a.ai),mode:'documentary-proposals',...(a.profileId?{profileId:a.profileId}:{})}};};
  const view=async(state,actor)=>{
+  if(azureConnections)await authorizeAzure(state,actor);
   // A read may finish just as a job commits and releases its local reservation.
   if((state.aiExecutions||[]).some(job=>job.status==='in-progress'&&!running.has(job.executionId)))state=await get(state.id);
   const result=caseView(state,actor,users);
   const safe=structuredClone(result.case||state);
-  delete safe.questionDetails;delete safe.contextAnalyses;delete safe.contextJobs;delete safe.questionAdoptions;
+  delete safe.questionNotificationOutbox;delete safe.questionDetails;delete safe.contextAnalyses;delete safe.contextJobs;delete safe.questionAdoptions;
   delete safe.ecosystem;delete safe.ecosystemCheckpoints;
   delete safe.chatApplyReceipts;delete safe.documentaryApplyReceipts; // External provenance is exposed only by the authorized chat routes.
   for(const key of ['contextFiles','contextUrls','contextFileJobs','contextFileReceipts','contextSelection','contextGraphs','contextGraphReceipts'])delete safe[key];
@@ -109,28 +133,44 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
   catch(error){if(error.status!==403)throw error;projected.ecosystem={canEnrich:false,jobs:[],details:[],checkpoints:[],caseRevision:state.revision};}
   return projected;
  };
- const attachments=new AttachmentService({azureIntake:attachmentConnector,catalog,readCase:get});
+ const attachments=new AttachmentService({azureIntake:attachmentConnector,catalog,readCase:get,...(azureConnections?{resolveConnector:(state,actor,source)=>azureConnections.connector(actor,azureConnections.forSource(actor,source))}:{})});
  // Brief del caso (E4): resumen persistente ≤ 4 KB que el catálogo antepone al contexto.
  const briefs=new BriefService({store});
  const questions=new QuestionService({caseStore:store,catalog,profile:track('diagnosis'),users,teamDirectory:directory,view,briefs});
  const chat=new ChatService({caseStore:store,catalog,profile:track('chat'),users,view,teamDirectory:directory,deadlineMs:chatDeadlineMs});
+ const guests=new QuestionGuestService({caseStore:store,questionService:questions});
+ const guestLimiter=createRateLimiter({limit:20});
  const guideLimiter=createRateLimiter({limit:10,windowMs:60000});
- // Superficie de invitado (feature 2026-12-04-guest-access-external-people): aislada de las APIs
- // internas; el token solo se canjea por hash y la sesión se re-verifica en cada request (AC-08).
- const guestAccess=new GuestAccess({filePath:guestAccessFile,sessionSecret:sessionSecret||randomBytes(32).toString('hex'),auditFile:guestAuditFile||undefined});
- const guestService=new GuestService({caseStore:store,teamDirectory:directory,guestAccess});
- const guestLimiter=createRateLimiter({limit:10,windowMs:60000});
  const contextFiles=new ContextFileService({store,catalog,users,extractor:contextExtractor,urlCapture:contextUrlCapture||new ContextUrlCapture({deniedHosts:[...(publicOrigin?[new URL(publicOrigin).hostname]:[]),...contextUrlDeniedHosts]}),onChanged:async id=>chat.sourceChanged(id)});
  catalog.setContextReader((state,source)=>contextFiles.readFragments(state,source));
  const contextGraphs=new ContextGraphService({caseStore:store,catalog,questionService:questions,teamDirectory:directory,users,readContextSource:(state,source)=>contextFiles.readFragments(state,source)});
  questions.graphs=contextGraphs;
+ const contextChanged=async id=>{await chat.sourceChanged(id);await briefs.refresh(id).catch(()=>{});};
+ const documentConnections=new DocumentConnectionService({...documentConnectionOptions,store,catalog:{resolve:async(state,actor)=>{await authorizeAzure(state,actor);return catalog.resolve(state,actor);}},users,contextFiles,basePath,onChanged:contextChanged});
+ const contextProfile=new ContextProfileService({store,catalog,users,onChanged:contextChanged});
+ const contextFindings=new ContextFindingsService({store,catalog,users,graphService:contextGraphs,onChanged:contextChanged});
  const proposalReview=new ProposalReviewService({caseStore:store,catalog,documentary:services,questionService:questions,view});
- const ecosystem=new EcosystemService({caseStore:store,catalog,profile:track('ecosystem'),users,teamDirectory:directory,questionService:questions,view,onApplied:async id=>{await chat.sourceChanged(id);await briefs.refresh(id).catch(()=>{});},onFinished:async id=>briefs.refresh(id)});
+ const ecosystem=new EcosystemService({caseStore:store,catalog,profile:track('ecosystem'),users,teamDirectory:directory,questionService:questions,view,onApplied:async id=>{await chat.sourceChanged(id);await briefs.refresh(id).catch(()=>{});},onFinished:async id=>{await briefs.refresh(id);await discoveryReports.autoAfterEnrichment(id,enrichConfig).catch(()=>{});}});
  // Administración del enriquecimiento automático (E2): la allowlist viene del runtime, nunca de la UI.
  const adminKeys=new Set((adminAllowlist||[]).map(String).filter(Boolean));
+ const reportAccess=new ReportAccess({dataDir,users,...reportAccessOptions});
+ const reportDenied=res=>{res.writeHead(403,{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'});return res.end(REPORT_DENIED_PAGE);};
  const enrichConfig=new EnrichConfigService({dataDir});
  const vaultIngest=new VaultIngestService({store,contextFiles,attachments,users});
  const autoEnrich=new AutoEnrichService({store,config:enrichConfig,vault:vaultIngest,ecosystem,questions,contextFiles});
+ // Reporte de descubrimiento publicado por requerimiento Azure (feature 2026-12-03).
+ const discoveryReports=new DiscoveryReportService({store,users,catalog,authorizeAzure,profile:track('discovery-report'),publishRoot:path.join(dataDir,'published-reports'),basePath});
+ const planning=new PlanningService({store,catalog,users,teamDirectory:directory,authorizeAzure});
+ const notifications=new QuestionNotificationService({policy:{approved:true,version:1,thresholds:[{id:'due-soon',offsetMs:86400000},{id:'overdue',offsetMs:0}]},...questionNotificationOptions,caseStore:store});
+ const notificationReady=notifications.recover();
+ // Links externos para el cliente (feature 2026-12-04, ADR-013): la única ruta de V4 sin sesión.
+ const discoveryShares=new DiscoveryShares({dataDir,store,users:identities,basePath,canShare:actor=>reportAccess.canManage(actor),readReport:(caseId,reportId,actor)=>discoveryReports.readPublished({caseId,reportId},actor,{authorize:async state=>{
+  // Gestores: D-02/D-03. Los demás: relación con el caso y, además, la política del reporte (TRUST 5 hallazgo 1).
+  if(reportAccess.canManage(actor))return;
+  await discoveryReports.authorize(state,actor);
+  if(!(await reportAccess.canView(state.id,{user:actor,admin:actor.admin===true})))fail(403,'report-forbidden','No tienes acceso a este reporte.');
+ }})});
+ const shareLimit=rateLimiter({limit:30,windowMs:60000});
  const receipt=(state,type,input,actor)=>{
   requestId(input.clientRequestId);const payloadHash=hash({type,input});
   const prev=(state.requestReceipts||[]).find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);
@@ -157,6 +197,47 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
    res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');
    const url=new URL(req.url,'http://localhost');
+   // Reporte de descubrimiento publicado: /dashboard/enrich/<id azure>/ tras la MISMA sesión.
+   // Solo ids numéricos exactos (enrich/sfa y similares siguen en su servicio estático).
+   if(/^\/dashboard\/enrich\/[0-9]{1,10}$/.test(url.pathname)){res.writeHead(301,{location:url.pathname+'/'});return res.end();}
+   const published=url.pathname.match(/^\/dashboard\/enrich\/([0-9]{1,10})\/(?:index\.html)?$/);
+   const caseReport=url.pathname.match(/^\/dashboard\/enrich\/cases\/([a-f0-9-]{36})\/(?:versions\/([a-f0-9-]{36})\/)?(?:index\.html)?$/i);
+   if(published||caseReport){
+    // ADR-014: lee la organización (tenant + dominio corporativo) o identidades V4, según la política del caso.
+    let viewer;
+    if(req.method!=='GET')fail(405,'method','Solo lectura.');
+    if(authMode==='sso'){
+     let claims;try{claims=getSession(req,{enabled:true,sessionSecret});}catch{claims=null;}
+     if(!claims?.tid||!claims?.oid){res.writeHead(302,{location:'/dashboard/auth/login?returnTo='+encodeURIComponent(url.pathname)});return res.end();}
+     const user=users.find(u=>u.tid===claims.tid&&u.oid===claims.oid);
+     viewer={user:user?{...publicUser(user),authenticated:true}:null,claims,admin:adminKeys.has(`${claims.tid}:${claims.oid}`)||Boolean(user&&adminKeys.has(user.id))};
+     if(!viewer.user&&!reportAccess.isOrg(claims))return reportDenied(res);
+    }else{
+     const key=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('v4_session='))?.slice(11);
+     const saved=sessions.get(key);if(!saved||saved.expires<Date.now())fail(401,'authentication','Sesión requerida para ver este reporte.');viewer={user:saved,claims:null,admin:adminKeys.has(saved.id)};
+    }
+    let html;
+    try{({html}=await discoveryReports.readPublished(caseReport?{caseId:caseReport[1],...(caseReport[2]?{reportId:caseReport[2]}:{})}:{azureId:Number(published[1])},viewer.user,{authorize:async state=>{if(!(await reportAccess.canView(state.id,viewer)))fail(403,'report-forbidden','No tienes acceso a este reporte.');}}));}
+    catch(e){if(e.status===403)return reportDenied(res);throw e;}
+    // La plantilla interactiva (paridad enrich/sfa) renderiza con su script inline; red y todo lo demás siguen cerrados.
+    // connect-src 'self': el tablero de responsables del reporte consulta la API de V4 (feature 2026-12-04, REQ-01).
+    res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
+    res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'});
+    return res.end(html);
+   }
+   // Link externo del cliente (ADR-013): sin sesión, versión congelada, sin red ni indexación.
+   const shared=url.pathname.startsWith(basePath+'/compartido/')?url.pathname.slice(basePath.length+'/compartido/'.length):null;
+   if(shared!==null){
+    res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+    res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Robots-Tag','noindex, nofollow');
+    const headers={'content-type':'text/html; charset=utf-8','cache-control':'no-store'};
+    if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{...headers,allow:'GET, HEAD'});return res.end();}
+    const forwarded=String(req.headers['x-forwarded-for']||'').split(',').map(x=>x.trim()).filter(Boolean);
+    if(!shareLimit(forwarded.at(-1)||req.socket.remoteAddress||'unknown')){res.writeHead(429,{...headers,'retry-after':'60'});return res.end(SHARE_UNAVAILABLE_PAGE);}
+    const resolved=await discoveryShares.resolve(shared);
+    res.writeHead(resolved.status==='ok'?200:resolved.status==='gone'?410:404,headers);
+    return res.end(req.method==='HEAD'?undefined:resolved.status==='ok'?resolved.html:SHARE_UNAVAILABLE_PAGE);
+   }
    if(url.pathname!==basePath&&!url.pathname.startsWith(basePath+'/'))return send(res,404,{error:{code:'not-found',message:'Ruta fuera de V4.'}});
    const route=url.pathname.slice(basePath.length)||'/';
    // Attachment errors may be displayed by the same-origin PDF frame. This does
@@ -164,6 +245,17 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
    if(req.method==='GET'&&/^\/api\/cases\/[a-fA-F0-9-]+\/sources\/[^/]+\/items\/[1-9]\d*\/attachments\/(?:0|[1-9]\d*)$/.test(route))res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
    const origin=publicOrigin||`http://${req.headers.host}`;
    if(['POST','PUT'].includes(req.method)&&req.headers.origin!==origin)fail(403,'origin','Origen no permitido.');
+   if(route.startsWith('/guest/api/')){
+    await questions.ready;const cookie=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('v4_guest='))?.slice(9);
+    if(route==='/guest/api/session'&&req.method==='POST'){
+     if(!guestLimiter.allow(req.socket.remoteAddress||'unknown'))fail(429,'rate-limited','Espera un momento antes de intentarlo de nuevo.');const input=await parseBody(req);fields(input,['token']);
+     const session=await guests.exchange(input.token),seconds=Math.max(0,Math.floor((Date.parse(session.expiresAt)-Date.now())/1000));
+     res.setHeader('set-cookie',`v4_guest=${session.sessionToken}; Path=${basePath}/guest; HttpOnly; SameSite=Strict; Max-Age=${seconds}${origin.startsWith('https:')?'; Secure':''}`);return send(res,200,{person:session.person,expiresAt:session.expiresAt});
+    }
+    if(route==='/guest/api/questions'&&req.method==='GET')return send(res,200,await guests.questions(cookie));
+    const answer=route.match(/^\/guest\/api\/questions\/([a-f0-9-]+)\/([^/]+)\/responses$/i);if(answer&&req.method==='POST')return send(res,200,await guests.respond(cookie,answer[1],routeId(answer[2]),await parseBody(req)));
+    fail(404,'not-found','Ruta no disponible.');
+   }
    if(route==='/api/config'&&req.method==='GET')return send(res,200,{authMode,basePath,loginUrl:authMode==='sso'?loginUrl:null});
    if(route==='/api/login'&&req.method==='POST'){
     if(authMode!=='local-review')fail(403,'local-disabled','Usa el inicio de sesión corporativo.');
@@ -171,37 +263,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     const user=users.find(u=>typeof input.token==='string'&&typeof u.token==='string'&&input.token.length>=16&&Buffer.byteLength(u.token)===Buffer.byteLength(input.token)&&timingSafeEqual(Buffer.from(u.token),Buffer.from(input.token)));
     if(!user)fail(401,'login','Clave de revisión inválida.');
     const key=randomBytes(32).toString('hex');sessions.set(key,{...publicUser(user),authenticated:true,mode:'local-review',expires:Date.now()+4*3600000});
-    res.setHeader('set-cookie',`v4_session=${key}; Path=${basePath}; HttpOnly; SameSite=Strict; Max-Age=14400${origin.startsWith('https:')?'; Secure':''}`);return send(res,200,{ok:true});
-   }
-   // ——— Superficie de invitado: sin SSO, sin handlers compartidos con las APIs internas ———
-   if(route==='/api/guest/session'&&req.method==='POST'){
-    // RSK-006: detrás del proxy, remoteAddress es siempre la IP del proxy. La ÚLTIMA entrada de
-    // X-Forwarded-For la escribe el salto más cercano y el cliente no puede alterarla; combinada
-    // con remoteAddress, el límite es por cliente (NFR-003) sin crear un bucket global starvable.
-    const remote=req.socket.remoteAddress||'unknown';
-    const forwarded=String(req.headers['x-forwarded-for']||'').split(',').map(part=>part.trim()).filter(Boolean).at(-1)||'';
-    const ip=forwarded?remote+'|'+forwarded:remote;
-    if(!guestLimiter.allow(ip))fail(429,'rate-limited','Demasiados intentos; espera un momento e inténtalo de nuevo.');
-    const input=await parseBody(req);fields(input,['token']);
-    const invite=await guestAccess.redeem(typeof input.token==='string'?input.token:'');
-    if(!invite){
-     // Página única (AC-06): ausente, expirado o revocado responden idéntico y quedan auditados.
-     await guestAccess.audit({event:'redeem-invalid',ip});
-     fail(404,'invalid-link','Este link de acceso no está disponible. Pide un link nuevo a tu contacto del equipo.');
-    }
-    await guestAccess.audit({event:'redeem-ok',actorId:invite.actorId,ip});
-    const session=guestAccess.issueSession(invite);
-    res.setHeader('set-cookie',`v4_guest=${session.cookieValue}; Path=${basePath}/api/guest; HttpOnly; SameSite=Strict; Max-Age=${session.maxAge}${origin.startsWith('https:')?'; Secure':''}`);
-    return send(res,200,{ok:true,name:invite.name,expiresAt:session.expiresAt});
-   }
-   if(route==='/api/guest'||route.startsWith('/api/guest/')){
-    const cookieValue=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('v4_guest='))?.slice(9)||'';
-    const guest=await guestAccess.verifySession(cookieValue);
-    if(!guest)fail(401,'guest-authentication','Tu acceso de invitado no está vigente. Abre tu link de nuevo o pide uno nuevo.');
-    if(route==='/api/guest/view'&&req.method==='GET')return send(res,200,await guestService.view(guest));
-    if(route==='/api/guest/questions/draft'&&req.method==='POST')return send(res,200,await guestService.draft(guest,await parseBody(req),{route}));
-    await guestAccess.audit({event:'scope-denied',actorId:guest.actorId,route});
-    fail(404,'not-found','Acción no disponible.');
+    res.setHeader('set-cookie',[...new Set([basePath,'/dashboard/enrich'])].map(cookiePath=>`v4_session=${key}; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=14400${origin.startsWith('https:')?'; Secure':''}`));return send(res,200,{ok:true});
    }
    if(route.startsWith('/api/')){
     await questions.ready;await contextFiles.ready;await ecosystem.ready;
@@ -216,8 +278,40 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      const saved=sessions.get(key);if(!saved||saved.expires<Date.now()){sessions.delete(key);fail(401,'authentication','Identificación requerida.');}
      const {expires,...identity}=saved;actor={...identity,admin:adminKeys.has(identity.id)};
     }
+    if(await handleDocumentConnectionRoutes({req,res,url,route,actor,service:documentConnections,send,parseBody}))return;
+    if(route==='/api/guest-invitations'&&req.method==='POST'){const result=await guests.invite(actor,await parseBody(req));if(result.url)result.url=result.url.replace('/dashboard/onboarding-v4',basePath);return send(res,result.replay?200:201,result);}
+    const invitationRevoke=route.match(/^\/api\/guest-invitations\/([a-f0-9-]+)\/revoke$/i);if(invitationRevoke&&req.method==='POST')return send(res,200,await guests.revoke(actor,invitationRevoke[1],await parseBody(req)));
     if(route==='/api/team-directory-status'&&req.method==='GET'){const directory=await questions.directory.load();return send(res,200,{revision:directory.revision,contentHash:teamDirectoryHash(directory)});}
-    if(route==='/api/access'&&req.method==='GET')return send(res,200,{actor,identities,permissions:{canEdit:actor.roles.includes('editor'),admin:Boolean(actor.admin)},mode:authMode,loginUrl:authMode==='sso'?loginUrl:null});
+    // Accesos a reportes publicados (feature 2026-12-04-v4-accesos-reportes, ADR-014): solo admins V4 y coordinadores.
+    if(route==='/api/report-access'||route.startsWith('/api/report-access/')){
+     if(!reportAccess.canManage(actor))fail(403,'forbidden','Solo administradores y coordinadores gestionan accesos a reportes.');
+     const published=state=>(state.discoveryReports||[]).filter(r=>r.status==='published');
+     const summary=state=>{const last=published(state).at(-1);return {caseId:state.id,title:state.functional?.title||state.title||'Requerimiento',azureId:last?.azureId??null,version:last?.version??published(state).length,publishedAt:last?.finishedAt||last?.publishedAt||null,url:last?.url||null};};
+     const activeShares=async id=>(await discoveryShares.list(id,actor)).shares.filter(x=>x.status==='active').length;
+     if(route==='/api/report-access'&&req.method==='GET'){
+      const policies=await reportAccess.policies(),reports=[];
+      for(const state of await store.list()){if(!published(state).length)continue;const p=policies[state.id]||{mode:'org',actorIds:[],revision:0};reports.push({...summary(state),policy:{mode:p.mode,count:p.actorIds.length,revision:p.revision},activeShares:await activeShares(state.id)});}
+      reports.sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||'')));
+      return send(res,200,{reports});
+     }
+     const m=route.match(/^\/api\/report-access\/([a-f0-9-]{36})(\/shares(?:\/([a-f0-9-]{36})\/revoke)?)?$/i);
+     if(!m)fail(404,'not-found','Ruta no disponible.');
+     const state=await get(m[1]);if(!published(state).length)fail(404,'not-found','Este requerimiento no tiene reporte publicado.');
+     if(m[2]){
+      if(m[3]&&req.method==='POST')return send(res,200,await discoveryShares.revoke(state.id,m[3],actor,await parseBody(req)));
+      if(!m[3]&&req.method==='GET')return send(res,200,await discoveryShares.list(state.id,actor));
+      if(!m[3]&&req.method==='POST'){const created=await discoveryShares.create(state.id,actor,await parseBody(req));return send(res,created.replay?200:201,created);}
+      fail(405,'method','Método no permitido.');
+     }
+     if(req.method==='GET')return send(res,200,{...summary(state),policy:await reportAccess.policy(state.id),people:users.map(u=>({id:u.id,name:displayIdentity(u).name})).sort((a,b)=>a.name.localeCompare(b.name,'es')),history:await reportAccess.history(state.id),shares:await discoveryShares.list(state.id,actor)});
+     if(req.method==='POST')return send(res,200,{policy:await reportAccess.update(state.id,await parseBody(req),actor)});
+     fail(405,'method','Método no permitido.');
+    }
+    // Tableros de asignación (ADR-012): lectura para toda identidad V4; acciones solo para la lista privada de asignadores.
+    const boardMatch=route.match(/^\/api\/assignment-boards\/([^/]+)(\/actions)?$/);
+    if(boardMatch&&!boardMatch[2]&&req.method==='GET'){if(url.search)fail(400,'query','Parámetros inválidos.');return send(res,200,await boards.view(boardMatch[1],actor));}
+    if(boardMatch&&boardMatch[2]&&req.method==='POST')return send(res,200,await boards.act(boardMatch[1],await parseBody(req),actor));
+    if(route==='/api/access'&&req.method==='GET')return send(res,200,{actor,identities,permissions:{canEdit:actor.roles.includes('editor'),admin:Boolean(actor.admin),canManageReports:reportAccess.canManage(actor)},mode:authMode,loginUrl:authMode==='sso'?loginUrl:null});
     // Configuración del enriquecimiento automático (E2): solo la allowlist del runtime.
     if(route==='/api/admin/enrich-config'){
      if(!actor.admin)fail(403,'forbidden','Solo el personal autorizado puede administrar esta configuración.');
@@ -235,7 +329,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     }
     if(route==='/api/logout'&&req.method==='POST'){
      if(authMode==='sso')return send(res,200,{logoutUrl:'/dashboard/auth/logout'});
-     sessions.delete(key);res.setHeader('set-cookie',`v4_session=; Path=${basePath}; HttpOnly; SameSite=Strict; Max-Age=0`);return send(res,200,{ok:true});
+     sessions.delete(key);res.setHeader('set-cookie',[...new Set([basePath,'/dashboard/enrich'])].map(cookiePath=>`v4_session=; Path=${cookiePath}; HttpOnly; SameSite=Strict; Max-Age=0`));return send(res,200,{ok:true});
     }
     if(route==='/api/cases'&&req.method==='GET'){
      const allowed=['scope','q','state','owner','limit','offset','discovery'];if([...url.searchParams.keys()].some(k=>!allowed.includes(k)||url.searchParams.getAll(k).length!==1))fail(400,'query','Filtro inválido.');
@@ -243,7 +337,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      const limit=Number(url.searchParams.get('limit')||20),offset=Number(url.searchParams.get('offset')||0);
      if(!['mine','team'].includes(scope)||!['','draft','in-review','returned','accepted'].includes(stateFilter)||query.length>120||!Number.isInteger(limit)||limit<1||limit>50||!Number.isInteger(offset)||offset<0)fail(400,'query','Filtro o paginación inválidos.');
      const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-     const all=await store.list();
+     let all=await store.list();if(azureConnections){const allowed=[];for(const c of all){try{await authorizeAzure(c,actor);allowed.push(c);}catch{}}all=allowed;}
      const mine=c=>c.assignments.functionalOwnerId===actor.id||c.assignments.functionalApproverId===actor.id||c.functional.criteria.some(x=>x.reviewerId===actor.id)||c.functional.questions.some(x=>x.ownerId===actor.id);
      const matches=all.filter(c=>(scope!=='mine'||mine(c))&&(!discoveryOnly||isDiscovery(c))&&(!stateFilter||c.workflowState===stateFilter)&&(!owner||c.assignments.functionalOwnerId===owner)&&normalize([c.id,c.functional.title,c.functional.initiative,identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name].join(' ')).includes(normalize(query))).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)||a.id.localeCompare(b.id));
      const summaries=matches.map(c=>{const v=caseView(c,actor,users);return {id:c.id,title:c.functional.title,initiative:c.functional.initiative,revision:c.revision,functionalVersion:c.functionalVersion,workflowState:c.workflowState,status:c.workflowState,assignments:c.assignments,ownerId:c.assignments.functionalOwnerId,ownerName:identities.find(u=>u.id===c.assignments.functionalOwnerId)?.name||'Por asignar',updatedAt:c.updatedAt,blockers:v.blockers,nextActions:v.nextActions,nextAction:v.nextActions?.[0]||'Revisar expediente',mine:mine(c),discovery:isDiscovery(c),canDelete:(c.createdBy||c.creationRequest?.actor)===actor.id};});
@@ -264,41 +358,54 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      if([...url.searchParams.keys()].length)fail(400,'query','La guía no admite filtros.');
      const all=await store.list();
      const mine=c=>c.assignments.functionalOwnerId===actor.id||c.assignments.functionalApproverId===actor.id||c.functional.criteria.some(x=>x.reviewerId===actor.id)||c.functional.questions.some(x=>x.ownerId===actor.id);
-     const owned=all.filter(mine),items=owned.flatMap(c=>caseFacts(caseView(c,actor,users),actor));
+     const allowed=[];for(const c of all){try{await authorizeAzure(c,actor);allowed.push(c);}catch{}}
+     const owned=allowed.filter(mine),items=owned.flatMap(c=>caseFacts(caseView(c,actor,users),actor));
      const byId=new Map(owned.map(c=>[c.id,c])),proposalCases=new Set();
      for(const p of await chat.store.list('proposals'))if(p.actorId===actor.id&&p.status==='pending-review'&&byId.has(p.caseId)&&(p.teamAreas||p.baseFunctionalHash===functionalHash(byId.get(p.caseId))))proposalCases.add(p.caseId);
      for(const id of proposalCases){const c=byId.get(id);items.push({type:'proposal',caseId:id,caseTitle:c.functional.title||'Sin título',tab:'context',text:'Revisa la propuesta de Hermes',at:c.updatedAt||''});}
      let needsAreas=false;try{needsAreas=!areaProfile(await questions.directory.load(),actor.id).areaIds.length;}catch{/* directorio no disponible: no bloquea la guía */}
-     return send(res,200,{...buildGuide({needsAreas,items}),actor:{id:actor.id,name:actor.displayName||actor.name||''},canImport:actor.roles.includes('editor'),azureAvailable:Boolean((await services.available()).azure)});
+     return send(res,200,{...buildGuide({needsAreas,items}),actor:{id:actor.id,name:actor.displayName||actor.name||''},canImport:actor.roles.includes('editor'),azureAvailable:azureConnections?azureConnections.list(actor).connections.length>0:Boolean((await services.available()).azure)});
+    }
+    if(route==='/api/azure/connections'&&req.method==='GET'){
+     editor(actor);const registry=azureConnections?azureConnections.list(actor):{registryRevision:0,legacyDefault:{connectionId:'legacy',project:azureScope.project},connections:[{id:'legacy',label:'Azure configurado',organization:'https://dev.azure.com/'+azureScope.organization,projects:[{project:azureScope.project,canRead:true,canWrite:false}]}]};
+     const connections=[];for(const c of registry.connections){const projects=[];for(const p of c.projects){try{await authorizeAzureTarget(actor,{organization:c.organization,project:p.project});projects.push(p);}catch(e){if(e.status!==403)throw e;}}if(projects.length)connections.push({...c,projects});}
+     const legacyDefault=connections.some(c=>c.id===registry.legacyDefault?.connectionId&&c.projects.some(p=>p.project===registry.legacyDefault.project))?registry.legacyDefault:null;
+     return send(res,200,{...registry,connections,legacyDefault});
     }
     if(route==='/api/guide/azure/lookup'&&req.method==='POST'){
-     editor(actor);const input=await parseBody(req);fields(input,['input']);
+     editor(actor);const input=await parseBody(req);fields(input,['input','connectionId','project']);
      if(!guideLimiter.allow(actor.id))fail(429,'rate-limited','Demasiadas búsquedas; espera un momento e intenta de nuevo.');
-     const parsed=parseAzureInput(input.input,azureScope);
+     const target=azureTarget(actor,input);
+     const parsed=target.workItemId?{kind:'link',id:target.workItemId}:parseAzureInput(input.input,{organization:target.organization.split('/').at(-1),project:target.project});
      if(parsed.kind==='invalid')fail(400,'invalid-input','Escribe el número del ticket, su link de Azure o al menos 2 letras del título.');
      if(parsed.kind==='foreign')fail(422,'foreign-link','Ese link no pertenece al proyecto configurado. Revisa el número o el link.');
-     if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está disponible ahora. Puedes crear el requerimiento manualmente.');
-     const result=await services.search(parsed.kind==='title'?parsed.query:String(parsed.id));
+     if(!azureConnections&&!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está disponible ahora. Puedes crear el requerimiento manualmente.');
+     const result=await azureSearch(actor,target,parsed.kind==='title'?parsed.query:String(parsed.id));
      const found=(result.items||[]).filter(item=>parsed.kind==='title'||item.id===parsed.id).slice(0,10);
      const all=await store.list();
-     const existing=id=>all.find(c=>c.sourceSnapshots?.some(s=>s.snapshot?.root?.id===id&&s.snapshot?.project===azureScope.project))?.id||null;
-     return send(res,200,{kind:parsed.kind,items:found.map(item=>({id:item.id,title:String(item.title||''),project:item.project,importAllowed:item.importAllowed!==false,existingCaseId:existing(item.id)}))});
+     const visible=[];for(const c of all){try{await authorizeAzure(c,actor);visible.push(c);}catch{}}
+     const existing=id=>visible.find(c=>c.sourceSnapshots?.some(s=>sameAzureResource(s.snapshot,{...target,workItemId:id})))?.id||null;
+     return send(res,200,{kind:parsed.kind,items:found.map(item=>({id:item.id,title:String(item.title||''),project:item.project,target:{...target,workItemId:item.id},importAllowed:item.importAllowed!==false,existingCaseId:existing(item.id)}))});
     }
     if(route==='/api/azure/search'&&req.method==='GET'){
-     editor(actor);if([...url.searchParams.keys()].some(k=>k!=='q')||url.searchParams.getAll('q').length!==1)fail(400,'query','Busca por ID o título.');
-     if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está configurada.');return send(res,200,await services.search(url.searchParams.get('q')));
+     editor(actor);if([...url.searchParams.keys()].some(k=>!['q','connectionId','project'].includes(k)||url.searchParams.getAll(k).length!==1)||url.searchParams.getAll('q').length!==1)fail(400,'query','Busca por ID o título.');
+     if(!azureConnections&&!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está configurada.');const target=azureTarget(actor,Object.fromEntries([...url.searchParams].filter(([k])=>k!=='q')));return send(res,200,await azureSearch(actor,target,url.searchParams.get('q')));
     }
     if(route==='/api/cases/import-azure'&&req.method==='POST'){
-     editor(actor);const input=await parseBody(req);fields(input,['clientRequestId','workItemId']);requestId(input.clientRequestId);if(!Number.isSafeInteger(input.workItemId)||input.workItemId<=0)fail(400,'work-item','ID Azure inválido.');
-     if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está configurada.');
+     editor(actor);const input=await parseBody(req);fields(input,['clientRequestId','workItemId','connectionId','project']);requestId(input.clientRequestId);if(!Number.isSafeInteger(input.workItemId)||input.workItemId<=0)fail(400,'work-item','ID Azure inválido.');
+     if(!azureConnections&&!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está configurada.');
      const result=await store.serial(async()=>{
-      const all=await store.list(),payloadHash=hash({type:'import',input});const replay=all.find(c=>c.creationRequest?.actor===actor.id&&c.creationRequest.clientRequestId===input.clientRequestId);
-      if(replay){if(replay.creationRequest.payloadHash!==payloadHash)fail(409,'request-conflict','Solicitud de importación ya utilizada.');return {state:replay,isNew:false};}
+      const target=azureTarget(actor,input);
+      const all=await store.list(),payloadHash=hash({type:'import',input,target});
+      const legacyHash=input.connectionId===undefined&&input.project===undefined?hash({type:'import',input}):null;
+      const receiptMatches=(state,receipt)=>receipt.payloadHash===payloadHash||legacyHash&&receipt.payloadHash===legacyHash&&state.sourceSnapshots?.some(s=>sameAzureResource(s.snapshot,target));
+      const replay=all.find(c=>c.creationRequest?.actor===actor.id&&c.creationRequest.clientRequestId===input.clientRequestId);
+      if(replay){if(!receiptMatches(replay,replay.creationRequest))fail(409,'request-conflict','Solicitud de importación ya utilizada.');await authorizeAzure(replay,actor);return {state:replay,isNew:false};}
       const alias=all.find(c=>c.requestReceipts?.some(r=>r.type==='import-ticket'&&r.actor===actor.id&&r.clientRequestId===input.clientRequestId));
-      if(alias){const stored=alias.requestReceipts.find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);if(stored.payloadHash!==payloadHash)fail(409,'request-conflict','Solicitud de importación ya utilizada.');return {state:alias,isNew:false};}
-      const snapshot=await services.read(input.workItemId);const existing=all.find(c=>c.sourceSnapshots?.some(s=>s.snapshot?.root?.id===snapshot.root.id&&s.snapshot?.project===snapshot.project&&s.snapshot?.organization===snapshot.organization));if(existing){existing.revision++;existing.updatedAt=timestamp();existing.requestReceipts.push({actor:actor.id,clientRequestId:input.clientRequestId,type:'import-ticket',payloadHash,revision:existing.revision});existing.audit.push({type:'source.link-existing',actor:actor.id,at:existing.updatedAt,revision:existing.revision});await store.write(existing);return {state:existing,isNew:false};}
+      if(alias){const stored=alias.requestReceipts.find(r=>r.actor===actor.id&&r.clientRequestId===input.clientRequestId);if(!receiptMatches(alias,stored))fail(409,'request-conflict','Solicitud de importación ya utilizada.');await authorizeAzure(alias,actor);return {state:alias,isNew:false};}
+      const snapshot=await azureRead(actor,target);const existing=all.find(c=>c.sourceSnapshots?.some(s=>sameAzureResource(s.snapshot,target)));if(existing){await authorizeAzure(existing,actor);existing.revision++;existing.updatedAt=timestamp();existing.requestReceipts.push({actor:actor.id,clientRequestId:input.clientRequestId,type:'import-ticket',payloadHash,revision:existing.revision});existing.audit.push({type:'source.link-existing',actor:actor.id,at:existing.updatedAt,revision:existing.revision});await store.write(existing);return {state:existing,isNew:false};}
       let created=createCase({id:randomUUID(),title:String(snapshot.root.fields?.['System.Title']||'Requerimiento Azure'),actor,clientRequestId:input.clientRequestId,payloadHash});
-      const imported=importSnapshot(created,snapshot,actor);created=applyAction(created,{type:'source-import',expectedRevision:created.revision,clientRequestId:randomUUID(),...imported,initial:true},actor,users);await store.write(created);return {state:created,isNew:true};
+      const imported=importSnapshot(created,snapshot,actor,azureConnections?target:undefined);created=applyAction(created,{type:'source-import',expectedRevision:created.revision,clientRequestId:randomUUID(),...imported,initial:true},actor,users);await authorizeAzure(created,actor);await store.write(created);return {state:created,isNew:true};
      });
      // E2: el primer paso tras importar es el enriquecimiento inicial; nunca bloquea la respuesta
      // ni se repite en retomas (source.link-existing) o replays.
@@ -308,6 +415,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     const matched=route.match(/^\/api\/cases\/([a-fA-F0-9-]+)(.*)$/);
     if(matched){
      const [,id,tail]=matched;
+     if(azureConnections){const state=await store.read(id);if(state)await authorizeAzure(state,actor);}
      // Requerimiento eliminado (borrado lógico): 410 en el detalle y en todas sus subrutas.
      if(!(await store.read(id))&&await store.isDeleted(id))fail(410,'case-deleted','Este requerimiento fue eliminado.');
      if(tail==='/delete'&&req.method==='POST'){
@@ -326,6 +434,32 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      if(tail==='/ecosystem/checkpoints'&&req.method==='POST'){
       const input=await parseBody(req);const next=await store.serial(async()=>{const state=await get(id);await catalog.resolve(state,actor);const next=applyCheckpointAction(state,input,actor,users);if(next.revision!==state.revision)await store.write(next);return next;});return send(res,200,await view(next,actor));
      }
+     // Planeación y versiones publicadas: autorización de caso y destino en los servicios.
+     if(tail==='/planning'&&req.method==='GET')return send(res,200,await planning.view(id,actor));
+     if(tail==='/planning'&&req.method==='POST')return send(res,200,await planning.act(id,actor,await parseBody(req)));
+     if(tail==='/delivery/azure-drafts'&&req.method==='POST'){const result=await planning.createAzureDraft(id,actor,await parseBody(req));return send(res,result.replay?200:201,result);}
+     const deliveryMatch=tail.match(/^\/delivery\/azure-drafts\/([a-f0-9-]+)(\/confirm)?$/i);
+     if(deliveryMatch){if(req.method==='GET'&&!deliveryMatch[2])return send(res,200,await planning.azureDraft(id,deliveryMatch[1],actor));if(req.method==='POST'&&deliveryMatch[2]){await authorizeAzure(await get(id),actor);editor(actor);fail(503,'azure-write-disabled','La publicación en Azure requiere configurar los tipos, campos y permisos del destino.');}}
+     if(tail==='/discovery-reports'&&req.method==='GET')return send(res,200,await discoveryReports.list(id,actor));
+     const reportMatch=tail.match(/^\/discovery-reports\/([a-f0-9-]+)$/i);if(reportMatch&&req.method==='GET')return send(res,200,await discoveryReports.get(id,reportMatch[1],actor));
+     // Reporte de descubrimiento: generar (editor) y consultar progreso (toda identidad con acceso).
+     if(tail==='/discovery-report'){
+      const state=await get(id);
+      if(req.method==='GET'){await authorizeAzure(state,actor);return send(res,200,{report:discoveryReports.latest(state)});}
+      if(req.method==='POST'){const result=await discoveryReports.generate(id,actor,await parseBody(req));return send(res,result.replay?200:202,result);}
+      fail(404,'not-found','Acción no disponible.');
+     }
+     // Progreso del análisis al importar (feature 2026-12-04, REQ-02): solo estado guardado.
+     if(tail==='/analysis-progress'&&req.method==='GET'){const state=await get(id);if(azureConnections)await authorizeAzure(state,actor);return send(res,200,{progress:analysisProgress(state,await enrichConfig.read())});}
+     // Links externos para el cliente (REQ-03, ADR-013).
+     if(tail==='/discovery-shares'){
+      {const state=await get(id);if(azureConnections)await authorizeAzure(state,actor);}
+      if(req.method==='GET')return send(res,200,await discoveryShares.list(id,actor));
+      if(req.method==='POST'){const created=await discoveryShares.create(id,actor,await parseBody(req));return send(res,created.replay?200:201,created);}
+      fail(404,'not-found','Acción no disponible.');
+     }
+     const revokeShare=tail.match(/^\/discovery-shares\/([^/]+)\/revoke$/);
+     if(revokeShare&&req.method==='POST'){{const state=await get(id);if(azureConnections)await authorizeAzure(state,actor);}return send(res,200,await discoveryShares.revoke(id,revokeShare[1],actor,await parseBody(req)));}
      if(tail==='/ecosystem/artifacts'&&req.method==='GET'){const state=await get(id);await catalog.resolve(state,actor);const current=await view(state,actor);return send(res,200,ecosystemArtifacts(state,current));}
      // E6: proyección HTML autocontenida del expediente (patrón SFA build.py/template.html).
      if(tail==='/ecosystem/artifacts/html'&&req.method==='GET'){
@@ -341,8 +475,8 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      if(tail==='/context/analyze'&&req.method==='POST'){const result=await contextGraphs.analyze(id,actor,await parseBody(req));return send(res,result.status||202,result);}
      const graphMatch=tail.match(/^\/context\/graphs\/([a-fA-F0-9-]+)$/),contextJobMatch=tail.match(/^\/context\/jobs\/([a-fA-F0-9-]+)$/);
      if(graphMatch&&req.method==='GET'){if([...url.searchParams.keys()].some(k=>!['sourceId','cursor'].includes(k)||url.searchParams.getAll(k).length!==1))fail(400,'query','Filtro de grafo inválido.');return send(res,200,await contextGraphs.get(id,graphMatch[1],actor,{sourceId:url.searchParams.get('sourceId')||undefined,cursor:url.searchParams.get('cursor')||undefined}));}
-     if(contextJobMatch&&req.method==='GET'){if(url.search)fail(400,'query','Parámetros inválidos.');let result;try{result=await contextFiles.job(id,actor,contextJobMatch[1]);}catch(e){if(e.status!==404)throw e;result=await contextGraphs.job(id,contextJobMatch[1],actor);}return send(res,200,result);}
-     if(await handleContextRoutes({req,res,url,id,tail,actor,service:contextFiles,send,parseBody}))return;
+     if(contextJobMatch&&req.method==='GET'){if(url.search)fail(400,'query','Parámetros inválidos.');let result;try{result=await contextFiles.job(id,actor,contextJobMatch[1]);}catch(e){if(e.status!==404)throw e;try{result=await contextGraphs.job(id,contextJobMatch[1],actor);}catch(e){if(e.status!==404)throw e;result=await questions.documents.job(id,actor,contextJobMatch[1]);}}return send(res,200,result);}
+     if(await handleContextRoutes({req,res,url,id,tail,actor,service:contextFiles,profileService:contextProfile,findingsService:contextFindings,send,parseBody}))return;
      if(tail.startsWith('/chat')){
       const match=tail.match(/^\/chat(?:\/sessions(?:\/([a-f0-9-]+)(?:\/(messages|runs|proposals)(?:\/([a-f0-9-]+)(?:\/(events|cancel|apply))?)?)?)?)?$/i);
       if(tail==='/chat/capabilities'&&req.method==='GET')return send(res,200,await chat.capabilities(id,actor));
@@ -397,13 +531,16 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      if(tail==='/ai/preview'&&req.method==='GET'){
       editor(actor);if([...url.searchParams.keys()].some(k=>!['purpose','includeSummary','contextSelectionRevision','allowPartial'].includes(k)||url.searchParams.getAll(k).length!==1))fail(400,'query','Parámetros inválidos.');for(const key of ['includeSummary','allowPartial'])if(url.searchParams.has(key)&&!['true','false'].includes(url.searchParams.get(key)))fail(400,'query','Parámetros inválidos.');const selectedRevision=url.searchParams.has('contextSelectionRevision')?Number(url.searchParams.get('contextSelectionRevision')):undefined;if(selectedRevision!==undefined&&(!Number.isSafeInteger(selectedRevision)||selectedRevision<0))fail(400,'query','Revisión de contexto inválida.');const state=await get(id);return send(res,200,await services.preview(state,{purpose:url.searchParams.get('purpose')||'enrich',includeSummary:url.searchParams.get('includeSummary')==='true',contextSelectionRevision:selectedRevision,allowPartial:url.searchParams.get('allowPartial')==='true'},actor));
      }
+     const notificationMatch=tail.match(/^\/questions\/([^/]+)\/notifications$/);if(notificationMatch&&req.method==='GET'){const state=await get(id);await authorizeAzure(state,actor);return send(res,200,notifications.project(state,routeId(notificationMatch[1])));}
      if(req.method!=='POST')fail(404,'not-found','Acción no disponible.');
      const input=await parseBody(req);const common=['expectedRevision','clientRequestId'];
+     if(tail==='/questions/document-responses')return send(res,202,await questions.documents.start(id,actor,input));
+     const responseReview=tail.match(/^\/questions\/([^/]+)\/response-proposals\/([a-f0-9-]+)\/review$/i);if(responseReview)return send(res,200,await questions.documents.review(id,actor,routeId(responseReview[1]),responseReview[2],input));
      if(tail==='/ai/review-points/adopt'){const adopted=await proposalReview.adopt(id,actor,input);await briefs.refresh(id).catch(()=>{});return send(res,200,adopted);}
      if(tail==='/diagnosis'){fields(input,common);const result=await questions.runDiagnostic(id,actor,input);return send(res,202,{...result,view:await view(await get(id),actor)});}
-     const diagnosisAdopt=tail.match(/^\/diagnoses\/([a-f0-9-]+)\/adopt$/i),questionAction=tail.match(/^\/questions\/([^/]+)\/(assign|claim|draft|confirm)$/);
+     const diagnosisAdopt=tail.match(/^\/diagnoses\/([a-f0-9-]+)\/adopt$/i),questionAction=tail.match(/^\/questions\/([^/]+)\/(assign|claim|draft|confirm|coordination)$/);
      if(diagnosisAdopt){fields(input,[...common,'selection']);return send(res,200,await questions.act(id,actor,'adopt',input,{diagnosisId:diagnosisAdopt[1]}));}
-     if(questionAction){const type=questionAction[2];fields(input,[...common,...(type==='assign'?['areaId','ownerId']:['draft','confirm'].includes(type)?['answer','rationale']:[])]);const acted=await questions.act(id,actor,type,input,{questionId:routeId(questionAction[1])});if(type==='confirm')await briefs.refresh(id).catch(()=>{});return send(res,200,acted);}
+     if(questionAction){const type=questionAction[2];fields(input,[...common,...(type==='coordination'?['dueAt','timeZone','invitedPersonIds']:type==='assign'?['areaId','ownerId']:['draft','confirm'].includes(type)?['answer','rationale']:[])]);const acted=await questions.act(id,actor,type,input,{questionId:routeId(questionAction[1])});if(type==='confirm')await briefs.refresh(id).catch(()=>{});await notifications.evaluate(id);return send(res,200,acted);}
      const actions={
       '/functional':['functional',['functional','sectionDeclarations']],
       '/assignments':['assignments',['functionalOwnerId','functionalApproverId','criterionReviewers']],
@@ -427,8 +564,8 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
       return applyAction(state,{...input,...extra,type:mapping[0]},actor,users);
      }));}
      if(tail==='/azure-refresh'){
-      editor(actor);fields(input,common);if(!(await services.available()).azure)fail(503,'azure-disabled','La lectura Azure no está configurada.');
-      const refreshed=await mutate(id,'azure-refresh',input,actor,async state=>{const source=state.sourceSnapshots.findLast(s=>s.kind==='azure'||s.snapshot?.root);if(!source)fail(409,'source-missing','Este expediente no tiene ticket Azure vinculado.');const snapshot=await services.read(source.snapshot.root.id);const imported=importSnapshot(state,snapshot,actor);return applyAction(state,{...input,type:'source-import',sourceSnapshot:imported.sourceSnapshot,initial:false},actor,users);});
+      editor(actor);fields(input,common);if(!azureConnections&&!(await services.available()).azure)fail(503,'azure-disabled','La lectura Azure no está configurada.');
+      const refreshed=await mutate(id,'azure-refresh',input,actor,async state=>{const source=state.sourceSnapshots.findLast(s=>s.kind==='azure'||s.snapshot?.root);if(!source)fail(409,'source-missing','Este expediente no tiene ticket Azure vinculado.');const target=azureConnections?azureConnections.forSource(actor,source):azureTarget(actor,{workItemId:source.snapshot.root.id});const snapshot=await azureRead(actor,target);const imported=importSnapshot(state,snapshot,actor,azureConnections?target:undefined);return applyAction(state,{...input,type:'source-import',sourceSnapshot:imported.sourceSnapshot,initial:false},actor,users);});
       // E2/E4: el refresh vuelve a revisar adjuntos, re-analiza sin duplicar y regenera el brief.
       void autoEnrich.onRefresh(id,actor).catch(()=>{});
       await briefs.refresh(id).catch(()=>{});
@@ -436,24 +573,26 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
      }
      // Historia 2026-12-02-onboarding-v4-descubrimiento-antes-de-azure · CP2 REQ-003 · ADR-010.
      if(tail==='/azure-link'){
-      editor(actor);fields(input,[...common,'workItemId']);if(!Number.isSafeInteger(input.workItemId)||input.workItemId<=0)fail(400,'work-item','ID Azure inválido.');
-      if(!(await services.available()).azure)fail(503,'azure-disabled','No se puede leer Azure ahora; intenta más tarde.');
+      editor(actor);fields(input,[...common,'workItemId','connectionId','project']);if(!Number.isSafeInteger(input.workItemId)||input.workItemId<=0)fail(400,'work-item','ID Azure inválido.');
+      if(!azureConnections&&!(await services.available()).azure)fail(503,'azure-disabled','No se puede leer Azure ahora; intenta más tarde.');
       return send(res,200,await mutate(id,'azure-link',input,actor,async state=>{
+       const target=azureTarget(actor,input);await authorizeAzure(state,actor);
        const blocked=discoveryLinkBlocker(state,users);if(blocked)fail(409,blocked.code,blocked.message);
        const azureError=e=>{
         if(e.status===403)fail(400,'work-item-not-allowed','La política de importación del servidor no permite ese ticket.');
         if(e.status===503)fail(503,'azure-disabled','No se puede leer Azure ahora; intenta más tarde.');
         if([400,404].includes(e.status))fail(400,'work-item-not-found','No se encontró ese ticket en el proyecto configurado.');throw e;};
        // Azure search is scoped to the configured project: a foreign ticket is simply not found there.
-       let found;try{found=(await services.search(String(input.workItemId))).items?.find(item=>item.id===input.workItemId);}catch(e){azureError(e);}
+       let found;try{found=(await azureSearch(actor,target,String(input.workItemId))).items?.find(item=>item.id===input.workItemId);}catch(e){azureError(e);}
        if(!found)fail(400,'work-item-not-found','No se encontró ese ticket en el proyecto configurado.');
-       if(found.project!==azureScope.project)fail(400,'work-item-foreign','El ticket no pertenece al proyecto configurado.');
-       let snapshot;try{snapshot=await services.read(input.workItemId);}catch(e){azureError(e);}
+       if(found.project.toLowerCase()!==target.project.toLowerCase())fail(400,'work-item-foreign','El ticket no pertenece al proyecto configurado.');
+       let snapshot;try{snapshot=await azureRead(actor,target);}catch(e){azureError(e);}
        if(snapshot.root?.fields?.['System.TeamProject']!==snapshot.project)fail(400,'work-item-foreign','El ticket no pertenece al proyecto configurado.');
-       const other=(await store.list()).find(c=>c.id!==state.id&&c.sourceSnapshots?.some(x=>x.snapshot?.root?.id===snapshot.root.id&&x.snapshot?.project===snapshot.project&&x.snapshot?.organization===snapshot.organization));
+       const other=(await store.list()).find(c=>c.id!==state.id&&c.sourceSnapshots?.some(x=>sameAzureResource(x.snapshot,target)));
+       if(other)await authorizeAzure(other,actor);
        if(other)throw Object.assign(new Error(`Ese ticket ya está en «${other.functional.title}».`),{status:409,code:'ticket-linked-elsewhere',details:{caseId:other.id,title:other.functional.title}});
-       const imported=importSnapshot(state,snapshot,actor);
-       return applyAction(state,{...input,type:'source-link-discovery',sourceSnapshot:imported.sourceSnapshot},actor,users);
+       const imported=importSnapshot(state,snapshot,actor,azureConnections?target:undefined);
+       const next=applyAction(state,{expectedRevision:input.expectedRevision,clientRequestId:input.clientRequestId,workItemId:input.workItemId,type:'source-link-discovery',sourceSnapshot:imported.sourceSnapshot},actor,users);await authorizeAzure(next,actor);return next;
       }));
      }
      if(tail==='/ai/seed'){
@@ -511,15 +650,18 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/guest':'guest.html','/guest.js':'guest.js','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/app.js':'app.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/report.js':'report.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/accesos-reportes':'report-access.html','/report-access.js':'report-access.js','/report-access.css':'report-access.css','/app.js':'app.js','/guest/':'guest/index.html','/guest/index.html':'guest/index.html','/guest/app.js':'guest/app.js','/guest/styles.css':'guest/styles.css','/azure-target-ui.js':'azure-target-ui.js','/my-areas.js':'my-areas.js','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/analysis-panel.js':'analysis-panel.js','/report.js':'report.js','/planning-ui.js':'planning-ui.js','/planning.css':'planning.css','/context-profile-ui.js':'context-profile-ui.js','/document-connection-ui.js':'document-connection-ui.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);
-  }catch(e){const status=Number.isInteger(e.status)?e.status:500;send(res,status,{error:{code:e.code||'server-error',message:e.status?e.message:'No se pudo completar la operación. El expediente se conserva.'},...(e.currentRevision!==undefined?{currentRevision:e.currentRevision}:{}),...(e.code==='context-not-ready'&&Array.isArray(e.sources)?{details:{sources:e.sources}}:{}),...(e.code==='ticket-linked-elsewhere'&&e.details?{details:e.details}:{}),...(status===401&&authMode==='sso'?{loginUrl}:{})});}
+  }catch(e){const status=Number.isInteger(e.status)?e.status:500;send(res,status,{error:{code:e.code||'server-error',message:e.status?e.message:'No se pudo completar la operación. El expediente se conserva.'},...(e.currentRevision!==undefined?{currentRevision:e.currentRevision}:{}),...(e.code==='context-not-ready'&&Array.isArray(e.sources)?{details:{sources:e.sources}}:{}),...(e.code==='ticket-linked-elsewhere'&&e.details?{details:e.details}:{}),...(status===401&&authMode==='sso'&&!String(req.url).startsWith(basePath+'/guest/')?{loginUrl}:{})});}
  });
  server.requestTimeout=70000;server.headersTimeout=15000;
+ server.documentConnections=documentConnections;server.guests=guests;server.discoveryReports=discoveryReports;server.planning=planning;server.notifications=notifications;server.runQuestionNotifications=async()=>{await notificationReady;for(const c of await store.list()){await notifications.evaluate(c.id);await notifications.dispatch(c.id);}};
  server.chat=chat;server.questions=questions;server.contextFiles=contextFiles;server.contextGraphs=contextGraphs;server.proposalReview=proposalReview;
- server.on('close',()=>chat.events.removeAllListeners());
+ let notificationTimer=null,notificationTickRunning=false;
+ server.on('listening',()=>{if(notifications.mode!=='disabled'){const tick=async()=>{if(notificationTickRunning)return;notificationTickRunning=true;try{await server.runQuestionNotifications();}catch{/* Durable pending rows remain visible for retry/reconciliation. */}finally{notificationTickRunning=false;}};notificationTimer=setInterval(tick,60000);notificationTimer.unref();void tick();}});
+ server.on('close',()=>{clearInterval(notificationTimer);chat.events.removeAllListeners();});
  return server;
 }
 
@@ -528,16 +670,12 @@ export async function createV4ServerFromEnv(env=process.env){
  const config=resolveV4Runtime(env);
  if(config.inheritance.enabled&&config.authMode==='sso'&&!config.usersFile)throw Error('La herencia V3 requiere un archivo de identidades autorizado.');
  const users=config.usersFile?JSON.parse(await readFile(config.usersFile,'utf8')):[];
+ let azureConnections;if(config.azureConnectionsFile){const registry=JSON.parse(await readFile(config.azureConnectionsFile,'utf8'));const connectors=new Map();azureConnections=new AzureConnections({registry,connectorFactory:(c,project)=>{if(!/^V4_AZURE_PAT_[A-Z0-9_]+$/.test(c.secretRef||''))throw Object.assign(Error('Referencia de credencial Azure inválida.'),{status:503,code:'azure-config'});const key=c.id+'|'+project+'|'+c.secretRef;if(!connectors.has(key))connectors.set(key,new ScopedAzureIntake({organization:c.organization,project,token:env[c.secretRef]||'',importPolicy:'project',allowedProject:project}));return connectors.get(key);}});}
  const documentaryAI=new DocumentaryAI({model:config.documentary.model,transport:brokerTransport({...config.documentary,expectedModel:config.documentary.model})});
  const chatProfile=config.chat.enabled?new HermesProfileClient({socketPath:config.chat.socketPath,key:config.chat.key}):undefined;
  const knowledgeCatalog=new KnowledgeCatalog(config.chat.catalogFile?{filePath:config.chat.catalogFile}:{});
  const teamDirectory=new TeamDirectory(config.teamDirectoryFile?{filePath:config.teamDirectoryFile}:{});await teamDirectory.load();
- // El acceso de invitados vive junto al directorio publicado por People (guest-access.json),
- // pero ese directorio se monta solo lectura en despliegue: la auditoría va al dataDir
- // escribible (o a V4_GUEST_AUDIT_FILE).
- const guestAccessFile=config.teamDirectoryFile?path.join(path.dirname(config.teamDirectoryFile),'guest-access.json'):undefined;
- const guestAuditFile=config.guestAuditFile||(guestAccessFile?path.join(config.dataDir||path.join(root,'data/onboarding-v4'),'guest-audit.jsonl'):undefined);
- return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,contextExtractor:new ContextExtractorClient({socketPath:config.contextExtractorSocket}),contextUrlDeniedHosts:config.contextUrlDeniedHosts,adminAllowlist:config.adminAllowlist,guestAccessFile,guestAuditFile});
+ return createV4Server({dataDir:config.dataDir,users,basePath:config.basePath,authMode:config.authMode,sessionSecret:config.sessionSecret,publicOrigin:config.publicOrigin,azureIntake:azureIntakeFromEnv(config.azureEnv),azureConnections,documentaryAI,chatProfile,knowledgeCatalog,teamDirectory,contextExtractor:new ContextExtractorClient({socketPath:config.contextExtractorSocket}),contextUrlDeniedHosts:config.contextUrlDeniedHosts,adminAllowlist:config.adminAllowlist,reportAccess:config.orgAccess});
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

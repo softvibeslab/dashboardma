@@ -1,0 +1,12 @@
+{
+  "initialPrepare": "aborted-before-maintenance",
+  "difference": "generated Python bytecode for unchanged egress helper in prior release source",
+  "compiledSourceEquivalent": true,
+  "sourceUnchanged": true,
+  "cacheMovedToPrivateBackup": true,
+  "servicesTouched": false,
+  "invocation": "python3 -B",
+  "secondPrepare": "PASS",
+  "revision": "3cd3a11af02f0f7d07e175d19e5d75de45e7c7cd",
+  "webRevision": "a7869eb97304f82c08c32c61886e96d1221a5d82"
+}

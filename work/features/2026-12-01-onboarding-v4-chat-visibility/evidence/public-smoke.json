@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-01T19:02:45.407010+00:00",
+  "revision": "4372bd26e1f19cf034b9f21639e03595222e7662",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/config",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/access",
+      "status": 401,
+      "expected": 401,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "c3c8534539ca786059da49b7a8bae6658c1ab1e016d1ecfe4c0c37f2d03db460",
+      "matchesRelease": true
+    },
+    {
+      "path": "/chat.js",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "b32ab571c9d8366495a365ccbe2df547f71f32bbd7c09e9f6782a4150c1e691c",
+      "matchesRelease": true
+    },
+    {
+      "path": "/chat.css",
+      "status": 200,
+      "expected": 200,
+      "cacheControl": "no-store",
+      "sha256": "cc5570d9041d3220015af7cb651ce2d516d6e6433a5d90ffb151d1d5c6651a3e",
+      "matchesRelease": true
+    }
+  ],
+  "passed": true,
+  "writes": 0,
+  "healthProbe": "/api/config: existing Docker HEALTHCHECK endpoint"
+}

@@ -1,92 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
-import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
-import os from 'node:os';
-import path from 'node:path';
-import {validateTeamDirectory,teamDirectoryHash,areaProfile} from '../src/onboarding-v4/team-directory.js';
-import {GuestAccess,validateGuestAccess} from '../src/onboarding-v4/guest-access.js';
-
-const areas=[{id:'qa',name:'QA'}];
-const guestId='guest:11111111-1111-4111-8111-111111111111';
-const hashOf=token=>createHash('sha256').update(token).digest('hex');
-const futureIso=(ms=3600000)=>new Date(Date.now()+ms).toISOString();
-
-// T05a · ADR-001: el prefijo guest: solo es válido en v2 y declarado en externalActors.
-test('directory v2 accepts declared guest actors while v1 and undeclared guests fail closed',()=>{
- const v2={schema:'onboarding.v4.team-directory.v2',revision:1,areas,externalActors:[{actorId:guestId,name:'Elena Externa'}],memberships:[{actorId:guestId,primaryAreaId:'qa',areaIds:['qa']}]};
- const valid=validateTeamDirectory(v2);
- assert.deepEqual(areaProfile(valid,guestId),{primaryAreaId:'qa',areaIds:['qa']});
- assert.throws(()=>validateTeamDirectory({...v2,schema:'onboarding.v4.team-directory.v1'}),/configuración válida/);
- assert.throws(()=>validateTeamDirectory({...v2,externalActors:[]}),/configuración válida/);
- assert.throws(()=>validateTeamDirectory({...v2,externalActors:[{actorId:'not-guest',name:'X'}]}),/configuración válida/);
- assert.throws(()=>validateTeamDirectory({...v2,externalActors:[{actorId:guestId,name:'Elena',email:'x@x.invalid'}]}),/configuración válida/);
- const v1={schema:'onboarding.v4.team-directory.v1',revision:1,areas,memberships:[]};
- assert.equal(teamDirectoryHash({...v1,schema:'onboarding.v4.team-directory.v2',externalActors:[]}),teamDirectoryHash(v1));
- assert.notEqual(teamDirectoryHash(valid),teamDirectoryHash({...v1,memberships:v2.memberships.filter(()=>false)}));
-});
-
-// T05b · REQ-005/006: canje por hash en reposo con vigencia; causas indistinguibles (null).
-test('guest access redeems a valid token by hash and returns null for absent, expired or revoked links',async t=>{
- const dir=await mkdtemp(path.join(os.tmpdir(),'v4-guest-access-'));
- t.after(()=>rm(dir,{recursive:true,force:true}));
- const filePath=path.join(dir,'guest-access.json');
- const access=new GuestAccess({filePath,sessionSecret:'synthetic-guest-secret'});
- assert.deepEqual((await access.load()).invites,[],'missing file acts as no invites');
- assert.equal(await access.redeem('missing-token-of-reasonable-length'),null);
- const token='synthetic-token-0123456789abcdef0123456789abcdef';
- await writeFile(filePath,JSON.stringify({schema:'onboarding.v4.guest-access.v1',invites:[{actorId:guestId,name:'Elena Externa',tokenHash:hashOf(token),expiresAt:futureIso()}]}));
- const invite=await access.redeem(token);
- assert.equal(invite.actorId,guestId);
- assert.equal(invite.name,'Elena Externa');
- assert.equal(await access.redeem(token.slice(0,-1)+'X'),null,'wrong token');
- assert.equal(await access.redeem(''),null);
- await writeFile(filePath,JSON.stringify({schema:'onboarding.v4.guest-access.v1',invites:[{actorId:guestId,name:'Elena Externa',tokenHash:hashOf(token),expiresAt:new Date(Date.now()-1000).toISOString()}]}));
- assert.equal(await access.redeem(token),null,'expired link');
- await writeFile(filePath,JSON.stringify({schema:'onboarding.v4.guest-access.v1',invites:[]}));
- assert.equal(await access.redeem(token),null,'revoked link');
- assert.throws(()=>validateGuestAccess({schema:'otra-cosa',invites:[]}));
- assert.throws(()=>validateGuestAccess({schema:'onboarding.v4.guest-access.v1',invites:[{actorId:guestId,name:'X',tokenHash:'corto',expiresAt:futureIso()}]}));
-});
-
-// T05c · AC-08/D-08: la sesión firmada se re-verifica contra el archivo vigente en cada uso.
-test('guest sessions are signed, tamper-proof and die immediately on renewal, revocation or expiry',async t=>{
- const dir=await mkdtemp(path.join(os.tmpdir(),'v4-guest-session-'));
- t.after(()=>rm(dir,{recursive:true,force:true}));
- const filePath=path.join(dir,'guest-access.json');
- const token='synthetic-token-0123456789abcdef0123456789abcdef';
- const write=invites=>writeFile(filePath,JSON.stringify({schema:'onboarding.v4.guest-access.v1',invites}));
- await write([{actorId:guestId,name:'Elena Externa',tokenHash:hashOf(token),expiresAt:futureIso()}]);
- const access=new GuestAccess({filePath,sessionSecret:'synthetic-guest-secret'});
- const invite=await access.redeem(token);
- const session=access.issueSession(invite);
- assert.ok(session.cookieValue.includes('.'));
- assert.ok(session.maxAge>0&&session.maxAge<=7*24*3600);
- assert.ok(!session.cookieValue.includes(token),'cookie never embeds the raw token');
- const verified=await access.verifySession(session.cookieValue);
- assert.equal(verified.actorId,guestId);
- assert.equal(verified.name,'Elena Externa');
- // Manipulación: firma inválida.
- assert.equal(await access.verifySession(session.cookieValue.slice(0,-2)+'zz'),null);
- // Otro secreto no valida.
- assert.equal(await new GuestAccess({filePath,sessionSecret:'otro-secreto'}).verifySession(session.cookieValue),null);
- // Renovación: el hash cambió y la sesión anterior muere.
- await write([{actorId:guestId,name:'Elena Externa',tokenHash:hashOf('otro-token-9876543210fedcba9876543210fedcba'),expiresAt:futureIso()}]);
- assert.equal(await access.verifySession(session.cookieValue),null,'renewed link kills prior sessions');
- // Revocación/desactivación: invite ausente.
- await write([{actorId:guestId,name:'Elena Externa',tokenHash:hashOf(token),expiresAt:futureIso()}]);
- assert.ok(await access.verifySession(session.cookieValue));
- await write([]);
- assert.equal(await access.verifySession(session.cookieValue),null,'revocation is immediate');
- // Expiración del invite vigente.
- await write([{actorId:guestId,name:'Elena Externa',tokenHash:hashOf(token),expiresAt:new Date(Date.now()-1000).toISOString()}]);
- assert.equal(await access.verifySession(session.cookieValue),null,'expiry is enforced per request');
- // Auditoría JSONL sin token.
- await access.audit({event:'redeem-invalid',ip:'127.0.0.1'});
- await access.audit({event:'scope-denied',actorId:guestId,route:'/api/cases'});
- const lines=(await readFile(path.join(dir,'guest-audit.jsonl'),'utf8')).trim().split('\n').map(l=>JSON.parse(l));
- assert.equal(lines.length,2);
- assert.equal(lines[1].event,'scope-denied');
- assert.ok(lines.every(l=>typeof l.at==='string'));
- assert.ok(!JSON.stringify(lines).includes(token));
-});
+import {mkdtemp,rm,readFile,readdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {createCase,hash} from '../src/onboarding-v4/model.js';
+import {CaseStore} from '../src/onboarding-v4/store.js';
+import {QuestionGuestService} from '../src/onboarding-v4/question-guests.js';
+import {TeamDirectory,defaultTeamDirectory,validateTeamDirectory,teamDirectoryHash} from '../src/onboarding-v4/team-directory.js';
+import {applyQuestionAction} from '../src/onboarding-v4/question-workflow.js';
+import {users,actor} from '../test-support/v4-fixture.js';
+const personId='external:'+randomUUID(),otherId='external:'+randomUUID(),now=Date.parse('2026-12-03T18:00:00Z');
+const external=()=>({...defaultTeamDirectory(),schema:'onboarding.v4.team-directory.v2',externalPeople:[{id:personId,displayName:'Contacto Demo',organization:'Ejemplo',enabled:true,areaIds:['qa']},{id:otherId,displayName:'Otro Demo',organization:'Ejemplo',enabled:true,areaIds:['qa']}]});
+async function fixture(t){const dataDir=await mkdtemp(join(tmpdir(),'v4-guests-')),store=new CaseStore({dataDir}),directory={value:external(),async load(){return structuredClone(this.value);}};t.after(()=>rm(dataDir,{recursive:true,force:true}));const state=createCase({id:randomUUID(),title:'Caso sintético',actor:actor('ba'),clientRequestId:randomUUID(),payloadHash:hash('guest')});state.functional.need='SECRET-COMPLETE-CASE';state.functional.questions=[{id:'Q-one',text:'¿Qué dato se necesita?',ownerId:'ba',answer:'',rationale:'',blocking:true},{id:'Q-same-area',text:'SECRET-SAME-AREA',ownerId:'ba',answer:'',rationale:'',blocking:true}];state.questionDetails={'Q-one':{coordinationOnly:true,coordination:{invitedPersonIds:[personId],dueAt:null},history:[]},'Q-same-area':{areaId:'qa',coordination:{invitedPersonIds:[otherId]}}};await store.write(state);const questions={store,users,directory,ready:Promise.resolve(),assertAccess:async()=>{},eligible:async()=>users.map(u=>u.id),view:async s=>s};const service=new QuestionGuestService({caseStore:store,questionService:questions,clock:()=>now});const input={clientRequestId:randomUUID(),personId,expiresAt:new Date(now+86400000).toISOString(),confirm:true};return {dataDir,store,directory,state,service,input};}
+test('v2 external directory is explicit and preserves legacy identity fingerprint',()=>{const legacy=defaultTeamDirectory();assert.deepEqual(validateTeamDirectory(legacy),legacy);const v2=external();assert.equal(validateTeamDirectory(v2).externalPeople[0].id,personId);assert.notEqual(teamDirectoryHash(v2),teamDirectoryHash(legacy));assert.throws(()=>validateTeamDirectory({...v2,externalPeople:[{...v2.externalPeople[0],tid:'invented'}]}));});
+test('guest tokens are hashed one-time-visible and reveal only assigned questions',async t=>{const f=await fixture(t),invite=await f.service.invite(actor('ba'),f.input);assert.ok(invite.url?.includes('#token='));const token=new URL('http://example.test'+invite.url).hash.slice(7),session=await f.service.exchange(token);assert.ok(session.sessionToken);const result=await f.service.questions(session.sessionToken);assert.deepEqual(result.questions.map(q=>q.questionId),['Q-one']);assert.ok(!JSON.stringify(result).includes('SECRET-'));assert.equal((await f.service.invite(actor('ba'),f.input)).url,undefined);assert.equal((await f.service.invite(actor('ba'),f.input)).replay,true);const raw=await readFile(join(f.dataDir,'guest','invitations',invite.id+'.json'),'utf8');assert.ok(!raw.includes(token));assert.match(JSON.parse(raw).tokenHash,/^[a-f0-9]{64}$/);await assert.rejects(()=>f.service.respond(session.sessionToken,f.state.id,'Q-same-area',{clientRequestId:randomUUID(),expectedQuestionVersion:result.questions[0].questionVersion,answer:'x',rationale:'y',intent:'submit'}),e=>e.status===404);});
+test('guest drafts stay private and submission is attributed pending review with version guards',async t=>{const f=await fixture(t),invite=await f.service.invite(actor('ba'),f.input),session=await f.service.exchange(new URL('http://example.test'+invite.url).hash.slice(7)),q=(await f.service.questions(session.sessionToken)).questions[0],input={clientRequestId:randomUUID(),expectedQuestionVersion:q.questionVersion,answer:'Respuesta sintética',rationale:'Fundamento sintético',intent:'save-draft'};await f.service.respond(session.sessionToken,f.state.id,q.questionId,input);let state=await f.store.read(f.state.id);assert.equal(state.functional.questions[0].answer,'');assert.equal(state.questionDetails[q.questionId].responseProposals?.length||0,0);assert.equal((await f.service.questions(session.sessionToken)).questions[0].ownDraft.answer,input.answer);const submit={...input,clientRequestId:randomUUID(),intent:'submit'};await f.service.respond(session.sessionToken,f.state.id,q.questionId,submit);await f.service.respond(session.sessionToken,f.state.id,q.questionId,submit);state=await f.store.read(f.state.id);assert.equal(state.questionDetails[q.questionId].responseProposals.length,1);const p=state.questionDetails[q.questionId].responseProposals[0];assert.equal(p.kind,'guest');assert.equal(p.contributorId,personId);assert.equal(p.status,'pending-review');assert.equal(state.functional.questions[0].answer,'');state.functional.questions[0].text='Cambio posterior';await f.store.write(state);await assert.rejects(()=>f.service.respond(session.sessionToken,f.state.id,q.questionId,{...submit,clientRequestId:randomUUID()}),e=>e.status===409);});
+test('revocation, rotation, disabling and reassignment cut access on the next request',async t=>{const f=await fixture(t);const invite=await f.service.invite(actor('ba'),f.input),token=new URL('http://example.test'+invite.url).hash.slice(7),session=await f.service.exchange(token);f.directory.value.externalPeople[0].enabled=false;await assert.rejects(()=>f.service.questions(session.sessionToken),e=>e.status===401);f.directory.value.externalPeople[0].enabled=true;let state=await f.store.read(f.state.id);state.questionDetails['Q-one'].coordination.invitedPersonIds=[];await f.store.write(state);assert.deepEqual((await f.service.questions(session.sessionToken)).questions,[]);await f.service.revoke(actor('ba'),invite.id,{clientRequestId:randomUUID(),confirm:true});await assert.rejects(()=>f.service.exchange(token),e=>e.status===401);await assert.rejects(()=>f.service.questions(session.sessionToken),e=>e.status===401);await assert.rejects(()=>f.service.exchange('invalid'),e=>e.status===401);});
+test('coordination only grants named active external people and preserves functional version',()=>{const state=createCase({id:randomUUID(),title:'Caso',actor:actor('ba'),clientRequestId:randomUUID(),payloadHash:hash('a')});state.functional.questions=[{id:'Q-one',text:'Pregunta',ownerId:'ba',answer:'',rationale:'',blocking:true}];const action={type:'coordination',questionId:'Q-one',clientRequestId:randomUUID(),expectedRevision:state.revision,dueAt:null,timeZone:null,invitedPersonIds:[personId]},options={users,directory:external(),eligibleActorIds:users.map(u=>u.id)};const next=applyQuestionAction(state,action,actor('ba'),options);assert.deepEqual(next.questionDetails['Q-one'].coordination.invitedPersonIds,[personId]);assert.equal(next.functionalVersion,state.functionalVersion);assert.throws(()=>applyQuestionAction(state,{...action,invitedPersonIds:['external:missing']},actor('ba'),options));});
+test('rotated and expired invitations invalidate previously exchanged sessions',async t=>{const f=await fixture(t),first=await f.service.invite(actor('ba'),f.input),firstSession=await f.service.exchange(first.url.split('#token=')[1]);const second=await f.service.invite(actor('ba'),{...f.input,clientRequestId:randomUUID()});await assert.rejects(()=>f.service.questions(firstSession.sessionToken),e=>e.status===401);const session=await f.service.exchange(second.url.split('#token=')[1]);f.service.clock=()=>now+2*86400000;await assert.rejects(()=>f.service.questions(session.sessionToken),e=>e.status===401);await assert.rejects(()=>f.service.exchange(second.url.split('#token=')[1]),e=>e.status===401);});
+test('invitation revocation UUID cannot be reused to revoke a different link',async t=>{const f=await fixture(t),a=await f.service.invite(actor('ba'),f.input),b=await f.service.invite(actor('ba'),{...f.input,personId:otherId,clientRequestId:randomUUID()}),input={clientRequestId:randomUUID(),confirm:true};await f.service.revoke(actor('ba'),a.id,input);await assert.rejects(()=>f.service.revoke(actor('ba'),b.id,input),e=>e.status===409);});
+test('internal owner reviews a guest contribution into draft before confirming',async t=>{const f=await fixture(t),invite=await f.service.invite(actor('ba'),f.input),session=await f.service.exchange(invite.url.split('#token=')[1]),q=(await f.service.questions(session.sessionToken)).questions[0];await f.service.respond(session.sessionToken,f.state.id,q.questionId,{clientRequestId:randomUUID(),expectedQuestionVersion:q.questionVersion,answer:'Respuesta externa',rationale:'Explicación externa',intent:'submit'});let state=await f.store.read(f.state.id);const proposal=state.questionDetails[q.questionId].responseProposals[0],{QuestionDocumentResponses}=await import('../src/onboarding-v4/question-document-responses.js');const service=f.service.questionsService;service.state=id=>f.store.read(id);const reviews=new QuestionDocumentResponses({questionService:service});await assert.rejects(()=>reviews.review(state.id,actor('qa'),q.questionId,proposal.id,{clientRequestId:randomUUID(),expectedRevision:state.revision,decision:'use-draft'}),e=>e.status===403);state=await reviews.review(state.id,actor('ba'),q.questionId,proposal.id,{clientRequestId:randomUUID(),expectedRevision:state.revision,decision:'use-draft'});assert.equal(state.functional.questions[0].answer,'');assert.equal(state.questionDetails[q.questionId].draft.answer,'Respuesta externa');assert.equal(state.questionDetails[q.questionId].responseProposals[0].status,'copied-to-draft');const confirmed=applyQuestionAction(state,{type:'confirm',questionId:q.questionId,clientRequestId:randomUUID(),expectedRevision:state.revision,answer:'Respuesta revisada',rationale:'Decisión interna'},actor('ba'),{users,directory:f.directory.value,eligibleActorIds:users.map(u=>u.id)});assert.equal(confirmed.functional.questions[0].answer,'Respuesta revisada');assert.equal(confirmed.questionDetails[q.questionId].confirmation.actorId,'ba');});

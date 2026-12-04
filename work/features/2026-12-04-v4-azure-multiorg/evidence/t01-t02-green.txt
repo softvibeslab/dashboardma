@@ -1,0 +1,10 @@
+✔ builds a valid multi-org registry with every project, all V4 readers and the legacy default (18.167167ms)
+✔ missing or rejected tokens and a missing default project fail without leaking the token (1.154208ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.582542

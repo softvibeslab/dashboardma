@@ -1,0 +1,85 @@
+✖ targeted reword proposal preserves decision history and requires reconfirmation (2.424042ms)
+✖ targeted reword cannot add questions or edit another destination (0.876083ms)
+✖ coordination saves dates without changing the functional binding or confirmation (0.325209ms)
+✖ question inbox exposes individual pending dates and stable due ordering (0.352ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.26975
+
+✖ failing tests:
+
+test at test/v4-meeting-question-contract.test.js:16:1
+✖ targeted reword proposal preserves decision history and requires reconfirmation (2.424042ms)
+  Error: La consulta de una pregunta admite solo conversación, sin borrador funcional.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/model.js:11:79)
+      at inputError (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/chat-contract.js:17:27)
+      at validateQuestionTargetInput (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/chat-contract.js:56:56)
+      at validateMessageInput (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/chat-contract.js:48:2)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-question-contract.test.js:18:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    status: 400,
+    code: 'invalid-input'
+  }
+
+test at test/v4-meeting-question-contract.test.js:23:1
+✖ targeted reword cannot add questions or edit another destination (0.876083ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-question-contract.test.js:23:282)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/v4-meeting-question-contract.test.js:24:1
+✖ coordination saves dates without changing the functional binding or confirmation (0.325209ms)
+  Error: Acción de pregunta inválida.
+      at fail (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/model.js:11:79)
+      at bad (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/question-workflow.js:7:55)
+      at applyQuestionAction (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/src/onboarding-v4/question-workflow.js:24:159)
+      at action (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-question-contract.test.js:12:43)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-question-contract.test.js:24:219)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12) {
+    status: 400,
+    code: 'invalid-input'
+  }
+
+test at test/v4-meeting-question-contract.test.js:25:1
+✖ question inbox exposes individual pending dates and stable due ordering (0.352ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  undefined !== 'Q-1'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-meeting-contributions/test/v4-meeting-question-contract.test.js:25:350)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'Q-1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

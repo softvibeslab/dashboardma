@@ -1,0 +1,91 @@
+✔ checkpoint generation never approves and only the independent human can decide (64.852875ms)
+✖ a checkpoint decision binds the exact visible artifact including newly opened questions (10.3095ms)
+✖ CP1 traceability changes invalidate the artifact even when need and scope are identical (10.52ms)
+✔ checkpoint approval cannot revive when a changed need returns to its previous text (12.402541ms)
+✔ technical plan requires approved CP2, exact revision and real reference-shaped data (25.308625ms)
+✔ CP4 requires actual registered categories and a reviewer independent of evidence registration (53.888292ms)
+✖ future evidence timestamps are rejected even inside the next minute (15.084292ms)
+✖ evidence references cannot preserve embedded credentials (17.201708ms)
+✔ registered failed evidence blocks CP4 and source-relevant changes stale later checkpoints (27.421917ms)
+✔ story export includes all 24 sections and CP0 to CP5 without fabricating approval or test execution (3.515375ms)
+✔ checkpoint receipts are idempotent and reject reused request ids with changed payload (4.893958ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 7
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 324.738084
+
+✖ failing tests:
+
+test at test/v4-ecosystem-checkpoints.test.js:38:1
+✖ a checkpoint decision binds the exact visible artifact including newly opened questions (10.3095ms)
+  AssertionError [ERR_ASSERTION]: different visible CP0 cannot reuse its old artifact hash
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-checkpoints.test.js:41:81)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'ddfb2336cc99f6618b17abcb9e1a6b3132ec2b14c7239f7ebcecb738c0929b44',
+    expected: 'ddfb2336cc99f6618b17abcb9e1a6b3132ec2b14c7239f7ebcecb738c0929b44',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-checkpoints.test.js:45:1
+✖ CP1 traceability changes invalidate the artifact even when need and scope are identical (10.52ms)
+  AssertionError [ERR_ASSERTION]: traceability is part of the reviewed document
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-checkpoints.test.js:48:124)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'db7b446cd433b62299866100cdf32c63c5aae12bda312a1b8deb1ce6733e590b',
+    expected: 'db7b446cd433b62299866100cdf32c63c5aae12bda312a1b8deb1ce6733e590b',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-checkpoints.test.js:70:1
+✖ future evidence timestamps are rejected even inside the next minute (15.084292ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: the contract forbids future results, not only far-future results
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-checkpoints.test.js:71:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/v4-ecosystem-checkpoints.test.js:74:1
+✖ evidence references cannot preserve embedded credentials (17.201708ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-checkpoints.test.js:75:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

@@ -1,0 +1,63 @@
+✔ real extractor reads SQL UTF8 with stable line localizer and rejects invalid bytes (267.482667ms)
+✔ HTML extraction includes readable body, ignores script/style and external resources (94.105583ms)
+✔ DOCX paragraphs/tables and XLSX cell/formula extraction are actual bounded parsers (242.392042ms)
+✔ original hash mismatch and ZIP traversal fail without extracted fragments (121.098084ms)
+✔ long text locators reflect their actual lines and CSV truncation is partial with cell counts (201.814833ms)
+✔ Unix HTTP server binds without DNS and renamed macro-enabled Office is rejected (246.493208ms)
+✔ actual Tesseract reads synthetic PNG and scanned PDF with page and confidence provenance (1729.87575ms)
+✖ Unicode fragments stay within the downstream JavaScript character budget without truncating source (100.037666ms)
+✔ upload stores immutable original, extracts asynchronously, exposes version and fragments (17.303541ms)
+✔ upload replay is stable; changed bytes with same request id conflict (8.156166ms)
+✔ file versions preserve prior originals and selected replacement; exclusion is reversible (19.660041ms)
+✔ mutations require case access, editor role, revision and known fields before storing (2.843625ms)
+✔ oversized, empty and unsupported uploads reject without reserving a source (4.610417ms)
+✔ URL registration never fetches; explicit capture creates version and requires-access is truthful (8.977625ms)
+✔ capture stores content and refresh is versioned without network on reads (16.374ms)
+✔ grant revoked during extraction prevents publication and unauthorized readers see nothing (12.405209ms)
+✔ original corruption is rejected before bytes are served (6.151334ms)
+✔ restart marks reserved jobs interrupted and only an explicit retry runs extraction (13.031709ms)
+✔ source quota includes registered URLs and rejected upload does not leave a manifest (40.457708ms)
+✔ capture replay never refetches and prior capture can be selected explicitly (13.818125ms)
+✔ omitted extractor units cannot be announced as complete reading (8.965625ms)
+✖ recovery removes only unreferenced own version folders and preserves originals and symlinks (13.559083ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 20
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3057.160209
+
+✖ failing tests:
+
+test at test/v4-context-extractor.test.js:52:1
+✖ Unicode fragments stay within the downstream JavaScript character budget without truncating source (100.037666ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(r.fragments.every(f=>f.text.length<=2000))
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-extractor.test.js:53:103)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/v4-context-files.test.js:113:1
+✖ recovery removes only unreferenced own version folders and preserves originals and symlinks (13.559083ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-release/test/v4-context-files.test.js:118:2)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { code: 'ENOENT' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

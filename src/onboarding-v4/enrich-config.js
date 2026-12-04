@@ -20,13 +20,14 @@ const plain=value=>value&&typeof value==='object'&&!Array.isArray(value);
 const exact=(value,keys)=>{if(!plain(value)||Object.keys(value).some(k=>!keys.includes(k)))fail(400,'invalid-input','La configuración contiene campos no admitidos.');};
 
 export function defaultEnrichConfig(){
- return {schema:SCHEMA,revision:0,flag:{enabled:false},
+ return {schema:SCHEMA,revision:0,flag:{enabled:false},discoveryReport:{auto:false},
   presets:[{id:'full',name:'Enriquecimiento completo',stages:[...STAGE_IDS],mode:'full',active:true}],
   caps:{perImportRuns:8,dailyRuns:100},updatedBy:null,updatedAt:null,history:[]};
 }
 
 function validate(input){
- exact(input,['expectedRevision','flag','caps','presets']);
+ exact(input,['expectedRevision','flag','caps','presets','discoveryReport']);
+ if('discoveryReport' in input){exact(input.discoveryReport,['auto']);if(typeof input.discoveryReport.auto!=='boolean')fail(400,'invalid-input','discoveryReport.auto debe ser verdadero o falso.');}
  if(!Number.isSafeInteger(input.expectedRevision)||input.expectedRevision<0)fail(400,'invalid-input','Revisión de configuración inválida.');
  exact(input.flag,['enabled']);if(typeof input.flag.enabled!=='boolean')fail(400,'invalid-input','El flag debe ser verdadero o falso.');
  exact(input.caps,['perImportRuns','dailyRuns']);
@@ -56,7 +57,8 @@ export class EnrichConfigService{
   try{
    const value=JSON.parse(await readFile(this.file,'utf8'));
    if(value?.schema!==SCHEMA)fail(503,'config-integrity','La configuración de enriquecimiento requiere revisión operativa.');
-   return value;
+   // Campo agregado por la feature reporte-descubrimiento: archivos previos lo heredan apagado.
+   return {discoveryReport:{auto:false},...value};
   }catch(e){if(e.code==='ENOENT')return defaultEnrichConfig();throw e;}
  }
  /** Preset vigente SOLO si el flag está encendido; null apaga el disparo completo. */
@@ -70,6 +72,7 @@ export class EnrichConfigService{
    const at=now();
    const next={schema:SCHEMA,revision:current.revision+1,
     flag:{enabled:input.flag.enabled},
+    discoveryReport:{auto:Boolean(input.discoveryReport?.auto??current.discoveryReport?.auto??false)},
     presets:input.presets.map(p=>({id:p.id,name:p.name,stages:[...p.stages],mode:p.mode,active:p.active})),
     caps:{perImportRuns:input.caps.perImportRuns,dailyRuns:input.caps.dailyRuns},
     updatedBy:actor.id,updatedAt:at,

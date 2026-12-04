@@ -1,0 +1,47 @@
+{
+  "ok": false,
+  "checks": [
+    {
+      "name": "config.sso",
+      "ok": false,
+      "status": null,
+      "detail": "La consulta excedió su tiempo de espera."
+    },
+    {
+      "name": "routing.index",
+      "ok": false,
+      "status": null,
+      "detail": "La consulta excedió su tiempo de espera."
+    },
+    {
+      "name": "assets.app.js",
+      "ok": false,
+      "status": null,
+      "detail": "La consulta excedió su tiempo de espera."
+    },
+    {
+      "name": "assets.context.js",
+      "ok": false,
+      "status": null,
+      "detail": "La consulta excedió su tiempo de espera."
+    },
+    {
+      "name": "assets.styles.css",
+      "ok": false,
+      "status": null,
+      "detail": "La consulta excedió su tiempo de espera."
+    },
+    {
+      "name": "private-auth.access",
+      "ok": false,
+      "status": null,
+      "detail": "La consulta excedió su tiempo de espera."
+    },
+    {
+      "name": "private-auth.cases",
+      "ok": false,
+      "status": null,
+      "detail": "La consulta excedió su tiempo de espera."
+    }
+  ]
+}

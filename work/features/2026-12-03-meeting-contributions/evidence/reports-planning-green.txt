@@ -1,0 +1,26 @@
+✔ PERT uses unrounded rational arithmetic and no automatic 5 percent (2.577625ms)
+✔ PERT rounds half up only for display and sums exact rows (0.134958ms)
+✔ PERT distinguishes missing values, explicit zero and manual dependency adjustment (0.110792ms)
+✔ PERT rejects invalid decimals, order, factors and silent dependency assumptions (0.262792ms)
+✔ requirement approval does not change base PERT arithmetic (0.132292ms)
+✔ planning browser completes WBS review, manual hours and precise DEV subtotal at desktop/mobile (678.389291ms)
+✔ planning requires reviewed WBS, hours then manual dates without invented calendar (18.331917ms)
+✔ planning rejects cycles, missing references, unauthorized owner and invalid date (5.705459ms)
+✔ planning changes invalidate review and replay is idempotent (3.973041ms)
+✔ planning stores exact PERT subtotal independently from manual dates (3.516542ms)
+✔ local Azure delivery requires accepted handoff and never claims remote publication (3.182708ms)
+✔ report history distinguishes failed attempts, immutable versions and unsafe URLs (0.598709ms)
+✔ discovery report without Azure publishes immutable case versions (19.480875ms)
+✔ report API and HTML enforce per-case access and replay actor binding (6.515ms)
+✔ report body and summary use one admitted snapshot (5.9875ms)
+✔ numeric aliases pin their original Azure tuple across organizations (11.085459ms)
+✔ published files never survive deleted-case access and reject path traversal (6.262209ms)
+✔ auto report never substitutes an unrelated editor (1.904209ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 725.412667

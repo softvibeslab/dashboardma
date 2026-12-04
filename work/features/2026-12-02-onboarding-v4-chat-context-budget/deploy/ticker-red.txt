@@ -1,0 +1,19 @@
+..E......
+======================================================================
+ERROR: test_live_ticker_progress_is_not_a_profile_configuration_change (__main__.DeployTests.test_live_ticker_progress_is_not_a_profile_configuration_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/work/features/2026-12-02-onboarding-v4-chat-context-budget/deploy/validate-offline.py", line 150, in test_live_ticker_progress_is_not_a_profile_configuration_change
+    m.cutover(self.revision, self.old, self.new)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/work/features/2026-12-02-onboarding-v4-chat-context-budget/deploy/context-budget-deploy.py", line 350, in cutover
+    require(fingerprint(PROFILE) == record['profileHashes'] and hermes_state() == record['hermesState'], 'Hermes profile or service changed since prepare.')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-budget-release/work/features/2026-12-02-onboarding-v4-chat-context-budget/deploy/context-budget-deploy.py", line 81, in require
+    raise RuntimeError(message)
+RuntimeError: Hermes profile or service changed since prepare.
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.156s
+
+FAILED (errors=1)

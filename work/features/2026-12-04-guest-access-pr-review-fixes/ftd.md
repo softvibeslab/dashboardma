@@ -1,6 +1,6 @@
 # FTD: Fixes post-review del acceso invitado (auditoría en mount :ro y botones tras guardar)
 
-**Status:** done (evidencia RED→GREEN completa; regresión y TRUST 5 proporcional abajo)
+**Status:** done — SUPERSEDED (2026-12-04): el código corregido por este FTD se retiró junto con la feature `2026-12-04-guest-access-external-people` al conservar la implementación de producción (`question-guests`); ver su `decision-log.md`
 **Lane:** FTD
 **Author:** RogerDevAndroid (ejecución delegada al agente)
 **Branch:** feat/v4-azure-import-enriquecimiento-inicial

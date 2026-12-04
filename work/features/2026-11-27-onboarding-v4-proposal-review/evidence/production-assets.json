@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "revision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+  "checks": [
+    {
+      "asset": "index.html",
+      "status": 200,
+      "matchesRelease": true,
+      "basePathSubstitution": true,
+      "sha256": "8a3c6be2cf685c558369a20cf7003359deda97eaed22e8117b360e52b0ecf434"
+    },
+    {
+      "asset": "app.js",
+      "status": 200,
+      "matchesRelease": true,
+      "basePathSubstitution": false,
+      "sha256": "d27b12a9210ae50fe26fd22f764caaa1f820ba80780c55ab32f89679229c4f61"
+    },
+    {
+      "asset": "context.js",
+      "status": 200,
+      "matchesRelease": true,
+      "basePathSubstitution": false,
+      "sha256": "df81f20c4de3ce66af5250e4519a10b3bb3effefb3d0ba16c8a30de5d09dc2b6"
+    },
+    {
+      "asset": "question-workspace.js",
+      "status": 200,
+      "matchesRelease": true,
+      "basePathSubstitution": false,
+      "sha256": "85f2c024b30944437425526d7a9f36eefcdb915ae36b9ebc47024937b8778c40"
+    },
+    {
+      "asset": "context-ui-utils.js",
+      "status": 200,
+      "matchesRelease": true,
+      "basePathSubstitution": false,
+      "sha256": "4904973511238c4946bd3be9c4876dd10db6d09d4383bfc109bffe64f2057b26"
+    },
+    {
+      "asset": "context-files-ui.js",
+      "status": 200,
+      "matchesRelease": true,
+      "basePathSubstitution": false,
+      "sha256": "c01566303a7445cf46c765a2ef5a1ecd8d421ba1138eb96fcc10e2ae17197a90"
+    },
+    {
+      "asset": "context-graph-ui.js",
+      "status": 200,
+      "matchesRelease": true,
+      "basePathSubstitution": false,
+      "sha256": "31bedbfc8e75997ee76441291a1e027e80d72024ea01e044acb027f02ba4f484"
+    },
+    {
+      "asset": "proposal-review-ui.js",
+      "status": 200,
+      "matchesRelease": true,
+      "basePathSubstitution": false,
+      "sha256": "4b73be72bb70d04a38c5c52e56297963310eed1ba7aac554e3f14309a30d9fca"
+    },
+    {
+      "asset": "context-workspace.css",
+      "status": 200,
+      "matchesRelease": true,
+      "basePathSubstitution": false,
+      "sha256": "61f11ea060d89d3af4730c656b634e15409e87108a2abddb3fbdb0739926f435"
+    }
+  ]
+}

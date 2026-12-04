@@ -1,0 +1,45 @@
+{
+  "schema": "onboarding.v4.rules-stage-readonly-replay.v1",
+  "at": "2026-12-02T16:24:10.851Z",
+  "brokerStatus": "completed",
+  "providerRequests": 3,
+  "contextHashMatches": true,
+  "payloadHashMatches": true,
+  "contextRevalidated": true,
+  "caseObjectUnchanged": true,
+  "operationFields": [
+    {
+      "field": "businessRules",
+      "op": "append",
+      "valueItems": 1
+    },
+    {
+      "field": "businessRules",
+      "op": "append",
+      "valueItems": 1
+    },
+    {
+      "field": "businessRules",
+      "op": "append",
+      "valueItems": 1
+    },
+    {
+      "field": "wireframes",
+      "op": "append",
+      "valueItems": 1
+    }
+  ],
+  "outcome": {
+    "status": "REJECTED",
+    "code": "invalid-output",
+    "message": "Varias operaciones modifican el mismo destino.",
+    "frame": "src/onboarding-v4/chat-contract.js:144:31"
+  },
+  "sourceReads": 4,
+  "citations": 3,
+  "inferences": 0,
+  "writes": 0,
+  "completedStagesPreserved": 2,
+  "functionalVersion": 6,
+  "failureStageAttempts": 1
+}

@@ -1,0 +1,44 @@
+✔ Azure connections expose only authorized public destinations and immediately honor revocation (0.733833ms)
+✔ Azure targets require explicit selection or a pinned legacy default (0.090708ms)
+✔ Azure URL is parsed locally and conflicting or unauthorized targets are rejected (0.40375ms)
+✔ same work item ID is resolved independently in each organization and rechecked before reads (0.3095ms)
+✔ HTTP import binds the full Azure target, preserves refresh target and enforces revoked grants (71.609833ms)
+✔ case_view_marks_discovery_when_no_azure_source (63.405375ms)
+✔ discovery_accept_requires_approval_quote (17.77275ms)
+✔ azure_link_attaches_ticket_to_same_case_with_audit (20.100458ms)
+✔ azure_link_keeps_acceptance_without_reconciliation (22.94ms)
+✔ functional_hash_ignores_only_discovery_link_sources (0.59375ms)
+✔ azure_link_is_idempotent_per_request (28.27ms)
+✔ azure_link_rejected_until_case_accepted (14.813ms)
+✔ azure_link_rejects_ticket_linked_to_other_case (19.5115ms)
+✔ azure_link_rejects_foreign_missing_or_unavailable (29.678375ms)
+✔ azure_link_forbidden_without_editor_role (12.528958ms)
+✔ azure_link_already_linked_case_is_rejected (17.239958ms)
+✔ azure_link_concurrent_same_ticket_links_exactly_once (25.198333ms)
+✔ import_azure_returns_case_linked_from_discovery (16.636959ms)
+✔ legacy duplicate import checks case access before returning another creators case (7.432209ms)
+✔ legacy selection rejects partial and contradictory explicit destinations before remote calls (2.159917ms)
+✔ case-insensitive canonical Azure organization cannot link a legacy resource to a second case (10.100708ms)
+✔ legacy conflicting link does not disclose an inaccessible existing case (9.575583ms)
+✔ V4 reports unconfigured integrations and keeps manual cases usable without inventing AI (0.857ms)
+✔ V4 reads only the admitted Azure scope and never follows an untrusted item URL (0.273667ms)
+✔ V4 imports immutable source DTOs with canonical hashes and only extracted source references (0.482459ms)
+✔ V4 refresh keeps source evidence and proposal validity when only Azure capture timestamps change (3.46175ms)
+✔ V4 refresh still records real revisions, comments, attachment metadata and arbitrary business timestamps (0.8905ms)
+✔ V4 preview is read only, strips metadata-only content and checks source integrity (0.181875ms)
+✔ V4 generates scoped proposals and never applies output or approves human content (0.400541ms)
+✔ V4 namespaces broker execution IDs by case and actor while preserving local IDs and payload evidence (0.762959ms)
+✔ V4 never consumes a V3 broker journal entry for the same local execution UUID (42.08175ms)
+✔ V4 rejects invented citations, wrong actors and stale request revisions before output adoption (0.590334ms)
+✔ V4 adoption accepts only selected generated fields and rejects tampering cross-case or stale functional content (0.852083ms)
+✔ V4 projects source-bound seeds and includes a summary only after an explicit review (1.039166ms)
+✔ V4 preserves state after provider failure and validates citations after bounding oversized sources (4.359583ms)
+✔ V4 integration DTOs persist through the real model without bypassing authorship or functional versions (1.083334ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 397.308458

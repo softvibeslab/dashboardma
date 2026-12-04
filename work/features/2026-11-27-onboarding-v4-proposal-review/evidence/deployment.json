@@ -1,0 +1,39 @@
+{
+  "published": true,
+  "revision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+  "at": "2026-11-27T18:15:53.696685+00:00",
+  "backup": "/root/.config/dashboardma-onboarding-v4/backups/context-review-20261127T181444Z",
+  "dataPreserved": true,
+  "fileCount": 4,
+  "privateConfigurationPreserved": true,
+  "otherServicesPreserved": true,
+  "service": {
+    "id": "11402739e296a87bb9ab32632b4bc1422dc5bd8dcc09d263feba4b9d095474b4",
+    "image": "dashboardma-onboarding-v4:ee15c662a64489203a01bc3b5b0494588570c0d1",
+    "imageId": "sha256:9d87dd627375eead7682f7475dc0c4da89e77453465032b825193586cdffeb60",
+    "startedAt": "2026-11-27T18:15:22.632440184Z"
+  },
+  "healthy": true,
+  "drain": {
+    "documentary": 0,
+    "context": 0,
+    "chat": 0,
+    "files": 0,
+    "hermes": {
+      "available": true,
+      "activeRuns": 0,
+      "profileId": "onboarding-v4"
+    }
+  },
+  "extractor": {
+    "id": "c90c212966f22cc1f1b4de3153bc378682d3d5b43041f59bd61dfc6eb30c5241",
+    "image": "dashboardma-onboarding-v4-extractor:ee15c662a64489203a01bc3b5b0494588570c0d1",
+    "imageId": "sha256:84d717f9cdfed7f58de7f4eb8c928c84d036431336577c6022d9cf8090762a19",
+    "startedAt": "2026-11-27T18:14:44.733226582Z"
+  },
+  "egress": {
+    "applied": true,
+    "policyHash": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775",
+    "receipt": "/var/lib/dashboardma-v4-egress/cd9d4dc465.json"
+  }
+}

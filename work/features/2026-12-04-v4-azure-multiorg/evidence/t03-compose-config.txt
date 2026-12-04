@@ -1,0 +1,6 @@
+### V4_AZURE_CONNECTIONS_HOST_FILE='' V4_AZURE_PATS_ENV_FILE=''
+      V4_AZURE_CONNECTIONS_FILE: ""
+        source: /dev/null
+### V4_AZURE_CONNECTIONS_HOST_FILE='/tmp/x.json' V4_AZURE_PATS_ENV_FILE='/tmp/p.env'
+      V4_AZURE_CONNECTIONS_FILE: /run/v4/azure-connections.json
+        source: /tmp/x.json

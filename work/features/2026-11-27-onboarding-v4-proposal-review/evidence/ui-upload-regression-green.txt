@@ -1,0 +1,15 @@
+V4 browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-team-browser-vuINco
+✔ V4 real-browser team flow: separate cases, functional editing, questions, independent review, handoff, conflict and mobile (2613.042583ms)
+✔ upload batch stays in its originating case, stops on conflict and waits for fresh metadata (1329.769042ms)
+✔ Chrome uses live UI contracts for files, graph, deferred review, drafts and shared assignments (15501.249583ms)
+V4 generation browser evidence: /var/folders/st/6m6rs6vd4dx8mv_52r4c1d8w0000gn/T/v4-generation-browser-A9LpJJ
+✔ V4 Chrome generates bounded summary and enrichment only after confirmation and preserves the human draft (2051.921208ms)
+✔ V4 question workspace browser flow with explicit protocol fixtures (4898.293709ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26784.416125

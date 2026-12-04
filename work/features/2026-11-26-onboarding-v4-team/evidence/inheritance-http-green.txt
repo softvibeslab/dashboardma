@@ -1,0 +1,22 @@
+✔ V4 readiness rejects a validly signed broker serving a different model (0.703417ms)
+✔ V4 model-bound readiness still requires the admitted schema and runtime (0.161917ms)
+✔ V2 and V3 transports preserve legacy readiness when no expected model is supplied (0.085875ms)
+✔ Optional readiness model binding does not modify inference route payload or result binding (0.353667ms)
+✔ V4 runtime stays isolated unless inheritance is explicitly enabled (0.784667ms)
+✔ V4 opt-in inherits only the named integration settings in existing adapter shapes (0.260333ms)
+✔ V4 explicit empty values override every inherited key and disable integrations (0.087792ms)
+✔ V4 own values win individually and report only settings actually inherited (0.077333ms)
+✔ V4 never inherits V3 storage routes ports local mode or synthetic review identities (0.073333ms)
+✔ V4 synthetic startup remains disconnected even when V3 inheritance is requested (0.04775ms)
+✔ V4 reads an explicit allowlist without enumerating env or consulting inherited properties (0.077708ms)
+✔ V4 explicit runtime inheritance uses existing signed identities and keeps V3 state intact (23.567959ms)
+✔ V4 runtime inheritance fails closed without a configured corporate identity file (0.243833ms)
+✔ V4 configuration preflight rejects identities the running server would reject and redacts secrets (49.382666ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.792333

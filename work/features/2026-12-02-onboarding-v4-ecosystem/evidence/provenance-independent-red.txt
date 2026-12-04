@@ -1,0 +1,58 @@
+✔ checkpoint generation never approves and only the independent human can decide (49.755959ms)
+✔ a checkpoint decision binds the exact visible artifact including newly opened questions (17.589417ms)
+✔ CP1 traceability changes invalidate the artifact even when need and scope are identical (20.86075ms)
+✔ checkpoint approval cannot revive when a changed need returns to its previous text (17.441875ms)
+✔ technical plan requires approved CP2, exact revision and real reference-shaped data (33.7675ms)
+✔ CP4 requires actual registered categories and a reviewer independent of evidence registration (67.207584ms)
+✔ future evidence timestamps are rejected even inside the next minute (19.833875ms)
+✔ evidence references cannot preserve embedded credentials (22.296209ms)
+✔ registered failed evidence blocks CP4 and source-relevant changes stale later checkpoints (36.828209ms)
+✔ story export includes all 24 sections and CP0 to CP5 without fabricating approval or test execution (7.927833ms)
+✔ checkpoint receipts are idempotent and reject reused request ids with changed payload (11.203125ms)
+✔ checkpoint receipts share the action namespace in both directions (7.217ms)
+✔ CP0 through CP5 require their actual gates and preserve the complete human decision chain (43.017958ms)
+✔ export identifies missing traceability instead of treating a criterion without scenarios as covered (10.389667ms)
+✔ progress excludes justified non-applicable requirements and floors completed applicable checks (15.894542ms)
+✔ a manual context can complete without Azure and its review cannot revive after A-B-A (8.969292ms)
+✔ partial selected sources require a reasoned review and selection A-B-A invalidates it (9.561292ms)
+✔ question progress distinguishes legacy text, confirmed decisions and invalidation (12.733ms)
+✔ existing confirmed questions do not conceal an outdated diagnosis (5.062709ms)
+✔ existing confirmed questions do not conceal a new blocking proposal (4.807875ms)
+✖ adopted details require current source, methodology and functional bindings just like the shared projection (6.719292ms)
+✔ saved acceptance cannot give review or delivery a complete gate while new functional requirements are missing (4.285125ms)
+✔ a real current handoff increases delivery completion and becomes pending when the functional changes (5.854542ms)
+✔ open criterion observations stay visible and a real resolution clears them (4.564083ms)
+✔ no question inventory or diagnosis reports unevaluated instead of a fabricated 100 percent (7.490583ms)
+✔ critical guidance follows declared dependencies and never invents an order between independent questions (4.28075ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 438.750125
+
+✖ failing tests:
+
+test at test/v4-ecosystem-progress.test.js:82:1
+✖ adopted details require current source, methodology and functional bindings just like the shared projection (6.719292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at assertCurrent (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-progress.test.js:85:124)
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-ecosystem-release/test/v4-ecosystem-progress.test.js:87:109)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

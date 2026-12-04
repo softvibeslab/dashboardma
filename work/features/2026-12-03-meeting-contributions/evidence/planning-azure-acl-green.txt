@@ -1,0 +1,15 @@
+✔ planning requires reviewed WBS, hours then manual dates without invented calendar (16.675417ms)
+✔ planning rejects cycles, missing references, unauthorized owner and invalid date (5.953875ms)
+✔ planning changes invalidate review and replay is idempotent (4.711125ms)
+✔ planning stores exact PERT subtotal independently from manual dates (4.589292ms)
+✔ local Azure delivery requires accepted handoff and never claims remote publication (3.414542ms)
+✔ accepted local Azure preview freezes reviewed tasks and replays without external writes (10.139417ms)
+✔ planning honors Azure connection revocation on reads and actions (1.74525ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.221167

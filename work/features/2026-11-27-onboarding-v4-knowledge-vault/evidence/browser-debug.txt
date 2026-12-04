@@ -1,0 +1,196 @@
+▶ V4 contextual chat Chrome interactions and draft preservation
+  ✔ opens accessible popup, preserves composer through main renders and fits mobile (65.225291ms)
+  ✔ asks with saved context by default and never submits an unsaved draft implicitly (71.802583ms)
+  ✖ generates reviewable changes and applies only selected operations while preserving local edits (6296.938375ms)
+  ✔ captures an explicitly included draft and keeps later edits out of that snapshot (13.638875ms)
+  ✔ late response remains in originating case and pending chat text survives navigation (1296.42225ms)
+  ✔ stale apply gives an explicit error without losing composer or functional changes (16.029333ms)
+✖ V4 contextual chat Chrome interactions and draft preservation (9366.656625ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9445.98075
+
+✖ failing tests:
+
+test at test/v4-chat-browser.test.js:79:11
+✖ generates reviewable changes and applies only selected operations while preserving local edits (6296.938375ms)
+  Error: Browser wait: document.querySelector("[data-chat-status]").textContent.includes("guardad")
+  [{"caseId":"ca4707f3-24a7-4033-b2e6-d6ed42600c25","route":"/capabilities","method":"GET","body":{}},{"caseId":"ca4707f3-24a7-4033-b2e6-d6ed42600c25","route":"/sessions","method":"GET","body":{}},{"caseId":"ca4707f3-24a7-4033-b2e6-d6ed42600c25","route":"/sessions","method":"POST","body":{"clientRequestId":"2b9db34e-c0ed-451b-b9e2-ea0a7cd941e9"}},{"caseId":"ca4707f3-24a7-4033-b2e6-d6ed42600c25","route":"/sessions/session-1/messages","method":"POST","body":{"clientRequestId":"e40c6a70-4d17-495b-a308-ef7cf3e61728","expectedRevision":0,"intent":"ask","text":"¿Qué falta?","section":"functional"}},{"caseId":"ca4707f3-24a7-4033-b2e6-d6ed42600c25","route":"/sessions/session-1/runs/run-2","method":"GET","body":{}},{"caseId":"ca4707f3-24a7-4033-b2e6-d6ed42600c25","route":"/sessions/session-1/messages","method":"POST","body":{"clientRequestId":"a17fcd92-1d98-4d30-a3f1-7ee410ddba2b","expectedRevision":0,"intent":"propose","text":"Enriquece el funcional","section":"functional"}},{"caseId":"ca4707f3-24a7-4033-b2e6-d6ed42600c25","route":"/sessions/session-1/runs/run-3","method":"GET","body":{}}]
+  Saltar al contenido
+  m
+  ·
+  mobilityapps
+  ESPACIO DEL EQUIPO V4
+
+  TRABAJO COMPARTIDO
+
+  ◈
+  Mi trabajo
+  ↗
+  ▦
+  Equipo
+  ↗
+  Primero, un alcance claro.
+
+  Refinamos juntos. Revisamos cada criterio. Entregamos una versión acordada.
+
+  AS
+  Analista sintético
+  Revisión local sintética
+   Onboarding / Requerimiento
+  Espacio interno compartido
+  Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.
+  ← Volver al equipo
+
+  EXPEDIENTE FUNCIONAL
+
+  Caso Alpha sintético
+  En preparación
+  Funcional v1
+  ca4707f3
+  Analista sintético
+  1
+  Contexto
+  Conocer la fuente
+  2
+  Funcional
+  Definir el alcance
+  3
+  Preguntas
+  Aclarar con el equipo
+  4
+  Revisión
+  Revisar y acordar
+  5
+  Entrega
+  Preparar el relevo
+  Historial ↗
+
+  Paso 2 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.
+
+  Lo que queremos resolver
+  01
+
+  Formato funcional provisional del equipo. Escribe para quien necesita entender y revisar la funcionalidad.
+
+  Título de la funcionalidad
+  Iniciativa o contexto
+  Necesidad y resultado esperado¿Qué necesita conseguir la persona y por qué? Anota el objetivo funcional.
+  Alcance y recorrido
+  02
+  IncluyeUn elemento por línea.
+  Fuera de alcance
+  Personas y actores
+  Proceso de negocioUn paso por línea, en el orden del recorrido.
+  Reglas y contexto
+  03
+  Reglas de negocio
+  No aplica a esta funcionalidad
+  Precondiciones
+  No aplica a esta funcionalidad
+  Dependencias
+  No aplica a esta funcionalidad
+  Maquetas y referencias
+  No aplica a esta funcionalidad
+  Criterios de aceptación
+  04
+
+  Una condición verificable por criterio. El resultado esperado hace posible revisarlo con el equipo.
+
+  Todavía no hay criterios. Añade al menos uno antes de solicitar revisión.
+
+  ＋ Añadir criterio
+  Escenarios planificados
+  05
+
+  Describen lo que se comprobará. No representan pruebas ejecutadas.
+
+  ＋ Añadir escenario
+
+  Tienes cambios sin guardar
+
+  Actualizar
+  Guardar ficha
+  En este expediente
+  RESPONSABLE FUNCIONAL
+  Analista sintético
+  ACEPTACIÓN FUNCIONAL
+  Sin asignar
+  SIGUIENTE ACCIÓN
+  Completa el título y la necesidad funcional.
+  ÚLTIMA ACTUALIZACIÓN
+  27 nov 2026, 7:36 a.m.
+  Asignar responsables
+  Un acuerdo antes de construir
+
+  Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.
+
+  ← Contexto
+  Continuar a Preguntas →
+  MobilityApps · Equipo
+  Del requerimiento al acuerdo funcional.
+  ✦
+  Preguntar a Hermes
+  TU ASISTENTE DE TRABAJO
+  Hermes
+  ×
+  Caso Alpha sintético
+  Ficha actual · proyecto pendiente de clasificación
+  ca4707f3 · functional · revisión 0
+  Tú
+
+  ¿Qué falta?
+
+  Hermes
+
+  Respuesta de ca4707f3-24a7-4033-b2e6-d6ed42600c25 con contexto guardado.
+
+  Tú
+
+  Enriquece el funcional
+
+  Hermes
+
+  Respuesta de ca4707f3-24a7-4033-b2e6-d6ed42600c25 con contexto guardado.
+
+  Propuesta sintética para revisar
+  Por revisar
+  Usar esta propuesta al pedir «aplica estos cambios»
+  Necesidad · sustituir
+  Necesidad sugerida
+
+  Aclarar necesidad
+
+  Comparar con la ficha guardada
+  Iniciativa · sustituir
+  Iniciativa sugerida
+
+  Completar contexto
+
+  Comparar con la ficha guardada
+  Aplicar selección
+
+  Respuesta disponible
+
+  Nueva conversación
+  ¿Qué falta?
+  Resumir contexto
+  Completar sección
+  Enriquecer funcional
+  Ver conexiones
+  Incluir mis cambios sin guardar
+  Mensaje para Hermes
+  Las propuestas se guardan cuando tú lo indiques.
+  Enviar ↑
+      at wait (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-browser.test.js:25:133)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-browser.test.js:82:133)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-hermes-chat-release/test/v4-chat-browser.test.js:79:3)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

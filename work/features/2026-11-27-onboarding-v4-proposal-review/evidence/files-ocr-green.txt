@@ -1,0 +1,15 @@
+✔ real extractor reads SQL UTF8 with stable line localizer and rejects invalid bytes (213.122208ms)
+✔ HTML extraction includes readable body, ignores script/style and external resources (84.550792ms)
+✔ DOCX paragraphs/tables and XLSX cell/formula extraction are actual bounded parsers (236.722083ms)
+✔ original hash mismatch and ZIP traversal fail without extracted fragments (125.970958ms)
+✔ long text locators reflect their actual lines and CSV truncation is partial with cell counts (202.478084ms)
+✔ Unix HTTP server binds without DNS and renamed macro-enabled Office is rejected (228.956916ms)
+✔ actual Tesseract reads synthetic PNG and scanned PDF with page and confidence provenance (1746.336834ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2888.954041

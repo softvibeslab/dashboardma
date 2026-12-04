@@ -1,0 +1,22 @@
+# GREEN T07 · 2026-12-04T06:43:19Z · node --test test/v4-discovery-render-safety.test.js test/v4-discovery-report.test.js test/v4-discovery-page-browser.test.js
+✔ published_discovery_page_renders_all_tabs_in_a_real_browser (749.905542ms)
+✔ client_page_renders_five_tabs_without_people_or_hours (417.142625ms)
+✔ internal_page_turns_on_assignment_board_when_published_with_board (382.5065ms)
+✔ render_embeds_data_literally_whatever_the_text_contains (3.204458ms)
+✔ client_copy_has_no_email_addresses_in_free_text (0.377292ms)
+✔ discovery_report_generates_publishes_and_records_visible_stages (114.25625ms)
+✔ discovery_report_publishes_with_pending_summary_when_hermes_down (58.5045ms)
+✔ discovery_data_composes_every_field_the_template_needs (0.518584ms)
+✔ report_requires_editor_and_azure_source (3.027417ms)
+✔ published_report_is_served_behind_session_with_exact_ids (23.648333ms)
+✔ http_flow_starts_report_shows_progress_and_auto_runs_after_enrichment (50.891625ms)
+✔ auto_publishes_once_after_azure_enrichment_when_toggle_is_on (120.9775ms)
+✔ enrich_config_accepts_discovery_report_toggle_with_safe_default (6.479958ms)
+✔ published_report_writes_case_board_manifest_and_enables_board (77.286459ms)
+✔ share_link_serves_frozen_client_copy_without_internal_data (67.113166ms)
+✔ expired_revoked_or_tampered_share_returns_generic_page (154.201375ms)
+✔ sharing_requires_allowlist_session_and_published_report (50.983916ms)
+✔ share_route_is_rate_limited_per_ip (9.097875ms)
+ℹ tests 18
+ℹ pass 18
+ℹ fail 0

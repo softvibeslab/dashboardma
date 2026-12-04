@@ -1,0 +1,35 @@
+✔ chat history keeps at most six recent complete turns without changing saved messages (0.972709ms)
+✔ chat history counts UTF8 and JSON escaping and retains the exact newest turn (0.278083ms)
+✔ chat history respects the exact serialized boundary without cutting a human instruction (0.180708ms)
+✔ an oversized latest turn produces an empty inference window instead of an older or truncated conversation (0.1615ms)
+✔ chat history excludes unanswered failed turns before, between and after complete exchanges (0.131667ms)
+▶ HTTP chat continues after a 32000-byte answer while the complete answer remains readable
+  ✔ HTTP inference discloses its reduced conversation window without modifying the durable context capture (0.748625ms)
+✔ HTTP chat continues after a 32000-byte answer while the complete answer remains readable (223.768333ms)
+✔ profile client refuses unavailable or fixture profiles and never selects a default profile (21.280584ms)
+✔ profile transport binds results to run actor case and context and sends only Unix authenticated requests (5.319125ms)
+✔ runtime enforces SOUL loading, read-only tools, serialized provider budget, and durable replay (155.077833ms)
+✔ V4 bounds large UTF8 summary sources through the real broker without changing original evidence (367.574666ms)
+✔ V4 bounds large UTF8 enrich sources through the real broker without changing original evidence (267.936792ms)
+✔ V4 keeps small snapshots and documentary hashes unchanged (0.4535ms)
+✔ V4 rejects citations to omitted content and preserves stable attachment identifiers (69.355042ms)
+✔ V4 budgets seeds and reviewed summaries and keeps current proposals adoptable (374.007542ms)
+✔ V4 refuses oversized reviewed derivatives without truncating human guidance or sending a request (48.702875ms)
+✔ diagnosis binding changes on selection and keeps operational jobs irrelevant (2.890416ms)
+✔ native v2 validates real reads and derives review points from exact targets (4.952542ms)
+✔ v2 rejects unread references, fabricated targets and inactive areas (4.302625ms)
+✔ explicit partial consent and selection revision are enforced before inference (1.691333ms)
+✔ case-only retrieval reads selected own fragments including matching final fragment (15.027166ms)
+✔ explicit exclusion prevents reading own sources and invalidates prior binding (7.006209ms)
+✔ revalidation rereads immutable evidence and refuses changed fragment content (5.453333ms)
+✔ current recorded citations give bounded priority to original fragments during enrichment (13.354625ms)
+✔ Hermes budgets the actual serialized context across history and tool rounds (209.508708ms)
+✔ shared question context filters external material before any connector read (5.711208ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1223.230542

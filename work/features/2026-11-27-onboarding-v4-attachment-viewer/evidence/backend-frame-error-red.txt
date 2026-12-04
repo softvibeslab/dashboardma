@@ -1,0 +1,40 @@
+✔ attachment endpoint serves literal UTF-8 from root and child without changing source or case (42.585333ms)
+✔ attachment previews verify supported binary types and Office downloads preserve original bytes (34.287708ms)
+✖ attachment endpoint denies unauthenticated and unauthorized users and rechecks grants (4.627667ms)
+✔ attachment endpoint rechecks access after fetching and does not expose bytes after revocation (5.630416ms)
+✔ attachment endpoint requires exact source, work item, attachment and immutable snapshot integrity (7.779458ms)
+✔ attachment retrieval rejects absent relation, external origin and unsafe path before fetching (24.521875ms)
+✔ attachment route rejects unsupported query parameters and invalid modes (8.381541ms)
+✔ attachment preview rejects invalid UTF-8 and binary/type masquerading without altering originals (17.739084ms)
+✔ attachment text limits apply independently to UTF-8 bytes and character count (30.704542ms)
+✔ attachment byte limits are enforced with and without Content-Length, preserving exact 20 MiB download (117.451625ms)
+✔ attachment transport exposes actionable errors without raw upstream details (51.84075ms)
+✔ attachment filenames cannot inject headers or paths and active downloads cannot render inline (5.736375ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 443.13775
+
+✖ failing tests:
+
+test at test/v4-attachments-http.test.js:60:1
+✖ attachment endpoint denies unauthenticated and unauthorized users and rechecks grants (4.627667ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /frame-ancestors 'self'/. Input:
+
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-attachments-http.test.js:61:100)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    expected: /frame-ancestors 'self'/,
+    operator: 'match',
+    diff: 'simple'
+  }

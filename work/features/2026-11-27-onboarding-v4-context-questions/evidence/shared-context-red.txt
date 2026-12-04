@@ -1,0 +1,32 @@
+✖ shared question context filters external material before any connector read (539.2915ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2422.617875
+
+✖ failing tests:
+
+test at test/v4-shared-context.test.js:3:1
+✖ shared question context filters external material before any connector read (539.2915ms)
+  AssertionError [ERR_ASSERTION]: shared capture must not fetch sources merely because originator may read them
+  + actual - expected
+
+  + [
+  +   'restricted-doc'
+  + ]
+  - []
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-context-questions-release/test/v4-shared-context.test.js:7:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'restricted-doc' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

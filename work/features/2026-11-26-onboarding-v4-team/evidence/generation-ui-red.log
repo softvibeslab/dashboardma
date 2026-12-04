@@ -1,0 +1,91 @@
+✔ V4 HTTP Azure import refresh and request replay preserve separate human cases (53.120917ms)
+✔ V4 HTTP duplicate-ticket imports reserve request IDs against later payload changes (7.196834ms)
+✔ V4 HTTP completes AI ledger and explicitly adopts selected fields with idempotent replay (23.324541ms)
+✔ V4 HTTP source-bound seed and reviewed summary flow through real documentary adapters (36.863666ms)
+✔ V4 HTTP late AI output is obsolete after an edit and cannot cross into another case (26.357666ms)
+✔ V4 HTTP execution identifiers cannot be reused for a different case (18.88075ms)
+✖ V4 HTTP preserves actionable generation failure codes without raw provider errors (19.29025ms)
+✔ V4 queue renders actionable independent cases and escapes source text (0.623459ms)
+✔ V4 empty queue is honest and offers creation without seeded examples (0.0935ms)
+✔ V4 question owner can answer without editor privilege (0.280833ms)
+✔ V4 review and handoff actions require server permissions (0.840625ms)
+✔ V4 mutation envelope uses reviewed revision and never grants roles (0.346458ms)
+✔ V4 version comparison reports changed human fields, safe URLs reject executable schemes (0.409208ms)
+✔ V4 inference uses execution ID without an extra mutation receipt field (0.080334ms)
+✔ V4 manual case has no inference action even with a configured adapter (0.398208ms)
+✔ V4 criterion discussion stays current after an unrelated functional edit (0.175042ms)
+✔ V4 editor without coordination cannot change a question assignee from the form (0.150208ms)
+✖ V4 failed generation explains safe codes and keeps unknown details private (0.393708ms)
+✖ V4 preview and proposals disclose partial context with escaped source references (0.122917ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 16
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.892125
+
+✖ failing tests:
+
+test at test/v4-http-integrations.test.js:155:1
+✖ V4 HTTP preserves actionable generation failure codes without raw provider errors (19.29025ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'generation-failed'
+  - 'input-limit'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-http-integrations.test.js:162:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'generation-failed',
+    expected: 'input-limit',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/v4-ui.test.js:57:1
+✖ V4 failed generation explains safe codes and keeps unknown details private (0.393708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /El contexto supera el límite/. Input:
+
+  '<button class="back-link" data-action="back">← Volver al equipo</button><div class="detail-heading"><p class="eyebrow space-9">EXPEDIENTE FUNCIONAL</p><h1>Buscar &lt;img src=x onerror=alert(1)&gt;</h1><div class="detail-meta"><span class="badge draft">En preparación</span><span>Funcional v2</span><span>case-one</span><span>Autor sintético</span></div></div><div class="journey-bar"><nav class="journey" aria-label="Pasos del expediente"><button type="button" data-tab="context" class="journey-step active" aria-current="page"><span class="step-index" aria-hidden="true">1</span><span><strong>Contexto</strong><small>Conocer la fuente</small></span></button><button type="button" data-tab="functional" class="journey-step " ><span class="step-index" aria-hidden="true">2</span><span><strong>Funcional</strong><small>Definir el alcance</small></span></button><button type="button" data-tab="questions" class="journey-step " ><span class="step-index" aria-hidden="true">3</span><span><strong>Preguntas</strong><small>Aclarar con el equipo</small></span></button><button type="button" data-tab="review" class="journey-step " ><span class="step-index" aria-hidden="true">4</span><span><strong>Revisión</strong><small>Revisar y acordar</small></span></button><button type="button" data-tab="delivery" class="journey-step " ><span class="step-index" aria-hidden="true">5</span><span><strong>Entrega</strong><small>Preparar el relevo</small></span></button></nav><button type="button" data-tab="history" class="history-link " >Historial ↗</button></div><p class="journey-note">Paso 1 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.</p><div class="detail-layout"><div><section class="panel"><p class="eyebrow">PUNTO DE PARTIDA</p><h2>Una idea que el equipo puede definir</h2><p>Este requerimiento se creó manualmente. Empieza con la necesidad, el alcance y las condiciones que permiten comprobar el resultado.</p><div class="callout">No hay fuentes externas leídas. Puedes completar la ficha funcional y registrar las preguntas del equipo.</div></section><details class="panel no-print" data-panel="ai" open><summary>Entender y enriquecer con IA <span class="badge">No disponible</span></summary><p class="hint">Se requiere un adaptador configurado y una fuente Azure compatible. Puedes continuar trabajando manualmente.</p><p class="hint" role="status">Resumen · No se pudo generar · PRIVATE_PROVIDER_DETAIL</p><p class="hint" role="status">Enriquecimiento · No se pudo generar</p><p class="hint" role="status">Resumen · No se pudo generar</p><details class="context-resource"><summary>Versiones de resúmenes y guía · 0</summary><p class="hint">No hay guías guardadas.</p></details></details></div><aside class="detail-sidebar"><section class="panel"><h3>En este expediente</h3><div class="key-value"><div><small>RESPONSABLE FUNCIONAL</small>Autor sintético</div><div><small>ACEPTACIÓN FUNCIONAL</small>Revisor sintético</div><div><small>SIGUIENTE ACCIÓN</small>Completar la ficha funcional</div><div><small>ÚLTIMA ACTUALIZACIÓN</small>Sin fecha</div></div></section><section class="panel"><h3>Un acuerdo antes de construir</h3><p class="hint">Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.</p></section></aside></div><nav class="journey-footer" aria-label="Continuar recorrido"><span></span><button type="button" class="button primary" data-tab="functional">Continuar a Funcional →</button></nav>'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-ui.test.js:61:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<button class="back-link" data-action="back">← Volver al equipo</button><div class="detail-heading"><p class="eyebrow space-9">EXPEDIENTE FUNCIONAL</p><h1>Buscar &lt;img src=x onerror=alert(1)&gt;</h1><div class="detail-meta"><span class="badge draft">En preparación</span><span>Funcional v2</span><span>case-one</span><span>Autor sintético</span></div></div><div class="journey-bar"><nav class="journey" aria-label="Pasos del expediente"><button type="button" data-tab="context" class="journey-step active" aria-current="page"><span class="step-index" aria-hidden="true">1</span><span><strong>Contexto</strong><small>Conocer la fuente</small></span></button><button type="button" data-tab="functional" class="journey-step " ><span class="step-index" aria-hidden="true">2</span><span><strong>Funcional</strong><small>Definir el alcance</small></span></button><button type="button" data-tab="questions" class="journey-step " ><span class="step-index" aria-hidden="true">3</span><span><strong>Preguntas</strong><small>Aclarar con el equipo</small></span></button><button type="button" data-tab="review" class="journey-step " ><span class="step-index" aria-hidden="true">4</span><span><strong>Revisión</strong><small>Revisar y acordar</small></span></button><button type="button" data-tab="delivery" class="journey-step " ><span class="step-index" aria-hidden="true">5</span><span><strong>Entrega</strong><small>Preparar el relevo</small></span></button></nav><button type="button" data-tab="history" class="history-link " >Historial ↗</button></div><p class="journey-note">Paso 1 de 5 · Puedes recorrer las secciones libremente. Avanzar no guarda cambios ni registra aceptación.</p><div class="detail-layout"><div><section class="panel"><p class="eyebrow">PUNTO DE PARTIDA</p><h2>Una idea que el equipo puede definir</h2><p>Este requerimiento se creó manualmente. Empieza con la necesidad, el alcance y las condiciones que permiten comprobar el resultado.</p><div class="callout">No hay fuentes externas leídas. Puedes completar la ficha funcional y registrar las preguntas del equipo.</div></section><details class="panel no-print" data-panel="ai" open><summary>Entender y enriquecer con IA <span class="badge">No disponible</span></summary><p class="hint">Se requiere un adaptador configurado y una fuente Azure compatible. Puedes continuar trabajando manualmente.</p><p class="hint" role="status">Resumen · No se pudo generar · PRIVATE_PROVIDER_DETAIL</p><p class="hint" role="status">Enriquecimiento · No se pudo generar</p><p class="hint" role="status">Resumen · No se pudo generar</p><details class="context-resource"><summary>Versiones de resúmenes y guía · 0</summary><p class="hint">No hay guías guardadas.</p></details></details></div><aside class="detail-sidebar"><section class="panel"><h3>En este expediente</h3><div class="key-value"><div><small>RESPONSABLE FUNCIONAL</small>Autor sintético</div><div><small>ACEPTACIÓN FUNCIONAL</small>Revisor sintético</div><div><small>SIGUIENTE ACCIÓN</small>Completar la ficha funcional</div><div><small>ÚLTIMA ACTUALIZACIÓN</small>Sin fecha</div></div></section><section class="panel"><h3>Un acuerdo antes de construir</h3><p class="hint">Las preguntas aclaran el alcance. Los criterios se revisan por separado. La aceptación funcional habilita la entrega al equipo técnico.</p></section></aside></div><nav class="journey-footer" aria-label="Continuar recorrido"><span></span><button type="button" class="button primary" data-tab="functional">Continuar a Funcional →</button></nav>',
+    expected: /El contexto supera el límite/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/v4-ui.test.js:67:1
+✖ V4 preview and proposals disclose partial context with escaped source references (0.122917ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Contexto parcial/. Input:
+
+  ''
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/test/v4-ui.test.js:70:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /Contexto parcial/,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -1,0 +1,27 @@
+✔ V4 HTTP Azure import refresh and request replay preserve separate human cases (71.758ms)
+✔ V4 HTTP duplicate-ticket imports reserve request IDs against later payload changes (18.5085ms)
+✔ V4 HTTP completes AI ledger and explicitly adopts selected fields with idempotent replay (29.31725ms)
+✔ V4 HTTP source-bound seed and reviewed summary flow through real documentary adapters (38.204584ms)
+✔ V4 HTTP late AI output is obsolete after an edit and cannot cross into another case (23.983083ms)
+✔ V4 HTTP execution identifiers cannot be reused for a different case (21.874875ms)
+✔ V4 HTTP preserves actionable generation failure codes without raw provider errors (53.3545ms)
+✔ V4 queue renders actionable independent cases and escapes source text (0.68325ms)
+✔ V4 empty queue is honest and offers creation without seeded examples (0.077833ms)
+✔ V4 question owner can answer without editor privilege (0.268333ms)
+✔ V4 review and handoff actions require server permissions (0.279459ms)
+✔ V4 mutation envelope uses reviewed revision and never grants roles (0.291583ms)
+✔ V4 version comparison reports changed human fields, safe URLs reject executable schemes (0.097708ms)
+✔ V4 inference uses execution ID without an extra mutation receipt field (0.048041ms)
+✔ V4 manual case has no inference action even with a configured adapter (0.536917ms)
+✔ V4 criterion discussion stays current after an unrelated functional edit (0.790292ms)
+✔ V4 editor without coordination cannot change a question assignee from the form (0.140875ms)
+✔ V4 failed generation explains safe codes and keeps unknown details private (0.352667ms)
+✔ V4 preview and proposals disclose partial context with escaped source references (0.285625ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 307.683583

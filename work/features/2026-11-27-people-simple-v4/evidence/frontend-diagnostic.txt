@@ -1,0 +1,28 @@
+✖ Equipo browser: search, multiple areas, principal, legacy preservation, conflict, archive, XSS, mobile and reader (1026.405708ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1109.180708
+
+✖ failing tests:
+
+test at test/people-simple-browser.test.js:14:1
+✖ Equipo browser: search, multiple areas, principal, legacy preservation, conflict, archive, XSS, mobile and reader (1026.405708ms)
+  AssertionError [ERR_ASSERTION]: {"dialog":{"open":false,"name":"Pablo León","status":"Área archivada. Se conserva el historial.","html":"<label class=\"area-choice\"><input type=\"checkbox\" value=\"ai-lead\"><span>IA/Lead</span></label><label class=\"area-choice\"><input type=\"checkbox\" value=\"backend\"><span>Backend</span></label><label class=\"area-choice\"><input type=\"checkbox\" value=\"qa\"><span>QA</span></label><label class=\"area-choice\"><input type=\"checkbox\" value=\"frontend\"><span>Frontend web</span></label>"},"state":{"revision":7,"areas":[{"id":"ai-lead","name":"IA/Lead","active":true},{"id":"backend","name":"Backend","active":true},{"id":"qa","name":"QA","active":false},{"id":"frontend","name":"Frontend web","active":true},{"id":"a09b4efe-b6ba-42b8-8187-eb96b461389d","name":"Datos","active":true}],"people":[{"id":"source-a","areas":["ai-lead","backend","qa"],"responsibilities":["product"],"enabled":true,"notes":"Conservar nota de ejemplo","primaryAreaId":"backend"},{"id":"source-b","areas":["qa"],"primaryAreaId":"qa","responsibilities":[],"enabled":true,"notes":""},{"id":"source-d","areas":["frontend"],"responsibilities":[],"enabled":true,"notes":"","primaryAreaId":"frontend"}],"history":[{"id":"a77b0cb0-14d3-41f3-a8ef-2e538d42cbeb","type":"person.areas","recordId":"source-a","before":{"id":"source-a","areas":["ai-lead"],"primaryAreaId":"ai-lead","responsibilities":["product"],"enabled":true,"notes":"Conservar nota de ejemplo"},"after":{"id":"source-a","areas":["ai-lead","backend"],"responsibilities":["product"],"enabled":true,"notes":"Conservar nota de ejemplo","primaryAreaId":"backend"},"actor":{"id":"actor-a","name":"Coordinación de ejemplo","email":"coordinator@example.com"},"at":"2026-11-27T15:27:47.976Z","revision":2},{"id":"65d13322-cf7b-437b-b6ea-f0671074873d","type":"area.save","recordId":"frontend","before":{"id":"frontend","name":"Frontend","active":true},"after":{"id":"frontend","name":"Frontend web","active":true},"actor":{"id":"actor-a","name":"Coordinación de ejemplo","email":"coordinator@example.com"},"at":"2026-11-27T15:27:48.011Z","revision":3},{"id":"8874d8b7-fa96-464b-a567-45a3546d52e7","type":"person.areas","recordId":"source-a","before":{"id":"source-a","areas":["ai-lead","backend"],"responsibilities":["product"],"enabled":true,"notes":"Conservar nota de ejemplo","primaryAreaId":"backend"},"after":{"id":"source-a","areas":["ai-lead","backend","qa"],"responsibilities":["product"],"enabled":true,"notes":"Conservar nota de ejemplo","primaryAreaId":"backend"},"actor":{"id":"actor-a","name":"Coordinación de ejemplo","email":"coordinator@example.com"},"at":"2026-11-27T15:27:48.090Z","revision":4},{"id":"b30784ef-6929-4c49-8100-6a1c8f189fc4","type":"person.areas","recordId":"source-d","before":null,"after":{"id":"source-d","areas":["frontend"],"responsibilities":[],"enabled":true,"notes":"","primaryAreaId":"frontend"},"actor":{"id":"actor-a","name":"Coordinación de ejemplo","email":"coordinator@example.com"},"at":"2026-11-27T15:27:48.123Z","revision":5},{"id":"50bdcdf5-25eb-4a11-a9c2-c0fe151ea32d","type":"area.save","recordId":"a09b4efe-b6ba-42b8-8187-eb96b461389d","before":null,"after":{"id":"a09b4efe-b6ba-42b8-8187-eb96b461389d","name":"Datos","active":true},"actor":{"id":"actor-a","name":"Coordinación de ejemplo","email":"coordinator@example.com"},"at":"2026-11-27T15:27:48.162Z","revision":6},{"id":"0681c404-db46-475a-ba36-4cebb246857e","type":"area.save","recordId":"qa","before":{"id":"qa","name":"QA","active":true},"after":{"id":"qa","name":"QA","active":false},"actor":{"id":"actor-a","name":"Coordinación de ejemplo","email":"coordinator@example.com"},"at":"2026-11-27T15:27:48.195Z","revision":7}]}}
+
+  true !== false
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/people-simple-release/test/people-simple-browser.test.js:47:319)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

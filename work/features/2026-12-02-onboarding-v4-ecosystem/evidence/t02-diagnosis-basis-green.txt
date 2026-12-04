@@ -1,0 +1,41 @@
+✔ enrichment never bypasses required diagnosis when a configured native profile lacks that capability (1774.7355ms)
+✔ native transport accepts diagnosis with bound output and rejects chat-shaped output (513.742041ms)
+✔ diagnosis broker validates its intent, executed source reads and unchanged budgets (769.912708ms)
+✔ profile explains diagnosis and separates human confirmations from model suggestions (11.617083ms)
+✔ diagnosis validates evidence, hypotheses, unknown answers and exact output shape (15.511667ms)
+✔ native diagnosis captures only shareable context, omits answer drafts and never mutates questions (8.248083ms)
+✔ partial coverage and pending human questions cannot be called sufficient (5.395125ms)
+✔ diagnosis IDs are stable, changes invalidate, and another authorized actor can review (3.820625ms)
+✔ diagnosis results are rejected when profile cites a source without executed read evidence (1.256834ms)
+✔ diagnosis binds the snapshot captured before inference even if caller state changes meanwhile (1.263ms)
+✔ technical distinctions in question text are not collapsed into one candidate ID (0.171916ms)
+✔ a diagnosis without any authorized executed read is invalid even without citations (2.398375ms)
+✔ diagnosis preserves executed read coverage and never counts merely captured sources as read (2.2305ms)
+✔ available but unread context cannot produce a sufficient diagnosis (1.644292ms)
+✔ only incorporated current details become case-shared sources with explicit epistemic labels (39.192333ms)
+✔ detail sources preserve access checks, newest version and source/methodology validity (203.761792ms)
+✔ changing an incorporated detail invalidates captured evidence even without changing a functional field (68.347708ms)
+✔ large detail text stays inside the existing context budget and retains hypothesis labels (246.8345ms)
+✔ confirmed questions depend on incorporated detail versions and become stale when it changes (112.073583ms)
+✔ an incorporated hypothesis cannot become supported just by being cited in new enrichment (21.81775ms)
+✔ diagnosis is reviewable without functional mutation and explicit area membership drives UI (1669.72325ms)
+✔ adopt, claim, save draft and confirm keeps AI distinct and reanalysis follows confirmation (1988.103208ms)
+✔ assignment cannot manufacture access and only one eligible area member claims (861.5105ms)
+✔ confirmation receipt replays once and wrong actor or stale version cannot replace it (1605.232ms)
+✔ failed diagnosis keeps safe durable state and never adopts a partial model response (599.41675ms)
+✔ enrichment first obtains diagnosis then invokes documentary purpose on the same profile (1770.709709ms)
+✔ question chat is bound to its question and cannot copy general/private history (2171.739709ms)
+✔ analysis ignores an obsolete response and coalesces concurrent requests without adoption (761.860417ms)
+✔ legacy functional assignment cannot manufacture eligibility in the new workspace (106.914375ms)
+✔ diagnosis durable replay survives a temporarily unavailable profile (340.182708ms)
+✔ identical analysis requests from different authorized actors keep separate audit jobs (416.529375ms)
+✔ replaying an applied proposal never retries its failed automatic reanalysis (399.715208ms)
+✔ saving a managed answer draft during a documentary run does not obsolete unchanged functional context (411.544959ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13651.769291
