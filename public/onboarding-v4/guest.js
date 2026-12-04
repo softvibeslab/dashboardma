@@ -38,6 +38,11 @@ document.addEventListener('submit',async event=>{
   status('Borrador guardado. El equipo interno lo revisará y confirmará.');
  }catch(e){
   if(e.status===401){invalid();}else status(e.message,true);
- }finally{busy=false;}
+ }finally{
+  busy=false;
+  // load() re-renderiza con busy aún en true; re-habilitar aquí evita dejar los botones
+  // muertos sin re-render completo (que borraría texto no guardado si el guardado falló).
+  for(const button of document.querySelectorAll('[data-guest-form] button'))button.disabled=false;
+ }
 });
 init();
