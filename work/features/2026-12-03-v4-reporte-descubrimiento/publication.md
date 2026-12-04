@@ -1,5 +1,13 @@
 # Publicación — Reporte de descubrimiento publicado
 
+> **Actualización 2026-12-03 (release `8ffcffd960c99df0c9e02837c17f1fa8b46452b8`):** extensión
+> «paridad con la plantilla enrich/sfa» (`cp2-paridad-plantilla.md`) desplegada con la misma
+> receta: sha256 verificado (`0a124c70…bb0d7c4`), build, check-config OK, respaldo
+> `/root/backups/v4-data-pre-8ffcffd…tar.gz` (980K), `up -d` → healthy, smoke 7/7 OK y
+> `/dashboard/enrich/3567/` enrutando a V4 (302 a login con returnTo). El reporte publicado
+> ahora es el dashboard interactivo de 7 pestañas; regenerar el 3567 desde la pestaña
+> «Reporte ↗» para sustituir la versión anterior. Reversión: `V4_RELEASE=ca8b6d5…` + `up -d`.
+
 **Fecha:** 2026-12-03 · **Release:** `ca8b6d51f86fd762f04836e844c7cfe0c4b16537`
 **Rama:** `feat/v4-discovery-report-20261203` (commits `2f49282` FTD contexto, `176ed06` feature,
 `ca8b6d5` router proxy + redirect) · **Origen:** https://iamobilityappsinc.com
