@@ -1,8 +1,8 @@
 # Validación del dashboard de demo
 
-**Fecha:** 8 de diciembre de 2026. **Resultado:** PASS.
+**Fecha:** 8 de diciembre de 2026. **Resultado del dashboard original:** PASS.
 
-Resultado final: **303/303** comprobaciones de escritorio con **51 fuentes incluidas** y **10/10** comprobaciones móviles. Gobierno estricto del marco con perfil del producto: PASS.
+Resultado del corte anterior a la entrada del onboarding real: **303/303** comprobaciones de escritorio con **51 fuentes incluidas** y **10/10** comprobaciones móviles. Gobierno estricto del marco con perfil del producto: PASS. Estos resultados no se extienden automáticamente a la ampliación descrita al final.
 
 ## Comprobaciones ejecutadas
 
@@ -26,3 +26,13 @@ Una comprobación inicial buscaba una frase en `body.textContent` e incluía el 
 El dashboard muestra un corte documental del 8 de diciembre, no consulta el estado productivo en vivo. Las 694 pruebas y 7 comprobaciones de publicación pertenecen al producto original y se enlazan con sus evidencias; no se presentan como nuevas ejecuciones de esta entrega.
 
 **Excepcion TDD:** documento interactivo local, sin modificación al runtime ni a los datos del producto. La verificación proporcional está ejecutada y registrada.
+
+## Ampliación del dossier: onboarding real
+
+Se añade una entrada explícita al mismo caso autorizado con `liveDemo=1`, ocho pasos y referencias al [FTD del nuevo recorrido](../../2026-12-08-live-demo-onboarding/ftd.md). El inventario incluye sus documentos, logs, JSON, diagramas y capturas sin sustituir las evidencias anteriores. RED histórico, preflight y recibo de release tienen significado separado.
+
+La generación final y la comprobación en navegador del dossier ampliado están pendientes del corte final de evidencias. El onboarding productivo tiene sus propios tests, gates, release y UAT; el PASS documental anterior no los sustituye. Las métricas publicadas de la entrega enrich permanecen rotuladas con ese alcance.
+
+Preparación verificada sin regenerar el HTML: Python compilado en memoria y JavaScript de la plantilla analizado con `vm.Script`, PASS; 35 referencias curadas y cinco referencias estáticas resueltas; 43 hashes de artefactos originales idénticos al inventario anterior. El inventario en memoria contenía 77 archivos, 26 de la nueva feature, en este corte previo a release; puede crecer con el recibo y la UAT. Enlaces relativos de los documentos, clasificación de RED/preflight, exclusión de cachés y `git diff --check`: PASS.
+
+La entrada V4 conserva el UUID/hash y los parámetros existentes, añade `liveDemo=1` mediante `URLSearchParams` y rechaza dominios distintos, HTTP, credenciales en URL, UUID inválido y destinos fuera de las pestañas existentes. El enlace mantiene `_blank` con `noopener noreferrer`; la CSP conserva `connect-src 'none'`.

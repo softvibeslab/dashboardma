@@ -7,48 +7,54 @@
     "productionUrl": "https://iamobilityappsinc.com/dashboard/onboarding-v4/",
     "caseUrl": "https://iamobilityappsinc.com/dashboard/onboarding-v4/#case/8b45be19-9fe9-432b-8924-fd40d5a92121/context",
     "reportUrl": "https://iamobilityappsinc.com/dashboard/enrich/3567/#resumen",
-    "snapshotLabel": "Snapshot · 8 dic 2026 · America/Cancun"
+    "snapshotLabel": "Snapshot · 8 dic 2026 · onboarding en vivo publicado y comprobado con SSO"
   },
   "metrics": [
     {
       "value": "694/694",
-      "label": "Pruebas V4",
-      "detail": "Suite local completa: cero fallos y cero pruebas omitidas.",
+      "label": "Entrega enrich · pruebas V4",
+      "detail": "Entrega anterior publicada (9cabea0). Suite local completa: cero fallos y cero pruebas omitidas.",
       "source": "evidence/full-v4-tests.log"
     },
     {
       "value": "7/7",
-      "label": "Smoke público",
-      "detail": "Configuración, rutas, archivos y rechazo del acceso anónimo verificados tras publicar.",
+      "label": "Entrega enrich · smoke público",
+      "detail": "Entrega anterior publicada (9cabea0). Configuración, rutas, archivos y rechazo del acceso anónimo verificados tras publicar.",
       "source": "evidence/deployment-result.json"
     },
     {
       "value": "5/5",
-      "label": "Archivos HTTP verificados",
-      "detail": "Los cinco hashes SHA-256 coinciden con el commit publicado y revisado.",
+      "label": "Entrega enrich · archivos HTTP verificados",
+      "detail": "Entrega anterior publicada (9cabea0). Los cinco hashes SHA-256 coinciden con el commit publicado y revisado.",
       "source": "evidence/deployment-result.json"
     },
     {
       "value": "SSO",
-      "label": "Consulta productiva",
-      "detail": "Chrome con sesión corporativa: guía y consulta preparada, sin escrituras de negocio ni envío.",
+      "label": "Entrega enrich · consulta productiva",
+      "detail": "Entrega anterior publicada (9cabea0). Chrome con sesión corporativa: guía y consulta preparada, sin escrituras de negocio ni envío.",
       "source": "evidence/production-uat-readonly.md"
     },
     {
       "value": "54",
-      "label": "Archivos respaldados",
-      "detail": "Respaldo verificado; datos y configuración preservados. Cinco servicios saludables al cierre.",
+      "label": "Entrega enrich · archivos respaldados",
+      "detail": "Entrega anterior publicada (9cabea0). Respaldo verificado; datos y configuración preservados. Cinco servicios saludables al cierre.",
       "source": "evidence/deployment-result.json"
+    },
+    {
+      "value": "8",
+      "label": "Escenas del nuevo onboarding",
+      "detail": "Ocho escenas publicadas sobre la sesión real. Recorrido completo, guía, Hermes, Escape y reapertura comprobados con SSO.",
+      "source": "../2026-12-08-live-demo-onboarding/evidence/production-uat-readonly.md"
     }
   ],
   "changes": [
     {
       "title": "La base ya generaba el enrich",
-      "description": "La revisión histórica identificó adjuntos, enriquecimiento, reportes versionados, progreso y controles de acceso. La base publicada fbce530 del 4 de diciembre ya contenía esas capacidades; la raíz del checkout estaba atrasada.",
+      "description": "La revisión histórica identificó adjuntos, enriquecimiento, reportes versionados, progreso y controles de acceso. La base publicada fbce530 del 4 de diciembre ya contenía esas capacidades; la raíz del checkout estaba atrasada. La entrega enrich 9cabea0 se publicó el 8 de diciembre; su recibo y UAT se conservan por separado de la nueva demo guiada.",
       "source": "analysis.md"
     },
     {
-      "title": "Ahora la publicación conduce a la guía",
+      "title": "Entrega enrich · publicación que conduce a la guía",
       "description": "Generación automática, manual y reintento convergen en la misma guía del expediente. Se comprueba publicación, vigencia, actor y versión antes de mostrarla; no se vuelve a importar el ticket.",
       "source": "cp4-validation.md"
     },
@@ -68,9 +74,9 @@
       "source": "cp4-validation.md"
     },
     {
-      "title": "La feature quedó publicada el 8 de diciembre",
-      "description": "El commit 9cabea0 se publicó a las 03:50 de Cancún sobre la base verificada. Pasaron los gates, el smoke y los hashes HTTP; la sesión corporativa confirmó el recorrido de consulta sobre un reporte existente.",
-      "source": "cp5-closure.md"
+      "title": "Nuevo onboarding · ocho escenas en la sesión real",
+      "description": "El dashboard abre V4 con ocho escenas del expediente real. Puedes avanzar, minimizar, cerrar y retomar. Publicado como 22b42c19; recorrido completo observado con sesión corporativa. Visitado describe presentación, no aprobación.",
+      "source": "../2026-12-08-live-demo-onboarding/ftd.md"
     }
   ],
   "demo": [
@@ -147,44 +153,69 @@
   ],
   "coverage": [
     {
-      "title": "Local · suite completa",
+      "title": "Entrega enrich · local · suite completa",
       "scope": "694/694 pruebas V4, sin fallos ni omitidas; sintaxis y gobierno estricto también pasaron.",
       "source": "cp4-validation.md"
     },
     {
-      "title": "Local · publicación e integración",
+      "title": "Entrega enrich · local · publicación e integración",
       "scope": "Con datos sintéticos: publicación automática, manual y reintento; enlace directo, retorno al caso y cero POST al orientar con Hermes.",
       "source": "cp4-validation.md"
     },
     {
-      "title": "Local · estado, borradores y accesibilidad",
+      "title": "Entrega enrich · local · estado, borradores y accesibilidad",
       "scope": "Revalidación, respuestas fuera de orden, actor/caso, posponer/reabrir, teclado, foco, conservación del borrador y ancho de 390 px.",
       "source": "cp4-validation.md"
     },
     {
-      "title": "Local · reportes y acceso",
+      "title": "Entrega enrich · local · reportes y acceso",
       "scope": "HTML y hash históricos idénticos; metadata de caso y versión; copia externa sin CTA interna y lector de reporte sin nuevos permisos operativos.",
       "source": "cp4-validation.md"
     },
     {
-      "title": "Producción · despliegue técnico",
+      "title": "Entrega enrich · producción · despliegue técnico",
       "scope": "Smoke 7/7, cinco hashes HTTP coincidentes y cinco servicios saludables. Respaldo de 54 archivos verificado, con datos y configuración preservados.",
       "source": "evidence/deployment-result.json"
     },
     {
-      "title": "Producción · consulta con SSO",
+      "title": "Entrega enrich · producción · consulta con SSO",
       "scope": "Reporte vigente existente: apertura automática, cuatro pasos, pendientes reales y ficha sin propuesta. Hermes prellenó la consulta; Escape cerró el chat y devolvió el foco.",
       "source": "evidence/production-uat-readonly.md"
     },
     {
-      "title": "Gobierno · contrato y trazabilidad",
+      "title": "Entrega enrich · gobierno · contrato y trazabilidad",
       "scope": "Historia LISTA y aprobación antes del código; evidencia RED/GREEN, revisión independiente, TRUST 5 y cierre CP5 enlazados.",
       "source": "cp4-validation.md"
+    },
+    {
+      "title": "Nuevo onboarding · verificación dirigida local",
+      "scope": "2/2 pruebas dirigidas: rutas reales, borradores, cuatro carreras, coordinación de guía/Hermes y Escape; sin escrituras automáticas.",
+      "source": "../2026-12-08-live-demo-onboarding/evidence/integration-final-green.log"
+    },
+    {
+      "title": "Nuevo onboarding · regresión completa",
+      "scope": "696/696 pruebas pasan, sin fallos ni omisiones, después de las reparaciones de revisión.",
+      "source": "../2026-12-08-live-demo-onboarding/evidence/full-v4-tests.log"
+    },
+    {
+      "title": "Nuevo onboarding · publicación verificada",
+      "scope": "Release 22b42c19, smoke 7/7, tres hashes HTTP coincidentes, cinco servicios saludables y respaldo de 54 archivos verificado.",
+      "source": "../2026-12-08-live-demo-onboarding/evidence/deployment-result.json"
+    },
+    {
+      "title": "Nuevo onboarding · UAT con SSO",
+      "scope": "Ocho escenas en el caso real, guía, Hermes, Escape, cierre y reapertura. Consulta preparada sin enviar; navegador dejado al inicio.",
+      "source": "../2026-12-08-live-demo-onboarding/evidence/production-uat-readonly.md"
     }
   ],
   "limits": [
     {
-      "title": "Reapertura adicional productiva no observada",
+      "title": "Recorrido de presentación con decisiones humanas",
+      "description": "Visitar las ocho escenas no incorpora contenido ni aprueba el expediente. La UAT consultó un caso y reporte existentes; la generación y los casos de carrera se comprobaron con datos sintéticos.",
+      "source": "../2026-12-08-live-demo-onboarding/evidence/production-uat-readonly.md"
+    },
+    {
+      "title": "Entrega enrich anterior · reapertura adicional no observada",
       "description": "El usuario cambió de pestaña durante ese intento. No se registra como aprobado ni como fallo en producción; el ciclo completo sí pasó localmente.",
       "source": "evidence/production-uat-readonly.md"
     },
@@ -195,12 +226,7 @@
     },
     {
       "title": "Consulta preparada, ninguna decisión ejecutada",
-      "description": "La UAT no envió mensajes a Hermes ni incorporó contenido, respondió preguntas, asignó responsables o aceptó criterios. La sugerencia quedó como borrador local.",
-      "source": "evidence/production-uat-readonly.md"
-    },
-    {
-      "title": "Generación nueva validada con datos sintéticos",
-      "description": "Las transiciones automática, manual y de reintento se comprobaron localmente. La UAT productiva consultó un reporte vigente existente y no ejecutó una generación nueva.",
+      "description": "La UAT no envió mensajes a Hermes ni incorporó contenido, respondió preguntas, asignó responsables o aceptó criterios. La sugerencia quedó como borrador local. La generación automática, manual y de reintento se comprobó con datos sintéticos; la UAT consultó un reporte existente.",
       "source": "evidence/production-uat-readonly.md"
     },
     {

@@ -4,7 +4,7 @@ El onboarding acompaña el expediente abierto con ocho escenas y notas de presen
 
 [Iniciar onboarding en vivo](https://iamobilityappsinc.com/dashboard/onboarding-v4/?liveDemo=1#case/8b45be19-9fe9-432b-8924-fd40d5a92121/context) · [Dashboard y evidencias](../2026-12-08-enrich-agent-handoff/dashboard.html) · [Wireframe](design/wireframe.svg) · [Flujo](design/flow.md).
 
-Estado de publicación: pendiente de la verificación final de esta entrega. El enlace requiere la sesión corporativa y acceso al expediente.
+Publicado y comprobado con sesión corporativa el 8 de diciembre de 2026. El enlace requiere la sesión corporativa y acceso al expediente.
 
 ## Presentación de 8–10 minutos
 
@@ -27,4 +27,4 @@ En móvil empieza compacto y se expande cuando lo necesitas. El dashboard docume
 
 ## Trazabilidad
 
-[FTD y TRUST 5](ftd.md) · [Preparación de publicación](evidence/preflight-readiness.md). Las capturas locales usan datos sintéticos. El estado final, las pruebas y la UAT se registrarán aquí al concluir.
+[FTD y TRUST 5](ftd.md) · [Preparación de publicación](evidence/preflight-readiness.md). Las capturas locales usan datos sintéticos. [Publicación verificada](evidence/deployment-result.json) y [UAT con sesión real](evidence/production-uat-readonly.md). Suite V4: 696/696; smoke público: 7/7; tres assets iguales al commit publicado `22b42c19`.

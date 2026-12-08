@@ -1,0 +1,2069 @@
+{
+  "date": "2026-12-08",
+  "timezone": "America/Cancun",
+  "scope": "Dashboard documental candidato; no UAT productiva",
+  "browser": "Chrome DevTools · isolatedContext dashboard-live-qa-20261208 · página 45",
+  "nativeCorporateSessionUsed": false,
+  "offline": true,
+  "candidate": {
+    "path": "../2026-12-08-enrich-agent-handoff/dashboard.html",
+    "sha256": "066f21bb9c269093d740cb2872d3a2346e975b788a5ec77f7b9feca56a4820b1",
+    "bytes": 1724770,
+    "artifacts": 78,
+    "newFeatureArtifacts": 27,
+    "releaseState": "pending"
+  },
+  "summary": {
+    "desktopPassed": 475,
+    "desktopChecks": 475,
+    "mobilePassed": 16,
+    "mobileChecks": 16,
+    "externalHttpRequests": 0,
+    "consoleErrorsAndWarnings": 0,
+    "visualInspection": "PASS · capturas vistas a 1440×1000 y 390×844",
+    "persistedScreenshots": false
+  },
+  "desktop": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "offline": true,
+    "artifactCount": 78,
+    "newArtifacts": 27,
+    "cta": "https://iamobilityappsinc.com/dashboard/onboarding-v4/?liveDemo=1#case/8b45be19-9fe9-432b-8924-fd40d5a92121/context",
+    "checks": [
+      {
+        "name": "exact opt-in CTA",
+        "pass": true,
+        "detail": "https://iamobilityappsinc.com/dashboard/onboarding-v4/?liveDemo=1#case/8b45be19-9fe9-432b-8924-fd40d5a92121/context"
+      },
+      {
+        "name": "safe new tab",
+        "pass": true
+      },
+      {
+        "name": "eight scenes",
+        "pass": true
+      },
+      {
+        "name": "release remains pending",
+        "pass": true
+      },
+      {
+        "name": "previous metrics scoped",
+        "pass": true
+      },
+      {
+        "name": "no missing sources",
+        "pass": true
+      },
+      {
+        "name": "no cache artifacts",
+        "pass": true
+      },
+      {
+        "name": "desktop route resumen",
+        "pass": true
+      },
+      {
+        "name": "desktop overflow resumen",
+        "pass": true
+      },
+      {
+        "name": "desktop route recorrido",
+        "pass": true
+      },
+      {
+        "name": "desktop overflow recorrido",
+        "pass": true
+      },
+      {
+        "name": "desktop route arquitectura",
+        "pass": true
+      },
+      {
+        "name": "desktop overflow arquitectura",
+        "pass": true
+      },
+      {
+        "name": "desktop route demo",
+        "pass": true
+      },
+      {
+        "name": "desktop overflow demo",
+        "pass": true
+      },
+      {
+        "name": "desktop route evidencia",
+        "pass": true
+      },
+      {
+        "name": "desktop overflow evidencia",
+        "pass": true
+      },
+      {
+        "name": "desktop route materiales",
+        "pass": true
+      },
+      {
+        "name": "desktop overflow materiales",
+        "pass": true
+      },
+      {
+        "name": "flow state generando",
+        "pass": true
+      },
+      {
+        "name": "flow state publicado",
+        "pass": true
+      },
+      {
+        "name": "flow state obsoleto",
+        "pass": true
+      },
+      {
+        "name": "flow state error",
+        "pass": true
+      },
+      {
+        "name": "flow state borrador",
+        "pass": true
+      },
+      {
+        "name": "flow state permisos",
+        "pass": true
+      },
+      {
+        "name": "flow node 0",
+        "pass": true
+      },
+      {
+        "name": "flow node 1",
+        "pass": true
+      },
+      {
+        "name": "flow node 2",
+        "pass": true
+      },
+      {
+        "name": "flow node 3",
+        "pass": true
+      },
+      {
+        "name": "operational step 01Resumen y fuentes",
+        "pass": true
+      },
+      {
+        "name": "operational step 02Preguntas bloqueantes",
+        "pass": true
+      },
+      {
+        "name": "operational step 03Criterios y escenarios",
+        "pass": true
+      },
+      {
+        "name": "operational step 04Confirmación humana",
+        "pass": true
+      },
+      {
+        "name": "architecture node FuentesContexto trazable",
+        "pass": true
+      },
+      {
+        "name": "architecture node Reporte versionadoPublicado y con identidad",
+        "pass": true
+      },
+      {
+        "name": "architecture node Guía validadaLecturas antes de actuar",
+        "pass": true
+      },
+      {
+        "name": "architecture node Estado operativoPendientes y permisos",
+        "pass": true
+      },
+      {
+        "name": "architecture node Hermes + personaOrientación y decisión",
+        "pass": true
+      },
+      {
+        "name": "demo title 0",
+        "pass": true
+      },
+      {
+        "name": "demo action 0",
+        "pass": true
+      },
+      {
+        "name": "demo notes 0",
+        "pass": true
+      },
+      {
+        "name": "demo title 1",
+        "pass": true
+      },
+      {
+        "name": "demo action 1",
+        "pass": true
+      },
+      {
+        "name": "demo notes 1",
+        "pass": true
+      },
+      {
+        "name": "demo title 2",
+        "pass": true
+      },
+      {
+        "name": "demo action 2",
+        "pass": true
+      },
+      {
+        "name": "demo notes 2",
+        "pass": true
+      },
+      {
+        "name": "demo title 3",
+        "pass": true
+      },
+      {
+        "name": "demo action 3",
+        "pass": true
+      },
+      {
+        "name": "demo notes 3",
+        "pass": true
+      },
+      {
+        "name": "demo title 4",
+        "pass": true
+      },
+      {
+        "name": "demo action 4",
+        "pass": true
+      },
+      {
+        "name": "demo notes 4",
+        "pass": true
+      },
+      {
+        "name": "demo title 5",
+        "pass": true
+      },
+      {
+        "name": "demo action 5",
+        "pass": true
+      },
+      {
+        "name": "demo notes 5",
+        "pass": true
+      },
+      {
+        "name": "demo title 6",
+        "pass": true
+      },
+      {
+        "name": "demo action 6",
+        "pass": true
+      },
+      {
+        "name": "demo notes 6",
+        "pass": true
+      },
+      {
+        "name": "demo title 7",
+        "pass": true
+      },
+      {
+        "name": "demo action 7",
+        "pass": true
+      },
+      {
+        "name": "demo notes 7",
+        "pass": true
+      },
+      {
+        "name": "demo title 8",
+        "pass": true
+      },
+      {
+        "name": "demo action 8",
+        "pass": true
+      },
+      {
+        "name": "demo notes 8",
+        "pass": true
+      },
+      {
+        "name": "demo title 9",
+        "pass": true
+      },
+      {
+        "name": "demo action 9",
+        "pass": true
+      },
+      {
+        "name": "demo notes 9",
+        "pass": true
+      },
+      {
+        "name": "catalog equals embedded inventory",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata analysis.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content analysis.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download analysis.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label analysis.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes analysis.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata cp0-intake.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content cp0-intake.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download cp0-intake.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label cp0-intake.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes cp0-intake.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata cp1-srs.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content cp1-srs.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download cp1-srs.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label cp1-srs.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes cp1-srs.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata cp2-spec.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content cp2-spec.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download cp2-spec.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label cp2-spec.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes cp2-spec.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata cp3-implementation-plan.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content cp3-implementation-plan.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download cp3-implementation-plan.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label cp3-implementation-plan.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes cp3-implementation-plan.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata cp4-validation.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content cp4-validation.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download cp4-validation.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label cp4-validation.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes cp4-validation.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata cp5-closure.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content cp5-closure.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download cp5-closure.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label cp5-closure.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes cp5-closure.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata demo-script.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content demo-script.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download demo-script.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label demo-script.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes demo-script.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata design/README.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content design/README.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download design/README.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label design/README.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes design/README.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata design/demo.html",
+        "pass": true
+      },
+      {
+        "name": "viewer full content design/demo.html",
+        "pass": true
+      },
+      {
+        "name": "viewer download design/demo.html",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label design/demo.html",
+        "pass": true
+      },
+      {
+        "name": "viewer closes design/demo.html",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata design/desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer full content design/desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer decoded image design/desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer download design/desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label design/desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer closes design/desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata design/mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer full content design/mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer decoded image design/mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer download design/mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label design/mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer closes design/mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/baseline-check.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/baseline-check.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/baseline-check.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/baseline-check.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/baseline-check.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/baseline-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/baseline-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/baseline-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/baseline-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/baseline-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/check-v4.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/check-v4.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/check-v4.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/check-v4.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/check-v4.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/deploy-enrich-handoff.py",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/deploy-enrich-handoff.py",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/deploy-enrich-handoff.py",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/deploy-enrich-handoff.py",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/deploy-enrich-handoff.py",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/deployment-commands.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/deployment-commands.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/deployment-commands.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/deployment-commands.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/deployment-commands.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/deployment-preparation.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/deployment-preparation.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/deployment-preparation.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/deployment-preparation.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/deployment-preparation.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/deployment-result-blocked.json",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/deployment-result-blocked.json",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/deployment-result-blocked.json",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/deployment-result-blocked.json",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/deployment-result-blocked.json",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/deployment-result.json",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/deployment-result.json",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/deployment-result.json",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/deployment-result.json",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/deployment-result.json",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/full-v4-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/full-v4-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/full-v4-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/full-v4-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/full-v4-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/governance-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/governance-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/governance-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/governance-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/governance-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/integration-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/integration-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/integration-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/integration-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/integration-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/integration-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/integration-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/integration-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/integration-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/integration-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/integration-retry-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/integration-retry-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/integration-retry-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/integration-retry-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/integration-retry-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/production-baseline-readonly.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/production-baseline-readonly.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/production-baseline-readonly.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/production-baseline-readonly.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/production-baseline-readonly.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/production-uat-readonly.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/production-uat-readonly.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/production-uat-readonly.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/production-uat-readonly.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/production-uat-readonly.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/prototype-browser.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/prototype-browser.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/prototype-browser.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/prototype-browser.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/prototype-browser.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/report-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/report-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/report-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/report-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/report-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/report-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/report-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/report-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/report-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/report-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/report-regression.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/report-regression.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/report-regression.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/report-regression.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/report-regression.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/review.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/review.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/review.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/review.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/review.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/screenshots/handoff-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/screenshots/handoff-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer decoded image evidence/screenshots/handoff-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/screenshots/handoff-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/screenshots/handoff-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/screenshots/handoff-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/screenshots/handoff-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/screenshots/handoff-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer decoded image evidence/screenshots/handoff-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/screenshots/handoff-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/screenshots/handoff-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/screenshots/handoff-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/story-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/story-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/story-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/story-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/story-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/ui-dialog-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/ui-dialog-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/ui-dialog-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/ui-dialog-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/ui-dialog-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/ui-focus-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/ui-focus-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/ui-focus-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/ui-focus-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/ui-focus-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/ui-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/ui-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/ui-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/ui-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/ui-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/ui-order-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/ui-order-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/ui-order-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/ui-order-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/ui-order-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/ui-proposal-selection-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/ui-proposal-selection-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/ui-proposal-selection-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/ui-proposal-selection-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/ui-proposal-selection-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/ui-proposal-selection-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/ui-proposal-selection-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/ui-proposal-selection-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/ui-proposal-selection-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/ui-proposal-selection-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/ui-race-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/ui-race-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/ui-race-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/ui-race-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/ui-race-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata evidence/ui-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content evidence/ui-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download evidence/ui-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label evidence/ui-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes evidence/ui-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/README.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/README.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/README.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/README.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/README.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/design/flow.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/design/flow.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/design/flow.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/design/flow.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/design/flow.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer decoded image ../2026-12-08-live-demo-onboarding/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/check-v4.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/check-v4.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/check-v4.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/check-v4.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/check-v4.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/full-v4-review-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/full-v4-review-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/full-v4-review-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/full-v4-review-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/full-v4-review-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/full-v4-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/full-v4-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/full-v4-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/full-v4-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/full-v4-tests.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/governance-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/governance-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/governance-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/governance-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/governance-gate.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/governance-initial.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/governance-initial.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/governance-initial.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/governance-initial.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/governance-initial.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/integration-escape-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/integration-escape-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/integration-escape-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/integration-escape-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/integration-escape-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/integration-final-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/integration-final-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/integration-final-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/integration-final-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/integration-final-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/integration-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/integration-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/integration-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/integration-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/integration-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/integration-mobile-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/integration-mobile-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/integration-mobile-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/integration-mobile-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/integration-mobile-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/integration-race-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/integration-race-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/integration-race-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/integration-race-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/integration-race-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/integration-race-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/integration-race-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/integration-race-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/integration-race-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/integration-race-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/integration-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/integration-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/integration-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/integration-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/integration-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/integration-scope-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/integration-scope-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/integration-scope-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/integration-scope-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/integration-scope-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.json",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.json",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.json",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.json",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.json",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/review.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/review.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/review.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/review.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/review.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer decoded image ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-desktop.png",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer decoded image ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-mobile.png",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/ui-destroy-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/ui-destroy-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/ui-destroy-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/ui-destroy-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/ui-destroy-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/ui-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/ui-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/ui-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/ui-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/ui-green.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/ui-intent-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/ui-intent-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/ui-intent-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/ui-intent-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/ui-intent-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/ui-mobile-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/ui-mobile-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/ui-mobile-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/ui-mobile-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/ui-mobile-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/evidence/ui-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/evidence/ui-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/evidence/ui-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/evidence/ui-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/evidence/ui-red.log",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-live-demo-onboarding/ftd.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-live-demo-onboarding/ftd.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-live-demo-onboarding/ftd.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-live-demo-onboarding/ftd.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-live-demo-onboarding/ftd.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../../stories/2026-12-08-enrich-agent-handoff.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../../stories/2026-12-08-enrich-agent-handoff.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../../stories/2026-12-08-enrich-agent-handoff.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../../stories/2026-12-08-enrich-agent-handoff.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../../stories/2026-12-08-enrich-agent-handoff.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-enrich-demo-dashboard/ftd.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-enrich-demo-dashboard/ftd.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-enrich-demo-dashboard/ftd.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-enrich-demo-dashboard/ftd.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-enrich-demo-dashboard/ftd.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer decoded image ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-enrich-demo-dashboard/design/flow.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-enrich-demo-dashboard/design/flow.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-enrich-demo-dashboard/design/flow.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-enrich-demo-dashboard/design/flow.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-enrich-demo-dashboard/design/flow.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+        "pass": true
+      },
+      {
+        "name": "viewer metadata ../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+        "pass": true
+      },
+      {
+        "name": "viewer full content ../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+        "pass": true
+      },
+      {
+        "name": "viewer download ../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+        "pass": true
+      },
+      {
+        "name": "viewer historical label ../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+        "pass": true
+      },
+      {
+        "name": "viewer closes ../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+        "pass": true
+      },
+      {
+        "name": "search includes title path and full content",
+        "pass": true
+      },
+      {
+        "name": "historical filter",
+        "pass": true
+      },
+      {
+        "name": "empty search state",
+        "pass": true
+      },
+      {
+        "name": "native ArrowRight advances presentation",
+        "pass": true
+      },
+      {
+        "name": "native Escape exits presentation and returns focus",
+        "pass": true
+      },
+      {
+        "name": "native Escape source viewer and focus",
+        "pass": true
+      },
+      {
+        "name": "prototype opt-in sandbox",
+        "pass": true
+      },
+      {
+        "name": "prototype removed on close",
+        "pass": true
+      }
+    ]
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "offline": true,
+    "checks": [
+      {
+        "name": "mobile route resumen",
+        "pass": true
+      },
+      {
+        "name": "mobile no horizontal overflow resumen",
+        "pass": true,
+        "detail": {
+          "innerWidth": 390,
+          "scrollWidth": 390
+        }
+      },
+      {
+        "name": "mobile route recorrido",
+        "pass": true
+      },
+      {
+        "name": "mobile no horizontal overflow recorrido",
+        "pass": true,
+        "detail": {
+          "innerWidth": 390,
+          "scrollWidth": 390
+        }
+      },
+      {
+        "name": "mobile route arquitectura",
+        "pass": true
+      },
+      {
+        "name": "mobile no horizontal overflow arquitectura",
+        "pass": true,
+        "detail": {
+          "innerWidth": 390,
+          "scrollWidth": 390
+        }
+      },
+      {
+        "name": "mobile route demo",
+        "pass": true
+      },
+      {
+        "name": "mobile no horizontal overflow demo",
+        "pass": true,
+        "detail": {
+          "innerWidth": 390,
+          "scrollWidth": 390
+        }
+      },
+      {
+        "name": "mobile route evidencia",
+        "pass": true
+      },
+      {
+        "name": "mobile no horizontal overflow evidencia",
+        "pass": true,
+        "detail": {
+          "innerWidth": 390,
+          "scrollWidth": 390
+        }
+      },
+      {
+        "name": "mobile route materiales",
+        "pass": true
+      },
+      {
+        "name": "mobile no horizontal overflow materiales",
+        "pass": true,
+        "detail": {
+          "innerWidth": 390,
+          "scrollWidth": 390
+        }
+      },
+      {
+        "name": "mobile CTA within viewport",
+        "pass": true,
+        "detail": {
+          "left": 18,
+          "right": 205.453125,
+          "width": 390
+        }
+      },
+      {
+        "name": "mobile source viewer within viewport",
+        "pass": true,
+        "detail": {
+          "left": 17,
+          "right": 373,
+          "height": 781.375
+        }
+      },
+      {
+        "name": "mobile dark mode",
+        "pass": true
+      },
+      {
+        "name": "mobile light mode restored",
+        "pass": true
+      }
+    ]
+  },
+  "harnessNotes": [
+    "Cuatro comprobaciones iniciales se corrigieron en el arnés: los nodos del diagrama se reemplazan al renderizar y la búsqueda incluye el contenido de documentos de otras carpetas. Las expectativas finales comprueban esos comportamientos documentados.",
+    "La emulación móvil recargó la página; las comprobaciones finales de escritorio se repitieron y conservaron antes de cerrar el navegador.",
+    "El CTA se validó como enlace exacto, target y rel. No se abrió el producto ni se utilizó la sesión SSO."
+  ],
+  "finalRebuild": {
+    "required": true,
+    "reason": "Root incorporará receipt/UAT y regenerará el dossier con el mismo JavaScript.",
+    "builderMetadataChecks": [
+      {
+        "file": "evidence/governance-initial.log",
+        "status": "Histórico",
+        "description": "Gate documental inicial superado por governance-gate.log; no es RED TDD",
+        "pass": true
+      },
+      {
+        "file": "design/wireframe.svg",
+        "title": "Nuevo onboarding · diseño del recorrido",
+        "pass": true
+      }
+    ],
+    "note": "Estas dos etiquetas del builder se corrigieron después de generar el candidato. Comprobadas en memoria; el rebuild final las incorporará."
+  }
+}

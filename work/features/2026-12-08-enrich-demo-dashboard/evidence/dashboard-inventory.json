@@ -1,8 +1,8 @@
 {
   "output": "../2026-12-08-enrich-agent-handoff/dashboard.html",
-  "artifactCount": 51,
-  "outputBytes": 1151578,
-  "outputSha256": "a6ddb2b9aecbe90caacae574f2c602ba306f0bdee781db13d299415f244d2c3d",
+  "artifactCount": 84,
+  "outputBytes": 1856981,
+  "outputSha256": "3bc3e48a080a4ebf4d46a6582857bfecddf5b1cf2cb1025e10b6663014d0f222",
   "artifacts": [
     {
       "path": "analysis.md",
@@ -306,6 +306,237 @@
       "bytes": 4066
     },
     {
+      "path": "../2026-12-08-live-demo-onboarding/README.md",
+      "category": "Validación",
+      "status": "Referencia",
+      "sha256": "63d2d03a9f7d6a9da0f8f67ba22cfadd380f0b209eaa345ebbf5968cbe40859c",
+      "bytes": 2676
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/design/flow.md",
+      "category": "Diseño",
+      "status": "Diseño",
+      "sha256": "f49a6167a11c118b8fb0dd9c7478c1532e8045f2156d985ba12ea654d60c8ac0",
+      "bytes": 1027
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/design/wireframe.svg",
+      "category": "Diseño",
+      "status": "Diseño",
+      "sha256": "0683944a810e922f04c1de84998ad874a4a81724f9ece3fcafdccfb2e15fb60d",
+      "bytes": 3496
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/check-v4.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "18abbd01fcabd28c8b48d932a648ac0da04954c2dcee3f67099bbf28d5699081",
+      "bytes": 4965
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/dashboard-final-qa.md",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "d0fd0c00f644f9d06757760fda999a33733237bc7843515d29f962fe305321ca",
+      "bytes": 2402
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/dashboard-live-qa.json",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "942c7f7be6bb8bcae0087b4690f7660018e3c67be715f9de4238e3503867043f",
+      "bytes": 57610
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/dashboard-live-qa.md",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "1c90a82f9d72bff0d1cb4043a17370f28183506a63e44fe76f4d0a358e69d42d",
+      "bytes": 4192
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/deploy-live-demo-onboarding.py",
+      "category": "Operación",
+      "status": "Referencia",
+      "sha256": "133e8ae313408b42d169797eb844597ebcad127debd0991f9a6f8ba3ca298ef8",
+      "bytes": 21707
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/deployment-result.json",
+      "category": "Publicación",
+      "status": "Verificado",
+      "sha256": "ca0aad1357d91835d2db242c69c92f1e0370257c8fc26fc6e8cf04f1979fe5f6",
+      "bytes": 11106
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/full-v4-review-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "59a615f07ecf3a32c1ac89071301416ef588b0844881c9b9f4ba37d95fa49bac",
+      "bytes": 69299
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/full-v4-tests.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "96fa39e62e25a2449455fb0c3c31e2bcf0548e75ffeea49bd224fb33774f0960",
+      "bytes": 68438
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/governance-gate.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "bd5d80218ae1709a246eb6f3462dfdc2c12f4d505bf849251ece359f33c1be8c",
+      "bytes": 515
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/governance-initial.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "ef3e9bb729ac28394b7216c056e7e602623eca6a0406f8525055b4d14c851ac4",
+      "bytes": 537
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/integration-escape-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "49c2839b07dd48578e50dc007674c4347b5bee9ff15ad35d45799afb539b0db8",
+      "bytes": 6168
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/integration-final-green.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "83fb1ad5f4b5561828ad3b39537d0f878ed0a90c966b92f56bf98070714c654a",
+      "bytes": 295
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/integration-green.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "4fb95af4736fe993d3bb23ddba10b6b90828e15c1c48b236f75854005bd1520e",
+      "bytes": 198
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/integration-mobile-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "d615a7b67610dfa37c98180d008ac1207be30c4cd0dcf63336663a098d7aaceb",
+      "bytes": 1109
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/integration-race-green.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "ae265b0ba48424c8eeac9a6d0420ea66c6757ab58c9ead91303e237a19cf24f3",
+      "bytes": 198
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/integration-race-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "a2ca2be2ee13dd51eaf006f5df6620f99b9282d4fa23d8fb4665f9345b542146",
+      "bytes": 999
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/integration-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "4703ab97c74359e5ce38b7716ce97a9428f28bfb0fa7dc5144d3fd7ce9f44d79",
+      "bytes": 6167
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/integration-scope-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "423a6c74aa5aa0b3033d59251cff007656d1f1534d17ca2e40142d7aba27391c",
+      "bytes": 6236
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.json",
+      "category": "Publicación",
+      "status": "Referencia",
+      "sha256": "cf050526272876c3e36b14c0045b91dabe186b21f6be6b87d0947baa27031e7b",
+      "bytes": 4197
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/preflight-readiness.md",
+      "category": "Publicación",
+      "status": "Referencia",
+      "sha256": "6a41ec6c83421d173d9c73af1804a7e070c28fbca9e81ea5796debacd4de469e",
+      "bytes": 6675
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/production-uat-readonly.md",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "4d6e265c41c49207dc81f01f762b85c60f88d03e75b6d8eae750e97f8e8b4ef5",
+      "bytes": 2670
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/review.md",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "d68ecaf48a0285036b9aaea1aedeec7a37bc82b4d60d79529e562ae947716059",
+      "bytes": 6828
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-desktop.png",
+      "category": "Diseño",
+      "status": "Verificado",
+      "sha256": "e1fb580746e7147afc6900bc06c0f5e43b6dfa8b943cc73f80ccd9dd3163316c",
+      "bytes": 195910
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/screenshots/live-demo-mobile.png",
+      "category": "Diseño",
+      "status": "Verificado",
+      "sha256": "c502d3e81d6508de10e6b95deb021e39e7338df4e3510bc6a3c88a0a0954d95c",
+      "bytes": 71001
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/ui-destroy-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "dd9d178067a6f832ebecea6a690cf514d063f3b295083a3a1b7b4c869f4e450c",
+      "bytes": 1048
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/ui-green.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "a73256cb5d78204bfcc7389939e0fb421f1ae53af0e13fd0a0b64be3a1068892",
+      "bytes": 214
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/ui-intent-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "466dbfbfdabf56c45f70aad24eca068cee64cfceb561c1256c94d3cb32596509",
+      "bytes": 1111
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/ui-mobile-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "47a2834bf91c6cbecf3504c8957474597cbfda42dbe2b72572283fea4c3cfc5a",
+      "bytes": 1011
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/evidence/ui-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "801f7dbfe5dcdbf90f3d354302762ee10f3b99fc43df443a45ebb0346b2aadde",
+      "bytes": 1024
+    },
+    {
+      "path": "../2026-12-08-live-demo-onboarding/ftd.md",
+      "category": "Gobierno",
+      "status": "Referencia",
+      "sha256": "411d6fa1b9a7adf6644644839ba5e7dddbcb11bf36a50e24dd26d20afaf32a74",
+      "bytes": 8654
+    },
+    {
       "path": "../../stories/2026-12-08-enrich-agent-handoff.md",
       "category": "Gobierno",
       "status": "Verificado",
@@ -337,15 +568,15 @@
       "path": "../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
       "category": "Validación",
       "status": "Verificado",
-      "sha256": "0e80bb1002f764978d9d50a738e35960035c0804169a31b9471c9ddb62cd5777",
-      "bytes": 2392
+      "sha256": "d340ab16832ef240f4f721458dcd4f47eabce0ea96dc8b68671469cf57f99010",
+      "bytes": 3724
     },
     {
       "path": "../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
       "category": "Validación",
       "status": "Verificado",
-      "sha256": "29707510e0263346c68aed621b7548b30bd1832743afad9ddfabe9f6fd898145",
-      "bytes": 2622
+      "sha256": "85de6e3ca54898298bda99387b4434c967f0a68ce0a6b5243dfd8102f44c0c19",
+      "bytes": 4372
     },
     {
       "path": "../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",

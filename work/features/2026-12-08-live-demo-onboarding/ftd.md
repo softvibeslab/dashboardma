@@ -1,6 +1,6 @@
 # FTD: onboarding de demo sobre V4 real
 
-**Status:** in-progress
+**Status:** completed
 **Lane:** FTD
 **Author:** Codex
 **Branch:** feat/v4-enrich-agent-handoff-20261208
@@ -61,7 +61,7 @@ Convertir el material de presentación en una guía que acompaña las pantallas 
 - [x] T02-test: escribir integración navegador/servidor real con datos sintéticos y observar RED.
 - [x] T02-impl: integrar en app.js y acceso desde dashboard; GREEN sin escrituras.
 - [x] Gate: check:v4, suite V4, revisión independiente, gobierno estricto.
-- [ ] Release: commit revisado, preflight/backup/cutover web, smoke/hashes y UAT real de consulta.
+- [x] Release: commit revisado, preflight/backup/cutover web, smoke/hashes y UAT real de consulta.
 
 ## Evidencia
 
@@ -82,12 +82,18 @@ La regresión final posterior a las reparaciones pasó: **696/696**, 0 fallos, 0
 
 ## TRUST 5
 
-- [ ] Tested: RED/GREEN, regresión y UAT con alcance documentado.
+- [x] Tested: RED/GREEN, regresión y UAT con alcance documentado.
 - [x] Readable: textos breves y estado de recorrido separado del estado operativo.
 - [x] Unified: mismos componentes, rutas, permisos y sesión.
 - [x] Secured: sin cambios de CSP/SSO, sin escrituras automáticas y sin publicar el dossier interno.
 - [x] Trackable: fuentes, decisiones, release y evidencia en esta feature.
 
+## Publicación y UAT
+
+Publicado `22b42c19deb111ef1da8acfea10edc5c04d12cd0` el 8 de diciembre a las 04:52, America/Cancun. [Recibo](evidence/deployment-result.json): smoke 7/7, tres assets HTTP iguales al commit, cinco servicios saludables, respaldo verificado de 54 archivos, datos/configuración y servicios vecinos preservados. El rechazo SSH inicial se recuperó antes de mutaciones remotas; no se cambiaron reglas de infraestructura.
+
+[UAT corporativa](evidence/production-uat-readonly.md): ocho escenas recorridas con la sesión real, guía y Hermes, Escape, cierre y reapertura observados; sin acciones de negocio ni envíos. El navegador queda en la escena inicial. [Dashboard candidato](evidence/dashboard-live-qa.md): 475/475 escritorio y 16/16 móvil. El HTML final se regenera para incluir estos recibos y documentos.
+
 ## Siguiente
 
-Publicar el commit revisado con los gates aprobados y completar smoke, hashes y UAT corporativa. Conservar cambios ajenos de la raíz.
+Entrega completada. Presentar con el enlace de inicio y la sesión corporativa existente; el dossier local conserva el respaldo. Los cambios ajenos de la raíz permanecen intactos.
