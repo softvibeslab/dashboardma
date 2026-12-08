@@ -1,0 +1,29 @@
+✖ live demo enters the real workspace and guides without writes (1411.773375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1535.225625
+
+✖ failing tests:
+
+test at test/v4-live-demo-browser.test.js:16:1
+✖ live demo enters the real workspace and guides without writes (1411.773375ms)
+  AssertionError [ERR_ASSERTION]: closed tour navigation cannot move a reopened session
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-enrich-handoff/test/v4-live-demo-browser.test.js:61:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

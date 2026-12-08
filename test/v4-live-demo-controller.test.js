@@ -1,0 +1,110 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,mkdtemp,rm} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {spawn} from 'node:child_process';
+import path from 'node:path';
+import os from 'node:os';
+
+const caseId='00000000-0000-4000-8000-000000000001',otherCase='00000000-0000-4000-8000-000000000002';
+const fixture={actor:{id:'demo-editor'},view:{case:{id:caseId,revision:1,functionalVersion:3,workflowState:'draft',functional:{title:'Caso sintético <img src=x>',questions:[],criteria:[],scenarios:[]}},permissions:{canEdit:false,canHandoff:false},stageProgress:{stages:[]}},tab:'context',dirty:false,blocked:false,surfaceOpen:false,mode:'sso'};
+
+test('live demo uses actual screens, preserves work and yields to existing surfaces',{timeout:90000},async t=>{
+ const dir=await mkdtemp(path.join(os.tmpdir(),'v4-live-demo-controller-')),requests=[];
+ const script=[
+  "import {createLiveDemoTour} from '/guide.js';",
+  'const initial='+JSON.stringify(fixture)+';',
+  "let ctx,hold,release,succeed,settled;const navigations=[],actions=[],messages=[],before=[];",
+  "const valid=scope=>scope.caseId===ctx.view?.case.id&&scope.actorId===ctx.actor?.id&&(typeof scope.isCurrent==='function'?scope.isCurrent():true);",
+  "const reset=()=>{window.tour?.destroy();ctx=structuredClone(initial);hold=false;release=null;succeed=true;settled=0;navigations.length=0;actions.length=0;messages.length=0;before.length=0;document.querySelector('#draft').value='Borrador conservado';window.tour=createLiveDemoTour({getContext:()=>ctx,notice:message=>messages.push(message),onBeforeOpen:()=>{before.push(1);ctx.surfaceOpen=false;},onNavigate:async(tab,scope)=>{navigations.push({tab,scope});if(hold){hold=false;await new Promise(r=>release=r);}if(!valid(scope)||!succeed){settled++;return false;}ctx.tab=tab;window.tour.update();settled++;return true;},onAction:async(action,scope)=>{actions.push({action,scope});if(hold){hold=false;await new Promise(r=>release=r);}if(!valid(scope)||!succeed){settled++;return false;}ctx.surfaceOpen=true;window.tour.update();settled++;return true;}});};",
+  "window.harness={reset,navigations,actions,messages,before,get ctx(){return ctx},get settled(){return settled},set hold(value){hold=value},set succeed(value){succeed=value},release:()=>release?.()};reset();window.ready=true;"
+ ].join('\n');
+ const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/styles.css"><body><div class="app-shell"><aside class="sidebar"></aside><div class="main-shell"><header class="topbar"><span>Onboarding / Requerimiento</span><span class="internal-label">Espacio interno compartido</span><button class="guide-button" data-guide-open>Mi siguiente paso</button><button class="guide-button" data-enrich-guide-open>Guía del reporte</button><button class="guide-button" data-live-demo-open>Demo guiada</button></header><main id="main"><textarea id="draft">Borrador conservado</textarea></main></div></div><script type="module">'+script+'</script></body></html>';
+ const server=createServer(async(req,res)=>{requests.push({url:req.url,method:req.method});try{const assets={'/guide.js':'guide.js','/azure-target-ui.js':'azure-target-ui.js','/styles.css':'styles.css'},asset=assets[req.url];if(asset){res.setHeader('content-type',asset.endsWith('.css')?'text/css':'text/javascript');res.end(await readFile(new URL('../public/onboarding-v4/'+asset,import.meta.url)));}else{res.setHeader('content-type','text/html');res.end(html);}}catch{res.writeHead(500).end();}});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const chrome=[process.env.V4_BROWSER_PATH,process.env.CHROME_BIN,'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/chromium','/usr/bin/google-chrome'].find(p=>p&&existsSync(p));assert.ok(chrome,'Chrome required');
+ const browser=spawn(chrome,['--headless=new','--no-sandbox','--disable-gpu','--no-first-run','--user-data-dir='+path.join(dir,'profile'),'--remote-debugging-pipe'],{stdio:['ignore','ignore','ignore','pipe','pipe']});
+ let sequence=0,buffer='';const pending=new Map(),exceptions=[];
+ browser.stdio[4].on('data',chunk=>{buffer+=chunk;let end;while((end=buffer.indexOf('\0'))>=0){const message=JSON.parse(buffer.slice(0,end));buffer=buffer.slice(end+1);if(message.method==='Runtime.exceptionThrown')exceptions.push(message.params.exceptionDetails);pending.get(message.id)?.(message);pending.delete(message.id);}});
+ const cdp=async(method,params={},sessionId)=>{const id=++sequence,promise=new Promise(resolve=>pending.set(id,resolve));browser.stdio[3].write(JSON.stringify({id,method,params,sessionId})+'\0');const response=await promise;if(response.error)throw Error(JSON.stringify(response.error));return response.result;};
+ t.after(async()=>{await new Promise(resolve=>{if(browser.exitCode!==null||browser.signalCode!==null)return resolve();browser.once('exit',resolve);browser.kill();});await new Promise(r=>server.close(r));await rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:50});});
+ const {targetId}=await cdp('Target.createTarget',{url:'about:blank'}),{sessionId}=await cdp('Target.attachToTarget',{targetId,flatten:true});
+ await cdp('Runtime.enable',{},sessionId);
+ const ev=async expression=>{const r=await cdp('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,replMode:true},sessionId);if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+ const wait=async expression=>{for(let i=0;i<100;i++){if(await ev(expression))return;await new Promise(r=>setTimeout(r,30));}assert.fail('Timed out: '+expression);};
+ await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false},sessionId);
+ await cdp('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'},sessionId);await wait('window.ready');
+ assert.equal(await ev('tour.isOpen()'),false,'nothing opens merely by initializing');
+ await ev('tour.update()');assert.equal(await ev('tour.isOpen()'),false);
+ assert.equal(await ev('tour.open()'),true,'explicit opening with a real case succeeds');
+ assert.equal(await ev('document.querySelectorAll("[data-live-demo-step]").length'),8);
+ assert.equal(await ev('document.querySelector("#live-demo-panel").textContent.includes("Funcional v3")'),true);
+ assert.equal(await ev('document.querySelector("#live-demo-panel").textContent.includes("En preparación")'),true);
+ assert.equal(await ev('document.querySelector("#live-demo-panel").textContent.includes("Sesión corporativa")'),true);
+ assert.equal(await ev('!!document.querySelector("#live-demo-panel img")'),false,'case title is escaped');
+ assert.equal(await ev('document.querySelectorAll("[data-live-demo-step][data-visited=true]").length'),1,'only the actually displayed screen counts as visited');
+ await ev('document.querySelector("[data-live-demo-action=next]").click()');
+ await wait('harness.ctx.tab==="report" && document.querySelector("[data-live-demo-step=report]").dataset.visited==="true"');
+ assert.deepEqual(await ev('({tab:harness.navigations[0].tab,scope:{caseId:harness.navigations[0].scope.caseId,actorId:harness.navigations[0].scope.actorId}})'),{tab:'report',scope:{caseId,actorId:'demo-editor'}});
+ assert.equal(await ev('document.querySelectorAll("[data-live-demo-step][data-visited=true]").length'),2);
+ await ev('harness.succeed=false;document.querySelector("[data-live-demo-step=questions]").click()');
+ await wait('harness.navigations.length===2');
+ assert.equal(await ev('document.querySelector("[data-live-demo-step=questions]").dataset.visited'),'false','failed navigation does not count as visited');
+ await ev('harness.succeed=true;harness.ctx.dirty=true;tour.update();document.querySelector("[data-live-demo-action=next]").click()');
+ assert.equal(await ev('harness.navigations.length'),2,'dirty state prevents navigation');
+ assert.equal(await ev('document.querySelector("#draft").value'),'Borrador conservado');
+ await ev('harness.ctx.dirty=false;harness.ctx.blocked=true;tour.update()');
+ assert.equal(await ev('tour.open()'),false,'opening over a modal/conflict/busy state is rejected');
+ assert.equal(await ev('document.querySelector("#draft").value'),'Borrador conservado');
+ await ev('harness.reset();harness.ctx.actor=null');
+ assert.equal(await ev('tour.open()'),false,'session is required');
+ await ev('harness.reset();harness.ctx.view=null');
+ assert.equal(await ev('tour.open()'),false,'case is required');
+ await ev('harness.reset();tour.open();harness.hold=true;document.querySelector("[data-live-demo-action=next]").click();harness.ctx.view.case.id="'+otherCase+'";tour.update();harness.release()');
+ await wait('!tour.isOpen()');
+ assert.equal(await ev('document.querySelector("#live-demo-panel").hidden'),true,'case switch ends the old presentation');
+ await ev('harness.reset();tour.open();harness.hold=true;document.querySelector("[data-live-demo-action=next]").click();harness.ctx.actor.id="other-actor";tour.update();harness.release()');
+ assert.equal(await ev('tour.isOpen()'),false,'actor switch cancels pending acknowledgement');
+ await ev('harness.reset();tour.open();harness.hold=true;document.querySelector("[data-live-demo-action=next]").click();tour.close();tour.open();harness.release()');
+ await wait('harness.settled===1');
+ assert.equal(await ev('harness.ctx.tab'),'context','a stale host navigation cannot change the screen after closing and reopening the same case');
+ assert.equal(await ev('harness.navigations[0].scope.isCurrent()'),false,'the host receives the intent cancellation guard');
+ await ev('harness.reset();tour.open();harness.hold=true;document.querySelector("[data-live-demo-step=handoff]").click();tour.close();tour.open();harness.release()');
+ await wait('harness.settled===1');
+ assert.equal(await ev('harness.ctx.surfaceOpen'),false,'a stale host action cannot reopen the report guide after restarting the tour');
+ assert.equal(await ev('harness.actions[0].scope.isCurrent()'),false);
+ await ev('harness.reset();tour.open();document.querySelector("[data-live-demo-step=handoff]").click()');
+ await wait('harness.actions.length===1');
+ assert.deepEqual(await ev('({action:harness.actions[0].action,scope:{caseId:harness.actions[0].scope.caseId,actorId:harness.actions[0].scope.actorId}})'),{action:'handoff',scope:{caseId,actorId:'demo-editor'}});
+ assert.equal(await ev('tour.isOpen()'),true,'yielding keeps presentation state active');
+ assert.equal(await ev('document.querySelector("#live-demo-panel").hidden'),true,'coach yields to the actual guide');
+ await ev('harness.ctx.surfaceOpen=false;document.querySelector("#draft").focus();tour.update()');
+ assert.equal(await ev('document.querySelector("#live-demo-panel").dataset.minimized'),'true');
+ assert.equal(await ev('document.activeElement.id'),'draft','returning from a surface does not steal focus');
+ await ev('document.querySelector("[data-live-demo-action=expand]").click();document.querySelector("[data-live-demo-step=hermes]").click()');
+ await wait('harness.actions.length===2');
+ assert.equal(await ev('harness.actions[1].action'),'hermes');
+ assert.equal(await ev('document.querySelector("#draft").value'),'Borrador conservado');
+ await ev('harness.ctx.surfaceOpen=false;tour.update();tour.open();harness.ctx.view.case.workflowState="in-review";harness.ctx.view.case.functionalVersion=4;tour.update()');
+ assert.equal(await ev('document.querySelector("#live-demo-panel").textContent.includes("Funcional v4")'),true);
+ assert.equal(await ev('document.querySelector("#live-demo-panel").textContent.includes("En revisión")'),true);
+ await ev('document.querySelector("[data-live-demo-action=previous]").focus();tour.update()');
+ assert.equal(await ev('document.activeElement.dataset.liveDemoAction'),'previous','rerender keeps exact control focus');
+ await ev('document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
+ assert.equal(await ev('tour.isOpen()'),false);
+ assert.equal(await ev('document.activeElement.matches("[data-live-demo-open]")'),true,'Escape restores the opener');
+ await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true},sessionId);
+ await ev('harness.reset();harness.ctx.mode="local-review";tour.open()');
+ assert.equal(await ev('document.documentElement.scrollWidth'),390,'mobile has no horizontal overflow');
+ assert.equal(await ev('document.querySelector("#live-demo-panel").dataset.minimized'),'true','mobile starts compact');
+ await ev('document.querySelector("[data-live-demo-action=expand]").click()');
+ assert.equal(await ev('document.querySelector("#live-demo-panel").textContent.includes("Revisión local")'),true);
+ assert.equal(await ev('document.documentElement.scrollWidth'),390);
+ await ev('window.retired=tour;harness.reset();harness.ctx.actor.id="replacement-editor";tour.open();retired.update()');
+ assert.equal(await ev('document.body.classList.contains("live-demo-active")'),true,'an update from a destroyed instance cannot alter the replacement');
+ await ev('tour.minimize();tour.close();tour.open();tour.destroy()');
+ assert.equal(await ev('!!document.querySelector("#live-demo-panel")'),false);
+ assert.ok(requests.every(r=>r.method==='GET'),'tour makes no HTTP writes');
+ assert.deepEqual(exceptions,[],'no unhandled browser errors');
+});

@@ -8,7 +8,7 @@ import {createProposalReview} from './proposal-review-ui.js';
 import {createAttachmentViewer} from './attachment-viewer.js';
 import {createV4Chat} from './chat.js';
 import {createMyAreas} from './my-areas.js';
-import {createGuide} from './guide.js';
+import {createGuide,createLiveDemoTour} from './guide.js';
 import {createEnrichHandoff,selectHandoffProposal} from './enrich-handoff.js';
 import {discoveryBadge,renderPassToAzure,renderTicketResult,azureCreateUrl,caseLink} from './discovery.js';
 import {renderAnalysisProgress,analysisChip,renderClientShare,ANALYSIS_POLL_MS} from './analysis-panel.js';
@@ -64,6 +64,12 @@ const meetingPanels=new Map();
 let myAreas = null;
 let guide = null;
 let enrichHandoff = null;
+let liveDemo = null;
+let liveDemoEntry = false;
+let liveDemoStarting = false;
+let liveDemoHandoffEntry = null;
+let liveDemoScope = 0;
+let liveDemoNavigation = 0;
 let publicationWatch = null;
 let attachmentViewer = null;
 let contextWorkspace = null;
@@ -92,7 +98,7 @@ function watchCasePublication(caseId,{suppressAutomatic=false,restart=false}={})
    if(latest?.status==='published'){
     // Yield only our own completed progress dialog. Other dialogs defer the guide.
     if(latest.current===true&&state.analysisOpen?.id===caseId&&$('#modal [data-analysis-host]'))$('#modal').close();
-    if(!suppressAutomatic)await enrichHandoff.consider(caseId,latest.id);
+    if(!suppressAutomatic&&!liveDemoEntry&&!liveDemo?.isOpen())await enrichHandoff.consider(caseId,latest.id);
     if(!current())return;
    }
    if(latest?.status==='running'||['running','waiting'].includes(progress.status))token.timer=setTimeout(tick,ANALYSIS_POLL_MS);
@@ -109,12 +115,60 @@ function updateEnrichHandoff(){
  if(bar&&!button){button=document.createElement('button');button.type='button';button.className='guide-button';button.dataset.enrichGuideOpen='';button.textContent='Guía del reporte';button.setAttribute('aria-controls','enrich-handoff-panel');bar.append(button);}
  if(button){button.hidden=!state.view||!state.access.actor;button.setAttribute('aria-expanded',String(Boolean(enrichHandoff?.isOpen())));}
  void enrichHandoff?.update();
+ updateLiveDemo();
 }
-async function openEnrichGuide(reportId){
+async function openEnrichGuide(reportId,{isCurrent=null}={}){
+ if(isCurrent&&!isCurrent())return;
  if(!enrichHandoff||!state.view)return;
  if(hasPending()||state.conflict){notice('Guarda o descarta tus cambios para abrir la guía. Tu borrador se conserva.');return;}
  if(document.querySelector('dialog[open]')){notice('Cierra el diálogo actual para abrir la guía del reporte.');return;}
- guide?.close();if(document.querySelector('[data-chat-panel]:not([hidden])'))chat?.close();$('[data-enrich-guide-open]')?.focus({preventScroll:true});await enrichHandoff.open(reportId);const button=$('[data-enrich-guide-open]');button?.setAttribute('aria-expanded',String(enrichHandoff.isOpen()));
+ guide?.close();if(document.querySelector('[data-chat-panel]:not([hidden])'))chat?.close();$('[data-enrich-guide-open]')?.focus({preventScroll:true});const entry={isCurrent};liveDemoHandoffEntry=entry;try{await enrichHandoff.open(reportId);}finally{if(liveDemoHandoffEntry===entry){if(isCurrent&&(!isCurrent()||!enrichHandoff.isOpen()))enrichHandoff.close({restore:false});liveDemoHandoffEntry=null;}updateLiveDemo();}const button=$('[data-enrich-guide-open]');button?.setAttribute('aria-expanded',String(enrichHandoff.isOpen()));
+}
+function liveDemoContext(){
+ return {actor:state.access.actor,view:state.view,tab:state.tab,dirty:hasPending(),blocked:Boolean(state.conflict||state.busy||document.querySelector('dialog[open]')),mode:state.config.authMode,surfaceOpen:Boolean(document.querySelector('#guide-panel:not([hidden]),#enrich-handoff-panel:not([hidden]),[data-chat-panel]:not([hidden])'))};
+}
+function liveDemoCanNavigate(scope){
+ if(!liveDemo?.isOpen()||!scope||scope.isCurrent?.()===false||state.view?.case.id!==scope.caseId||actorId(state.access.actor)!==scope.actorId)return false;
+ if(hasPending()||state.conflict||state.busy||document.querySelector('dialog[open]')){notice('Conservamos tu edición o diálogo. Termina esa acción para continuar la demo.');return false;}
+ return true;
+}
+function closeLiveDemoSurfaces(){
+ guide?.close();enrichHandoff?.close({restore:false});
+ if(document.querySelector('[data-chat-panel]:not([hidden])'))chat?.close();
+}
+async function navigateLiveDemo(tab,scope){
+ if(!tabs.some(([id])=>id===tab)||!liveDemoCanNavigate(scope))return false;
+ const version=state.request,epoch=liveDemoScope,intent=++liveDemoNavigation,originTab=state.tab;
+ let latest;try{latest=await api(`/cases/${encodeURIComponent(scope.caseId)}`);}catch(error){notice(error.message,true);return false;}
+ if(version!==state.request||epoch!==liveDemoScope||intent!==liveDemoNavigation||originTab!==state.tab||!liveDemoCanNavigate(scope))return false;
+ await receiveRemote(latest);
+ if(!liveDemoCanNavigate(scope))return false;
+ closeLiveDemoSurfaces();state.tab=tab;render();
+ const url=new URL(location.href);url.hash=`case/${scope.caseId}/${tab}`;history.replaceState(null,'',url.pathname+url.search+url.hash);
+ return true;
+}
+async function actLiveDemo(action,scope){
+ if(!liveDemoCanNavigate(scope))return false;
+ const intent=++liveDemoNavigation;
+ if(action==='handoff'){await openEnrichGuide(undefined,{isCurrent:()=>intent===liveDemoNavigation&&scope.isCurrent?.()!==false&&liveDemo?.isOpen()&&state.view?.case.id===scope.caseId&&actorId(state.access.actor)===scope.actorId});return intent===liveDemoNavigation&&liveDemo?.isOpen()&&state.view?.case.id===scope.caseId&&actorId(state.access.actor)===scope.actorId&&Boolean(enrichHandoff?.isOpen());}
+ if(action==='hermes'){
+  closeLiveDemoSurfaces();
+  chat?.guide({text:'Ayúdame a identificar el siguiente paso de este expediente con sus fuentes y pendientes actuales. Distingue lo propuesto de lo incorporado y explica qué falta para la revisión humana.'});
+  updateLiveDemo();return Boolean(document.querySelector('[data-chat-panel]:not([hidden])'));
+ }
+ return false;
+}
+function updateLiveDemo(){
+ const bar=$('.topbar');let button=$('[data-live-demo-open]');
+ if(bar&&!button){button=document.createElement('button');button.type='button';button.className='guide-button';button.dataset.liveDemoOpen='';button.textContent='Demo guiada';button.setAttribute('aria-controls','live-demo-panel');bar.append(button);}
+ if(button){button.hidden=!state.view||!state.access.actor;button.setAttribute('aria-expanded',String(Boolean(liveDemo?.isOpen())));}
+ liveDemo?.update();
+ if(!liveDemoEntry||liveDemoStarting||!liveDemo||liveDemo.isOpen()||!state.view||!state.access.actor||hasPending()||liveDemoContext().blocked)return;
+ liveDemoStarting=true;
+ void Promise.resolve(liveDemo.open()).then(()=>{
+  if(!liveDemo.isOpen())return;
+  liveDemoEntry=false;const url=new URL(location.href);url.searchParams.delete('liveDemo');history.replaceState(null,'',url.pathname+url.search+url.hash);
+ }).catch(error=>notice(error.message,true)).finally(()=>{liveDemoStarting=false;button?.setAttribute('aria-expanded',String(liveDemo.isOpen()));});
 }
 function actorId(actor) { return actor?.id || (actor?.tid && actor?.oid ? `${actor.tid}:${actor.oid}` : ''); }
 function personName(id, identities = []) { const who = identities.find(p => actorId(p) === id); return who?.displayName || who?.name || who?.email || id || 'Sin asignar'; }
@@ -243,7 +297,7 @@ function copyQuestionDraft({caseId,questionId,text}){
 function acknowledgeForm(sent){if(sent&&same(state.formDrafts.get(sent.key)?.values,sent.values))state.formDrafts.delete(sent.key);}
 function submittedForm(form){return {key:formKey(form),values:formValues(form)};}
 function acceptView(view,base){view.identities ||= state.access.identities||[];if(state.view?.case.id===view.case.id){const merged=mergeDraftVersions(base||caseVersion(state.view),localVersion(),caseVersion(view));if(merged.conflicts.length){state.conflict={view,merge:merged,base:base||caseVersion(state.view)};showConflict();return false;}state.draft=merged.functional;state.declarations=merged.sectionDeclarations;}else{state.draft=clone(view.case.functional||{});state.declarations=clone(view.case.sectionDeclarations||{});}state.view=view;state.conflict=null;state.dirty=!same(localVersion(),caseVersion(view));render();schedulePoll();return true;}
-function setDirty() {state.dirty=true;$$('[data-save-hint]').forEach(el=>el.textContent='Tienes cambios sin guardar');updateChat();}
+function setDirty() {state.dirty=true;$$('[data-save-hint]').forEach(el=>el.textContent='Tienes cambios sin guardar');updateChat();updateLiveDemo();}
 function captureEditorFocus(){
  const el=document.activeElement;if(state.renderedCaseId!==state.view?.case.id||!el?.matches('input,textarea,select')||!el.closest('#main'))return null;
  const form=el.closest(draftSelector);return {key:form?formKey(form):null,name:el.name,field:el.dataset.field,start:el.selectionStart,end:el.selectionEnd,scroll:el.scrollTop};
@@ -261,8 +315,8 @@ function mountMeetingPanels(){
  }
 }
 function render() {const focused=captureEditorFocus();const openPanels=state.renderedCaseId===state.view?.case.id?$$('details[data-panel][open]').map(d=>d.dataset.panel):[];if(state.view){$('#main').innerHTML=renderCase(state.view,state.tab,state.draft,state.declarations);$('#breadcrumb').textContent='Requerimiento';}else{$('#main').innerHTML=renderQueue(state.items,{total:state.total,scope:state.scope,identities:state.access.identities||[],offset:state.offset,hasMore:state.hasMore,canCreate:Boolean(state.access.permissions?.canEdit)});$('#breadcrumb').textContent=state.scope==='mine'?'Mi trabajo':'Equipo';}state.renderedCaseId=state.view?.case.id;restoreFormDrafts();restoreEditorFocus(focused);for(const panel of openPanels){const item=$(`details[data-panel="${panel}"]`);if(item)item.open=true;}$$('.sidebar [data-scope]').forEach(el=>el.classList.toggle('active',el.dataset.scope===state.scope));updateChat();updateContextUI();loadReportArtifacts();loadClientShare();mountMeetingPanels();updateEnrichHandoff();}
-async function loadQueue() {const req=++state.request;state.view=null;state.dirty=false;state.conflict=null;stopPublicationWatch();updateEnrichHandoff();updateChat();updateContextUI();clearTimeout(state.poll);$('#main').innerHTML='<div class="loading" role="status">Cargando funcionalidades…</div>';const query=new URLSearchParams({scope:state.scope,q:state.q,state:state.filterState,limit:'20',offset:String(state.offset)});if(state.scope==='team'&&state.owner)query.set('owner',state.owner);if(state.discoveryOnly)query.set('discovery','1');try{const result=await api(`/cases?${query}`);if(req!==state.request)return;state.items=result.items||[];state.total=result.total||0;state.hasMore=Boolean(result.hasMore);render();}catch(err){if(req!==state.request)return;$('#main').innerHTML=`<div class="empty"><h2>No se pudo cargar el equipo</h2><p>${e(err.message)}</p>${btn('Volver a intentar','reload-queue')}</div>`;}}
-async function openCase(id,{discard=false}={}) {enrichHandoff?.close({restore:false});stopPublicationWatch();const req=++state.request;let view;try{view=await api(`/cases/${encodeURIComponent(id)}`);}catch(err){if(err.status!==410)throw err;if(req!==state.request)return;state.view=null;history.replaceState(null,'',`${location.pathname}${location.search}#${state.scope}`);await loadQueue();notice('Este requerimiento fue eliminado.',true);return;}if(req!==state.request)return;if(discard){clearCaseDrafts();state.view=null;}acceptView(view);history.replaceState(null,'',`${location.pathname}${location.search}#case/${encodeURIComponent(id)}/${state.tab}`);
+async function loadQueue() {liveDemoScope++;liveDemo?.close();liveDemoHandoffEntry=null;enrichHandoff?.close({restore:false});const req=++state.request;state.view=null;state.dirty=false;state.conflict=null;stopPublicationWatch();updateEnrichHandoff();updateChat();updateContextUI();clearTimeout(state.poll);$('#main').innerHTML='<div class="loading" role="status">Cargando funcionalidades…</div>';const query=new URLSearchParams({scope:state.scope,q:state.q,state:state.filterState,limit:'20',offset:String(state.offset)});if(state.scope==='team'&&state.owner)query.set('owner',state.owner);if(state.discoveryOnly)query.set('discovery','1');try{const result=await api(`/cases?${query}`);if(req!==state.request)return;state.items=result.items||[];state.total=result.total||0;state.hasMore=Boolean(result.hasMore);render();}catch(err){if(req!==state.request)return;$('#main').innerHTML=`<div class="empty"><h2>No se pudo cargar el equipo</h2><p>${e(err.message)}</p>${btn('Volver a intentar','reload-queue')}</div>`;}}
+async function openCase(id,{discard=false}={}) {if(state.view?.case.id!==id){liveDemoScope++;liveDemo?.close();}liveDemoHandoffEntry=null;enrichHandoff?.close({restore:false});stopPublicationWatch();const req=++state.request;let view;try{view=await api(`/cases/${encodeURIComponent(id)}`);}catch(err){if(err.status!==410)throw err;if(req!==state.request)return;state.view=null;history.replaceState(null,'',`${location.pathname}${location.search}#${state.scope}`);await loadQueue();notice('Este requerimiento fue eliminado.',true);return;}if(req!==state.request)return;if(discard){clearCaseDrafts();state.view=null;}acceptView(view);history.replaceState(null,'',`${location.pathname}${location.search}#case/${encodeURIComponent(id)}/${state.tab}`);
  const url=new URL(location.href),entry=url.searchParams.get('guideReport');
  if(entry!==null){
   await openEnrichGuide(entry);
@@ -302,8 +356,8 @@ async function showCaseEdit(id){const view=await api(`/cases/${encodeURIComponen
 function showCaseDelete(id){const item=state.items.find(c=>c.id===id);if(!item?.canDelete)return;modal(`¿Eliminar «${item.title}»?`,`<p class="hint">Desaparece para todo el equipo: bandejas, búsquedas y guía. No se borra nada en Azure.</p><form><div class="button-row"><button type="button" class="button" data-action="close-modal">Cancelar</button><button class="button danger-solid">Eliminar requerimiento</button></div></form>`,async()=>{await api(`/cases/${encodeURIComponent(id)}/delete`,{method:'POST',body:{clientRequestId:crypto.randomUUID(),expectedRevision:item.revision,confirmTitle:item.title}});await loadQueue();notice('Requerimiento eliminado.');});}
 function showNewCase(){modal('Una nueva funcionalidad',`<p class="hint">Empieza por el resultado que necesita la persona. Podrás completar el alcance con el equipo.</p><form><label>Título de la funcionalidad<input name="title" required maxlength="300" placeholder="Por ejemplo: consultar disponibilidad"></label><div class="button-row"><button class="button primary">Crear requerimiento</button></div></form>`,async data=>{const result=await api('/cases',{method:'POST',body:{clientRequestId:crypto.randomUUID(),title:data.get('title')}});state.tab='context';await openCase(result.case.id);notice('Expediente creado. Completa la ficha funcional.');});}
 function showAzure(){modal('Traer un requerimiento de Azure',`<p class="hint">Consulta explícita de solo lectura. Importar crea o retoma su expediente V4; no publica cambios en Azure.</p><form data-form="azure-search">${targetSelector(state.azureConnections,state.azureSelection)}<label>ID o título del ticket<input name="q" required maxlength="120" placeholder="Busca una funcionalidad"></label><div class="button-row"><button class="button primary">Buscar en Azure</button></div></form><div id="azure-results" class="space-8"></div>`);}
-async function boot(){state.base=new URL('.',import.meta.url).pathname.replace(/\/$/,'');try{state.config=await api('/config');state.base=state.config.basePath||state.base;try{state.access=await api('/access');}catch(err){if(err.status===401||err.status===403){renderLogin(err.status===403?err.message:'');return;}throw err;}{const link=document.getElementById('reportAccessLink');if(link)link.hidden=!state.access.permissions?.canManageReports;}try{const registry=await api('/azure/connections');state.azureConnections=registry.connections||[];state.azureSelection=registry.legacyDefault||{};}catch{}if(!chat)chat=createV4Chat({basePath:state.base,request:api,getContext:()=>({authenticated:Boolean(state.access.actor?.id),actor:state.access.actor,view:state.view,section:state.tab,draft:state.draft?editableFunctional(state.draft):null,dirty:state.dirty}),onQuestionDraft:copyQuestionDraft,onEnrichFull:()=>ecosystemWorkspace?.open('start'),onApplied:async(view,{caseId,baseView})=>{if(state.view?.case.id===caseId)acceptView(view,caseVersion(baseView));}});if(!attachmentViewer)attachmentViewer=createAttachmentViewer({basePath:state.base,getCase:()=>state.view?.case});if(!documentConnectionWorkspace)documentConnectionWorkspace=createDocumentConnectionWorkspace({request:api,onCaseChanged:refreshContextCase,notice});if(!contextProfileWorkspace)contextProfileWorkspace=createContextProfileWorkspace({request:api,onCaseChanged:refreshContextCase,notice});if(!contextWorkspace)contextWorkspace=createContextWorkspace({basePath:state.base,request:api,getContext:()=>({view:state.view}),onCaseChanged:refreshContextCase,notice});if(!proposalReview)proposalReview=createProposalReview({request:api,getContext:()=>({view:state.view,actor:state.access.actor,conflict:state.conflict}),onRemoteView:receiveRemote,notice,ensureCanMutate:()=>{if(state.conflict)throw Error('Resuelve la comparación de borradores antes de incorporar o asignar.');requireSavedFunctional();},getAssignmentDraft:id=>state.formDrafts.get(`${state.view?.case.id}:question-assign:${id}`)?.values,setAssignmentDraft:(id,values)=>state.formDrafts.set(`${state.view?.case.id}:question-assign:${id}`,{values,anchor:null}),clearAssignmentDraft:(id,values,caseId)=>{const key=`${caseId||state.view?.case.id}:question-assign:${id}`;if(same(state.formDrafts.get(key)?.values,values))state.formDrafts.delete(key);},onQuestions:()=>{state.tab='questions';render();}});if(!ecosystemWorkspace)ecosystemWorkspace=createEcosystemWorkspace({request:api,getContext:()=>({view:state.view,actor:state.access.actor,conflict:state.conflict,allowPartial:contextWorkspace?.generationOptions()?.allowPartial}),onRemoteView:receiveRemote,notice,ensureCanMutate:()=>{if(state.conflict)throw Error('Resuelve la comparación de borradores antes de continuar.');requireSavedFunctional();},onNavigate:target=>navigateEcosystemTarget(target),onGuide:({text,questionId})=>chat?.guide({text,questionId})});if(!myAreas)myAreas=createMyAreas({base:state.base,notice,getActor:()=>state.access.actor||{},getModeLabel:()=>state.config.authMode==='local-review'?'Revisión local sintética':'Sesión interna'});myAreas.renderIdentity();if(!guide)guide=createGuide({request:api,getActor:()=>state.access.actor||{},openAreas:()=>myAreas.openEditor(),createCase:()=>{if(canLeave())showNewCase();},openCase:async(id,tab)=>{if(!canLeave())return;state.tab=tabs.some(t=>t[0]===tab)?tab:'context';await openCase(id);}});if(!enrichHandoff){
- enrichHandoff=createEnrichHandoff({request:api,getContext:()=>({actor:state.access.actor,view:state.view,dirty:hasPending(),blocked:Boolean(state.conflict||state.busy||document.querySelector('dialog[open]')||document.querySelector('[data-chat-panel]:not([hidden])'))}),onBeforeOpen:()=>{guide?.close();if(document.querySelector('[data-chat-panel]:not([hidden])'))chat?.close();},onGuide:message=>chat?.guide(message),onNavigate:async target=>{
+async function boot(){const entryUrl=new URL(location.href);liveDemoEntry=entryUrl.searchParams.get('liveDemo')==='1'&&!entryUrl.searchParams.has('guideReport');state.base=new URL('.',import.meta.url).pathname.replace(/\/$/,'');try{state.config=await api('/config');state.base=state.config.basePath||state.base;try{state.access=await api('/access');}catch(err){if(err.status===401||err.status===403){renderLogin(err.status===403?err.message:'');return;}throw err;}{const link=document.getElementById('reportAccessLink');if(link)link.hidden=!state.access.permissions?.canManageReports;}try{const registry=await api('/azure/connections');state.azureConnections=registry.connections||[];state.azureSelection=registry.legacyDefault||{};}catch{}if(!chat)chat=createV4Chat({basePath:state.base,request:api,getContext:()=>({authenticated:Boolean(state.access.actor?.id),actor:state.access.actor,view:state.view,section:state.tab,draft:state.draft?editableFunctional(state.draft):null,dirty:state.dirty}),onQuestionDraft:copyQuestionDraft,onEnrichFull:()=>ecosystemWorkspace?.open('start'),onApplied:async(view,{caseId,baseView})=>{if(state.view?.case.id===caseId)acceptView(view,caseVersion(baseView));}});if(!attachmentViewer)attachmentViewer=createAttachmentViewer({basePath:state.base,getCase:()=>state.view?.case});if(!documentConnectionWorkspace)documentConnectionWorkspace=createDocumentConnectionWorkspace({request:api,onCaseChanged:refreshContextCase,notice});if(!contextProfileWorkspace)contextProfileWorkspace=createContextProfileWorkspace({request:api,onCaseChanged:refreshContextCase,notice});if(!contextWorkspace)contextWorkspace=createContextWorkspace({basePath:state.base,request:api,getContext:()=>({view:state.view}),onCaseChanged:refreshContextCase,notice});if(!proposalReview)proposalReview=createProposalReview({request:api,getContext:()=>({view:state.view,actor:state.access.actor,conflict:state.conflict}),onRemoteView:receiveRemote,notice,ensureCanMutate:()=>{if(state.conflict)throw Error('Resuelve la comparación de borradores antes de incorporar o asignar.');requireSavedFunctional();},getAssignmentDraft:id=>state.formDrafts.get(`${state.view?.case.id}:question-assign:${id}`)?.values,setAssignmentDraft:(id,values)=>state.formDrafts.set(`${state.view?.case.id}:question-assign:${id}`,{values,anchor:null}),clearAssignmentDraft:(id,values,caseId)=>{const key=`${caseId||state.view?.case.id}:question-assign:${id}`;if(same(state.formDrafts.get(key)?.values,values))state.formDrafts.delete(key);},onQuestions:()=>{state.tab='questions';render();}});if(!ecosystemWorkspace)ecosystemWorkspace=createEcosystemWorkspace({request:api,getContext:()=>({view:state.view,actor:state.access.actor,conflict:state.conflict,allowPartial:contextWorkspace?.generationOptions()?.allowPartial}),onRemoteView:receiveRemote,notice,ensureCanMutate:()=>{if(state.conflict)throw Error('Resuelve la comparación de borradores antes de continuar.');requireSavedFunctional();},onNavigate:target=>navigateEcosystemTarget(target),onGuide:({text,questionId})=>chat?.guide({text,questionId})});if(!myAreas)myAreas=createMyAreas({base:state.base,notice,getActor:()=>state.access.actor||{},getModeLabel:()=>state.config.authMode==='local-review'?'Revisión local sintética':'Sesión interna'});myAreas.renderIdentity();if(!guide)guide=createGuide({request:api,getActor:()=>state.access.actor||{},openAreas:()=>myAreas.openEditor(),createCase:()=>{if(canLeave())showNewCase();},openCase:async(id,tab)=>{if(!canLeave())return;state.tab=tabs.some(t=>t[0]===tab)?tab:'context';await openCase(id);}});if(!enrichHandoff){
+ enrichHandoff=createEnrichHandoff({request:api,getContext:()=>({actor:state.access.actor,view:state.view,dirty:hasPending(),blocked:Boolean(state.conflict||state.busy||document.querySelector('dialog[open]')||document.querySelector('[data-chat-panel]:not([hidden])')||(liveDemoHandoffEntry?.isCurrent&&!liveDemoHandoffEntry.isCurrent())||((liveDemoEntry||liveDemo?.isOpen())&&!liveDemoHandoffEntry&&!enrichHandoff?.isOpen()))}),onBeforeOpen:()=>{liveDemo?.minimize();guide?.close();if(document.querySelector('[data-chat-panel]:not([hidden])'))chat?.close();},onGuide:message=>chat?.guide(message),onNavigate:async target=>{
  const id=state.view?.case.id,actor=actorId(state.access.actor),requestVersion=state.request;if(!id)return;
  const latest=await api(`/cases/${encodeURIComponent(id)}`).catch(error=>{notice(error.message,true);return null;});
  if(!latest||state.request!==requestVersion||state.view?.case.id!==id||actorId(state.access.actor)!==actor)return;
@@ -319,8 +373,10 @@ async function boot(){state.base=new URL('.',import.meta.url).pathname.replace(/
  document.addEventListener('close',()=>updateEnrichHandoff(),true);
  document.addEventListener('click',event=>{if(event.target.closest('[data-enrich-guide-open]')){void openEnrichGuide();return;}if(event.target.closest('[data-guide-open],[data-chat-launcher]'))enrichHandoff.close({restore:false});setTimeout(updateEnrichHandoff,0);});
 }
-const onboarding=state.config.authMode!=='local-review'?myAreas.maybeOnboard():Promise.resolve();void onboarding.finally(()=>{const startGuide=()=>void guide.start({autoOpen:!enrichHandoff.isOpen()&&!new URL(location.href).searchParams.has('guideReport')});const pending=$('#modal');if(pending?.open)pending.addEventListener('close',startGuide,{once:true});else startGuide();});if(state.config.authMode==='local-review'){$('#mode-banner').hidden=false;$('#mode-banner').textContent='Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.';}const match=location.hash.match(/^#case\/([^/]+)(?:\/(\w+))?/);if(match){state.tab=tabs.some(t=>t[0]===match[2])?match[2]:'context';await openCase(decodeURIComponent(match[1]));}else await loadQueue();}catch(err){$('#main').innerHTML=`<section class="login panel"><p class="eyebrow">CONEXIÓN DEL ESPACIO</p><h1>No pudimos abrir V4</h1><p>${e(err.message)}</p>${btn('Volver a intentar','retry-boot')}</section>`;}}
+if(!liveDemo){liveDemo=createLiveDemoTour({getContext:liveDemoContext,onNavigate:navigateLiveDemo,onAction:actLiveDemo,onBeforeOpen:closeLiveDemoSurfaces,notice});document.addEventListener('click',event=>{if(event.target.closest('[data-live-demo-open]')){void liveDemo.open();}setTimeout(updateLiveDemo,0);});document.addEventListener('close',()=>setTimeout(updateLiveDemo,0),true);document.addEventListener('keydown',event=>{if(event.key==='Escape')setTimeout(updateLiveDemo,0);},true);}
+const onboarding=state.config.authMode!=='local-review'?myAreas.maybeOnboard():Promise.resolve();void onboarding.finally(()=>{const startGuide=()=>void guide.start({autoOpen:!liveDemoEntry&&!liveDemo?.isOpen()&&!enrichHandoff.isOpen()&&!new URL(location.href).searchParams.has('guideReport')});const pending=$('#modal');if(pending?.open)pending.addEventListener('close',startGuide,{once:true});else startGuide();});if(state.config.authMode==='local-review'){$('#mode-banner').hidden=false;$('#mode-banner').textContent='Revisión local · identidades de prueba. Las decisiones no son aprobaciones corporativas.';}const match=location.hash.match(/^#case\/([^/]+)(?:\/(\w+))?/);if(match){state.tab=tabs.some(t=>t[0]===match[2])?match[2]:'context';await openCase(decodeURIComponent(match[1]));}else await loadQueue();}catch(err){$('#main').innerHTML=`<section class="login panel"><p class="eyebrow">CONEXIÓN DEL ESPACIO</p><h1>No pudimos abrir V4</h1><p>${e(err.message)}</p>${btn('Volver a intentar','retry-boot')}</section>`;}}
 function navigateEcosystemTarget(target={}){
+ liveDemoNavigation++;
  if(!state.view)return;
  if(target.action==='assign'){if(hasPending()){notice('Guarda la ficha antes de cambiar sus responsables.',true);return;}showAssignments();return;}
  state.tab=tabs.some(([id])=>id===target.tab)?target.tab:'functional';render();history.replaceState(null,'',`#case/${state.view.case.id}/${state.tab}`);
@@ -349,7 +405,7 @@ if(typeof document!=='undefined'){
  document.addEventListener('click',event=>{const inbox=event.target.closest('[data-assignment-inbox]');if(inbox){const form=inbox.closest('[data-form="question-assign"]');if(form&&!inbox.disabled){event.preventDefault();updateQuestionOwners(form,'');rememberForm(form);}return;}const el=event.target.closest('[data-action],[data-open],[data-scope],[data-tab],[data-remove]');if(!el||el.disabled)return;event.preventDefault();run(async()=>{
   if(el.dataset.scope){if(!canLeave())return;state.scope=el.dataset.scope;state.offset=0;history.replaceState(null,'',`${location.pathname}${location.search}#${state.scope}`);await loadQueue();return;}
   if(el.dataset.open){if(!canLeave())return;state.tab='context';await openCase(el.dataset.open);return;}
-  if(el.dataset.tab){state.tab=el.dataset.tab;render();history.replaceState(null,'',`#case/${state.view.case.id}/${state.tab}`);return;}
+  if(el.dataset.tab){liveDemoNavigation++;state.tab=el.dataset.tab;render();history.replaceState(null,'',`#case/${state.view.case.id}/${state.tab}`);return;}
   if(el.dataset.remove){state.draft[el.dataset.remove].splice(Number(el.dataset.index),1);setDirty();render();return;}
   const action=el.dataset.action,id=el.dataset.id;
   if(action==='analysis-progress'){await openAnalysisProgress(state.view.case.id);return;}
