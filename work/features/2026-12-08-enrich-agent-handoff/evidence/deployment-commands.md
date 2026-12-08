@@ -1,6 +1,6 @@
 # Comandos de publicación y UAT — enrich handoff
 
-**Estado:** preparado, no ejecutado. El SHA final y los gates completos los aporta root antes de autorizar traslado, `prepare` y `cutover`. No usar `HEAD` implícito. Base esperada: `fbce530c1fb59c77756ac2fa9c7f88158fc680f9`; extractor preservado: `ee15c662a64489203a01bc3b5b0494588570c0d1`.
+**Estado:** receta ejecutada para publicar `9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5`; [recibo final](deployment-result.json). Conserva las precondiciones del despliegue y no debe repetirse sobre la base nueva. No usar `HEAD` implícito. Base anterior: `fbce530c1fb59c77756ac2fa9c7f88158fc680f9`; extractor preservado: `ee15c662a64489203a01bc3b5b0494588570c0d1`.
 
 ## 1. Empaquetar únicamente el commit revisado
 

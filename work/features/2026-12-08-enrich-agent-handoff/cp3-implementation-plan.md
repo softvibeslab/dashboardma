@@ -1,6 +1,6 @@
 # CP3 — Plan de implementación
 
-**Estado:** IMPLEMENTADO Y VALIDADO; historia LISTA y CP2 aprobado. T01–T06 con evidencia RED/GREEN en CP4; suite 694/694 PASS. Publicación pendiente.
+**Estado:** IMPLEMENTADO, VALIDADO Y PUBLICADO; historia LISTA y CP2 aprobado. T01–T06 con evidencia RED/GREEN en CP4; suite 694/694 PASS. Publicación y UAT documentadas en CP4/CP5.
 
 ## Repo Paths
 

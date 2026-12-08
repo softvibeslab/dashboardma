@@ -24,7 +24,7 @@ El resultado publicado no conduce al participante por las decisiones operativas 
 
 - No se crea endpoint. Lecturas: `GET /api/cases/:caseId/discovery-reports/:reportId`, listado de versiones, vista del caso y permisos existentes; prefijo `/dashboard/onboarding-v4`.
 - `report.current` proviene del backend y sus hashes de funcional/contexto. Ante `false` o indeterminado, no activar guía de éxito; ofrecer consultar versión vigente. Revalidar al reabrir y antes de orientar una acción.
-- Metadata nueva de plantilla interna: `handoff={caseId,reportId,caseUrl}`. URL propuesta: `/dashboard/onboarding-v4/?guideReport={reportId}#case/{caseId}/context`; validar UUID y correspondencia por backend antes de usarla. Es una ampliación de navegación aprobada en Q-01, implementada; publicación pendiente de gates.
+- Metadata nueva de plantilla interna: `handoff={caseId,reportId,caseUrl}`. URL propuesta: `/dashboard/onboarding-v4/?guideReport={reportId}#case/{caseId}/context`; validar UUID y correspondencia por backend antes de usarla. Es una ampliación de navegación aprobada en Q-01, implementada y publicada; evidencia en CP4.
 - Estado UI propuesto: `sessionStorage`, clave lógica actor/caso/reportId y valor `shown|deferred`; sin fuentes, mensajes, nombres ni contenido del expediente. Si no está disponible, memoria de pestaña; no hay sincronización entre dispositivos.
 - Incorporación/decisiones reutilizan contratos existentes, revisión esperada, selección/hash y confirmación humana. Mostrar una guía no produce escrituras de negocio ni llamadas de inferencia.
 
@@ -42,7 +42,7 @@ Accountable: Product. Responsible: frontend/backend. Consulted: QA y responsable
 
 ## 6. Criterios de aceptacion, diseño y gates
 
-[Prototipo/flujo](design/demo.html), [notas](design/README.md). AC-01…AC-08, ESC-01…ESC-08 y DS-01…DS-08 se definen en historia §11–14; aceptados por el PO; ejecución pendiente. [Plan RED/GREEN y Repo Paths](cp3-implementation-plan.md).
+[Prototipo/flujo](design/demo.html), [notas](design/README.md). AC-01…AC-08, ESC-01…ESC-08 y DS-01…DS-08 se definen en historia §11–14; aceptados por el PO; ejecución documentada en CP4. [Plan RED/GREEN y Repo Paths](cp3-implementation-plan.md).
 
 - [x] PO aprueba Q-01, historia, diseño y este contrato con cita/canal.
 - [x] `verify-story` confirma LISTA después de aprobación auténtica.

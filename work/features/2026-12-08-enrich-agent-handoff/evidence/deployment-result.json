@@ -1,0 +1,244 @@
+{
+  "status": "published",
+  "revision": "9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5",
+  "supersedesEvidence": "deployment-result-blocked.json (historical SSH access failure; recovered before this deployment)",
+  "sourceArchive": {
+    "staged": true,
+    "revision": "9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5",
+    "archiveSha256": "4a0209f4d5d45667ab71535d915c9eb47acf9e842380e45259ab3cbe332fe47e",
+    "members": 2099,
+    "localPath": "/tmp/dashboardma-v4-handoff-t1lqacb7/source.tar.gz",
+    "bytes": 33419325
+  },
+  "transport": {
+    "alias": "dashboardma-vps",
+    "temporaryControlMaster": true,
+    "serverAliveInterval": 15,
+    "serverAliveCountMax": 3,
+    "infrastructureChanges": false
+  },
+  "prepare": {
+    "prepared": true,
+    "revision": "9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5",
+    "webImageId": "sha256:621c9f11b7a38e68d594c1eca4683699c78a6deecaefbab95d19fba20757ed0b",
+    "webOnly": true,
+    "extractorPreserved": true,
+    "otherServicesPreserved": true,
+    "preflight": {
+      "mode": "sso",
+      "inheritance": {
+        "enabled": true,
+        "sources": [
+          "V3_AZURE_PAT",
+          "V3_AZURE_IMPORT_POLICY",
+          "V3_AZURE_ALLOWED_PROJECT",
+          "V3_HERMES_MODEL",
+          "V3_HERMES_BROKER_KEY",
+          "V3_HERMES_AUTHORIZED"
+        ]
+      },
+      "identityCount": 13,
+      "runtimeValid": true,
+      "ssoConfigured": true,
+      "azureConfigured": true,
+      "documentaryReady": true,
+      "hermesProfile": "onboarding-v4",
+      "data": "dedicated-v4",
+      "basePath": "/dashboard/onboarding-v4"
+    }
+  },
+  "deployment": {
+    "published": true,
+    "revision": "9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5",
+    "baseRevision": "fbce530c1fb59c77756ac2fa9c7f88158fc680f9",
+    "extractorRevision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+    "webOnly": true,
+    "at": "2026-12-08T08:50:28.135527+00:00",
+    "backup": "/root/.config/dashboardma-onboarding-v4/backups/enrich-handoff-20261208T084924.550990Z",
+    "dataPreserved": true,
+    "backupVerified": true,
+    "fileCount": 54,
+    "dataManifestHash": "2749df053b3b59150e76aa3b57f275d6de0dfc5fb420fa817a50578f26a696be",
+    "privateConfigurationPreserved": true,
+    "otherServicesPreserved": true,
+    "extractorPreserved": true,
+    "service": {
+      "id": "309aeafeaa8fddd60c5a4514e69b1c0fea17a5b198ae849c8a1a834475572f2c",
+      "image": "dashboardma-onboarding-v4:9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5",
+      "imageId": "sha256:621c9f11b7a38e68d594c1eca4683699c78a6deecaefbab95d19fba20757ed0b",
+      "startedAt": "2026-12-08T08:49:56.567216131Z"
+    },
+    "extractor": {
+      "id": "c90c212966f22cc1f1b4de3153bc378682d3d5b43041f59bd61dfc6eb30c5241",
+      "image": "dashboardma-onboarding-v4-extractor:ee15c662a64489203a01bc3b5b0494588570c0d1",
+      "imageId": "sha256:84d717f9cdfed7f58de7f4eb8c928c84d036431336577c6022d9cf8090762a19",
+      "startedAt": "2026-11-27T18:14:44.733226582Z"
+    },
+    "healthy": true,
+    "drain": {
+      "documentary": 0,
+      "context": 0,
+      "chat": 0,
+      "files": 0,
+      "ecosystem": 0,
+      "discoveryReports": 0,
+      "autoEnrichRuns": 0,
+      "vaultIngests": 0,
+      "hermes": {
+        "available": true,
+        "activeRuns": 0,
+        "profileId": "onboarding-v4"
+      },
+      "extractor": {
+        "available": true,
+        "identity": {
+          "id": "v4-native-context",
+          "version": "1",
+          "configHash": "fd8b03316feb278e5ead09848b14760882af34736894f1e3be9070ecf1c654d9"
+        }
+      }
+    },
+    "egress": {
+      "applied": true,
+      "policyHash": "55c7e4e15e6e23a8f7fe884cc119e4b100e4127b07ba3d343d2f617fbe7c5775",
+      "receipt": "/var/lib/dashboardma-v4-egress/cd9d4dc465.json"
+    }
+  },
+  "publicSmoke": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "config.sso",
+        "ok": true,
+        "status": 200,
+        "detail": "Configuración V4 y modo SSO verificados."
+      },
+      {
+        "name": "routing.index",
+        "ok": true,
+        "status": 200,
+        "detail": "HTML de V4 identificado por su título."
+      },
+      {
+        "name": "assets.app.js",
+        "ok": true,
+        "status": 200,
+        "detail": "Asset disponible con contenido y MIME compatibles."
+      },
+      {
+        "name": "assets.context.js",
+        "ok": true,
+        "status": 200,
+        "detail": "Asset disponible con contenido y MIME compatibles."
+      },
+      {
+        "name": "assets.styles.css",
+        "ok": true,
+        "status": 200,
+        "detail": "Asset disponible con contenido y MIME compatibles."
+      },
+      {
+        "name": "private-auth.access",
+        "ok": true,
+        "status": 401,
+        "detail": "Acceso anónimo rechazado con HTTP 401 y código authentication."
+      },
+      {
+        "name": "private-auth.cases",
+        "ok": true,
+        "status": 401,
+        "detail": "Acceso anónimo rechazado con HTTP 401 y código authentication."
+      }
+    ]
+  },
+  "assets": {
+    "ok": true,
+    "revision": "9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5",
+    "assets": [
+      {
+        "asset": "app.js",
+        "status": 200,
+        "mime": "text/javascript",
+        "sha256": "bd51950f062a48131f1ed2d4d69d37c05a6a419ec88dfe489312a14188a29416",
+        "matchesReviewedCommit": true
+      },
+      {
+        "asset": "guide.js",
+        "status": 200,
+        "mime": "text/javascript",
+        "sha256": "d09276446899b0c5058535428ba71ab5a5b9d391efae3ffe2e4e81cbc96cf475",
+        "matchesReviewedCommit": true
+      },
+      {
+        "asset": "report.js",
+        "status": 200,
+        "mime": "text/javascript",
+        "sha256": "65089483e9347c17546d3b9bb7f0fe07577d22e2946789b2be9dcafb1f726442",
+        "matchesReviewedCommit": true
+      },
+      {
+        "asset": "enrich-handoff.js",
+        "status": 200,
+        "mime": "text/javascript",
+        "sha256": "fedfc283188aff091e1730d04be0f4947608f505d2e40796c6c08d4172cf5bca",
+        "matchesReviewedCommit": true
+      },
+      {
+        "asset": "enrich-handoff.css",
+        "status": 200,
+        "mime": "text/css",
+        "sha256": "6119edc891cc1ee453f365bbe972825f1de2b3556614af06536e7f009940694a",
+        "matchesReviewedCommit": true
+      }
+    ]
+  },
+  "finalInspect": {
+    "reviewedImageLabel": "9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5",
+    "allHealthy": true,
+    "services": {
+      "dashboardma-onboarding-v4": {
+        "id": "309aeafeaa8fddd60c5a4514e69b1c0fea17a5b198ae849c8a1a834475572f2c",
+        "image": "dashboardma-onboarding-v4:9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5",
+        "imageId": "sha256:621c9f11b7a38e68d594c1eca4683699c78a6deecaefbab95d19fba20757ed0b",
+        "startedAt": "2026-12-08T08:49:56.567216131Z",
+        "status": "running",
+        "health": "healthy"
+      },
+      "dashboardma-onboarding-v4-extractor": {
+        "id": "c90c212966f22cc1f1b4de3153bc378682d3d5b43041f59bd61dfc6eb30c5241",
+        "image": "dashboardma-onboarding-v4-extractor:ee15c662a64489203a01bc3b5b0494588570c0d1",
+        "imageId": "sha256:84d717f9cdfed7f58de7f4eb8c928c84d036431336577c6022d9cf8090762a19",
+        "startedAt": "2026-11-27T18:14:44.733226582Z",
+        "status": "running",
+        "health": "healthy"
+      },
+      "dashboardma-people": {
+        "id": "72ef99939e9d9198a97f96c0f7f7e898d74327df9f3c23e0c982cea87b3a0b1e",
+        "image": "dashboardma-people:6f2e21c1e388f1a0c61d4c20e1746de02675a40d",
+        "imageId": "sha256:5fa428194135a4bf9f9b0f8cc50e288eaab3bf6f2cabb945df1d803e4be5c5df",
+        "startedAt": "2026-12-04T13:42:15.950482485Z",
+        "status": "running",
+        "health": "healthy"
+      },
+      "dashboardma-onboarding-v3": {
+        "id": "30795fae3d78315f44a87df84c1a1e0499d710f59032d3e22b4015b0e68c9b90",
+        "image": "dashboardma-onboarding-v3:5b19929fe16568ee1bb07c0a6089d62c1678e333",
+        "imageId": "sha256:565a043dc6bb83f1fc28809c291bb3de7fe5fe69a2d2d013cb4531a00ac9653f",
+        "startedAt": "2026-11-20T18:50:57.404079271Z",
+        "status": "running",
+        "health": "healthy"
+      },
+      "dashboardma-onboarding-v2": {
+        "id": "3a0a0a1636a1d7c5a27c7d1b8332d35cde9fffbb636d5929ccdc5b4301b1210d",
+        "image": "dashboardma-onboarding-v2:840de7107e26adc43375e6accbf5341cbb00e215",
+        "imageId": "sha256:31b21d4fe9c1db723cab11d8d772b31894c0c5b5ea761245611102f83aaf81ae",
+        "startedAt": "2026-11-20T20:49:56.257874559Z",
+        "status": "running",
+        "health": "healthy"
+      }
+    }
+  },
+  "businessDataMutationsPerformed": false,
+  "prodCaseGenerationOrRegenerationPerformed": false,
+  "authenticatedUat": "Handled separately by root using the existing corporate browser session and existing case; not claimed by this deployment receipt."
+}

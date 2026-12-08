@@ -1,6 +1,6 @@
 # CP4 — Validación de la guía posterior al enrich
 
-**Estado:** implementación aprobada y validada; publicación pendiente.
+**Estado:** implementación publicada y validada, incluida comprobación corporativa de solo lectura.
 **Fecha:** 2026-12-08, America/Cancun.
 **Base:** `de05776`, misma implementación productiva que `fbce530`. Checkout aislado `.runtime/v4-enrich-handoff`, rama `feat/v4-enrich-agent-handoff-20261208`. Los cambios ajenos de la raíz se conservan.
 
@@ -49,6 +49,8 @@ Las primeras ejecuciones del arnés de integración requirieron corregir navegac
 
 ## Release
 
-[Preparación de publicación](evidence/deployment-preparation.md). Acceso SSH recuperado; base productiva `fbce530` healthy. Todavía no se ejecutaron `prepare` ni `cutover`. Se exige commit revisado, gates completos, ausencia de jobs activos, respaldo por hashes, preservación de vecinos/extractor, egress y smoke después de publicar.
+[Publicación confirmada](evidence/deployment-result.json) del commit `9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5`, el 8 de diciembre de 2026 a las 03:50 America/Cancun (08:50 UTC). `prepare` y `cutover` terminaron correctamente: respaldo verificado de 54 archivos, datos/configuración preservados, jobs y Hermes sin ejecuciones activas al corte, extractor/People/V3/V2 intactos, misma política egress y cinco servicios healthy. El rechazo SSH previo quedó superado y se conserva como antecedente.
+
+Smoke público **7/7 PASS**; cinco assets servidos por HTTP coinciden por SHA-256 con el commit revisado. [UAT corporativa de solo lectura](evidence/production-uat-readonly.md): apertura automática del reporte vigente existente, cuatro pasos, pendientes operativos, ayuda de Hermes preparada sin envío y cierre del chat con retorno del foco. La reapertura adicional en producción fue interrumpida por un cambio de pestaña del usuario; permanece cubierta por la integración local. No se regeneraron expedientes productivos para validar.
 
 Excepcion TDD: documentación, guion, capturas y runner operativo de preparación. El código productivo se verifica con las pruebas indicadas. El paquete central no se modificó: no corresponde regenerar adaptadores ni publicar el marco.

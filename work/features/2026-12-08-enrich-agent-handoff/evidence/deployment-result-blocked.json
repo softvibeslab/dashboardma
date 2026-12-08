@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-08T08:44:59.320231+00:00",
+  "status": "blocked-before-upload",
+  "revision": "9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5",
+  "expectedBaseRevision": "fbce530c1fb59c77756ac2fa9c7f88158fc680f9",
+  "expectedExtractorRevision": "ee15c662a64489203a01bc3b5b0494588570c0d1",
+  "cleanCheckoutVerified": true,
+  "archive": {
+    "sha256": "4a0209f4d5d45667ab71535d915c9eb47acf9e842380e45259ab3cbe332fe47e",
+    "bytes": 33419325,
+    "source": "git archive of the exact reviewed commit",
+    "localPath": "/tmp/dashboardma-v4-handoff-t1lqacb7/source.tar.gz",
+    "preservedForResume": true
+  },
+  "ssh": {
+    "alias": "dashboardma-vps",
+    "port": 22,
+    "result": "connection-refused",
+    "exitCode": 255,
+    "boundedRetryAfterInterval": "connection-refused",
+    "currentProductionBaseVerified": false,
+    "configuredHostname": "161.97.147.176",
+    "configuredTargetVerifiedWith": "ssh -G dashboardma-vps; hostname/port fields only"
+  },
+  "uploaded": false,
+  "prepared": false,
+  "cutoverAttempted": false,
+  "published": false,
+  "remoteMutationsPerformed": false,
+  "publicSmoke": {
+    "ok": true,
+    "passed": 7,
+    "total": 7,
+    "phase": "existing-production-before-deployment",
+    "checks": [
+      {
+        "name": "config.sso",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "name": "routing.index",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "name": "assets.app.js",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "name": "assets.context.js",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "name": "assets.styles.css",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "name": "private-auth.access",
+        "status": 401,
+        "ok": true
+      },
+      {
+        "name": "private-auth.cases",
+        "status": 401,
+        "ok": true
+      }
+    ]
+  },
+  "reviewedReleaseAssetHashes": "not-checked-because-release-was-not-uploaded-or-published",
+  "resume": "Use the existing exact-commit archive after SSH is available; re-read production base and inspect release path/receipts before any upload or deployment retry.",
+  "lastConfirmedProductionBase": {
+    "revision": "fbce530c1fb59c77756ac2fa9c7f88158fc680f9",
+    "image": "dashboardma-onboarding-v4:fbce530c1fb59c77756ac2fa9c7f88158fc680f9",
+    "status": "running",
+    "health": "healthy",
+    "verification": "Earlier read-only preparation in the same session; see deployment-preparation.md. Current deployment attempt could not revalidate it."
+  }
+}

@@ -2,7 +2,7 @@
 
 Fecha: 2026-12-08, America/Cancun.
 
-**Estado:** runner preparado y revisado; `prepare` y `cutover` NO ejecutados. Falta el SHA revisado de implementación y completar los gates de integración/QA. Este documento no es un recibo de despliegue.
+**Estado histórico:** preparación anterior al despliegue. `prepare` y `cutover` se ejecutaron después y publicaron `9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5`; ver [recibo final](deployment-result.json) y [UAT corporativa](production-uat-readonly.md). El texto siguiente conserva las precondiciones y observaciones de preparación, no describe pendientes actuales.
 
 ## Base real y acceso
 
