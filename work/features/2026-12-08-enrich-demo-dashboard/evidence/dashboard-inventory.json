@@ -1,0 +1,365 @@
+{
+  "output": "../2026-12-08-enrich-agent-handoff/dashboard.html",
+  "artifactCount": 51,
+  "outputBytes": 1151578,
+  "outputSha256": "a6ddb2b9aecbe90caacae574f2c602ba306f0bdee781db13d299415f244d2c3d",
+  "artifacts": [
+    {
+      "path": "analysis.md",
+      "category": "Análisis",
+      "status": "Histórico",
+      "sha256": "6358b76b2fa8b1fa2f2dcb0c457d9caa6e8557605e0208e71833ccd7ddd76c8d",
+      "bytes": 5437
+    },
+    {
+      "path": "cp0-intake.md",
+      "category": "Gobierno",
+      "status": "Histórico",
+      "sha256": "4db9c644fe49d2987cffc2614b7833fd572827a48ce0aa089530c27d8fcb7ab3",
+      "bytes": 1593
+    },
+    {
+      "path": "cp1-srs.md",
+      "category": "Gobierno",
+      "status": "Referencia",
+      "sha256": "42061eb3be5917d52a98458db53882bba7ba8f3bf46424d25f168e8811bb4306",
+      "bytes": 2311
+    },
+    {
+      "path": "cp2-spec.md",
+      "category": "Gobierno",
+      "status": "Referencia",
+      "sha256": "ccee0c4a739dfbeedac2f66515eaf39c23e76ba556d38a17c0ee6def1882d64a",
+      "bytes": 5677
+    },
+    {
+      "path": "cp3-implementation-plan.md",
+      "category": "Gobierno",
+      "status": "Verificado",
+      "sha256": "dd281903dbd28c234a792a6b15260ad4f89b037f73bd839b40d09904020cc49c",
+      "bytes": 2942
+    },
+    {
+      "path": "cp4-validation.md",
+      "category": "Gobierno",
+      "status": "Verificado",
+      "sha256": "ce00af9709b076f439aa585a9c52cc30052247121aa12051a1be0661d5a3c46e",
+      "bytes": 7169
+    },
+    {
+      "path": "cp5-closure.md",
+      "category": "Gobierno",
+      "status": "Verificado",
+      "sha256": "f75bfd72fe90718cfa1b7b25b6e7653e2a54e2817c9e3cde92b52bca596ebc5e",
+      "bytes": 2343
+    },
+    {
+      "path": "demo-script.md",
+      "category": "Operación",
+      "status": "Verificado",
+      "sha256": "c9bef6e810e85301a191418fcac6824c3c5cd3586fdeb37eee2536f56e72ad70",
+      "bytes": 10322
+    },
+    {
+      "path": "design/README.md",
+      "category": "Diseño",
+      "status": "Diseño",
+      "sha256": "a42659ccb1d05b14d0d706bfeca13ca3ab644288d039838c7d5f14a711a2197f",
+      "bytes": 8305
+    },
+    {
+      "path": "design/demo.html",
+      "category": "Diseño",
+      "status": "Diseño",
+      "sha256": "4fea4c3546032f08e2cd75ff7e055f48f4ccbf395c64839bd26330eb86e4518f",
+      "bytes": 41305
+    },
+    {
+      "path": "design/desktop.png",
+      "category": "Diseño",
+      "status": "Diseño",
+      "sha256": "1f359dc8d9518e1f6a19a19d24f2724bff4c3866aea05ac859758c00cdfbef8c",
+      "bytes": 192212
+    },
+    {
+      "path": "design/mobile.png",
+      "category": "Diseño",
+      "status": "Diseño",
+      "sha256": "0828d7c44ed2e05cfcaa53f48897f2273b7222d5009d21a67f7b95e39f10e41d",
+      "bytes": 81360
+    },
+    {
+      "path": "evidence/baseline-check.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "a45e6bb93b365d8f7fbc4ef554f80935b59b0e824c6f96cab4b122696e5c89ef",
+      "bytes": 4909
+    },
+    {
+      "path": "evidence/baseline-tests.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "d4b40920bd6c24a5b90c35746a70013c042f16e6f06c87c048481eb564336a7d",
+      "bytes": 1251
+    },
+    {
+      "path": "evidence/check-v4.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "4b373c6e721bfea3b07e638b2c536b6ae5d34c3aaab425a9f903430858d3ede9",
+      "bytes": 4964
+    },
+    {
+      "path": "evidence/deploy-enrich-handoff.py",
+      "category": "Operación",
+      "status": "Referencia",
+      "sha256": "3d1a33bf673a86e7f86de506628a4720eadbc666d05781e9806cf6ba9aab92c9",
+      "bytes": 21659
+    },
+    {
+      "path": "evidence/deployment-commands.md",
+      "category": "Publicación",
+      "status": "Referencia",
+      "sha256": "e4051f17a5710a99d602396f955b6150cd035e4dff3524b806021d90cfbb91dd",
+      "bytes": 9739
+    },
+    {
+      "path": "evidence/deployment-preparation.md",
+      "category": "Publicación",
+      "status": "Histórico",
+      "sha256": "0c930c2f0638761fe8799ab09e428a7b8ccec462dd6f50838ebaebbb5ea7f33d",
+      "bytes": 6235
+    },
+    {
+      "path": "evidence/deployment-result-blocked.json",
+      "category": "Publicación",
+      "status": "Histórico",
+      "sha256": "e21abdf069d7acb93a00bfba3c023c5a0f2aa6da8ce430697f9791e4335d0bd1",
+      "bytes": 2551
+    },
+    {
+      "path": "evidence/deployment-result.json",
+      "category": "Publicación",
+      "status": "Verificado",
+      "sha256": "d07f151bd2403da0f097abb4fdb3a4015c66befa8f8f8f526b28202dd003253b",
+      "bytes": 8736
+    },
+    {
+      "path": "evidence/full-v4-tests.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "e141c8e9424b17485fae42f5b8b60c11dc3d11dccc3a3ac391d106f382af6cff",
+      "bytes": 68211
+    },
+    {
+      "path": "evidence/governance-gate.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "c4503c018f7dae3eb514ebffbbf295d43e8f236ce0454150cc988ecde614772a",
+      "bytes": 515
+    },
+    {
+      "path": "evidence/integration-green.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "429df904651994f4c5f695c75bd1d74a58d236dfd321c123254c15e44b5ccd68",
+      "bytes": 220
+    },
+    {
+      "path": "evidence/integration-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "8cbbf7221b94af250ea583eacdfbe27a5c2d920e76fe16261d6de59eda774001",
+      "bytes": 6506
+    },
+    {
+      "path": "evidence/integration-retry-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "3b65db3b272416e5483313250e2d595e3d3102ded88c7b6bea54c2acb7afd74a",
+      "bytes": 6188
+    },
+    {
+      "path": "evidence/production-baseline-readonly.md",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "c5cad91d9a8ffe24e89cd81c7eedd27ef3ef2af3912764cdba154f6f8b63096d",
+      "bytes": 1213
+    },
+    {
+      "path": "evidence/production-uat-readonly.md",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "0836a82c755b9c6799ab4ca460e330f87e5caeb4e1a232c09b2e6994f913cd6a",
+      "bytes": 3438
+    },
+    {
+      "path": "evidence/prototype-browser.md",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "55cf90bdafe6f0d8857f21c832be868a0a8b2754d32c4bfd5797defa16bfa999",
+      "bytes": 820
+    },
+    {
+      "path": "evidence/report-green.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "041442c0595907e1a247ab81c0c5c2f87c5a0994941df0111ebf4cba5b235484",
+      "bytes": 658
+    },
+    {
+      "path": "evidence/report-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "f1e3955a253b2f3ba3b730ea01d6d1e047f453bd7a20c414ea3400fb3d2251f9",
+      "bytes": 7123
+    },
+    {
+      "path": "evidence/report-regression.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "138b1994324b5ec7ff091738eb2dbe1a7f9d59f46a50add9221e53137f20c208",
+      "bytes": 1822
+    },
+    {
+      "path": "evidence/review.md",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "4c64b221181bac32eaacbae8553d694ddbeb6403dd3d5e1c51fa71233a773ab2",
+      "bytes": 1297
+    },
+    {
+      "path": "evidence/screenshots/handoff-desktop.png",
+      "category": "Diseño",
+      "status": "Verificado",
+      "sha256": "0a5332d685e51463bbf03fcd192142269e73b08a240b7be850454e713fac1ef6",
+      "bytes": 197298
+    },
+    {
+      "path": "evidence/screenshots/handoff-mobile.png",
+      "category": "Diseño",
+      "status": "Verificado",
+      "sha256": "3b2b753cd0ba174e4b678b0331dcba78c5f510b02e53c1c879970cea86f8fc31",
+      "bytes": 58071
+    },
+    {
+      "path": "evidence/story-gate.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "529bedeac5c641211e197229625fe1dd9bb4cd34287b9682eb23b5ccc7a658de",
+      "bytes": 235
+    },
+    {
+      "path": "evidence/ui-dialog-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "26fad24905f178b8daeae9152c43dddbb7bb9af675f95a815e15a7755437374a",
+      "bytes": 1315
+    },
+    {
+      "path": "evidence/ui-focus-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "b2a2322aeb8ccf9c6bb5a3234e8144fc48ef2f8d259ceb641a9700017574fd81",
+      "bytes": 1359
+    },
+    {
+      "path": "evidence/ui-green.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "520f945eaab9233af37235bd27ebe81686ef5e624f769ee3c9c8056155ee5f88",
+      "bytes": 662
+    },
+    {
+      "path": "evidence/ui-order-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "d6a2d3a01e6099cf7f8fba6b7052791da9dc4eee1c8ccdb1c87244540d79e563",
+      "bytes": 1321
+    },
+    {
+      "path": "evidence/ui-proposal-selection-green.log",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "520f945eaab9233af37235bd27ebe81686ef5e624f769ee3c9c8056155ee5f88",
+      "bytes": 662
+    },
+    {
+      "path": "evidence/ui-proposal-selection-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "e11e3a1f58034235cf953c499b9743c0cadbc21752f28bc3d265c134fb0d0a78",
+      "bytes": 1697
+    },
+    {
+      "path": "evidence/ui-race-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "56b16bd6f45878460dedd3a638aa6d248f51d68940223ae1f3ef0e78f54fcd59",
+      "bytes": 1322
+    },
+    {
+      "path": "evidence/ui-red.log",
+      "category": "Validación",
+      "status": "Histórico",
+      "sha256": "749aa342f7540a8aef3cc7027b6f5569d9a4e72302d3c31621b8c848691be8f2",
+      "bytes": 4066
+    },
+    {
+      "path": "../../stories/2026-12-08-enrich-agent-handoff.md",
+      "category": "Gobierno",
+      "status": "Verificado",
+      "sha256": "765716ddb4ebe662480a5469d56670bf551eafe8b3aecc9f58e4389607e9e0df",
+      "bytes": 20061
+    },
+    {
+      "path": "../2026-12-08-enrich-demo-dashboard/ftd.md",
+      "category": "Gobierno",
+      "status": "Verificado",
+      "sha256": "4465396b78a6f26a43a469108a4de5260089dc7c3e5f26e77117baa554af8771",
+      "bytes": 4297
+    },
+    {
+      "path": "../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+      "category": "Diseño",
+      "status": "Diseño",
+      "sha256": "2b6b893d4e8a8a9d3841ff71942459256bf6959b579ffa47eecc86cb07c7840e",
+      "bytes": 4283
+    },
+    {
+      "path": "../2026-12-08-enrich-demo-dashboard/design/flow.md",
+      "category": "Diseño",
+      "status": "Diseño",
+      "sha256": "f7f73aaa54d7f40dc822efc703913b394ea93b2ef082b56c773dd9542edb3f79",
+      "bytes": 1025
+    },
+    {
+      "path": "../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "0e80bb1002f764978d9d50a738e35960035c0804169a31b9471c9ddb62cd5777",
+      "bytes": 2392
+    },
+    {
+      "path": "../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "29707510e0263346c68aed621b7548b30bd1832743afad9ddfabe9f6fd898145",
+      "bytes": 2622
+    },
+    {
+      "path": "../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "050c7196ab576942b416f445278e4947bdec56cf1d968cf3b23f5e80f437a3e3",
+      "bytes": 27774
+    },
+    {
+      "path": "../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+      "category": "Validación",
+      "status": "Verificado",
+      "sha256": "1eca9da9f06c1e1fcf1adc362c5887f2eeb2f279b00b1412b0f020ec6b66c6a9",
+      "bytes": 961
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Demo: del enrich al siguiente paso con el agente
 
+**Dashboard de presentación:** [abrir recorrido, diagramas y toda la evidencia](dashboard.html).
+
 **Fecha:** 9 de diciembre de 2026, America/Cancun.
 **Duración:** 8–10 minutos; recorrido principal de 9:30.
 **Estado:** publicado en producción el 8 de diciembre de 2026, commit `9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5`. Comprobaciones técnicas correctas y UAT de consulta aprobada con sesión corporativa real, dentro del alcance documentado. [Publicación](evidence/deployment-result.json) · [UAT productiva de consulta](evidence/production-uat-readonly.md).

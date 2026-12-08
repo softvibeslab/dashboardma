@@ -6,6 +6,8 @@ El contrato/diseño fue aprobado por el PO el 8 de diciembre de 2026 con «sigue
 
 ## Entregables
 
+- [Dashboard interactivo de presentación y evidencia](dashboard.html)
+
 - [Guion para el 9 de diciembre](demo-script.md)
 - [Wireframe interactivo](design/demo.html) y [vistas/flujo](design/README.md)
 - [Historia aprobada](../../stories/2026-12-08-enrich-agent-handoff.md), [contrato](cp2-spec.md), [plan](cp3-implementation-plan.md)

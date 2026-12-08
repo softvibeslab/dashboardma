@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "title": "Del enrich al siguiente paso",
+    "date": "2026-12-08",
+    "demoDate": "2026-12-09",
+    "revision": "9cabea0a84ef16e38f9adb9aa5a6f8ef3d916ea5",
+    "productionUrl": "https://iamobilityappsinc.com/dashboard/onboarding-v4/",
+    "caseUrl": "https://iamobilityappsinc.com/dashboard/onboarding-v4/#case/8b45be19-9fe9-432b-8924-fd40d5a92121/context",
+    "reportUrl": "https://iamobilityappsinc.com/dashboard/enrich/3567/#resumen",
+    "snapshotLabel": "Snapshot · 8 dic 2026 · America/Cancun"
+  },
+  "metrics": [
+    {
+      "value": "694/694",
+      "label": "Pruebas V4",
+      "detail": "Suite local completa: cero fallos y cero pruebas omitidas.",
+      "source": "evidence/full-v4-tests.log"
+    },
+    {
+      "value": "7/7",
+      "label": "Smoke público",
+      "detail": "Configuración, rutas, archivos y rechazo del acceso anónimo verificados tras publicar.",
+      "source": "evidence/deployment-result.json"
+    },
+    {
+      "value": "5/5",
+      "label": "Archivos HTTP verificados",
+      "detail": "Los cinco hashes SHA-256 coinciden con el commit publicado y revisado.",
+      "source": "evidence/deployment-result.json"
+    },
+    {
+      "value": "SSO",
+      "label": "Consulta productiva",
+      "detail": "Chrome con sesión corporativa: guía y consulta preparada, sin escrituras de negocio ni envío.",
+      "source": "evidence/production-uat-readonly.md"
+    },
+    {
+      "value": "54",
+      "label": "Archivos respaldados",
+      "detail": "Respaldo verificado; datos y configuración preservados. Cinco servicios saludables al cierre.",
+      "source": "evidence/deployment-result.json"
+    }
+  ],
+  "changes": [
+    {
+      "title": "La base ya generaba el enrich",
+      "description": "La revisión histórica identificó adjuntos, enriquecimiento, reportes versionados, progreso y controles de acceso. La base publicada fbce530 del 4 de diciembre ya contenía esas capacidades; la raíz del checkout estaba atrasada.",
+      "source": "analysis.md"
+    },
+    {
+      "title": "Ahora la publicación conduce a la guía",
+      "description": "Generación automática, manual y reintento convergen en la misma guía del expediente. Se comprueba publicación, vigencia, actor y versión antes de mostrarla; no se vuelve a importar el ticket.",
+      "source": "cp4-validation.md"
+    },
+    {
+      "title": "Cuatro pasos con pendientes reales",
+      "description": "Fuentes, preguntas, criterios y confirmación humana usan el estado operativo y sus permisos. La incorporación abre una propuesta existente; sin ella, la guía conduce a la ficha funcional.",
+      "source": "design/README.md"
+    },
+    {
+      "title": "El agente acompaña sin decidir por el usuario",
+      "description": "La guía conserva borradores, se puede posponer y reabrir, y revalida antes de orientar una acción. Guíame con Hermes prepara la consulta sin enviarla; incorporar, asignar y aprobar siguen siendo acciones explícitas.",
+      "source": "cp2-spec.md"
+    },
+    {
+      "title": "Los reportes nuevos enlazan al mismo expediente",
+      "description": "Continuar con guía enlaza el UUID del caso y la versión exacta. El histórico conserva su HTML y hash; la copia externa excluye la tarjeta y la metadata interna.",
+      "source": "cp4-validation.md"
+    },
+    {
+      "title": "La feature quedó publicada el 8 de diciembre",
+      "description": "El commit 9cabea0 se publicó a las 03:50 de Cancún sobre la base verificada. Pasaron los gates, el smoke y los hashes HTTP; la sesión corporativa confirmó el recorrido de consulta sobre un reporte existente.",
+      "source": "cp5-closure.md"
+    }
+  ],
+  "demo": [
+    {
+      "time": "0:00–0:45",
+      "title": "Un expediente compartido",
+      "action": "Abrir el contexto del expediente sintético en V4. Indicar si se muestra producción o el entorno local de respaldo.",
+      "say": "Aquí están la fuente, los documentos y el estado del requerimiento. Todo el recorrido sigue en este expediente.",
+      "source": "demo-script.md"
+    },
+    {
+      "time": "0:45–1:45",
+      "title": "Del progreso a la bienvenida",
+      "action": "Mostrar una ejecución preparada o su resultado, identificándola como previa. Con propuesta: Ya preparé una propuesta. Sin propuesta: Tu reporte está listo. No generar un caso productivo para esta escena.",
+      "say": "La guía espera al reporte publicado y vigente. Si hay una edición o un diálogo abierto, espera sin interrumpir el trabajo.",
+      "source": "demo-script.md"
+    },
+    {
+      "time": "1:45–2:30",
+      "title": "Del reporte al mismo caso",
+      "action": "Abrir una versión interna nueva preparada y mostrar Continuar con guía. Para el histórico 3567, abrir su expediente autorizado y usar Guía del reporte.",
+      "say": "El informe conserva la propuesta y la versión. Los reportes históricos permanecen intactos; la tarjeta se incorpora a versiones nuevas.",
+      "source": "demo-script.md"
+    },
+    {
+      "time": "2:30–3:45",
+      "title": "Fuentes y selección explícita",
+      "action": "Empezar revisión y abrir Revisar fuentes. Con propuesta y permiso de edición, mostrar su revisión; sin propuesta, usar Revisar ficha funcional. Cualquier incorporación se demuestra en datos sintéticos.",
+      "say": "Primero contrastamos lo propuesto. Solo lo elegido se incorpora mediante su confirmación; el reporte por sí solo no modifica la ficha.",
+      "source": "demo-script.md"
+    },
+    {
+      "time": "3:45–4:45",
+      "title": "Preguntas del expediente",
+      "action": "Ir a Preguntas bloqueantes y Revisar preguntas. Mostrar responsable y fundamento donde existan. Si cambia la vigencia del reporte, atender la advertencia.",
+      "say": "Estos pendientes salen del expediente. Las preguntas del informe no se convierten automáticamente en preguntas operativas.",
+      "source": "demo-script.md"
+    },
+    {
+      "time": "4:45–5:45",
+      "title": "Criterios y escenarios",
+      "action": "Abrir Revisar criterios y escenarios para consultar la ficha y sus resultados esperados, sin registrar una aceptación.",
+      "say": "Comprobamos el comportamiento, su escenario y el resultado esperado antes de solicitar una decisión.",
+      "source": "demo-script.md"
+    },
+    {
+      "time": "5:45–6:45",
+      "title": "La confirmación sigue siendo humana",
+      "action": "Mostrar Confirmación humana. Asignar responsables requiere coordinación; Ir a revisión abre sus controles. La consulta de entrega solo aparece si está habilitada.",
+      "say": "Recorrer la guía no asigna ni aprueba. Las decisiones mantienen sus responsables y verificaciones.",
+      "source": "demo-script.md"
+    },
+    {
+      "time": "6:45–7:30",
+      "title": "Preparar una consulta con Hermes",
+      "action": "Pulsar Guíame con Hermes y mostrar la consulta en el chat. Dejar Enviar sin pulsar; con borrador previo, mostrar que se conserva.",
+      "say": "Preparamos una consulta sobre este pendiente. Tú decides cuándo enviarla; abrir esta ayuda no ejecuta una inferencia.",
+      "source": "demo-script.md"
+    },
+    {
+      "time": "7:30–8:15",
+      "title": "Posponer y retomar",
+      "action": "Cerrar el chat; demostrar Ahora no y Guía del reporte en el entorno local validado. No atribuir a producción el ciclo adicional que no llegó a observarse.",
+      "say": "Puedo retomarla sin perder mi trabajo. La misma versión no reaparece automáticamente durante la sesión y el botón permite abrirla de forma explícita.",
+      "source": "demo-script.md"
+    },
+    {
+      "time": "8:15–9:30",
+      "title": "También desde publicación manual y móvil",
+      "action": "Mostrar el segundo caso sintético con resultado manual preparado: sin propuesta, Revisar ficha funcional. Terminar con la captura local de 390 px; no generar un reporte productivo para el ensayo.",
+      "say": "Ambos caminos llegan a la misma guía. El siguiente paso queda visible; las respuestas y la aprobación siguen siendo decisiones del equipo.",
+      "source": "demo-script.md"
+    }
+  ],
+  "coverage": [
+    {
+      "title": "Local · suite completa",
+      "scope": "694/694 pruebas V4, sin fallos ni omitidas; sintaxis y gobierno estricto también pasaron.",
+      "source": "cp4-validation.md"
+    },
+    {
+      "title": "Local · publicación e integración",
+      "scope": "Con datos sintéticos: publicación automática, manual y reintento; enlace directo, retorno al caso y cero POST al orientar con Hermes.",
+      "source": "cp4-validation.md"
+    },
+    {
+      "title": "Local · estado, borradores y accesibilidad",
+      "scope": "Revalidación, respuestas fuera de orden, actor/caso, posponer/reabrir, teclado, foco, conservación del borrador y ancho de 390 px.",
+      "source": "cp4-validation.md"
+    },
+    {
+      "title": "Local · reportes y acceso",
+      "scope": "HTML y hash históricos idénticos; metadata de caso y versión; copia externa sin CTA interna y lector de reporte sin nuevos permisos operativos.",
+      "source": "cp4-validation.md"
+    },
+    {
+      "title": "Producción · despliegue técnico",
+      "scope": "Smoke 7/7, cinco hashes HTTP coincidentes y cinco servicios saludables. Respaldo de 54 archivos verificado, con datos y configuración preservados.",
+      "source": "evidence/deployment-result.json"
+    },
+    {
+      "title": "Producción · consulta con SSO",
+      "scope": "Reporte vigente existente: apertura automática, cuatro pasos, pendientes reales y ficha sin propuesta. Hermes prellenó la consulta; Escape cerró el chat y devolvió el foco.",
+      "source": "evidence/production-uat-readonly.md"
+    },
+    {
+      "title": "Gobierno · contrato y trazabilidad",
+      "scope": "Historia LISTA y aprobación antes del código; evidencia RED/GREEN, revisión independiente, TRUST 5 y cierre CP5 enlazados.",
+      "source": "cp4-validation.md"
+    }
+  ],
+  "limits": [
+    {
+      "title": "Reapertura adicional productiva no observada",
+      "description": "El usuario cambió de pestaña durante ese intento. No se registra como aprobado ni como fallo en producción; el ciclo completo sí pasó localmente.",
+      "source": "evidence/production-uat-readonly.md"
+    },
+    {
+      "title": "El histórico 3567 permanece intacto",
+      "description": "No se regeneró ni se añadió una tarjeta a su HTML. Para continuar se usa Guía del reporte en V4; Continuar con guía corresponde a nuevas versiones internas.",
+      "source": "cp5-closure.md"
+    },
+    {
+      "title": "Consulta preparada, ninguna decisión ejecutada",
+      "description": "La UAT no envió mensajes a Hermes ni incorporó contenido, respondió preguntas, asignó responsables o aceptó criterios. La sugerencia quedó como borrador local.",
+      "source": "evidence/production-uat-readonly.md"
+    },
+    {
+      "title": "Generación nueva validada con datos sintéticos",
+      "description": "Las transiciones automática, manual y de reintento se comprobaron localmente. La UAT productiva consultó un reporte vigente existente y no ejecutó una generación nueva.",
+      "source": "evidence/production-uat-readonly.md"
+    },
+    {
+      "title": "El índice enrich no tiene inspección concluyente",
+      "description": "La revisión del índice /dashboard/enrich/ quedó pendiente de comprobación autenticada concluyente. La demo usa la URL directa del reporte y la entrada V4 verificadas.",
+      "source": "analysis.md"
+    }
+  ]
+}

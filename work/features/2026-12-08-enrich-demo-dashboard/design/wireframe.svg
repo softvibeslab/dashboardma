@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+<title id="title">Wireframe del dashboard de demo y evidencia</title><desc id="desc">Navegación lateral, resumen de publicación, métricas verificadas, flujo interactivo y catálogo de evidencia. Vista móvil a la derecha.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#17334a;font-size:16px}.small{font-size:13px;fill:#526878}.head{font-size:28px}rect{stroke:#d3dfe5;fill:#fff}.soft{fill:#f3f7f8}.blue{fill:#e7f0ff}.green{fill:#e9f6ee}path{stroke:#5b7ea5;fill:none;stroke-width:2}</style>
+<rect width="1280" height="820" class="soft"/><text x="32" y="38" class="head">Dashboard · Demo y evidencia</text>
+<rect x="24" y="65" width="922" height="720" rx="16"/><rect x="24" y="65" width="190" height="720" rx="16" class="soft"/>
+<text x="45" y="104">MobilityApps</text><text x="45" y="130" class="small">Enrich → acción</text>
+<rect x="40" y="170" width="156" height="42" rx="8" class="blue"/><text x="55" y="198">Resumen</text>
+<text x="55" y="245">Recorrido</text><text x="55" y="295">Arquitectura</text><text x="55" y="345">Guion de demo</text><text x="55" y="395">Evidencia</text><text x="55" y="445">Materiales</text>
+<text x="45" y="745" class="small">Snapshot · 8 dic 2026</text>
+<text x="246" y="110" class="small">Presentación / Resumen</text><rect x="758" y="87" width="155" height="36" rx="18" class="green"/><text x="780" y="111">Publicado</text>
+<text x="247" y="180" class="head">Del reporte a la acción.</text><text x="247" y="215" class="small">Qué cambia, cómo funciona y cómo lo verificamos.</text>
+<rect x="246" y="250" width="155" height="110" rx="10"/><text x="265" y="288" class="head">694/694</text><text x="265" y="325" class="small">Pruebas V4</text>
+<rect x="417" y="250" width="155" height="110" rx="10"/><text x="438" y="288" class="head">7/7</text><text x="438" y="325" class="small">Smoke público</text>
+<rect x="588" y="250" width="155" height="110" rx="10"/><text x="609" y="288" class="head">5/5</text><text x="609" y="325" class="small">Assets verificados</text>
+<rect x="758" y="250" width="155" height="110" rx="10"/><text x="778" y="288" class="head">SSO</text><text x="778" y="325" class="small">Recorrido real</text>
+<text x="247" y="405">Explorar el recorrido</text>
+<rect x="246" y="430" width="198" height="80" rx="10" class="blue"/><text x="268" y="464">Reporte vigente</text><text x="268" y="489" class="small">Publicación confirmada</text>
+<path d="M444 470H479"/><rect x="480" y="430" width="198" height="80" rx="10" class="green"/><text x="501" y="464">Guía del agente</text><text x="501" y="489" class="small">Cuatro pasos</text>
+<path d="M678 470H713"/><rect x="714" y="430" width="198" height="80" rx="10"/><text x="732" y="464">Decisión humana</text><text x="732" y="489" class="small">Acciones explícitas</text>
+<rect x="246" y="550" width="666" height="192" rx="12" class="soft"/><text x="269" y="582">Toda la evidencia, a un clic</text><rect x="268" y="600" width="420" height="38" rx="8"/><text x="281" y="625" class="small">Buscar pruebas, despliegue, UAT…</text><text x="270" y="673" class="small">Documento · Tipo · Estado · Ver fuente</text><text x="270" y="714" class="small">Visor integrado + hash + fuente original</text>
+<rect x="975" y="65" width="280" height="720" rx="24"/><text x="996" y="110">MobilityApps</text><text x="996" y="151" class="small">Resumen / Recorrido / Evidencia</text><text x="996" y="210">Del reporte a la acción.</text>
+<rect x="994" y="240" width="110" height="90" rx="10"/><text x="1009" y="278">694/694</text><text x="1008" y="307" class="small">Pruebas</text><rect x="1118" y="240" width="117" height="90" rx="10"/><text x="1137" y="278">7/7</text><text x="1130" y="307" class="small">Smoke</text>
+<rect x="994" y="358" width="241" height="90" rx="10" class="blue"/><text x="1012" y="395">Reporte vigente</text><path d="M1115 448V483"/><rect x="994" y="484" width="241" height="90" rx="10" class="green"/><text x="1012" y="521">Guía del agente</text><path d="M1115 574V609"/><rect x="994" y="610" width="241" height="90" rx="10"/><text x="1012" y="650">Decisión humana</text><text x="994" y="747" class="small">Vista móvil · lectura vertical</text></svg>

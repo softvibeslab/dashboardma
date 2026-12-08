@@ -1,0 +1,62 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "passed": 10,
+  "checks": 10,
+  "results": [
+    {
+      "route": "resumen",
+      "width": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "route": "recorrido",
+      "width": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "route": "arquitectura",
+      "width": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "route": "demo",
+      "width": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "route": "evidencia",
+      "width": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "route": "materiales",
+      "width": 390,
+      "scroll": 390,
+      "pass": true
+    },
+    {
+      "name": "mobile source dialog",
+      "pass": true
+    },
+    {
+      "name": "dark mode",
+      "pass": true
+    },
+    {
+      "name": "six illustrative states",
+      "pass": true
+    },
+    {
+      "name": "offline assets",
+      "pass": true
+    }
+  ]
+}

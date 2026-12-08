@@ -1,0 +1,1222 @@
+{
+  "viewport": [
+    1440,
+    1000
+  ],
+  "offline": true,
+  "artifacts": 51,
+  "results": [
+    {
+      "name": "route recorrido",
+      "pass": true
+    },
+    {
+      "name": "flow generando",
+      "pass": true
+    },
+    {
+      "name": "flow publicado",
+      "pass": true
+    },
+    {
+      "name": "flow obsoleto",
+      "pass": true
+    },
+    {
+      "name": "flow error",
+      "pass": true
+    },
+    {
+      "name": "flow borrador",
+      "pass": true
+    },
+    {
+      "name": "flow permisos",
+      "pass": true
+    },
+    {
+      "name": "flow node focus 0",
+      "pass": true
+    },
+    {
+      "name": "flow node focus 1",
+      "pass": true
+    },
+    {
+      "name": "flow node focus 2",
+      "pass": true
+    },
+    {
+      "name": "flow node focus 3",
+      "pass": true
+    },
+    {
+      "name": "operational 0",
+      "pass": true
+    },
+    {
+      "name": "operational 1",
+      "pass": true
+    },
+    {
+      "name": "operational 2",
+      "pass": true
+    },
+    {
+      "name": "operational 3",
+      "pass": true
+    },
+    {
+      "name": "route arquitectura",
+      "pass": true
+    },
+    {
+      "name": "architecture 0",
+      "pass": true
+    },
+    {
+      "name": "architecture 1",
+      "pass": true
+    },
+    {
+      "name": "architecture 2",
+      "pass": true
+    },
+    {
+      "name": "architecture 3",
+      "pass": true
+    },
+    {
+      "name": "architecture 4",
+      "pass": true
+    },
+    {
+      "name": "route demo",
+      "pass": true
+    },
+    {
+      "name": "scene 0",
+      "pass": true
+    },
+    {
+      "name": "scene 1",
+      "pass": true
+    },
+    {
+      "name": "scene 2",
+      "pass": true
+    },
+    {
+      "name": "scene 3",
+      "pass": true
+    },
+    {
+      "name": "scene 4",
+      "pass": true
+    },
+    {
+      "name": "scene 5",
+      "pass": true
+    },
+    {
+      "name": "scene 6",
+      "pass": true
+    },
+    {
+      "name": "scene 7",
+      "pass": true
+    },
+    {
+      "name": "scene 8",
+      "pass": true
+    },
+    {
+      "name": "scene 9",
+      "pass": true
+    },
+    {
+      "name": "last scene stops next",
+      "pass": true
+    },
+    {
+      "name": "previous scene",
+      "pass": true
+    },
+    {
+      "name": "next scene",
+      "pass": true
+    },
+    {
+      "name": "hide notes",
+      "pass": true
+    },
+    {
+      "name": "show notes",
+      "pass": true
+    },
+    {
+      "name": "route evidencia",
+      "pass": true
+    },
+    {
+      "name": "all sources catalogued",
+      "pass": true
+    },
+    {
+      "name": "empty search",
+      "pass": true
+    },
+    {
+      "name": "historical filter",
+      "pass": true
+    },
+    {
+      "name": "category filter",
+      "pass": true
+    },
+    {
+      "name": "content search",
+      "pass": true
+    },
+    {
+      "name": "source metadata analysis.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text analysis.md",
+      "pass": true
+    },
+    {
+      "name": "download available analysis.md",
+      "pass": true
+    },
+    {
+      "name": "historical state analysis.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned analysis.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata cp0-intake.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text cp0-intake.md",
+      "pass": true
+    },
+    {
+      "name": "download available cp0-intake.md",
+      "pass": true
+    },
+    {
+      "name": "historical state cp0-intake.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned cp0-intake.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata cp1-srs.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text cp1-srs.md",
+      "pass": true
+    },
+    {
+      "name": "download available cp1-srs.md",
+      "pass": true
+    },
+    {
+      "name": "historical state cp1-srs.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned cp1-srs.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata cp2-spec.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text cp2-spec.md",
+      "pass": true
+    },
+    {
+      "name": "download available cp2-spec.md",
+      "pass": true
+    },
+    {
+      "name": "historical state cp2-spec.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned cp2-spec.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata cp3-implementation-plan.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text cp3-implementation-plan.md",
+      "pass": true
+    },
+    {
+      "name": "download available cp3-implementation-plan.md",
+      "pass": true
+    },
+    {
+      "name": "historical state cp3-implementation-plan.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned cp3-implementation-plan.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata cp4-validation.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text cp4-validation.md",
+      "pass": true
+    },
+    {
+      "name": "download available cp4-validation.md",
+      "pass": true
+    },
+    {
+      "name": "historical state cp4-validation.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned cp4-validation.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata cp5-closure.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text cp5-closure.md",
+      "pass": true
+    },
+    {
+      "name": "download available cp5-closure.md",
+      "pass": true
+    },
+    {
+      "name": "historical state cp5-closure.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned cp5-closure.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata demo-script.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text demo-script.md",
+      "pass": true
+    },
+    {
+      "name": "download available demo-script.md",
+      "pass": true
+    },
+    {
+      "name": "historical state demo-script.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned demo-script.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata design/README.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text design/README.md",
+      "pass": true
+    },
+    {
+      "name": "download available design/README.md",
+      "pass": true
+    },
+    {
+      "name": "historical state design/README.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned design/README.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata design/demo.html",
+      "pass": true
+    },
+    {
+      "name": "exact source text design/demo.html",
+      "pass": true
+    },
+    {
+      "name": "download available design/demo.html",
+      "pass": true
+    },
+    {
+      "name": "historical state design/demo.html",
+      "pass": true
+    },
+    {
+      "name": "focus returned design/demo.html",
+      "pass": true
+    },
+    {
+      "name": "source metadata design/desktop.png",
+      "pass": true
+    },
+    {
+      "name": "download available design/desktop.png",
+      "pass": true
+    },
+    {
+      "name": "historical state design/desktop.png",
+      "pass": true
+    },
+    {
+      "name": "focus returned design/desktop.png",
+      "pass": true
+    },
+    {
+      "name": "source metadata design/mobile.png",
+      "pass": true
+    },
+    {
+      "name": "download available design/mobile.png",
+      "pass": true
+    },
+    {
+      "name": "historical state design/mobile.png",
+      "pass": true
+    },
+    {
+      "name": "focus returned design/mobile.png",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/baseline-check.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/baseline-check.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/baseline-check.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/baseline-check.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/baseline-check.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/baseline-tests.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/baseline-tests.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/baseline-tests.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/baseline-tests.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/baseline-tests.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/check-v4.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/check-v4.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/check-v4.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/check-v4.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/check-v4.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/deploy-enrich-handoff.py",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/deploy-enrich-handoff.py",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/deploy-enrich-handoff.py",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/deploy-enrich-handoff.py",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/deploy-enrich-handoff.py",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/deployment-commands.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/deployment-commands.md",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/deployment-commands.md",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/deployment-commands.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/deployment-commands.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/deployment-preparation.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/deployment-preparation.md",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/deployment-preparation.md",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/deployment-preparation.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/deployment-preparation.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/deployment-result-blocked.json",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/deployment-result-blocked.json",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/deployment-result-blocked.json",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/deployment-result-blocked.json",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/deployment-result-blocked.json",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/deployment-result.json",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/deployment-result.json",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/deployment-result.json",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/deployment-result.json",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/deployment-result.json",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/full-v4-tests.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/full-v4-tests.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/full-v4-tests.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/full-v4-tests.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/full-v4-tests.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/governance-gate.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/governance-gate.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/governance-gate.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/governance-gate.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/governance-gate.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/integration-green.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/integration-green.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/integration-green.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/integration-green.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/integration-green.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/integration-red.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/integration-red.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/integration-red.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/integration-red.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/integration-red.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/integration-retry-red.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/integration-retry-red.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/integration-retry-red.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/integration-retry-red.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/integration-retry-red.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/production-baseline-readonly.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/production-baseline-readonly.md",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/production-baseline-readonly.md",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/production-baseline-readonly.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/production-baseline-readonly.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/production-uat-readonly.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/production-uat-readonly.md",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/production-uat-readonly.md",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/production-uat-readonly.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/production-uat-readonly.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/prototype-browser.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/prototype-browser.md",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/prototype-browser.md",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/prototype-browser.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/prototype-browser.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/report-green.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/report-green.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/report-green.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/report-green.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/report-green.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/report-red.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/report-red.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/report-red.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/report-red.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/report-red.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/report-regression.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/report-regression.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/report-regression.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/report-regression.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/report-regression.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/review.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/review.md",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/review.md",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/review.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/review.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/screenshots/handoff-desktop.png",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/screenshots/handoff-desktop.png",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/screenshots/handoff-desktop.png",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/screenshots/handoff-desktop.png",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/screenshots/handoff-mobile.png",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/screenshots/handoff-mobile.png",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/screenshots/handoff-mobile.png",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/screenshots/handoff-mobile.png",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/story-gate.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/story-gate.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/story-gate.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/story-gate.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/story-gate.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/ui-dialog-red.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/ui-dialog-red.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/ui-dialog-red.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/ui-dialog-red.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/ui-dialog-red.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/ui-focus-red.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/ui-focus-red.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/ui-focus-red.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/ui-focus-red.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/ui-focus-red.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/ui-green.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/ui-green.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/ui-green.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/ui-green.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/ui-green.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/ui-order-red.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/ui-order-red.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/ui-order-red.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/ui-order-red.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/ui-order-red.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/ui-proposal-selection-green.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/ui-proposal-selection-green.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/ui-proposal-selection-green.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/ui-proposal-selection-green.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/ui-proposal-selection-green.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/ui-proposal-selection-red.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/ui-proposal-selection-red.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/ui-proposal-selection-red.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/ui-proposal-selection-red.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/ui-proposal-selection-red.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/ui-race-red.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/ui-race-red.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/ui-race-red.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/ui-race-red.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/ui-race-red.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata evidence/ui-red.log",
+      "pass": true
+    },
+    {
+      "name": "exact source text evidence/ui-red.log",
+      "pass": true
+    },
+    {
+      "name": "download available evidence/ui-red.log",
+      "pass": true
+    },
+    {
+      "name": "historical state evidence/ui-red.log",
+      "pass": true
+    },
+    {
+      "name": "focus returned evidence/ui-red.log",
+      "pass": true
+    },
+    {
+      "name": "source metadata ../../stories/2026-12-08-enrich-agent-handoff.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text ../../stories/2026-12-08-enrich-agent-handoff.md",
+      "pass": true
+    },
+    {
+      "name": "download available ../../stories/2026-12-08-enrich-agent-handoff.md",
+      "pass": true
+    },
+    {
+      "name": "historical state ../../stories/2026-12-08-enrich-agent-handoff.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned ../../stories/2026-12-08-enrich-agent-handoff.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata ../2026-12-08-enrich-demo-dashboard/ftd.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text ../2026-12-08-enrich-demo-dashboard/ftd.md",
+      "pass": true
+    },
+    {
+      "name": "download available ../2026-12-08-enrich-demo-dashboard/ftd.md",
+      "pass": true
+    },
+    {
+      "name": "historical state ../2026-12-08-enrich-demo-dashboard/ftd.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned ../2026-12-08-enrich-demo-dashboard/ftd.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+      "pass": true
+    },
+    {
+      "name": "exact source text ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+      "pass": true
+    },
+    {
+      "name": "download available ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+      "pass": true
+    },
+    {
+      "name": "historical state ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+      "pass": true
+    },
+    {
+      "name": "focus returned ../2026-12-08-enrich-demo-dashboard/design/wireframe.svg",
+      "pass": true
+    },
+    {
+      "name": "source metadata ../2026-12-08-enrich-demo-dashboard/design/flow.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text ../2026-12-08-enrich-demo-dashboard/design/flow.md",
+      "pass": true
+    },
+    {
+      "name": "download available ../2026-12-08-enrich-demo-dashboard/design/flow.md",
+      "pass": true
+    },
+    {
+      "name": "historical state ../2026-12-08-enrich-demo-dashboard/design/flow.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned ../2026-12-08-enrich-demo-dashboard/design/flow.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata ../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text ../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+      "pass": true
+    },
+    {
+      "name": "download available ../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+      "pass": true
+    },
+    {
+      "name": "historical state ../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned ../2026-12-08-enrich-demo-dashboard/evidence/source-audit.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata ../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+      "pass": true
+    },
+    {
+      "name": "exact source text ../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+      "pass": true
+    },
+    {
+      "name": "download available ../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+      "pass": true
+    },
+    {
+      "name": "historical state ../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+      "pass": true
+    },
+    {
+      "name": "focus returned ../2026-12-08-enrich-demo-dashboard/evidence/dashboard-qa.md",
+      "pass": true
+    },
+    {
+      "name": "source metadata ../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+      "pass": true
+    },
+    {
+      "name": "exact source text ../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+      "pass": true
+    },
+    {
+      "name": "download available ../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+      "pass": true
+    },
+    {
+      "name": "historical state ../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+      "pass": true
+    },
+    {
+      "name": "focus returned ../2026-12-08-enrich-demo-dashboard/evidence/browser-desktop.json",
+      "pass": true
+    },
+    {
+      "name": "source metadata ../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+      "pass": true
+    },
+    {
+      "name": "exact source text ../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+      "pass": true
+    },
+    {
+      "name": "download available ../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+      "pass": true
+    },
+    {
+      "name": "historical state ../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+      "pass": true
+    },
+    {
+      "name": "focus returned ../2026-12-08-enrich-demo-dashboard/evidence/browser-mobile.json",
+      "pass": true
+    },
+    {
+      "name": "route materiales",
+      "pass": true
+    },
+    {
+      "name": "images embedded",
+      "pass": true
+    },
+    {
+      "name": "isolated prototype",
+      "pass": true
+    },
+    {
+      "name": "prototype cleaned",
+      "pass": true
+    },
+    {
+      "name": "route resumen",
+      "pass": true
+    },
+    {
+      "name": "offline",
+      "pass": true
+    },
+    {
+      "name": "no remote assets",
+      "pass": true
+    },
+    {
+      "name": "all source references resolve",
+      "pass": true
+    },
+    {
+      "name": "desktop no overflow",
+      "pass": true
+    }
+  ]
+}
