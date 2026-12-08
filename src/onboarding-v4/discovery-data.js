@@ -16,6 +16,11 @@ const text=v=>typeof v==='string'?v:v==null?'':String(v);
 const row=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:null;
 const rows=v=>list(v).map(row).filter(Boolean);
 const strings=v=>list(v).map(text).filter(Boolean);
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+function reportHandoff(caseId,reportId){
+ if(typeof caseId!=='string'||typeof reportId!=='string'||!UUID.test(caseId)||!UUID.test(reportId))return null;
+ return {caseId,reportId,caseUrl:`/dashboard/onboarding-v4/?guideReport=${reportId}#case/${caseId}/context`};
+}
 
 /** Áreas internas (mismo mapa del dashboard sfa). */
 export const AREAS={PM:'PM / Gobierno',UX:'UX/UI',IN:'Infra / DevOps',DA:'Data',BE:'Backend',FE:'Frontend',AN:'Android',QA:'QA',SE:'Seguridad'};
@@ -78,7 +83,7 @@ const flat=values=>values.flatMap(v=>Array.isArray(v)?v:[v]);
 const person=v=>row(v)?.displayName?text(v.displayName):text(v).replace(/<[^>]+>/g,'').trim();
 const pad=n=>String(n).padStart(2,'0');
 
-export function composeDiscoveryData(state,{analysis={},generatedAt=new Date()}={}){
+export function composeDiscoveryData(state,{analysis={},generatedAt=new Date(),reportId=null}={}){
  const snapshot=azureSnapshot(state),root=snapshot?.snapshot?.root||{},fields=root.fields||{};
  const azureId=root.id??null;
  const job=latestCompletedJob(state);
@@ -173,6 +178,7 @@ export function composeDiscoveryData(state,{analysis={},generatedAt=new Date()}=
   phaseNames:row(px.phaseNames)||Object.fromEntries(phases.map(p=>{const m=text(p.Fase).match(/^(F\d)\s*(.*)$/);return m?[m[1],m[2]||m[1]]:null;}).filter(Boolean)),
   verify:{ran:false,items:[],result:'Pendiente: corre sobre el expediente de la historia (carril Descubrimiento)',ok:false},
   links:null,board:null,v4Case:null,docVersions:null,
+  handoff:reportHandoff(state.id,reportId),
   next:{title:'Revisar y aprobar esta propuesta',items:[
    ...(azureUrl?[{href:azureUrl,text:`Work item #${azureId} en Azure DevOps`,tail:'— fuente del requerimiento.'}]:[]),
    {href:caseUrl,text:'Caso en Onboarding V4',tail:'— revisar las propuestas del ecosistema e «Incorporar» las aceptadas.'},
@@ -234,6 +240,7 @@ export function clientDiscoveryData(data,{createdAt,expiresAt}){
  d.cps=[];d.todo=[];
  d.verify={ran:false,items:[],result:'',ok:false};
  Object.assign(d,{board:null,next:null,v4Case:null,docVersions:null,links:null});
+ delete d.handoff;
  d.sources=list(d.sources).filter(s=>/^Azure #|^Adjunto /.test(text(s))).map(s=>text(s).replace(/^Azure #(\d+).*$/,'Requerimiento #$1'));
  d.texts={...d.texts,regenNote:'',genNote:'versión para el cliente · contenido «Propuesto IA» sin aprobar',verifyNote:''};
  d.client={createdAt,expiresAt};

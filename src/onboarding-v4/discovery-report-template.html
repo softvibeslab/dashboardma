@@ -445,6 +445,19 @@ for (const [k, label, count] of TABS) {
     CLIENT ? null : tile('Horas planeadas', hoursTotal ? hoursTotal.toLocaleString('es') + ' h' : '0 h', null, withHours.length + ' de ' + leaves.length + ' subtareas con horas (manual)')
   ));
 
+  // Only newly published internal versions carry a handoff. Navigation grants no case access.
+  const handoff = DATA.handoff;
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!CLIENT && handoff && typeof handoff.caseId === 'string' && typeof handoff.reportId === 'string'
+      && uuid.test(handoff.caseId) && uuid.test(handoff.reportId)
+      && handoff.caseUrl === `/dashboard/onboarding-v4/?guideReport=${handoff.reportId}#case/${handoff.caseId}/context`) {
+    p.append(el('section', { class: 'card', 'data-report-handoff': '', 'aria-labelledby': 'report-handoff-title' },
+      el('h2', { id: 'report-handoff-title', text: 'Continúa con tu agente' }),
+      el('p', { class: 'sub', text: 'Revisa las fuentes, incorpora lo elegido y sigue con el mismo expediente.' }),
+      el('a', { class: 'btn btn-primary', href: handoff.caseUrl, 'data-report-guide': '', text: 'Continuar con guía' }),
+      el('p', { class: 'sub small', text: 'El acceso al expediente y sus acciones depende de tus permisos.' })));
+  }
+
   // CP pipeline
   const steps = el('div', { class: 'steps' });
   for (const cp of DATA.cps) {

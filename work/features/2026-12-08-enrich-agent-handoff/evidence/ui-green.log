@@ -1,0 +1,14 @@
+✔ handoff controller preserves drafts, deduplicates, revalidates and ignores other cases (1111.857375ms)
+✔ handoff requires confirmed current publication for the same case (0.681875ms)
+✔ handoff report links stay in the known report routes (0.252375ms)
+✔ handoff uses operational requirements and permissions, not report proposal counts (2.022292ms)
+✔ handoff offers incorporation only for an existing proposal and an editor (0.308792ms)
+✔ handoff selects the current actionable proposal instead of an old applied result (0.478292ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1255.295416

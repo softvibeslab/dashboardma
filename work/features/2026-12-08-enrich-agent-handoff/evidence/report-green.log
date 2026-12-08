@@ -1,0 +1,14 @@
+✔ report handoff binds the admitted case UUID and exact report version (3.406042ms)
+✔ report handoff rejects malformed UUIDs and keeps embedded input escaped (0.819792ms)
+✔ client copy removes handoff identifiers and preserves existing redaction (0.699875ms)
+✔ new generation includes its version and leaves historical HTML and hash untouched (19.011209ms)
+✔ reading a published report with its report policy grants no case operations (9.9905ms)
+✔ only an internal valid report shows the escaped same-case guide CTA (657.334833ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 746.692666

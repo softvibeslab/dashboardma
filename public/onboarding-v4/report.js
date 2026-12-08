@@ -49,11 +49,11 @@ export function renderReportVersionHistory(data,{canEdit=false,selectedId=data.l
 }
 
 /** request accepts /api/cases/... and a JSON object body; caller supplies the authenticated transport. */
-export async function mountReportVersions(host,{caseId,request,canEdit=false,onChanged=()=>{},onError=()=>{}}){
- const base=`/api/cases/${encodeURIComponent(caseId)}`;let data={reports:[],latestPublishedId:null},selected=null,timer=null,destroyed=false,busy=false,pendingId=null;
+export async function mountReportVersions(host,{caseId,request,canEdit=false,onChanged=()=>{},onPublished=()=>{},onError=()=>{}}){
+ const base=`/api/cases/${encodeURIComponent(caseId)}`;let data={reports:[],latestPublishedId:null},selected=null,timer=null,destroyed=false,busy=false,pendingId=null,notifiedId=null;
  const show=()=>{if(!destroyed)host.innerHTML=renderReportVersionHistory(data,{canEdit,selectedId:selected||data.latestPublishedId});};
  const message=text=>{const target=host.querySelector('[data-report-history-message]');if(target)target.textContent=text;};
- const refresh=async()=>{if(destroyed)return;data=await request(base+'/discovery-reports');if(!data.reports.some(r=>r.id===selected))selected=data.latestPublishedId;show();clearTimeout(timer);if(data.reports.some(r=>r.status==='running'))timer=setTimeout(()=>refresh().catch(e=>{message(e.message);onError(e);}),1500);};
+ const refresh=async()=>{if(destroyed)return;data=await request(base+'/discovery-reports');if(destroyed)return;const latest=data.reports[0];if(latest?.status==='published'&&latest.id!==notifiedId){notifiedId=latest.id;onPublished(latest);}if(!data.reports.some(r=>r.id===selected))selected=data.latestPublishedId;show();clearTimeout(timer);if(data.reports.some(r=>r.status==='running'))timer=setTimeout(()=>refresh().catch(e=>{message(e.message);onError(e);}),1500);};
  const change=event=>{if(event.target.matches('[data-report-version]')){selected=event.target.value;show();}};
  const click=event=>{if(!event.target.closest('[data-report-history-generate]'))return;event.preventDefault();event.stopPropagation();if(busy)return;busy=true;pendingId||=crypto.randomUUID();const button=host.querySelector('[data-report-history-generate]');if(button)button.disabled=true;void(async()=>{try{await request(base+'/discovery-report',{method:'POST',body:{clientRequestId:pendingId}});pendingId=null;await refresh();await onChanged();}catch(error){message(error.message||'No se pudo generar el reporte.');onError(error);if(button?.isConnected)button.disabled=false;}finally{busy=false;}})();};
  host.addEventListener('change',change);host.addEventListener('click',click);

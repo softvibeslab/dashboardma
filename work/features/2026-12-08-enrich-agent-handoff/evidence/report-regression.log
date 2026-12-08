@@ -1,0 +1,30 @@
+✔ published_discovery_page_renders_all_tabs_in_a_real_browser (659.405042ms)
+✔ client_page_renders_five_tabs_without_people_or_hours (505.508083ms)
+✔ internal_page_turns_on_assignment_board_when_published_with_board (493.46ms)
+✔ discovery_report_generates_publishes_and_records_visible_stages (112.334541ms)
+✔ discovery_report_publishes_with_pending_summary_when_hermes_down (76.995208ms)
+✔ discovery_data_composes_every_field_the_template_needs (0.719625ms)
+✔ report_requires_editor_and_supports_discovery_without_azure (8.715667ms)
+✔ published_report_is_served_behind_session_with_exact_ids (34.552917ms)
+✔ http_flow_starts_report_shows_progress_and_auto_runs_after_enrichment (57.504166ms)
+✔ auto_publishes_once_after_azure_enrichment_when_toggle_is_on (84.500708ms)
+✔ enrich_config_accepts_discovery_report_toggle_with_safe_default (2.178667ms)
+✔ published_report_writes_case_board_manifest_and_enables_board (74.3225ms)
+✔ share_link_serves_frozen_client_copy_without_internal_data (49.066166ms)
+✔ expired_revoked_or_tampered_share_returns_generic_page (33.788959ms)
+✔ sharing_requires_allowlist_session_and_published_report (67.202958ms)
+✔ share_route_is_rate_limited_per_ip (10.167ms)
+✔ discovery report without Azure publishes immutable case versions (26.891584ms)
+✔ report API and HTML enforce per-case access and replay actor binding (9.039333ms)
+✔ report body and summary use one admitted snapshot (9.186083ms)
+✔ numeric aliases pin their original Azure tuple across organizations (18.75025ms)
+✔ published files never survive deleted-case access and reject path traversal (8.087042ms)
+✔ auto report never substitutes an unrelated editor (2.268958ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2533.676375

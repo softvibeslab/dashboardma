@@ -1,0 +1,42 @@
+✔ handoff requires confirmed current publication for the same case (0.644958ms)
+✔ handoff report links stay in the known report routes (0.205166ms)
+✔ handoff uses operational requirements and permissions, not report proposal counts (1.303875ms)
+✔ handoff offers incorporation only for an existing proposal and an editor (0.199875ms)
+✖ handoff selects the current actionable proposal instead of an old applied result (1.669209ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.193167
+
+✖ failing tests:
+
+test at test/v4-enrich-handoff-unit.test.js:51:1
+✖ handoff selects the current actionable proposal instead of an old applied result (1.669209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + null
+  - {
+  -   canIncorporate: true,
+  -   id: 'new-documentary',
+  -   kind: 'documentary'
+  - }
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-enrich-handoff/test/v4-enrich-handoff-unit.test.js:55:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: { kind: 'documentary', id: 'new-documentary', canIncorporate: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

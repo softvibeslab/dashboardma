@@ -94,11 +94,11 @@ export function createGuide({request,openCase,openAreas,createCase,getActor=()=>
  document.addEventListener('submit',event=>{if(!event.target.matches('[data-guide-form]'))return;event.preventDefault();const input=event.target.querySelector('[data-guide-input]');const text=input.value;input.value='';void submit(text);});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel().hidden&&panel().contains(document.activeElement)&&!document.querySelector('dialog[open]')){close();document.querySelector('[data-guide-open]')?.focus();}});
  /** Se abre al iniciar sesión salvo que la persona la haya ocultado en esta sesión del navegador. */
- const start=async()=>{
+ const start=async({autoOpen=true}={})=>{
   mountButton();
   let hidden=false;try{hidden=sessionStorage.getItem(HIDDEN_KEY)==='1';}catch{}
-  if(hidden){try{state=await request('/guide/state');setCount();}catch{}return;}
+  if(hidden||!autoOpen){try{state=await request('/guide/state');setCount();}catch{}return;}
   await open();
  };
- return {start,open,refresh:load};
+ return {start,open,close,refresh:load};
 }

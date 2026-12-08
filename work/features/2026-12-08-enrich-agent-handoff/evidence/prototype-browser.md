@@ -1,0 +1,4 @@
+Script ran on page and returned:
+```json
+{"viewport":{"width":390,"height":844},"results":[{"name":"Generating: guide hidden","pass":true},{"name":"Published: welcome visible","pass":true},{"name":"Close: reopen available","pass":true},{"name":"Reopen: guide restored","pass":true},{"name":"Contextual draft is not sent","pass":true},{"name":"Draft survives close and reopen","pass":true},{"name":"Explicit incorporation: no repeated action","pass":true},{"name":"Incorporation does not approve","pass":true},{"name":"Failure: no success guide","pass":true},{"name":"Stale: no current-result guide","pass":true},{"name":"Read only: no incorporation","pass":true},{"name":"No tasks for role: consult only","pass":true},{"name":"Mobile no horizontal overflow","pass":true},{"name":"No remote resources","pass":true}]}
+```

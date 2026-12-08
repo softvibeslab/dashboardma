@@ -145,7 +145,7 @@ export class DiscoveryReportService{
     await this.#update(caseId,reportId,e=>this.#stage(e,'redactar',drafted?{status:'completed',finishedAt:now(),...(failures.length?{reason:'partial:'+failures.join(',')}:{})}:{status:'skipped',reason:'draft-failed',finishedAt:now()}));
    }else await this.#update(caseId,reportId,e=>this.#stage(e,'redactar',{status:'skipped',reason:'profile-unavailable',finishedAt:now()}));
    // renderizar: plantilla interactiva (paridad enrich/sfa) con el DATA del caso + análisis.
-   const data=composeDiscoveryData(captured,{analysis});
+   const data=composeDiscoveryData(captured,{analysis,reportId});
    const azureId=azureSource(captured)?.snapshot?.root?.id||null;
    // Tablero de responsables del reporte (feature 2026-12-04, REQ-01): manifiesto sin personas.
    // El tablero `azure-<id>` solo es de este caso si también le pertenece el alias numérico (misma

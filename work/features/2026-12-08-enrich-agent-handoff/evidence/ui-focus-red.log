@@ -1,0 +1,34 @@
+✖ handoff controller preserves drafts, deduplicates, revalidates and ignores other cases (1019.254917ms)
+✔ handoff requires confirmed current publication for the same case (0.645542ms)
+✔ handoff report links stay in the known report routes (0.222042ms)
+✔ handoff uses operational requirements and permissions, not report proposal counts (1.415292ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1148.2735
+
+✖ failing tests:
+
+test at test/v4-enrich-handoff-controller.test.js:14:1
+✖ handoff controller preserves drafts, deduplicates, revalidates and ignores other cases (1019.254917ms)
+  AssertionError [ERR_ASSERTION]: polling preserves the focused heading for Escape
+  + actual - expected
+
+  + ''
+  - 'enrich-handoff-title'
+
+      at TestContext.<anonymous> (file:///Users/rogergv/Documents/SoftvibesLab/dashboardma/.runtime/v4-enrich-handoff/test/v4-enrich-handoff-controller.test.js:90:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'enrich-handoff-title',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
