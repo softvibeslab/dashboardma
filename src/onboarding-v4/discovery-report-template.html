@@ -199,7 +199,12 @@ footer code { font-size: 11px; }
   body[data-print="doc"] #p-documento { display: block !important; }
   body[data-print="doc"], body[data-print="doc"] .viz-root, body[data-print="doc"] .wrap, body[data-print="doc"] #p-documento { background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
 }
-@media print { .viz-root, .brandbar, .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; } nav.tabs, .filters, #themeBtn { display: none; } section.panel[hidden] { display: block !important; } .tscroll { max-height: none; } }
+@media print { .viz-root, .brandbar, .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; } nav.tabs, .filters, #themeBtn, .enrich-ask, .enrich-chat { display: none; } section.panel[hidden] { display: block !important; } .tscroll { max-height: none; } }
+.enrich-ask { position: fixed; right: 20px; bottom: 20px; z-index: 30; background: var(--navy); color: #fff; border: 0; border-radius: 999px; padding: 12px 16px; font: inherit; cursor: pointer; }
+.enrich-chat { position: fixed; right: 20px; bottom: 72px; z-index: 30; width: min(360px, calc(100vw - 32px)); max-height: 50vh; overflow: auto; background: #fff; color: #162e50; border: 1px solid var(--grid); border-radius: 12px; padding: 12px; }
+[data-theme="dark"] .enrich-chat { background: #142033; color: #e8eef8; }
+.enrich-chat form { display: flex; gap: 8px; margin-top: 8px; }
+.enrich-chat input { flex: 1; }
 </style>
 </head>
 <body>
@@ -230,16 +235,28 @@ footer code { font-size: 11px; }
   <section class="panel" id="p-tareas" role="tabpanel" hidden></section>
   <section class="panel" id="p-calidad" role="tabpanel" hidden></section>
   <section class="panel" id="p-fases" role="tabpanel" hidden></section>
+  <section class="panel" id="p-estimacion" role="tabpanel" hidden></section>
   <section class="panel" id="p-reglas" role="tabpanel" hidden></section>
   <section class="panel" id="p-documento" role="tabpanel" hidden></section>
 
   <footer id="foot"></footer>
 </div>
 <div id="tip" role="tooltip"></div>
+<button type="button" class="enrich-ask" id="enrichAsk" hidden>Preguntar el enrich</button>
+<aside class="enrich-chat" id="enrichChat" hidden aria-label="Chat de este informe">
+  <h2>Este informe</h2>
+  <p class="sub">Responde con las secciones de esta página. No llama a Hermes.</p>
+  <div data-enrich-log></div>
+  <form data-enrich-form>
+    <label>Pregunta<input name="q" maxlength="500" autocomplete="off"></label>
+    <button type="submit">Enviar</button>
+  </form>
+</aside>
 </div>
 
 <script>
 const DATA = /*__DATA__*/null;
+const routeEnrichQuestion = /*__ENRICH_ROUTE__*/;
 /* Copia para el cliente (ADR-013): sin pestañas internas, personas, horas ni tablero. */
 const CLIENT = DATA.client || null;
 
@@ -415,10 +432,11 @@ const TABS = [
   ['tareas', TX.tabTareas || 'Tareas (Fase 6)', leaves.length],
   ['calidad', 'Criterios y pruebas', S.ac.length],
   ['fases', 'Fases', DATA.phases.length],
+  ['estimacion', 'Estimación', null],
   ['reglas', 'Reglas, roles y riesgos', S.rules.length],
   ['documento', 'Documento de requerimientos', null],
 ];
-if (CLIENT) for (const k of ['bloqueantes', 'reglas']) TABS.splice(TABS.findIndex(t => t[0] === k), 1);
+if (CLIENT) for (const k of ['bloqueantes', 'reglas', 'estimacion']) TABS.splice(TABS.findIndex(t => t[0] === k), 1);
 const tabsEl = document.getElementById('tabs');
 function selectTab(id) {
   for (const [k] of TABS) {
@@ -1000,6 +1018,24 @@ for (const [k, label, count] of TABS) {
       S.revisions.map(r => [r['Version'], r['Fecha'], '—', [r['Cambio'], r['Motivo']].filter(Boolean).join(': ')]))));
 })();
 
+/* ---------- ESTIMACIÓN (propuesta; sin calendario) ---------- */
+(function () {
+  const p = document.getElementById('p-estimacion');
+  const E = DATA.estimate;
+  if (!p || !E) return;
+  const line = (title, text) => el('section', { class: 'card' }, el('h2', { text: title }), el('p', { text: text || '' }));
+  p.append(
+    el('p', { class: 'sub', text: 'Cifras «Propuesto IA». No son cotización hasta el visto bueno de desarrollo y la confirmación de los factores.' }),
+    line('Estimación PERT', E.talk ? E.talk.hours : 'La versión del cliente no incluye horas.'),
+    line('Factores', E.factors && E.factors.note),
+    line('Ruta crítica', E.criticalPath && E.criticalPath.note),
+    line('Capacidad y semanas', E.capacity && E.capacity.note),
+    line('Entrega al cliente', E.delivery && E.delivery.note),
+    line('Matriz de pruebas', E.matrix && E.matrix.note),
+    line('Validación de desarrollo', E.validation && E.validation.note)
+  );
+})();
+
 /* ---------- footer, theme, initial tab ---------- */
 document.getElementById('foot').append(
   el('div', { class: 'by', text: 'MobilityApps · Reporte de descubrimiento · iamobilityappsinc.com' }),
@@ -1014,11 +1050,26 @@ document.getElementById('themeBtn').addEventListener('click', () => {
 const start = location.hash.slice(1);
 // ?print=doc: modo impresión del documento (lo usa build.py para generar su PDF).
 if (new URLSearchParams(location.search).get('print') === 'doc') document.body.dataset.print = 'doc';
+const enrichAsk = document.getElementById('enrichAsk');
+const enrichChat = document.getElementById('enrichChat');
 if (CLIENT) {
-  for (const k of ['bloqueantes', 'reglas']) document.getElementById('p-' + k).remove();
+  for (const k of ['bloqueantes', 'reglas', 'estimacion']) document.getElementById('p-' + k).remove();
+  enrichAsk.remove();
+  enrichChat.remove();
   const until = new Date(CLIENT.expiresAt).toLocaleDateString('es-MX', { timeZone: 'UTC', day: '2-digit', month: '2-digit', year: 'numeric' });
   tabsEl.before(el('div', { class: 'callout info', 'data-client-banner': '', style: 'margin-top:16px',
     text: 'Versión para el cliente · válida hasta el ' + until + ' · contenido «Propuesto IA» pendiente de aprobación.' }));
+}
+if (!CLIENT && DATA.estimate && DATA.estimate.talk) {
+  enrichAsk.hidden = false;
+  enrichAsk.addEventListener('click', () => { enrichChat.hidden = !enrichChat.hidden; });
+  enrichChat.querySelector('[data-enrich-form]').addEventListener('submit', event => {
+    event.preventDefault();
+    const question = new FormData(event.target).get('q');
+    const reply = routeEnrichQuestion(DATA.estimate.talk, question);
+    enrichChat.querySelector('[data-enrich-log]').append(el('p', { text: String(question || '') }), el('p', { text: reply.text }));
+    event.target.reset();
+  });
 }
 selectTab(TABS.some(t => t[0] === start) ? start : 'resumen');
 BOARD.load();

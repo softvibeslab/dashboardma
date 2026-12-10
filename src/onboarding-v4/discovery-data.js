@@ -10,6 +10,7 @@
  */
 import path from 'node:path';
 import {readFileSync} from 'node:fs';
+import {buildDiscoveryEstimate,routeEnrichQuestion} from './discovery-estimate.js';
 
 const list=v=>Array.isArray(v)?v:[];
 const text=v=>typeof v==='string'?v:v==null?'':String(v);
@@ -51,7 +52,9 @@ export function analysisRequests(){
   {seccion:'fases',group:'plan',prompt:{seccion:'fases',task:common+' Fases propuestas (≤4) y planeación.',
    formato:{phases:[{Fase:'F0 Nombre',Contenido:'','REQ cubiertos':'',Salida:''}],phaseNames:{F0:'Nombre'},planning:[{Fase:'F0 Nombre','Horas totales (suma manual)':'','Fecha inicio':'Pendiente','Fecha fin':'Pendiente','Hito de salida':'','Aprobada por PO':'Pendiente'}],fase6Status:'Propuesta IA',gate:[{text:'',done:false}]}}},
   {seccion:'wbs',group:'plan',prompt:{seccion:'wbs',task:common+' Desglose de tareas (≤20 subtareas hoja; horas de desarrollo asistido por IA y harness, sin inflar esfuerzo manual) y pares TDD (≤8 pares).',
-   formato:{wbs:[{id:'1',task:'',area:'AN|BE|FE|QA|UX|DA|IN|SE|PM',phase:'F0',dep:'—',leaf:false,parent:false,hours:''},{id:'1.1',task:'subtarea',area:'AN',phase:'F0',dep:'—',leaf:true,parent:true,hours:'4'}],tdd:[{ID:'T01-test','AC / REQ':'AC-01',Tarea:''},{ID:'T01-impl','AC / REQ':'AC-01',Tarea:''}]}}}];
+   formato:{wbs:[{id:'1',task:'',area:'AN|BE|FE|QA|UX|DA|IN|SE|PM',phase:'F0',dep:'—',leaf:false,parent:false,hours:''},{id:'1.1',task:'subtarea',area:'AN',phase:'F0',dep:'—',leaf:true,parent:true,hours:'4'}],tdd:[{ID:'T01-test','AC / REQ':'AC-01',Tarea:''},{ID:'T01-impl','AC / REQ':'AC-01',Tarea:''}]}}},
+  {seccion:'estimacion',group:'plan',prompt:{seccion:'estimacion',task:common+' Estimación propuesta. Separa front y back. Solo O, M y P en horas. No calcules fechas ni semanas. Sin horas, deja null. Criticidad solo si el requerimiento la trae.',
+   formato:{stories:[{id:'HU-01',titulo:'',aprobado:'Sí|No',front:{o:null,m:null,p:null},back:{o:null,m:null,p:null}}],criticality:[{id:'ESC-01',nivel:'critico|alto|medio'}],steps:[{id:'back-1',hours:null,dependsOn:[]}]}}}];
 }
 
 /** Extrae el primer objeto JSON del texto de Hermes (tolerante a texto alrededor). */
@@ -175,6 +178,7 @@ export function composeDiscoveryData(state,{analysis={},generatedAt=new Date(),r
   phases,tdd:rows(px.tdd),
   fase6:{status:text(px.fase6Status)||(wbs.length?'Propuesta IA':'Pendiente de análisis'),planning,gate:rows(px.gate).length?rows(px.gate):defaultGate},
   wbs,areas:{...AREAS},
+  estimate:buildDiscoveryEstimate({storyId:azureId!=null?`HU ${azureId}`:'HU —',stories:rows(px.stories),criticality:rows(px.criticality),steps:rows(px.steps),phases}),
   phaseNames:row(px.phaseNames)||Object.fromEntries(phases.map(p=>{const m=text(p.Fase).match(/^(F\d)\s*(.*)$/);return m?[m[1],m[2]||m[1]]:null;}).filter(Boolean)),
   verify:{ran:false,items:[],result:'Pendiente: corre sobre el expediente de la historia (carril Descubrimiento)',ok:false},
   links:null,board:null,v4Case:null,docVersions:null,
@@ -241,6 +245,7 @@ export function clientDiscoveryData(data,{createdAt,expiresAt}){
  d.verify={ran:false,items:[],result:'',ok:false};
  Object.assign(d,{board:null,next:null,v4Case:null,docVersions:null,links:null});
  delete d.handoff;
+ d.estimate={label:'Propuesto IA',stories:[],approvedHours:null,factors:{note:'La versión del cliente no incluye horas.'},capacity:{status:'pendiente',weeks:[],note:'Calendario pendiente. No hay semanas calculadas.'},criticalPath:{status:'pendiente',steps:[],note:'La entrega al cliente es por fase, no por subtarea.'},matrix:{status:'pendiente',counts:{critico:0,alto:0,medio:0},unclassified:[],note:'Sin criticidad en la versión del cliente.'},delivery:{note:'La entrega al cliente es por fase, no por subtarea.'},validation:{vistoBueno:null,ajuste:null,estado:'Propuesto IA',note:'Pendiente de aprobación.'},talk:null};
  d.sources=list(d.sources).filter(s=>/^Azure #|^Adjunto /.test(text(s))).map(s=>text(s).replace(/^Azure #(\d+).*$/,'Requerimiento #$1'));
  d.texts={...d.texts,regenNote:'',genNote:'versión para el cliente · contenido «Propuesto IA» sin aprobar',verifyNote:''};
  d.client={createdAt,expiresAt};
@@ -282,7 +287,8 @@ export function renderDiscoveryPage(data){
   '__DOC_HEADER__':escapeCssString(data.doc.header),
   '__DOC_VERSION__':escapeCssString(data.story.revisions.at(-1)?.Version||'v1'),
   '/*__DATA__*/null':payload,
+  '/*__ENRICH_ROUTE__*/':routeEnrichQuestion.toString(),
  };
  const seen=new Set();
- return template().replace(/__TITLE__|__DOC_HEADER__|__DOC_VERSION__|\/\*__DATA__\*\/null/g,m=>{if(seen.has(m))return m;seen.add(m);return values[m];});
+ return template().replace(/__TITLE__|__DOC_HEADER__|__DOC_VERSION__|\/\*__DATA__\*\/null|\/\*__ENRICH_ROUTE__\*\//g,m=>{if(seen.has(m))return m;seen.add(m);return values[m];});
 }

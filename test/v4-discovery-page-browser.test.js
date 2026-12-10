@@ -41,12 +41,12 @@ test('published_discovery_page_renders_all_tabs_in_a_real_browser',{timeout:1200
   return result.value;
  };
  for(let i=0;i<200;i++){if(await evaluate('document.querySelectorAll(".tab").length'))break;await new Promise(r=>setTimeout(r,25));}
- assert.equal(await evaluate('document.querySelectorAll(".tab").length'),7,'7 pestañas como en enrich/sfa');
+ assert.equal(await evaluate('document.querySelectorAll(".tab").length'),8,'7 pestañas de enrich/sfa más Estimación');
  assert.ok((await evaluate('document.getElementById("hdrTitle").textContent')).includes('Exhibición de productos'),'título del requerimiento');
  // Resumen visible con el resumen ejecutivo del análisis.
  assert.ok((await evaluate('document.getElementById("p-resumen").textContent')).includes('Resumen ejecutivo sintético'),'resumen ejecutivo en la pestaña Resumen');
  // Cada pestaña renderiza contenido al activarse (sin excepciones del script).
- for(const tab of ['bloqueantes','tareas','calidad','fases','reglas','documento']){
+ for(const tab of ['bloqueantes','tareas','calidad','fases','estimacion','reglas','documento']){
   await evaluate(`document.getElementById('t-${tab}').click()`);
   const text=await evaluate(`document.getElementById('p-${tab}').textContent`);
   assert.ok(text.trim().length>40,'pestaña con contenido: '+tab);
@@ -54,6 +54,13 @@ test('published_discovery_page_renders_all_tabs_in_a_real_browser',{timeout:1200
  assert.ok((await evaluate('document.getElementById("p-calidad").textContent')).includes('ESC-01'),'escenarios en Criterios y pruebas');
  assert.ok((await evaluate('document.getElementById("p-tareas").textContent')).includes('Badge de exhibición en Home'),'WBS propuesto en Tareas');
  assert.ok((await evaluate('document.getElementById("p-documento").textContent')).includes('Especificación Funcional'),'documento de requerimientos');
+ assert.equal(await evaluate('document.getElementById("enrichAsk").hidden'),false,'botón flotante visible');
+ await evaluate(`document.getElementById('enrichAsk').click()`);
+ assert.equal(await evaluate('document.getElementById("enrichChat").hidden'),false,'el chat se abre');
+ await evaluate(`document.querySelector('[data-enrich-form] input').value='en que semana termina'; document.querySelector('[data-enrich-form]').requestSubmit()`);
+ const chat=await evaluate('document.querySelector("[data-enrich-log]").textContent');
+ assert.match(chat,/pendiente/i,'el chat no inventa calendario');
+ assert.doesNotMatch(chat,/20\\d\\d-\\d\\d-\\d\\d/);
  assert.deepEqual(exceptions,[],'sin excepciones de script en la página');
 });
 
@@ -85,7 +92,7 @@ test('client_page_renders_five_tabs_without_people_or_hours',{timeout:120000},as
  const client=clientDiscoveryData(data,{createdAt:'2026-12-04T10:00:00.000Z',expiresAt:'2026-12-18T10:00:00.000Z'});
  const {evaluate,exceptions}=await openPage(t,renderDiscoveryPage(client));
  assert.deepEqual(await evaluate('[...document.querySelectorAll(".tab")].map(x=>x.id)'),['t-resumen','t-tareas','t-calidad','t-fases','t-documento'],'5 pestañas para el cliente');
- for(const id of ['p-bloqueantes','p-reglas'])assert.equal(await evaluate(`document.getElementById('${id}')`),null,'panel interno eliminado: '+id);
+ for(const id of ['p-bloqueantes','p-reglas','p-estimacion','enrichAsk'])assert.equal(await evaluate(`document.getElementById('${id}')`),null,'panel interno eliminado: '+id);
  const banner=await evaluate('document.querySelector("[data-client-banner]")?.textContent||""');
  assert.match(banner,/Versión para el cliente/);assert.match(banner,/18\/12\/2026|2026-12-18/);
  for(const tab of ['tareas','calidad','fases','documento']){await evaluate(`document.getElementById('t-${tab}').click()`);assert.ok((await evaluate(`document.getElementById('p-${tab}').textContent`)).trim().length>40,'contenido: '+tab);}
@@ -105,7 +112,7 @@ test('internal_page_turns_on_assignment_board_when_published_with_board',{timeou
  const data=composeDiscoveryData(caseWithAzure(),{analysis:{...syntheticAnalysis}});
  data.board={id:'azure-3675',api:'/dashboard/onboarding-v4/api/assignment-boards/azure-3675'};
  const {evaluate,exceptions}=await openPage(t,renderDiscoveryPage(data));
- assert.equal(await evaluate('document.querySelectorAll(".tab").length'),7);
+ assert.equal(await evaluate('document.querySelectorAll(".tab").length'),8);
  assert.equal(await evaluate('document.querySelector("[data-client-banner]")'),null,'sin banda de cliente en la página interna');
  await evaluate(`document.getElementById('t-tareas').click()`);
  // Desde file:// la API no responde: el tablero queda «No disponible» con «Reintentar», sin romper la página.
