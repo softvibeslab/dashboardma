@@ -21,7 +21,7 @@ import {QuestionService} from './question-service.js';
 import {TeamDirectory,teamDirectoryHash,areaProfile} from './team-directory.js';
 import {buildGuide,caseFacts,parseAzureInput,createRateLimiter} from './guide.js';
 import {ScopedAzureIntake} from './azure-intake.js';
-import {AzureConnections,sameAzureResource} from './azure-connections.js';
+import {AzureConnections,sameAzureResource,importOrganizationAllowed,canonicalOrganization} from './azure-connections.js';
 import {azureScope} from '../onboarding-v3/azure-links.js';
 import {AzureCredentials,AZURE_TOKEN_ORGANIZATIONS} from './azure-credentials.js';
 import {AttachmentService} from './attachments.js';
@@ -405,13 +405,36 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     }
     if(route==='/api/azure/connections'&&req.method==='GET'){
      editor(actor);const registry=azureConnections?azureConnections.list(actor):{registryRevision:0,legacyDefault:{connectionId:'legacy',project:azureScope.project},connections:[{id:'legacy',label:'Azure configurado',organization:'https://dev.azure.com/'+azureScope.organization,projects:[{project:azureScope.project,canRead:true,canWrite:false}]}]};
-     const connections=[];for(const c of registry.connections){const projects=[];for(const p of c.projects){try{await authorizeAzureTarget(actor,{organization:c.organization,project:p.project});projects.push(p);}catch(e){if(e.status!==403)throw e;}}if(projects.length)connections.push({...c,projects});}
+     const connections=[];for(const c of registry.connections){if(!importOrganizationAllowed(c.organization))continue;const projects=[];for(const p of c.projects){try{await authorizeAzureTarget(actor,{organization:c.organization,project:p.project});projects.push(p);}catch(e){if(e.status!==403)throw e;}}if(projects.length)connections.push({...c,projects});}
      const legacyDefault=connections.some(c=>c.id===registry.legacyDefault?.connectionId&&c.projects.some(p=>p.project===registry.legacyDefault.project))?registry.legacyDefault:null;
      return send(res,200,{...registry,connections,legacyDefault});
     }
     if(route==='/api/guide/azure/lookup'&&req.method==='POST'){
      editor(actor);const input=await parseBody(req);fields(input,['input','connectionId','project']);
      if(!guideLimiter.allow(actor.id))fail(429,'rate-limited','Demasiadas búsquedas; espera un momento e intenta de nuevo.');
+     if(azureConnections&&input.connectionId&&input.project===undefined){
+      const listed=(azureConnections.list(actor).connections||[]).find(c=>c.id===input.connectionId);
+      if(!listed)fail(403,'azure-target-forbidden','Esa organización no está habilitada para importar.');
+      const projects=[];for(const p of listed.projects){try{await authorizeAzureTarget(actor,{organization:listed.organization,project:p.project});projects.push(p.project);}catch(e){if(e.status!==403)throw e;}}
+      if(!projects.length)fail(403,'azure-target-forbidden','No tienes proyectos de lectura en esa organización.');
+      const link=typeof input.input==='string'&&/^https?:\/\//i.test(input.input.trim());
+      if(link){
+       let project;try{const parts=new URL(input.input.trim()).pathname.split('/').filter(Boolean).map(decodeURIComponent);project=projects.find(p=>p.toLowerCase()===String(parts[1]||'').toLowerCase());}catch{project=undefined;}
+       if(!project)fail(422,'foreign-link','Ese link no pertenece a la organización seleccionada.');
+       const target=azureConnections.resolve(actor,{connectionId:input.connectionId,project,input:input.input});
+       const result=await azureSearch(actor,target,String(target.workItemId));
+       const all=await store.list();const visible=[];for(const c of all){try{await authorizeAzure(c,actor);visible.push(c);}catch{}}
+       const existing=id=>visible.find(c=>c.sourceSnapshots?.some(s=>sameAzureResource(s.snapshot,{...target,workItemId:id})))?.id||null;
+       return send(res,200,{kind:'link',items:(result.items||[]).map(item=>({id:item.id,title:String(item.title||''),project:item.project,target:item.target,importAllowed:item.importAllowed!==false,existingCaseId:existing(item.id)}))});
+      }
+      const parsed=parseAzureInput(input.input,{organization:canonicalOrganization(listed.organization)?.split('/').at(-1)||'',project:projects[0]});
+      if(parsed.kind==='invalid')fail(400,'invalid-input','Escribe el número del ticket, su link de Azure o al menos 2 letras del título.');
+      if(parsed.kind==='foreign')fail(422,'foreign-link','Ese link no pertenece a la organización seleccionada.');
+      const result=await azureConnections.searchOrganization(actor,input.connectionId,parsed.kind==='title'?parsed.query:String(parsed.id),projects);
+      const all=await store.list();const visible=[];for(const c of all){try{await authorizeAzure(c,actor);visible.push(c);}catch{}}
+      const existing=(id,project)=>visible.find(c=>c.sourceSnapshots?.some(s=>sameAzureResource(s.snapshot,{organization:listed.organization,project,workItemId:id})))?.id||null;
+      return send(res,200,{kind:parsed.kind,items:(result.items||[]).slice(0,10).map(item=>({id:item.id,title:String(item.title||''),project:item.project,target:item.target,importAllowed:item.importAllowed!==false,existingCaseId:existing(item.id,item.project)}))});
+     }
      const target=azureTarget(actor,input);
      const parsed=target.workItemId?{kind:'link',id:target.workItemId}:parseAzureInput(input.input,{organization:target.organization.split('/').at(-1),project:target.project});
      if(parsed.kind==='invalid')fail(400,'invalid-input','Escribe el número del ticket, su link de Azure o al menos 2 letras del título.');
@@ -426,7 +449,16 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     }
     if(route==='/api/azure/search'&&req.method==='GET'){
      editor(actor);if([...url.searchParams.keys()].some(k=>!['q','connectionId','project'].includes(k)||url.searchParams.getAll(k).length!==1)||url.searchParams.getAll('q').length!==1)fail(400,'query','Busca por ID o título.');
-     if(!azureConnections&&!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está configurada.');const target=azureTarget(actor,Object.fromEntries([...url.searchParams].filter(([k])=>k!=='q')));return send(res,200,await azureSearch(actor,target,url.searchParams.get('q')));
+     if(!azureConnections&&!(await services.available()).azure)fail(503,'azure-disabled','La lectura de Azure no está configurada.');
+     const params=Object.fromEntries([...url.searchParams].filter(([k])=>k!=='q'));
+     if(azureConnections&&params.connectionId&&params.project===undefined){
+      const listed=(azureConnections.list(actor).connections||[]).find(c=>c.id===params.connectionId);
+      if(!listed)fail(403,'azure-target-forbidden','Esa organización no está habilitada para importar.');
+      const projects=[];for(const p of listed.projects){try{await authorizeAzureTarget(actor,{organization:listed.organization,project:p.project});projects.push(p.project);}catch(e){if(e.status!==403)throw e;}}
+      if(!projects.length)fail(403,'azure-target-forbidden','No tienes proyectos de lectura en esa organización.');
+      return send(res,200,await azureConnections.searchOrganization(actor,params.connectionId,url.searchParams.get('q'),projects));
+     }
+     const target=azureTarget(actor,params);return send(res,200,await azureSearch(actor,target,url.searchParams.get('q')));
     }
     if(route==='/api/cases/import-azure'&&req.method==='POST'){
      editor(actor);const input=await parseBody(req);fields(input,['clientRequestId','workItemId','connectionId','project']);requestId(input.clientRequestId);if(!Number.isSafeInteger(input.workItemId)||input.workItemId<=0)fail(400,'work-item','ID Azure inválido.');

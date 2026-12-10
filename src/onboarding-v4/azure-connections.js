@@ -1,5 +1,7 @@
 import {fail} from './model.js';
 const same=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
+const IMPORT_ORGANIZATIONS=new Set(['https://dev.azure.com/mobileappsamerica','https://dev.azure.com/mobilityappsinc']);
+export const importOrganizationAllowed=value=>IMPORT_ORGANIZATIONS.has(canonicalOrganization(value)||'');
 export function canonicalOrganization(value){
  try{const u=new URL(value);if(u.protocol!=='https:'||u.hostname!=='dev.azure.com'||u.port||u.username||u.password||u.search||u.hash||!/^\/[a-zA-Z0-9_-]+\/?$/.test(u.pathname))return null;return `https://dev.azure.com/${u.pathname.split('/')[1].toLowerCase()}`;}catch{return null;}
 }
@@ -35,4 +37,14 @@ export class AzureConnections {
  connector(actor,target){const t=this.resolve(actor,target);if(target.organization&&!same(canonicalOrganization(target.organization),canonicalOrganization(t.organization)))fail(409,'azure-target-mismatch','La organización cambió.');const c=this.registry.connections.find(c=>c.id===t.connectionId),connector=this.connectorFactory?.(c,t.project);if(!connector?.configured?.())fail(503,'azure-disabled','La lectura de este destino Azure no está configurada.');return connector;}
  async read(actor,target){const t=this.resolve(actor,target),snapshot=await this.connector(actor,target).read(t.workItemId);if(!sameAzureResource(snapshot,t)||!azureSnapshotUrl(snapshot))fail(502,'azure-target-mismatch','Azure devolvió un recurso de otro destino.');return {...snapshot,root:{...snapshot.root,webUrl:azureSnapshotUrl(snapshot)}};}
  async search(actor,target,query){const t=this.resolve(actor,target),result=await this.connector(actor,target).search(query);if(!Array.isArray(result.items)||result.items.some(i=>!same(i.project,t.project)||!Number.isSafeInteger(i.id)||i.id<1))fail(502,'azure-target-mismatch','Azure devolvió resultados de otro destino.');return {...result,items:result.items.map(i=>({...i,target:{...t,workItemId:i.id},webUrl:`${t.organization}/${encodeURIComponent(t.project)}/_workitems/edit/${i.id}`}))};}
+ async searchOrganization(actor,connectionId,query,projects){
+  const c=this.registry.connections.find(x=>x.id===connectionId);
+  if(!c||!importOrganizationAllowed(c.organization))fail(403,'azure-target-forbidden','Esa organización no está habilitada para importar.');
+  if(!Array.isArray(projects)||!projects.length||projects.some(p=>!c.projects.some(row=>same(row.project,p)&&this.allowed(c,row,actor))))fail(403,'azure-target-forbidden','No tienes acceso a un proyecto de esa organización.');
+  const connector=this.connectorFactory?.(c,projects[0]);
+  if(!connector?.configured?.()||typeof connector.searchAcross!=='function')fail(503,'azure-disabled','La lectura de este destino Azure no está configurada.');
+  const result=await connector.searchAcross(query,projects);
+  if(!Array.isArray(result.items)||result.items.some(i=>!projects.some(p=>same(p,i.project))||!Number.isSafeInteger(i.id)||i.id<1))fail(502,'azure-target-mismatch','Azure devolvió resultados de otro destino.');
+  return {...result,items:result.items.map(i=>{const project=c.projects.find(p=>same(p.project,i.project)).project;const target={connectionId:c.id,organization:c.organization,project,workItemId:i.id};return {...i,project,target,webUrl:`${canonicalOrganization(c.organization)}/${encodeURIComponent(project)}/_workitems/edit/${i.id}`};})};
+ }
 }

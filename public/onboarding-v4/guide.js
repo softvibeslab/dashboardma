@@ -1,4 +1,4 @@
-import {targetSelector,targetSelection} from './azure-target-ui.js';
+import {organizationSelector,organizationSelection} from './azure-target-ui.js';
 // Guía «Tu siguiente paso» (historia work/stories/2026-12-02-onboarding-v4-guia-inicio.md).
 // Reglas deterministas del servidor (/api/guide/*); el modelo de IA no decide ni ejecuta.
 // Importar usa el endpoint existente /api/cases/import-azure con confirmación explícita.
@@ -37,14 +37,14 @@ export function createGuide({request,openCase,openAreas,createCase,getActor=()=>
    <div class="button-row guide-actions">${canAzure?'<button type="button" class="button small" data-guide="azure">Traer de Azure</button><button type="button" class="button small" data-guide="create">Crear requerimiento</button>':''}<button type="button" class="button small quiet" data-guide="hide">Ocultar por ahora</button></div>
    ${!canAzure&&state.idle?'<p class="callout warning">Para importar desde Azure necesitas permiso de edición. Pide apoyo a coordinación.</p>':''}
    ${canAzure&&(log.length||state.idle)?`<div class="guide-log" data-guide-log aria-live="polite">${log.map(m=>`<div class="guide-msg ${m.role}">${m.html}</div>`).join('')}${results.length?`<div class="guide-results">${results.map(ticketCard).join('')}</div>`:''}</div>
-   <form class="guide-form" data-guide-form>${targetSelector(connections,selected,'data-guide-target')}<label class="screen-reader" for="guide-input">Número o link del ticket</label><input id="guide-input" data-guide-input autocomplete="off" placeholder="Número o link del ticket, o «importar»" ${busy?'disabled':''}><button class="button small primary" ${busy?'disabled':''}>Enviar</button></form>`:''}`;
+   <form class="guide-form" data-guide-form>${organizationSelector(connections,selected,'data-guide-target')}<label class="screen-reader" for="guide-input">Número o link del ticket</label><input id="guide-input" data-guide-input autocomplete="off" placeholder="Número o link del ticket, o «importar»" ${busy?'disabled':''}><button class="button small primary" ${busy?'disabled':''}>Enviar</button></form>`:''}`;
  };
  const startAzure=()=>{if(!log.length)say('bot','¿Traemos un requerimiento de Azure? Escribe el <b>número del ticket</b> o pega su <b>link</b>.');render();panel().querySelector('[data-guide-input]')?.focus();};
  const load=async()=>{try{state=await request('/guide/state');}catch(err){state={suggestions:[],counts:{total:0},idle:true,canImport:false,error:err.message};}setCount();if(state.idle&&state.canImport&&!log.length)say('bot','¿Traemos un requerimiento de Azure? Escribe el <b>número del ticket</b> o pega su <b>link</b>.');render();};
  const open=async()=>{panel().hidden=false;try{connections=(await request('/azure/connections')).connections||[];}catch{}await load();};
  const close=()=>{panel().hidden=true;};
  const lookup=async text=>{
-  selected=targetSelection(panel().querySelector('[data-guide-target]')?.value);say('me',esc(text));results=[];busy=true;render();
+  selected=organizationSelection(panel().querySelector('[data-guide-target]')?.value);say('me',esc(text));results=[];busy=true;render();
   try{
    const found=await request('/guide/azure/lookup',{method:'POST',body:{input:text,...selected}});
    results=found.items||[];

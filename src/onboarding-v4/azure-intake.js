@@ -31,6 +31,28 @@ export class ScopedAzureIntake {
   const items=ids.map(id=>data.value.find(i=>i.id===id)).filter(Boolean).map(i=>({id:i.id,title:i.fields['System.Title'],type:i.fields['System.WorkItemType'],state:i.fields['System.State'],project:this.project,importAllowed:this.canImport(i.id)}));
   return {items,limit:20,mayHaveMore:found.workItems.length===20};
  }
+ async searchAcross(query,projects){
+  if(!Array.isArray(projects)||projects.length<1||projects.length>40||projects.some(p=>typeof p!=='string'||!p.trim()||/[\x00-\x1f/\\]/.test(p)))throw fail(400,'Destino Azure inválido.');
+  if(typeof query!=='string'||(query.trim().length<2&&!/^[1-9]\d*$/.test(query.trim()))||query.trim().length>120||/[\x00-\x1f\x7f]/.test(query))throw fail(400,'Busca por ID o título de 2 a 120 caracteres.');
+  if(!this.configured())throw fail(503,'Intake Azure no configurado.');
+  query=query.trim();const numeric=/^[1-9]\d*$/.test(query);
+  if(numeric&&!Number.isSafeInteger(Number(query)))throw fail(400,'ID Azure inválido.');
+  const names=[...new Set(projects)];
+  const list=names.map(p=>`'${p.replace(/'/g,"''")}'`).join(',');
+  const clause=numeric?`[System.Id] = ${Number(query)}`:`[System.Title] CONTAINS '${query.replace(/'/g,"''")}'`;
+  const url=new URL(`${this.organization}/_apis/wit/wiql?api-version=7.1`);url.searchParams.set('$top','20');
+  const found=await this.get(url,{query:`SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] IN (${list}) AND ${clause} ORDER BY [System.ChangedDate] DESC, [System.Id] DESC`});
+  if(!Array.isArray(found.workItems)||found.workItems.length>20||found.workItems.some(i=>!Number.isSafeInteger(i.id)||i.id<=0))throw fail(502,'Azure: resultados de búsqueda inválidos.');
+  const ids=[...new Set(found.workItems.map(i=>i.id))];
+  if(!ids.length)return {items:[],limit:20,mayHaveMore:false};
+  const fields=['System.Title','System.WorkItemType','System.State','System.TeamProject'];
+  const allowed=new Set(names);
+  const detail=new URL(`${this.organization}/_apis/wit/workitems?api-version=7.1`);detail.searchParams.set('ids',ids.join(','));detail.searchParams.set('fields',fields.join(','));
+  const data=await this.get(detail);
+  if(!Array.isArray(data.value)||data.value.length>20||data.value.some(i=>!ids.includes(i.id)||fields.some(f=>typeof i.fields?.[f]!=='string'||i.fields[f].length>1024)))throw fail(502,'Azure: metadatos de búsqueda inválidos.');
+  const items=ids.map(id=>data.value.find(i=>i.id===id&&allowed.has(i.fields['System.TeamProject']))).filter(Boolean).map(i=>({id:i.id,title:i.fields['System.Title'],type:i.fields['System.WorkItemType'],state:i.fields['System.State'],project:i.fields['System.TeamProject'],importAllowed:this.canImport(i.id)}));
+  return {items,limit:20,mayHaveMore:found.workItems.length===20};
+ }
  async get(url,{bytes=1024*1024,json=true,query}={}){
   let response;
   try{response=await this.fetcher(url,{method:query?'POST':'GET',...(query?{body:JSON.stringify({query})}:{}),headers:{...(query?{'content-type':'application/json'}:{}),authorization:`Basic ${Buffer.from(':'+this.token).toString('base64')}`,accept:json?'application/json':'application/octet-stream'},redirect:'error',signal:AbortSignal.timeout(12000)});}catch{throw fail(502,'Azure: conexión fallida o redirección rechazada.');}
