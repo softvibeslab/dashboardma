@@ -1,0 +1,485 @@
+# IA + Gestión + BA
+
+  Meeting started: 1 dic 2026, 12:06
+  Duration: 133 minutes
+  Participants: Carolina Franco Espinosa, Estrella Medina Solano, Rogelio Garcia
+
+  [View original transcript](https://app.tactiq.io/api/2/u/m/r/M2M4CWvn6k5lDtauTJ4F?o=txt)
+
+    
+
+  
+
+  
+
+  ## Transcript
+
+  00:00 Estrella Medina Solano: Hola, hola. hola.
+00:07 Rogelio Garcia: Hola, hola. Hola.
+00:09 Estrella Medina Solano: ¿Cómo te va? ¿Cómo te va?
+00:11 Rogelio Garcia: ¿Cómo? ¿Cómo estás? ¿Cómo estás?
+00:12 Estrella Medina Solano: Muriéndome de frío. Muriéndome de frío. Y creí que apenas va empezando. Y él cree que apenas va empezando. ¿Tú qué tal, cómo vas?
+00:22 Rogelio Garcia: Sí.
+00:25 Estrella Medina Solano: ¿Tú qué tal, cómo vas?
+00:25 Rogelio Garcia: Todo bien, igual un poquito como Mormado, Fíjate que ayer llovió como está lloviendo mucho. Todo bien, igual un poquito como mormado. Fíjate que ayer llovió, está lloviendo mucho. Y me empapé en la bici, me agarró y ya llegué a la casa y cuando el aire acondicionado, y eso como que me.
+00:36 Estrella Medina Solano: Uy, Uy. Uy. Uy, no, ajá, todo el lado.
+00:41 Rogelio Garcia: Y me empapé en la bici me agarró y ya llegué a la casa y con el aire acondicionado y eso como que me.
+00:42 Estrella Medina Solano: Oh, no, a todo el lado.
+00:44 Rogelio Garcia: Sí. Sí, pero todo bien tranquis. Sí, pero todo bien.
+00:48 Estrella Medina Solano: Qué bueno.
+00:49 Rogelio Garcia: Yes.
+00:49 Estrella Medina Solano: Qué bueno.
+00:49 Rogelio Garcia: Ayer, disculpe, no, no había visto que. Ayer, disculpe, no había visto que. Gabriela Reunión. ¿Está bien la reunión?
+00:55 Estrella Medina Solano: Ajá, esas las dejé como las que tienen con el con el equipo de Cuba.
+00:57 Rogelio Garcia: Yeah. O K perfecto.
+01:03 Estrella Medina Solano: Ajá, esas las dejé como las que tienen con el equipo de Cuba. Pero a. ¿Pero a ver, pero cómo ves? Las vamos dejando un día sí, un día no, un día sí, un día no.
+01:04 Rogelio Garcia: Okay, perfecto. No está perfecto. Fíjense que lo que va pasando, y así también empezó desde Android todos las áreas, así estuvo bien porque poco a poco, como que ya no vamos a necesitar las reuniones, pero sí como que como un tipo edil, así de que todo bien tiene algún una duda, problema o algo, y si no tiene nada, pues ya terminamos la reunión.
+01:09 Estrella Medina Solano: ¿Pero cómo ves? Las vamos dejando un día sí, un día no, un día sí, un día no. Sí. Yes, ma'am. Va, pues así las vamos dejando entonces.
+01:31 Rogelio Garcia: No está perfecto, fíjense que lo que va pasando y así también empezó desde Android a todos las áreas. Así estuvo bien porque poco a poco como que ya no vamos a necesitar las reuniones, pero sí como que como un tipo deli, así de que todo bien, tiene alguna duda, problema o algo y si no tiene nada, pues ya terminamos la reunión.
+01:32 Estrella Medina Solano: Va, pues así las vamos dejando entonces. Hoy ya se también ya se este salió caro. Hoy ya se también ya se este salió caro. Y Alejandro escribió, Ahorita que no, no se iba a poder conectar y lo que queríamos ver era sobre el formato que que te. Y Alejandro escribió ahorita que no se iba a poder conectar y lo que queríamos ver era sobre el formato que. Y te. Y te envié, no me acuerdo. Qué día para ver si lo habías podido adaptar a la herramienta. Que te envié, no me acuerdo qué día para ver si lo habías podido adaptar a la herramienta.
+01:58 Rogelio Garcia: Yeah. Sí, y Fíjate que ellos se cuenta que no tanto es adaptarlo, ahorita lo te lo voy a enseñar, lo que les hice es básicamente, pues pues Víctor les enseñ. Sí, y fíjate que échese cuenta que no tanto es adaptarlo. Ahorita lo te lo voy a enseñar. Lo que les hice es básicamente, pues. El vector de ciencia y un paso a paso. ¿Pero tienen un agente, ustedes ahí y con esa gente le pueden pedir que les genere ese formato? Sí, me explico. El vector de ciencia y un paso a paso, pero.
+02:20 Estrella Medina Solano: Ah, perfecto, sí.
+02:22 Rogelio Garcia: Perfecto, les enseñé un paso a paso, pero tienen un agente ustedes ahí y con ese agente le pueden pedir que les genere ese formato. Sí, me explico.
+02:22 Estrella Medina Solano: perfecto, sí.
+02:24 Rogelio Garcia: Mm. A ver. A ver. Sí alcanzas a ver. Sí alcanzas a ver mi pantalla. Si alcanzas por mi pantalla.
+02:38 Estrella Medina Solano: Sí, ahora sí, ya cargó. Sí, ahora sí ya cargó.
+02:40 Rogelio Garcia: Su. Super todavía está como ahorita, haciendo un último deploy hay que dicho se me reinició la compu y.
+02:46 Estrella Medina Solano: Sí.
+02:48 Rogelio Garcia: Súper, todavía está como ahorita haciendo un último deploy. Ay, que de hecho se me reinició la compu. y. Espérame Espérame. Espérame, espérame. O K. O K todavía me faltan unos detallitos, pero ya más que nada con la gente. Si quieres te comparto la URL, esa es temporal.
+03:07 Estrella Medina Solano: O K. Okay.
+03:07 Rogelio Garcia: O K, todavía me faltan unos detallitos, pero ya más que nada con el agente. Si quieres te comparto la URL, eso es temporal. Pero me gustaría mucho que lo tuvieras para que a ver cómo te abre. Pero me gustaría mucho que lo tuvieras para que a ver cómo te abre.
+03:15 Estrella Medina Solano: A ver.
+03:17 Rogelio Garcia: Aquí has de cuenta que todo tiene el login, pero es con el mismo login de Azure. Aquí haz de cuenta que todo tiene el login, pero es con el mismo login de Azure.
+03:24 Estrella Medina Solano: O K voy a ir, lo estoy abriendo. O K, voy, me estoy abriendo. Y. Y me saca mi cuenta.
+03:28 Rogelio Garcia: It.
+03:30 Estrella Medina Solano: Y me saco mi cuenta. Súper, ya veo esto que a ver. Súper, ya veo esto que a ver. ¿Dice de la idea la cuerda funcionarias encontradas, quieres que te comparta?
+03:39 Rogelio Garcia: Yeah.
+03:43 Estrella Medina Solano: Dice de la idea del acuerdo, funcionalidades encontradas. ¿Quieres que te comparta?
+03:43 Rogelio Garcia: O si quieres, te comparto y me dices, si.
+03:43 Estrella Medina Solano: Mira se. Mira, ese te.
+03:44 Rogelio Garcia: O si quieres, te comparto y me dices, si ves lo mismo.
+03:45 Estrella Medina Solano: Mira, eso es lo que yo veo. Ah, dale, Dale, Dale, te sigo.
+03:45 Rogelio Garcia: Oh, si quieres de compartir, me dice si ves lo mismo. Sí, perfecto, súper. Fíjate que Álvaro se quiso conectar y no lo dejó.
+03:49 Estrella Medina Solano: Mira, esto es lo que yo veo, dale, te sigo. Aquí se quiso conectar a esta sesión.
+03:54 Rogelio Garcia: Sí, perfecto, súper, fíjate que Álvaro se quiso conectar y no lo dejó.
+03:56 Estrella Medina Solano: Aquí se quiso conectar esta sesión.
+03:57 Rogelio Garcia: No a esta parte de.
+03:58 Estrella Medina Solano: Ah, Ay, qué raro.
+03:59 Rogelio Garcia: No a esta parte de. Yo creo que como tiene permisos diferentes o no sé.
+04:01 Estrella Medina Solano: Ay, qué raro.
+04:03 Rogelio Garcia: Yo creo que como tiene permisos diferentes o no sé. Pero mira, básicamente ese es como la el primer, como acercamiento que aquí vas a como poder encontrar la parte de Azure por ID, por títulos o como tú quieras, no sé si quieres, buscamos uno.
+04:04 Estrella Medina Solano: Ay, qué chistoso. Qué chistoso. Mhm. Dame un segundito que traigo, unos pendientes que no me ha regresado, Mauricio espérame.
+04:20 Rogelio Garcia: Pero mira, básicamente ese es como la el primer como acercamiento que aquí vas a como poder encontrar la parte de Azure por ID, por títulos o como tú quieras. No sé si quieres buscamos uno.
+04:26 Estrella Medina Solano: Dame un segundito que traigo unos pendientes que no me ha regresado Mauricio, espérame. Justo ayer lo andaba yo correteando de Marisa regrésame comentarios 3567. Justo ayer lo andaba yo correteando de María, regrésame comentarios 3567.
+04:41 Rogelio Garcia: No sé, bueno, lo pones buscar y. No sé, bueno, lo pones a buscar y. Dice que no. Dice que no. Ah, no, pero descarízate.
+04:53 Estrella Medina Solano: A ver, voy a déjame ver. O sea, este tiene una distinción.
+04:54 Rogelio Garcia: Bueno, pero. Ah, perdón, me equivoqué 35.
+05:00 Estrella Medina Solano: A ver, voy, déjame ver, o sea, este tiene una distinción.
+05:00 Rogelio Garcia: Ah, perdón, me equivoqué. 35. 37.
+05:02 Estrella Medina Solano: Se siente.
+05:02 Rogelio Garcia: 37
+05:03 Estrella Medina Solano: Distingue historias de usuario features tareas o trae cualquier ID.
+05:11 Rogelio Garcia: En cualquier ahí, exacto.
+05:11 Estrella Medina Solano: Distingue historias de usuarios, features, tareas o trae cualquier ID. Súper súper.
+05:12 Rogelio Garcia: ¿En cual que hay santos?
+05:13 Estrella Medina Solano: Súper, súper, súper a ver.
+05:14 Rogelio Garcia: ¿Entonces es 3567, verdad?
+05:15 Estrella Medina Solano: Súper, súper, súper, a ver.
+05:17 Rogelio Garcia: ¿Entonces es 3567, verdad?
+05:17 Estrella Medina Solano: Sí.
+05:20 Rogelio Garcia: Mira, aquí ya le di buscar y ya me lo encontró. Mira, aquí ya le di buscar y ya me lo encontró.
+05:24 Estrella Medina Solano: Ahora ahí, antes de que le des importar, es que yo tengo un documento en Word lo que hab.
+05:25 Rogelio Garcia: This.
+05:33 Estrella Medina Solano: Ahora ahí, antes de que le des importar, es que yo tengo un documento en Word. Que habíamos comentado ya en alguna ocasión, necesito pasarlo a otro formato porque creo creo que te entendí que no leía la URL del fairpoint. Lo que habíamos comentado ya en alguna ocasión, necesito pasarlo a otro formato porque creo que te entendí que no leía la URL del Sharepoint.
+05:48 Rogelio Garcia: A lo. A lo mejor sí, no, no, no por sharepoint, pero sí en la historia de usuario. A lo mejor sí, no por SharePoint, pero sí en la historia del usuario. Entonces, Nacho, aquí por ejemplo en el caso.
+05:55 Estrella Medina Solano: Sí.
+05:57 Rogelio Garcia: Aquí, por ejemplo, en el caso. Y. El que hay 2 formas, mire, te le explico, ahora sí que lo dejé para los 2, pero el el el viene a hacer. Sería aquí en el, por ejemplo, en el aquí.
+06:07 Estrella Medina Solano: Yes.
+06:13 Rogelio Garcia: Es que hay 2 formas, mira, te lo explico, ahora sí que lo dejé para los 2, pero el bien hacer sería aquí en el, por ejemplo, en el.
+06:13 Estrella Medina Solano: En la descripción no. Ajá en el adjunto.
+06:13 Rogelio Garcia: Aquí. Una descripción que a mí que le pongas en la táchua ajá. Casi que le pongas.
+06:18 Estrella Medina Solano: En la descripción, no, ajá, en el adjunto.
+06:18 Rogelio Garcia: Mhm.
+06:21 Estrella Medina Solano: Eso.
+06:23 Rogelio Garcia: Decho. Todas las que ha hecho Mauricio, si te das cuenta, todo lo pone aquí. Todas las que he hecho Mauricio, si te das cuenta, todo lo pone aquí.
+06:30 Estrella Medina Solano: Deja que te cuento. Deja, te te cuento. Por qué no lo ponemos ahí, ves que te decía que hay un ir y venir de. ¿Por qué no lo ponemos ahí? Ves que te decía que hay un ir y venir de. Estoy. Estoy pensando, Eh, discúlpame que me quedé trabada, pero te cuento, te cuento cómo, cómo suceden las cosas este actualmente, pues cerramos la la historia de usuario con un alcance final, me lo firman, pero pues por supuesto hay cambios y los cambios yo los voy documentando y posteriormente, sobre el mismo Word.
+07:06 Estrella Medina Solano: Estoy pensando, discúlpame que me quedé trabada, pero te cuento, te cuento cómo suceden las cosas. este Actualmente, pues cerramos la historia de usuario con un alcance final. Me lo firman, pero , pues por supuesto, hay cambios y los cambios yo los voy documentando. ¿Y, posteriormente, sobre el mismo Word porque como es colaborativa, pues a yo le voy poniendo mi control de de versiones, cómo le haríamos? ¿O sea, yo debería de subir el Word versión uno, luego otro Word con versión 2 o cómo lo estaríamos extrayendo?
+07:20 Rogelio Garcia: It. Here.
+07:24 Estrella Medina Solano: Y posteriormente sobre el mismo Word, porque como es colaborativo, pues ahí yo le voy poniendo mi control de CAM de versiones. ¿Cómo le haríamos acá? O sea, yo debería de subir el Word versión uno, luego otro Word con versión 2 o. ¿Cómo lo estaríamos extrayendo? ¿Cómo lo estaríamos extrayendo?
+07:26 Rogelio Garcia: Qué buena pregunta. Aquí deberías de subir nada más la primera versión y la idea es de que la primera versión la tome como base de conocimiento y ya todo ese versionamiento o esas respuestas que tengas tanto de algún área o como de del cliente, la vas a manejar desde acá y ya que tenga como mejor hecho que tú ya hayas aprobado todo, también te va a tener como versiones. Va a subirla ya aquí en el azure, pero ya completada con todo.
+07:32 Estrella Medina Solano: Mhm. O K. Okay.
+07:52 Rogelio Garcia: Qué buena pregunta, aquí deberías de subir nada más la primera versión. La idea es de que la primera versión la tome como base de conocimiento y ya todo ese versionamiento o esas respuestas que tengas, tanto de algún área o como de del cliente, la vas a manejar desde acá y ya que tenga como mejor dicho que tú ya hayas aprobado todo, también te va a tener como versiones. Va a subirla ya aquí en el azure, pero ya completada con todo. Va a subirla ya aquí en el Asure, pero ya completada con todo.
+07:53 Estrella Medina Solano: O K, o K o K. Ok, ok, ok, bye.
+07:55 Rogelio Garcia: ¿Entonces, aquí, por ejemplo, Subes esa parte? Ese se viene a hacer, pero si por ejemplo no, ya aquí le damos en importar.
+08:01 Estrella Medina Solano: Qui. Quieres que lo adjunte porque ahorita no te va a leer nada, te digo que es una URL, déjame lo descargo así rapidito y lo cargo como debe ser nota Word ojete.
+08:02 Rogelio Garcia: Entonces aquí, por ejemplo, esa parte se viene a hacer, pero si por ejemplo no, ya aquí le damos en importar. O si quieres lo que te iba a decir. O si quieres lo que te iba a decir, probamos otro como otro escenario. En el caso de que no lo hicieran.
+08:16 Estrella Medina Solano: ¿Quieres que lo adjunte? Porque ahorita no te va a leer nada. Te digo que es una URL, déjame lo descargo así rapidito y lo cargo como debe ser. nota Word, ¿oparece?
+08:18 Rogelio Garcia: O si quieres lo que quieres decir, probamos otro como otro escenario en el caso de que no lo hicieran.
+08:19 Estrella Medina Solano: Como, o sea, a ver.
+08:19 Rogelio Garcia: Aquí también yo les les di la les di también como el chat ah no, para que puedan, también agregarlo aquí.
+08:23 Estrella Medina Solano: Como o sea, a ver. Ah, el enlace, genial. Sí, sí, sí, sí.
+08:27 Rogelio Garcia: Aquí también yo les di la les di también como el no para que puedan también agregarlo aquí. Entonces, yo aquí no sé si quiera a ver.
+08:31 Estrella Medina Solano: El enlace genial, sí. ¿La historia, me te voy a compartir el Ay, qué pasa aquí? Ah, te comparto acá en el chat Ay.
+08:34 Rogelio Garcia: Entonces yo aquí no sé si quiera a ver.
+08:40 Estrella Medina Solano: Espérame, te voy a compartir el ay, ¿qué pasa aquí? Te comparto acá en el chat. La URL si te sí te lo debía ver, ja. ¿La URL son si te si te lo di bien, verdad?
+08:52 Rogelio Garcia: Vamos a hacer 2 pruebas. Vamos a hacer los pruebas. Primero el link y luego.
+08:55 Estrella Medina Solano: Mhm.
+08:57 Rogelio Garcia: Primero el link y luego. Hello. Sí. Y en teoría le doy la nariz si lo agrega, pero no estoy seguro que lo meta en la base de conocimiento. En teoría, si le voy a añadir si lo agrega, pero no estoy seguro que lo mete en la base de conocimiento.
+09:15 Estrella Medina Solano: ¿No hay una manera de saber? Solo hay una manera de saberlo.
+09:18 Rogelio Garcia: Sí. Sí, ahorita me va. Sí, ahorita me va a decir. Sí, ahorita me va a decir.
+09:21 Estrella Medina Solano: Ajá.
+09:21 Rogelio Garcia: Parece que si no saca nada y. Parece que si no saca nada. y. Vamos a ponerle por. ¿Vamos a ponerle, por ejemplo, si estoy? Vamos a ponerle por ejemplo si estoy. Aquí, por ejemplo, ya te parece que ya está registrado el enlace.
+09:42 Estrella Medina Solano: Yes.
+09:45 Rogelio Garcia: Aquí, por ejemplo, ya te aparece que ya está registrado, leer en la señores. Pues según yo, lo. Pues según yo, lo leyó. Pues según yo lo leyó, pero vamos a darle a analizar contexto sí.
+09:55 Estrella Medina Solano: Sí, sí. Sí, sí, la leyó. ¿No? Ajá.
+09:57 Rogelio Garcia: Pues bueno, yo leyó, pero vamos a darle en analizar contexto.
+09:59 Estrella Medina Solano: Ajá.
+09:59 Rogelio Garcia: Sí lo leyó, pero no sé si lo haya leído bien, como con el contexto. Entonces, ya una vez que agregues todo lo que.
+10:02 Estrella Medina Solano: ¿A este formato? Sí, yo siento que ese formato, este particularmente que te pasé, tiene como 400 cajitas y, o sea, no sé, se me hace de lo más complicado.
+10:04 Rogelio Garcia: Sí lo leyó, pero no sé si lo haya leído bien como con mi contexto, ya una vez que agregues todo lo que tú quieras.
+10:17 Estrella Medina Solano: Este formato, sí, yo siento que ese formato, este particularmente que te pasé, tiene como 400 cajitas y o sea, no sé, se me hace de lo más complicado. No sé si también por eso pueda afectar. No sé si también por eso pueda afectar. Se supone que no, pero bueno. Se supone que no, pero bueno.
+10:28 Rogelio Garcia: Aquí dice que está analizando el contexto, vamos a ver si lo lee.
+10:31 Estrella Medina Solano: Chip.
+10:32 Rogelio Garcia: Aquí dice que está analizando el contexto, vamos a abrir si lo lee.
+10:32 Estrella Medina Solano: Sí, sí. sí.
+10:34 Rogelio Garcia: El problema como son URLS con Logitech. Es que el problema como son URLs con Logic. Ah, mira, creo que sí lo leyó. Mira, creo que sí lo leyó. ¿No había visto que usted? I know your visto Castro. Todo eso.
+10:55 Estrella Medina Solano: Leyó los comentarios. Leyó los comentarios.
+11:00 Rogelio Garcia: Pero creo que no mira.
+11:02 Estrella Medina Solano: ¿Ay, no, lo odio el formato EH?
+11:02 Rogelio Garcia: Pero creo que no, mira.
+11:06 Estrella Medina Solano: Ay, no lo odio, el formato.
+11:07 Rogelio Garcia: No, no leyó nada. Sí, no leyó nada.
+11:09 Estrella Medina Solano: Yes.
+11:10 Rogelio Garcia: ¿Entonces?
+11:10 Estrella Medina Solano: Estoy a ver con un adjunto, es que yo siento siento que es la forma.
+11:11 Rogelio Garcia: Entonces.
+11:16 Estrella Medina Solano: Yo estoy a ver con un adjunto, es que yo siento, siento que es la forma. La forma del. ¿La forma del formato? La forma del formato. Hace muy compleja la la revisión. Hace muy compleja la revisión. Y te digo porque yo cuando los reviso, luego con Copilot. Y te digo porque yo cuando los reviso globo con copilot. Me. ¿Me como que me gusta un poquito más de trabajo que cuando es con el formato que yo te mandé que es como muy simple, no? De pronto sí tiene ahí unas tablitas, pero está mucho menos este no sé cómo decirle.
+11:45 Rogelio Garcia: Sí.
+11:51 Estrella Medina Solano: Me como que me cuesta un poquito más de trabajo que cuando es con el formato que yo te mandé, que es como muy simple, ¿no? De pronto sí tiene ahí unas tablitas, pero está mucho menos. este. No sé cómo decirle. No sé cómo decirle. I see. Sí YY compañía, luego se atora, genera más errores. Sí, y compadre, luego se atora, genera más errores. Este, la igual te digo que le pido que haga revisiones, que revise contratos, requerimientos, que que. Este la Igual digo que le pido que haga revisiones, que revise contratos requerimientos. que. Que no se con. Que no se contradiga y cuando subo un formato así, súper sencillo, como que trabaja más bonito el Copilot cuando este cuando le subo, este genera un.
+12:24 Estrella Medina Solano: Que no se contradiga y cuando suba un formato así súper sencillo, como que trabaja más bonito el copilot cuando le este cuando le subo este. Genera un montón de errores.
+12:25 Rogelio Garcia: Sí.
+12:26 Estrella Medina Solano: Genera un montón de errores.
+12:27 Rogelio Garcia: Sí es que. Sí, es que. A ver. A ver, espérame.
+12:32 Estrella Medina Solano: ¿Se puede eliminar? Pregunta.
+12:32 Rogelio Garcia: *****, espérame. Sí, creo que sí, no, pero me todo eso me está funcionando exactamente todo eso ahorita yo por ejemplo le puse esto y dijo, ya me avisa cuando llegue en el links, como de ese tipo para que al final acabo lo leas, se lo guíe y lo descargue y ya después lo analice.
+12:34 Estrella Medina Solano: ¿Se puede eliminar? Pregunta. Aquí lo vamos a descubrir. Aquí lo vamos a descubrir.
+12:54 Rogelio Garcia: Sí, creo que sí, no, pero todo eso me está funcionando exactamente todo eso. Ahorita yo, por ejemplo, le puse esto y dijo, ya analiza cuando lleguen links como de este tipo para que al final acabo y lo lea, se lo guía, lo descargue y ya después lo analice. Yeah. El. ¿Eliminar o actualizar? Eliminar o actualizar.
+13:14 Estrella Medina Solano: Ándale. Ah sí, porque esa es otra normal. Ajá, ándale, sí, porque esa es otra. ¿Normal, como con cualquier cliente, me mandan los requerimientos, los firman y al otro día oye, qué crees? O sea, ni siquiera hemos empezado el desarrollo después, digamos que todavía están en tiempo. ¿Sí me pueden mandar por ahí algún comentario?
+13:34 Rogelio Garcia: Hello.
+13:36 Estrella Medina Solano: Normal, como como cualquier cliente, me mandan los requerimientos, los firman y al otro día, oye, ¿qué crees? O sea, ni siquiera hemos empezado el desarrollo y pues digamos que todavía están en tiempo. Si me pueden mandar por ahí algún comentario.
+13:36 Rogelio Garcia: De todo que tú no puedes. De todo que tú no puedes vincular, o sea, quita todo lo de Asus se sincroniza y de hecho, mira, ve hasta te aparecen aquí los comentarios que hizo, por ejemplo, Mauricio.
+13:39 Estrella Medina Solano: Mhm.
+13:46 Rogelio Garcia: Pero todo aquí tú lo puedes vincular, o sea, quita todo lo de Ashur se sincroniza y de hecho mira hasta te aparecen aquí los comentarios que hizo, por ejemplo, Mauricio.
+13:46 Estrella Medina Solano: Kid.
+13:47 Rogelio Garcia: Y hace todo el tracking, todos aquí. Justo me marcó como ese error, mira.
+13:49 Estrella Medina Solano: A.
+13:52 Rogelio Garcia: Ya hace todo el tracking, entonces aquí justo me marcó como ese error.
+13:54 Estrella Medina Solano: Dice el veneno. Dice.
+14:00 Rogelio Garcia: Como que estén. Como que estén bebidas, entonces por eso no la puedo checar. Como que está en bebida, entonces por eso no la puede checar. Sí, yo. Sí, yo ahorita ya le voy. Sí, yo ahorita ya le voy a decir que yo lo haga. Si yo ahorita ya le voy a decir que ya lo haga. También aquí. También aquí, por ejemplo, se agrega, si quieres agrega el archivito a al item porfis.
+14:17 Estrella Medina Solano: Agregó el archi.
+14:18 Rogelio Garcia: También aquí, por ejemplo, si agregas, si quieres agrega el archivito a al ítem porfis.
+14:18 Estrella Medina Solano: ¿Agregó el archivo en dónde? Agrego el archivo en donde.
+14:20 Rogelio Garcia: Ahí en aquí. Hey, are you in Nati? Yo lo agrego a ver.
+14:23 Estrella Medina Solano: ¿Ah, ya ya, ya sí voy?
+14:24 Rogelio Garcia: Oye, lo agrego a ver.
+14:26 Estrella Medina Solano: ya, sí, bueno. En. ¿En PDF o en? En PDF o en. Un Word. In words.
+14:37 Rogelio Garcia: Yeah. Ahorita literal, vamos a probar de todo, si quieres en Word para que si lo carga.
+14:42 Estrella Medina Solano: Va primero en Word y probamos el probamos luego el PDF.
+14:44 Rogelio Garcia: Ahorita literal vamos a probar de todo, si quieres en Word para ver si lo carga. Exacto.
+14:47 Estrella Medina Solano: Va primero en Word y probamos el probamos luego el PDF.
+14:48 Rogelio Garcia: Exacto.
+14:50 Estrella Medina Solano: Okay.
+14:51 Rogelio Garcia: Ya lo. Ya lo agregué. Ya lo agregué.
+14:53 Estrella Medina Solano: ¿Ah sí, ah? sí. Ya.
+14:57 Rogelio Garcia: Y. Y vamos a darle ahora. Y no sabe ahora. Mm. Yo creo que. Yo creo que. ¿Ahorita, que cargue esta parte de abajo porque? Ahorita que cargue esta parte de abajo, porque. Como compilando. Como compilando.
+15:25 Estrella Medina Solano: Mhm.
+15:26 Rogelio Garcia: Pero haz de cuenta que esa es la idea, no que aquí ya te cargue como el contexto tanto de Nature. O que tú le puedas agregar aquí cualquier cosa. Como te comentaba, cualquier formato que tú ya tengas, que viene a ser, es hacerlo desde acá, pero si se te olvida, pues acá también lo puedes agregar, o mejor dicho, cosas nuevas, lo puedes agregar entonces, aquí le das actualizar fuente y este no, mejor dicho aquí.
+15:26 Rogelio Garcia: ¿Pero haz de cuenta que esa es la idea, no?
+15:40 Estrella Medina Solano: O K. Okay. Mhm.
+15:47 Rogelio Garcia: Pero no que aquí ya te cargue como el contexto tanto en Azure o que tú le puedas agregar aquí cualquier cosa. Como te comentaba, cualquier formato que tú ya tengas que viene a ser es hacerlo desde acá, pero si se te olvida, pues acá también lo puedes agregar. O mejor dicho, cosas nuevas lo puedes agregar. Entonces aquí le das actualizar fuente. Y este, no, mejor dicho, aquí, actualizar contexto cuando agregues haciendo algo nuevo y entonces ya lo agrega como el contexto y te vuelve como a recalcular todo esto, aquí lo que te va a dar va a ser básicamente.
+15:57 Estrella Medina Solano: Hello.
+15:59 Rogelio Garcia: Y este no mejor dicho aquí actualizar contexto cuando agregues haciendo algo nuevo y entonces ya lo agrega como al contexto y te vuelve como a recalcular todo esto aquí lo que te va a dar. Va a ser básicamente, como dice, como diagnóstico. Va a ser básicamente, como dice, como diagnóstico. Espérame tantito porque. Espérame tantito, porque. No es que si quiere uno que este me refi. No es que si quiere uno que este me refiero es que te enseñan lo que yo esté desarrollado aquí. No es que sí, que te enseño que ya está desarrollado aquí.
+16:11 Estrella Medina Solano: Sí.
+16:16 Rogelio Garcia: Es, por ejemplo, este de buscar aquí. Es, por ejemplo, este de buscar aquí también, por ejemplo, va a estar como toda la lista de los que están todavía en preparación. ¿Es, por ejemplo, este de buscar aquí también, por ejemplo, va a estar como toda la lista de los que están todavía en preparación o básicamente que están aquí como en activos, entonces lo puedes abrir así y te parece? Pues así justamente no todos los que son como los archivos adjuntos aquí tú los puedes abrir y te dice quién lo tiene como responsable principal, cuál es la siguiente acción, bla bla bla.
+16:25 Estrella Medina Solano: Yep.
+16:40 Rogelio Garcia: Es, por ejemplo, este busca aquí también, por ejemplo, va a estar como toda la lista de los que están todavía en preparación o básicamente que están aquí como en activos. Entonces lo puedes abrir así y te aparece, pues así justamente no todos los que son como los archivos adjuntos, aquí tú los puedes abrir y te dice quién lo tiene como responsable principal. Y cuál es la siguiente acción, bla bla bla y ah, mira aquí le agregue algo de asignar responsables, porque ya ahorita como canaliza todo el requerimiento y lo separa por las áreas, ya te dice, por ejemplo, no sé, tal cosa va para MAC o de otro, va para front, etcétera, y con base en eso ya puedes.
+16:45 Estrella Medina Solano: Mhm. Yeah.
+16:58 Rogelio Garcia: y cuál es la siguiente acción bla bla bla y Ah mira aquí Le agregué algo de asignar responsables porque ya ahorita como canaliza todo el requerimiento y lo separan por las áreas ya te dice por ejemplo No sé tal cosa va para Back o el otro va para Front etcétera Y con base en eso ya, pues tú asignarlo qué es lo que vas a asignar primero, y ahí también sería como una pregunta para ustedes y las las preguntas, porque bueno, aquí lo que ya te hace es básicamente, pues mostrar la la descripción ya como enriquecida, como dicen mazo y aquí puedes leer, pues completo todo, no todo lo que te dice deja, me lo cierro porque es mucho y.
+17:15 Estrella Medina Solano: Mhm.
+17:21 Rogelio Garcia: y con base en eso ya puedes tú asignarlo. ¿Qué es lo que vas a asignar primero? Y ahí también sería como una pregunta para ustedes las preguntas, porque bueno, aquí lo que ya te hace es básicamente, pues mostrar la la descripción ya como enriquecida, como dicen Mazo, aquí puedes leer pues completo todo, no todo lo que te dice. Enja me lo cierro porque es mucho.
+17:21 Estrella Medina Solano: You see.
+17:22 Rogelio Garcia: Me lo cierro porque es mucho. Y aquí ya viene la parte de un análisis parcial. El análisis es justo antes, como de enriquecer, porque obviamente faltan todavía contestar preguntas y cosas por el estilo, entonces a.
+17:35 Estrella Medina Solano: Exacto. Select.
+17:37 Rogelio Garcia: Y aquí ya viene la parte de un análisis parcial, el análisis es justo antes como de enriquecer, porque obviamente faltan todavía contestar preguntas y cosas por el estilo. Entonces, aquí en el diagnóstico te dice que es K claro y que falta tú ya te dice, por ejemplo, el texto describe sugerencias desde la segunda letra, productos, categoría y promociones con tolerancia, error y sinónimos. Entonces aquí eso es como básicamente cosas que faltan y lo que falta te lo pone aquí como preguntas del equipo.
+17:37 Estrella Medina Solano: Sí. Ajá.
+18:00 Rogelio Garcia: Entonces aquí en el diagnóstico te dice que está claro y que falta. Entonces ya te dice, por ejemplo, el texto describe sugerencias desde la segunda letra, productos, categoría y promociones con tolerancia, errores y sinóvios. Entonces aquí eso es como básicamente cosas que faltan y lo que falta te lo pone aquí como preguntas del equipo. Creo que ya vienen.
+18:01 Estrella Medina Solano: Yeah.
+18:01 Rogelio Garcia: Creo que ya vienen por áreas, estoy como que es el mío, pero a TI también te debe aparecer la parte tuya, pero bueno, todos y ya te aparece, por ejemplo una pregunta que yo creo que eso es lo que.
+18:06 Estrella Medina Solano: Chicos.
+18:12 Rogelio Garcia: Y aquí ya vienen por áreas, este como que es el mío, pero a ti también te va a aparecer la parte tuya, pero bueno, todos y ya te aparece, por ejemplo, una pregunta. ¿Y yo creo que eso es lo que armaría en teoría, como en el en el documento que tú me comentas, no?
+18:17 Estrella Medina Solano: Sí, sí, sí.
+18:17 Rogelio Garcia: ¿Que yo creo que eso es lo que armaría en teoría, como en el documento que tú me comentas, no?
+18:18 Estrella Medina Solano: sí.
+18:19 Rogelio Garcia: Enton. ¿Entonces?
+18:20 Estrella Medina Solano: Pues. Pues. Siento que.
+18:21 Rogelio Garcia: Entonces.
+18:21 Estrella Medina Solano: Siento que ya sería más fácil ahora porque hay muchos comentarios que yo tengo que pasar manualmente al documento, entonces ahorita más bien sobre lo que a mí me entregue el cliente le mando su lista de preguntas sobre el correo, me las contesta y actualiza el contexto.
+18:37 Rogelio Garcia: Scrap to. Me. Me encanta exactamente, yo se lo que aquí lo lo chévere, de que justo para no. O sea, para nosotros todo lo de Mobility tenemos acceso con con nashure, pero por ejemplo para Wilson de Darnel o otras personas que ya son preguntas para para el cliente se les va a dar como un link. Entonces el link como de compartir YY ya obviamente.
+18:41 Estrella Medina Solano: Siento que ya sería más fácil ahora porque hay muchos comentarios que yo tengo que pasar manualmente al documento. Entonces ahorita más bien sobre lo que a mí me entregue el cliente, le mando su lista de preguntas sobre el correo, me las contesta y actualiza el contexto. Mhm. Mhm. Ay maravilloso, sí, mejor sí.
+19:04 Rogelio Garcia: Me encanta exactamente. Ya se cuenta que aquí lo chévere es de que justo para, o sea, para nosotros todo lo de Mobility tenemos acceso con Azure, pero por ejemplo para Wilson de Darnell o otras personas que ya son preguntas para el cliente, se les va a dar como un link. Entonces el link como de compartir. YY ya obviamente no van a tener acceso a todo, pero sí van a poder contestar la pregunta.
+19:05 Estrella Medina Solano: Ay, maravilloso, sí, mejor sí. Super.
+19:08 Rogelio Garcia: Y ya obviamente no van a tener acceso a todo, pero sí van a poder contestar la pregunta.
+19:09 Estrella Medina Solano: Superbién. Súper bien.
+19:09 Rogelio Garcia: ¿Entonces? ¿Entonces aquí, pues básicamente aquí todavía como todavía no está analizando la economía, o mejor dicho, todavía no hace el enriquecimiento, pues no detecta bien de cuál es el área, pero pues ya te dice para el área comercial, entonces ya aquí, tú buscas, por ejemplo, por eso, como no hay comerciales aquí, pero por ejemplo, qué condiciones determinan? ¿Es que esto es como para el cliente, no?
+19:30 Estrella Medina Solano: Work.
+19:32 Rogelio Garcia: entonces aquí Pues básicamente aquí todavía como todavía no está analizándolo con ia o mejor dicho todavía no hace el enriquecimiento pues no detecta bien de Cuál es el área pero pues ya te dice para el área comercial entonces ya aquí tú buscas por ejemplo este por eso como de comercial aquí pero por ejemplo qué condiciones determinan Compramos. ¿Es que esto es como para el cliente, no? Es que esto es compareciente, ¿no?
+19:34 Estrella Medina Solano: Y comprar sí, ese es de de producto. Compra, sí, ese es de producto.
+19:37 Rogelio Garcia: Yo creo, por eso no lo no lo asignó, pero por ejemplo a ver la otra. ¿Esto qué es? Mostrar el buscador. Cuando no haya coincidencias, falte la consulta de sugerencias. Entonces ya aquí ya mira, pues ya entonces le puso que es para el Product manager y la persona responsable, aquí ya te la debe de poner solo que a ver, déjeme ver, estaba.
+19:59 Estrella Medina Solano: Le tengo que.
+20:00 Rogelio Garcia: Yo creo por eso no lo asignó, pero por ejemplo a ver la otra, esto que debe demostrar el buscador cuando no haya coincidencias o falte la consulta de sugerencias. Entonces aquí ya mira, ya tú sí le puso que es para el product manager y la persona responsable aquí ya te la debe de poner, solo que. ¿La Virgen me ven?
+20:01 Estrella Medina Solano: ¿Le tengo que actualizar alguna matriz de responsabilidades?
+20:02 Rogelio Garcia: A ver, déjame ver, estaba. Es lo que te iba a decir y es una cosa bien loca, pero a ver.
+20:05 Estrella Medina Solano: ¿Me tengo que actualizar alguna matriz de responsabilidades?
+20:09 Rogelio Garcia: Es lo que te iba a decir, hice una cosa bien loca, pero a ver. Hice una como ahora sí es dasbor TEAM. Hice una como a ver si es Dashboard Team. Y de he. ¿Y de hecho eso lo tienen que tener ustedes, nada más 1, segundo, cómo oiga? Y de hecho, eso lo tienen que tener ustedes nada más 1 segundo, como era. No iba a preguntar aquí. Haz de cuenta que es como un tipo cruz para poder hacer este justamente esas asignaciones, te da el listado de todos los, pues todos los de Mobility y con base en eso, en las áreas y ya tú vas cruzando las responsabilidades. A ver, pues.
+20:34 Estrella Medina Solano: Mhm.
+20:47 Rogelio Garcia: No, déjame preguntar aquí. Haz de cuenta que es como un tipo cruz para poder hacer este justamente esas asignaciones. Te da el listado de todos los todos los de Mobility y con base en eso en las áreas y ya tú vas cruzando las responsabilidades. A ver, me puedes. Mhm. Y eso aquí acabó. Y a ver aquí acabó. Mira, ella dice que. Mira, ella dice, quería corregir lo de Sharepoint. Mira, ya dice que ya corrigió lo de SharePoint. Diálogo agregar en el contexto. Ya lo voy a agregar en el contexto.
+22:08 Rogelio Garcia: Esto fue la primera versión, pero no. Esto fue la primera versión, pero no me gustó. Esta fue la primera versión, pero no me gustó. Y es, como todos los usuarios y aquí tú le pones como el el rol y. Y es, como todos los usuarios. Que es como todos los usuarios y aquí tú le pones como el rol. De asignaciones. ¿Y las asignaciones?
+22:23 Estrella Medina Solano: ¿O K pero y así el cliente?
+22:26 Rogelio Garcia: Pero.
+22:29 Estrella Medina Solano: ¿O ¿K, pero y hacia el cliente?
+22:32 Rogelio Garcia: ¿Cómo? ¿Y cómo?
+22:33 Estrella Medina Solano: ¿Ya si el cliente, por ejemplo, Wilson velázquez soy una chica que se llama Gabriela a ellos, dónde los pondría? ¿O lo pongo como Product Owner? Así en general.
+22:46 Rogelio Garcia: ¿No, excelente pregunta, ahorita lo agregamos, mira aquí, por ejemplo, si esto organiza tu equipo, entonces aquí vienen lo que son las áreas y ahí viene por ejemplo va queden datos de voz de from nia, el Product, cual seguridad y justo mira, vamos a agregar a cómo lo pondrías negocio?
+22:48 Estrella Medina Solano: Y hacia el cliente, por ejemplo, Wilson Velázquez, o hay una chica que se llama Gabriela. ¿A ellos dónde los pondría o lo pongo como producto o un así en general? Negocio. Negocio. No es que bueno, sí, sí negocio y ahí le pongo los que ocupan nombres, correos o.
+23:08 Rogelio Garcia: No, excelente pregunta, ahorita lo agregamos y mira aquí, por ejemplo, si esto organiza tu equipo, entonces aquí viene lo que son las áreas y viene, por ejemplo, va que en datos de voz, refronia, el producto a seguridad y justo mira, vamos a agregar a cómo lo pondrías. ¿Un negocio? News. Eso no falta todavía, porque ahorita están todos los de azure, pero exactamente es lo que vamos a generar, la parte que te digo como el el link que se va a compartir, pero sí tenemos que cargar como que antes a las personas, entonces aquí por ejemplo, tú ya tienes como listado de todas las personas de Mobility y no sé a ver, por ejemplo, a a Juan Carlos, me han estado asignado nada, entonces le doy a editar áreas.
+23:18 Estrella Medina Solano: Negocio, es que bueno, sí, negocio y ahí le pongo los que ocupan nombres, correos. O K. Okay. Ajá. Okay, bye. Ajá. Ajá.
+23:42 Rogelio Garcia: Eso no falta todavía, porque ahorita están todos los de Azure, pero exactamente es lo que vamos a generar la parte que te digo como el link que se va a compartir, pero sí tenemos que cargar como que antes a las personas. Entonces aquí, por ejemplo, tú ya tienes como el listado de todas las personas de Mobility y no se a ver, por ejemplo a. Juan Carlos Mira no está asignado nada. Le doy a editar áreas. A Juan Carlos, no está asignado nada, le doy a editar áreas.
+23:43 Rogelio Garcia: y ya que le asigno no mira por ejemplo yo creo que él es de móvil y pero no sé qué más maneja yo creo front Y ya que le asigno, no por ejemplo, yo creo que él es de móvil, pero no sé qué más maneja, yo creo front. Y. Si no más o menos.
+23:56 Estrella Medina Solano: Sí. sí.
+23:58 Rogelio Garcia: Sí, porque datos no. Creo que con x todos, por ejemplo, puedes ponerle diferentes o que ellos lo llenen. De hecho, estaría buena, su YY aquí su área principal. Por ejemplo, Android, entonces ya él ya t. Sí, porque datos no creo que con X. Entonces, por ejemplo, puedes ponerle diferentes o que ellos lo llenen. De hecho, estaría buena su y aquí su área principal, por ejemplo Android. Entonces ya él ya tiene asignado estas áreas. Entonces ya él ya tiene asignado estas áreas.
+24:14 Estrella Medina Solano: Mhm.
+24:14 Rogelio Garcia: ¿Y qué bueno que me dices eso para que se ponen aquí? Y qué bueno que me dices eso, para poner aquí. Un personaje personal. Persona, pero persona.
+25:24 Rogelio Garcia: Mhm. La parte de aquí. Se la parte de aquí. Like.
+26:32 Rogelio Garcia: Ay listo, ya estoy en el mclow. Listo, ya estoy más lógica.
+26:36 Estrella Medina Solano: Yeah.
+26:39 Rogelio Garcia: ¿Qué hicimos que centraría así? ¿Qué dice yo? Aquí decía que ya está, si quiero, ya lo puedo borrar de de azure, pero no, verdad que sí me mantenga también ahí. Aquí si aquí está, si quiero, ya lo puedo borrar de Asur, pero no es verdad que sí me mantenga también ahí. Eso fue una. Eso fue solo una vez que le. Eso fue solo una vez que le importo.
+27:04 Estrella Medina Solano: Ay, no, allá bien, nerviosa, no, no, que lo dejé.
+27:05 Rogelio Garcia: En SharePoint son a los que lo importo. ¿Tengo borre no? Tengo correo. Sí.
+27:11 Estrella Medina Solano: Ay, no, ay, yo bien nerviosa, no que lo deje.
+27:11 Rogelio Garcia: Bueno, entonces ya arreglamos eso y bueno, al final aquí ya. ¿Una vez que respondes por ejemplo, pues que, por ejemplo, cuál era la que estaba esta propuesta? Bueno, entonces ya arreglamos eso y bueno, al final aquí ya una vez que respondes, por ejemplo, pues que, por ejemplo, cuál era la que estaba esta. En propuesta. Propuesta. O K entonces aquí vamos a ver, por ejemplo, móvil tengo que ver por. Ok, entonces aquí vamos a ver, por ejemplo, móvil. Tengo que ver por. Tengo que ver porque todavía no actualizo esta parte, pero aquí ya le pondría bien. Déjame poner eso también le hice muchos cambios. Tengo que ver porque todavía no actualiza esta parte, pero aquí ya le pondría bien. Déjame poner eso también utilizo muchos cambios.
+28:19 Rogelio Garcia: Listo. Bueno, aquí imagínate que ya lo puedes asignar, que de hecho creo que aparezco yo como Robert Sinney, mira por ejemplo, Reyes, ya le das guardar asignación y ya que ya me lo asignó a mí, y pues obviamente está como la pregunta, no entonces tú puedes ponerle aquí como que te haga como un borrador o que básicamente y un borrador que consulta a Hermes como para que conteste y de tú de tu lado derecho inferior tienes como a un una gente aquí.
+28:43 Estrella Medina Solano: Mhm.
+28:46 Rogelio Garcia: listo Bueno aquí imagínate que ya lo puedes asignar que de hecho creo que aparezco yo como Robert Mira por ejemplo Roger ya le das guardar asignación y aquí ya me lo asignó a mí y pues obviamente está como la pregunta no Entonces tú puedes ponerle aquí como que tenga como un borrador o que básicamente digo un borrador que consulta a Hermes como para que conteste Y de tú, de tu lado derecho inferior tienes como a un una gente aquí que tiene todo el contexto, pues de de este de este caso. Y bueno, también creo que tiene hasta de todos. Entonces yo aquí le puedes preguntar este, así como de no sé qué es lo que me recomiendas. Is.
+28:46 Estrella Medina Solano: ¿O? Okay. Ajá. Ajá.
+29:04 Rogelio Garcia: Y de tú, de tu lado derecho inferior, tienes como a un agente aquí que tiene todo el contexto pues de este de este caso. Y bueno, también creo que tiene hasta de todos. Entonces yo aquí le puedes preguntar este así como de no sé qué es lo que me recomiendas. y. Al.
+29:06 Estrella Medina Solano: Por. ¿Por ejemplo, una de las cosas que a mí más me preocupan es cuando se empiezan a contradecir requerimientos al tener ya el contexto del Ecommerce, le puedo pedir que haga esa ver? Por ejemplo, una de las cosas que a mí más me preocupan es cuando se empiezan a contradecir requerimientos al tener ya el contexto del ecommerce. ¿Te puedo pedir que haga esa verificación? Le puedo pedir que haga esa verificación.
+29:19 Rogelio Garcia: Sí. Sí, de hecho, cuando guardas ya las preguntas, haz de cuenta que vuelve como a analizar todo el contexto y justo te va a decir, eso te va a decir, Oye, se están como contradiciendo, hay a.
+29:30 Estrella Medina Solano: Mhm.
+29:31 Rogelio Garcia: Sí, de hecho, cuando guardas ya las preguntas, haz de cuenta que vuelve como a analizar todo el contexto y justo te va a decir eso, te va a decir, oye, se están como contradiciendo. Hay que tener un carreglar algo. I que tengo un carrier algo. Casey. Y ya no estoy contestando, pero. Sí, ya no está contestando, pero. ¿Donde está? ¿Donde está dejando este espacio? Donde está dejando este espacio chiquitito para. Nos está dejando este espacio chiquitito para. Sí. Pero ya. Pero ya me contestó, Mira. Pero ya me contestó, mira. Ya.
+29:50 Rogelio Garcia: ¿Ya me puse, por ejemplo, te recomiendo distinguir 2 Estados para no confundir una búsqueda sin coincidencia y ya que ya me dejan ponerlo bien para que? Ya te me puso, por ejemplo, te recomiendo distinguir 2 estados para no confundir una búsqueda sin coincidencia y ya que ya me deja de ponerlo bien para que. Sí, yeah. Y voy a decir. Y voy a visitarle esto. Y voy a decir esto. ¿Entonces, qué tiene? Me dio como más o menos 1, sugerencia no, y pues aquí será como que lo chequen ellos y sí funciona o no funciona. ¿Entonces, qué tiene? Me dio como más o menos 1 suger.
+30:25 Estrella Medina Solano: O K.
+30:26 Rogelio Garcia: Entonces aquí ya me dio como más o menos 1 sugerencia, ¿no? Y pues aquí será como que lo chequen ellos y sí funciona o no funciona.
+30:26 Estrella Medina Solano: Okay.
+30:27 Rogelio Garcia: Entonces, ya que aquí, pues básicamente pones el fundamento o por qué lo vas a poner así y aquí no sería para poner. Son las mejores prácticas. ¿Entonces ya que aquí pues básicamente pones el fundamento o por qué lo vas a poner así? Y aquí no se le puede poner, son las mejores prácticas. Y ya guardas tu tu respuesta. Si ya que la guardaste pues ya aparece como se podría decir que confirmara que contestaste y aquí vamos a ponerle, por ejemplo, igual consultar a Ermes.
+30:41 Estrella Medina Solano: Yeah. A.
+30:54 Rogelio Garcia: Y ya guardas tu respuesta Entonces ya que la guardaste pues ya aparece como se podría decir que confirmada que contestaste Y aquí vamos a ponerle por ejemplo igual consultar a Hermes Mhm. Voy a activar igual para que aquí le puedan agregar archivos, fotos, lo que quieran. Voy a activar igual para que aquí le puedan agregar archivos, fotos, lo que quieran. Con. Contes. Contesto. Contesto. Mira aquí, por ejemplo, si viste, hay un botón que dice llevar a mi borrador. Mira aquí, por ejemplo, si viste hay un botón que dice llevar a mi borrador. Sí.
+31:40 Rogelio Garcia: ¿Sí, lo ves? ¿Sí lo ves?
+31:41 Estrella Medina Solano: Y sí. DC.
+31:42 Rogelio Garcia: Ob. Obviamente voy a quitar todo esto para que se vea bien, pero ya que te contesta nada más le das aquí como de llevar a mi borrador y automático ya te lo pone donde debe de ir par.
+31:43 Estrella Medina Solano: Quiero. Yeah.
+31:44 Rogelio Garcia: Obviamente voy a quitar todo esto para que se vea bien.
+31:46 Estrella Medina Solano: Sí.
+31:52 Rogelio Garcia: Obviamente voy a quitar todo esto para que se vea bien, pero ya que te contesta nada más le das aquí como llevar a mi borrador y automático ya te lo pone donde debe de ir. Precio que te ahorra el copy paste. Parece que te ahorro el copy paste.
+31:57 Estrella Medina Solano: Oh.
+31:57 Rogelio Garcia: Y a. Y aquí también, apenas mejores prácticas. Y aquí también le ponemos mejores prácticas. Confirmar. I'm really much. Ir aquí, pues ya te parece que tienes confirmada que obviamente esa es la bloqueante y este. Ir aquí, pues ya te aparece que tienes confirmada que obviamente es la bloqueante y este. Pues listo ya. Pues listo ya una vez que acabas esta parte, debes guardar las preguntas y. Pues listo, ya una vez que acabas esta parte, debes guardar las preguntas. Y justamente lo que te comentaba aquí, como ya guardaste unas preguntas, lo que va a hacer es básicamente volver a analizar todo. Y justamente lo que te comentaba aquí, como ya guardaste unas preguntas, lo que va a hacer es básicamente volver a analizar todo.
+32:29 Rogelio Garcia: ¿Entonces le vas a aplicar como puede seguirlo editando? ¿O ya le das como abrir combinación de borrador y?
+32:29 Estrella Medina Solano: O K. Okay. Ajá.
+32:36 Rogelio Garcia: Que ya le vas a aplicar como puedes seguirlo editando o ya le das como abrir combinación de borrador. y. Ya es tu parte, ahorita creo que está haciendo el análisis, a ver. Ya esta parte, hija creo que está haciendo el análisis. Me salió algo que dice y los truncado. No me salió algo como que dice y los truncados. Creo que no nos salió en el rostro de algo que dice hijos dominicanos máximo. Creo que no nos salió en el rostro de algo. Bueno, salió un arrocito de algo que dice y justo nunca es máximo. Estoy haciendo varios caminos, pero aquí, en teoría, ya le DAS como guardar a ver. Estoy haciendo varios caminos, pero aquí, en teoría, ya le DAS como guardar.
+32:59 Rogelio Garcia: Estoy haciendo varios cambios, pero yo en teoría ya le das como guardar a ver. No se. No se lo cambié allá. Eso no se lo cambio yo. Pues aquí está, tú ya le das aquí, por ejemplo, en propuesta de enriquecimiento todo se lo lleva arreglando para que sea más bonito, vente para que sea más interactivo para ustedes. Pues aquí está, tú ya le das aquí, por ejemplo, en propuesta de enriquecimiento todo se lo lleva arreglando para que sea más bonito.
+33:14 Estrella Medina Solano: Mira que funcione.
+33:16 Rogelio Garcia: Aquí le das aquí, por ejemplo, en propuesta de enriquecimiento, todo se lo voy arreglando para que sea más bonito, vente para que sea más interactivo para ustedes. Sí, no es que es muchísima información, porque estoy como entrelazando cada una de las. Se podría decir que pues operaciones que vaya a Hermes a la inteligencia y a todo el ecosistema.
+33:17 Estrella Medina Solano: Ajá, mira que funcione.
+33:30 Rogelio Garcia: Sí, no, es que es muchísima información porque estoy como entrelazando cada una de las se podría decir que pues operaciones que vaya a Hermes, a la inteligencia y a todo el ecosistema. Entonces, aquí ya básicamente te dice todo el resumen. ¿Cuál es el alcance propuesto? Los criterios propuestos, las ambigüedades, que es lo que me comentabas.
+33:45 Estrella Medina Solano: Mhm.
+33:46 Rogelio Garcia: Entonces, aquí ya básicamente te dice todo el resumen, cuál es el alcance propuesto, los criterios propuestos, las ambigüedades, que es lo que me comentabas. Entonces, por ejemplo, aquí te dice, mira, ambigüedades. Entonces, por ejemplo, aquí te dic. Entonces, por ejemplo, aquí te dice, me han dividido ambigüedades. ¿Y si la necesidad se leyó parcialmente y la respuesta, según el contexto, no se leyó la destrucción de Ah? Bueno, eso es otra cosa, pero aquí ya te van a aparecer, por ejemplo, las preguntas, todo como que ya cuando lo analiza y todo termina, y ya una vez que lo acabes aquí, tú ya puedes ponerle justamente qué es lo que quieres incorporar a la ficha. O sea, ya tu último documento que te va a entregar.
+34:13 Rogelio Garcia: Dice, la necesidad se leyó parcialmente y la respuesta, según el contexto, no se leyó la descripción de a bueno, es otra cosa, pero que ya te van a aparecer, por ejemplo, las preguntas, todo como que ya cuando lo analiza y tú termina y ya una vez que lo acabes, aquí tú ya puedes ponerle justamente qué es lo que quieres incorporar a la ficha. Hay a tu último documento que te va a entregar. O sea, ya tu último documento que te va a entregar. Entonces por.
+34:17 Rogelio Garcia: Entonces, por ejemplo, hay una cosa que tú puedes hacer, lo de los requerimientos o toda esta parte, pero aquí la idea es de que también puedas pagar como para, por ejemplo, para desarrollo, que descarguen ellos toda la parte, como de los requerimientos para TI, que te descargues. A lo mejor toda la parte de, pues el alcance propuesto y y a lo mejor hay algún tipo de criterios y otro tipo de cosas más enfocada. Comercial para Cuba que le va a generar más la matriz de pruebas.
+34:25 Estrella Medina Solano: Okay.
+34:42 Rogelio Garcia: Entonces, por ejemplo, hay una cosa que tú puedes hacer lo de los requerimientos o toda esta parte, pero aquí la idea es de que también puedas separar como para, por ejemplo, para desarrollo, que descarguen ellos toda la parte como de los requerimientos para ti, que te descarguen a lo mejor toda la parte de pues el alcance propuesto y a lo mejor algún tipo de criterios y otro tipo de cosas más. Enfocada a comercial para Cuba, que le va a generar mal la matriz de pruebas. Sí, me explico.
+34:44 Estrella Medina Solano: Sí, sí.
+34:44 Rogelio Garcia: Enfocada comercial para Cuba que le baje nada más la matriz de pruebas, significo.
+34:44 Estrella Medina Solano: Sí, sí, sí. Sí, sí, sí. ¿O? O K. O K.
+34:48 Rogelio Garcia: Y pues listo ya de aquí, lo que sería. Y pues listo, ya de aquí lo que sería. Ya lo lo funcional, mira aquí ya. Ya lo funcional, mira aquí ya. Li. Literal. Te es que todavía me falta como que lo analice, pero ya te va a dar justamente los alcances que está fuera del alcance, que es lo que incluye. ¿Cuáles son los actores? El proceso de negocio, reglas de contexto, precondiciones, reglas de negocio, dependencias y maquetas y referencia. Tú aquí puedes activar o desactivar los criterios de.
+35:19 Rogelio Garcia: Literal, es que todavía me falta como que lo analice, pero ya te va a dar justamente los alcances y qué está fuera del alcance, qué es lo que incluye, cuáles son los actores, el proceso de negocio, reglas de contexto, precondiciones, reglas de negocio, dependencias y maquetas de referencia. Esto aquí puedes activarlo o desactivar los criterios de aceptación, escenarios planificados y. Toki puedes activarlo o desactivarlo, criterios de aceptación, escenarios planificados.
+35:22 Rogelio Garcia: Y ya después que se guardan estos ya todo esto va a parecer generado aquí y también pues ya ves las preguntas, luego ya viene la revisión, que aquí es donde tú ya vas a empezar, como a validar el checklist con por criterios y aquí también te va a aparecer todos los los funcionales para que lo puedas como validar, que es todo esta parte de aquí, mira, no me lo pone porque me dic. Y ya después que se guardan estos ya todo esto va a parecer gener.
+35:26 Estrella Medina Solano: Okay.
+35:45 Rogelio Garcia: Y ya después que se guardan esto, ya todo esto va a parecer generado. Aquí también pues ya ves las preguntas, luego ya viene la revisión, que aquí es donde tú ya vas a empezar como a validar el checklist por criterios y aquí también te va a aparecer todos los funcionales para que lo puedas como validar. ¿Es todo esta parte de aquí? Mira, no me lo pone porque me dice, mira, te falta asignar un aprobador completo. El POP Ahorita veo que es todo esto y ya se lo voy a poner como en un boarding, para que.
+35:50 Estrella Medina Solano: ¿Será eso? ¿Será eso?
+35:54 Rogelio Garcia: Es toda esta parte de aquí. Mira, no me lo pone porque me dice: mira, te falta asignar un aprobador completo. Ahorita veo que es todo esto y se lo voy a poner como un bording para que.
+35:55 Estrella Medina Solano: Y.
+35:56 Rogelio Garcia: ¿Y yo al final te va a entregar un documento, entonces vamos a ver qué genera, no? Y ya al final te va a entregar un documento, entonces vamos a ver qué genera. No. No, si yo aquí te va a generar todo ese documento que es el que te comentaba yo aquí, tú me pasame. ¿Si quieres ese formato, me levantaste por correo, verdad?
+36:13 Estrella Medina Solano: Sí, sí, sí.
+36:14 Rogelio Garcia: Sí, ya aquí te va a generar todo ese documento que es el que te comentaba, ya aquí tú me pásame si quieres ese formato, me levantaste por correo, ¿verdad?
+36:14 Estrella Medina Solano: sí.
+36:15 Rogelio Garcia: Pero le puedo poner que sea por default ese. Porque le puedo poner que sea por default y ese. Mira, aquí ya viene. Mira, aquí ya viene como un forma. Mira, aquí ya viene como un formatito más o menos. Mira que ya viene como un formatito más o menos. Ya te sale hasta las.
+36:25 Estrella Medina Solano: Pues es que el contenido sí, el contenido es muy, muy similar. Entonces lo básico que debe traer un requerimiento no ajá.
+36:26 Rogelio Garcia: Ya te sale hasta la espera. Sí, entonces puede ser eso o si no, también aquí tú le dices así como de Oye Entrégame y no sé el formato tal y este y lo.
+36:34 Estrella Medina Solano: Pues es que el contenido, sí, el contenido es muy similar, pues es lo básico que debe traer un requerimiento, ¿no? Mhm.
+36:47 Rogelio Garcia: Sí, entonces puede ser eso o sino también aquí tú le dices así como de oye, entrégame y no sé en el formato tal. Y este y lo adjuntas, y listo. Y este y lo adjuntas y listo. ¿O la otra? ¿Que cómo se te ocurre a ti que te pueda funcionar a ti?
+36:52 Estrella Medina Solano: Y.
+36:55 Rogelio Garcia: Hola otra, ¿cómo se te ocurre aquí que te pueda funcionar a ti?
+36:56 Estrella Medina Solano: Pues desde esta salida que que me estás mostrando ahorita, el que está atrás del Hermes. Pues desde esta salida que me estás mostrando ahorita, el que está atrás del Hermes.
+37:04 Rogelio Garcia: De acá. El acá.
+37:07 Estrella Medina Solano: En ese en ese espacio, ahí tener ese formato. Mhm En ese en ese espacio, ahí tener ese formato.
+37:16 Rogelio Garcia: No, no. No. O K es que esto sí es importante también tenerlo, pero si aquí haz de cuenta que ya lo que hizo, como se metió ya a a Hermes, ya sacó hasta en cierta manera lo del repositorio.
+37:32 Estrella Medina Solano: Think. No sé si viste el formato es que está dividido en 2 partes.
+37:35 Rogelio Garcia: Okey, es que esto sí es importante también tenerlo, pero si aquí haz de cuenta que ya lo que hizo como se metió ya a Hermes, ya sacó hasta en cierta manera lo del repositorio. A ver si vi uno, pero.
+37:38 Estrella Medina Solano: No sé si viste el formato, es que está dividido en 2 partes. Si. Qui. Si quieres. Ajá. Si quieres, ábrelo. Si quieres, si quieres ábrelo.
+37:41 Rogelio Garcia: A ver si vi uno, pero.
+37:57 Estrella Medina Solano: Yo realmente, mucho más, como de la de la como. Y realmente es mucho, mucho más como de la como. Creo. Creo que él está bajito. Creo que está bajito. You? No, dónde está el es el.
+38:22 Rogelio Garcia: Is there? ¿Porque? Pero. Pero eso fue que ocupé yo. Eso fue con copeyo.
+38:26 Estrella Medina Solano: ¿No, dónde está o es el que es el de arribada? Ah, sí, sí, sí. sí.
+38:36 Rogelio Garcia: Ver.
+38:45 Estrella Medina Solano: Igual si le das este al no de darle Click al link que viene ahí, no en el en el correo, ahí está. Igual si le das este al no darle clic al link que viene ahí no en el en el correo, ahí está. Entonces, si quieres, también puedes ver el menú. Entonces, si quieres, también puedes ver el menú. Para. Para hacerlo. Hacerlo.
+39:11 Rogelio Garcia: ¿Pero kate aquí?
+39:11 Estrella Medina Solano: Mira, hazme un favor. En la parte superior izquierda despliegas la navegación, abajito otro abajito este cubito que queda ahí como huerfanito ándale. Entonces esa es.
+39:11 Rogelio Garcia: Okay, aquí. Mhm.
+39:26 Estrella Medina Solano: Mira, hazme un favor, en la parte superior izquierda despliegas la navegación abajito, otro abajito, ese cubito que queda ahí como huerfanito, ándale. Entonces, esa es la estructura del documento, si te das cuenta, está dividido en especificación, funcional y especificación técnica. La especificación técnica es lo que me estás mostrando ahorita, este que viene desde donde parte. Entonces, esa es la estructura del documento. Si te das cuenta, está dividido en especificación funcional y especificación técnica. La especificación técnica es lo que me estás mostrando ahorita, este que viene desde donde parte. La especi. La especificación técnica realmente yo la he llenado anteriormente, pues nada más como con con el contexto de. La especificación técnica realmente yo la he llenado anteriormente, pues nada más como con el contexto de.
+39:57 Estrella Medina Solano: Por ejemplo, este de diseño de la solución, porque cuando voy revisando con los desarrolladores, pues ahí van incorporando ciertas cosas o la descripción de la estructura de datos, eso es todo lo que yo manejo a a nivel este b a bueno business analys. Por ejemplo, este de diseño de la solución, porque cuando voy revisando con los desarrolladores, pues ahí van incorporando ciertas cosas o la descripción de la estructura de datos. Eso es todo lo que yo manejo a nivel este. Bea, bueno, vistes análisis con PM, no, pero todo lo que me estás mostrando ahorita que te arroja desde el análisis, eso podría ir en especificación técnica.
+40:26 Rogelio Garcia: Exacto.
+40:27 Estrella Medina Solano: B A, bueno, business analyst con PM, no, pero todo lo que me estás mostrando ahorita que te arroja desde el análisis, eso podría ir en especificación técnica.
+40:27 Rogelio Garcia: Set. Sí, aquí sí, sí, sí, tienes razón, lo voy a poder por default. Es que la idea es de que como cada quien tiene sus formatos, por ejemplo en Cuba, también tiene ellos como una un formatito que ocupan para poder hacer sus matrices en desarrollo. También a quién lidera, de que cada quien, como que sacara su formato y si lo mejor dicho se lo pidiera aquí y ya lo generara.
+40:43 Estrella Medina Solano: Ajá. Mhm.
+40:52 Rogelio Garcia: Sí, aquí sí, sí, tienen razón, lo voy a poner por default. Es que la idea es de que como cada quien tiene sus formatos, por ejemplo, en Cuba también tiene ellos como una un formatito que ocupan para poder hacer sus matrices en desarrollo. También aquí en la idea era de que cada quien como que sacara su formato y si lo mejor dicho se lo pidiera aquí.
+40:52 Estrella Medina Solano: Sí. ¿Sí, pero lo sacan de este no, o sea, lo sacan del documento del requerimiento o de dónde lo sacan?
+40:52 Rogelio Garcia: Y ya lo generará. Y ya lo generará. Sí es que haz de cuenta que. Sí, es que se pregunta que. Es que al final por abajo todo esto tiene un buen de trae todo.
+41:02 Estrella Medina Solano: ¿Sí, pero lo sacan de este, no? O sea, lo sacan del documento del requerimiento o de dónde lo sacan.
+41:05 Rogelio Garcia: Sí, es que al final, por abajo, todo esto tiene un buen de. Hay todo este, cómo se puede decir, toda esa documentación la trae, pero en un formato ya más poderoso de Hermes, que ya viene con spect y todo lo que se genera.
+41:15 Estrella Medina Solano: Mhm.
+41:15 Rogelio Garcia: Trae todo este, cómo se puede decir toda esa documentación la trae, pero en un formato ya más poderoso de Hermes, que ya viene con todo lo que se genera. Mira que ya creo que Ay. Mira aquí yo creo que. A ver, p. A ver, pero creo que ya lo hizo. A ver, pero creo que ya lo hizo.
+41:40 Estrella Medina Solano: Es que se va a vol.
+41:40 Rogelio Garcia: Still.
+41:41 Estrella Medina Solano: ¿Es que se va a volar algunas secciones, no? Más que se va a volar algunas secciones, ¿no?
+41:46 Rogelio Garcia: Qui. Quiero. Quiero ver como que le contestó a ver. Quiero ver como que contestó a ver. Y Ay. Hey. Ahí donde quedó el archi. Ahí donde quedó el archivito. ¿Ay, dónde cae el archivito?
+42:05 Estrella Medina Solano: No sé.
+42:14 Rogelio Garcia: A ver. Tiene ra. Tiene razón, viene, o sea, es más todavía. Tienes razón, vienen, o sea, es más todavía.
+42:45 Rogelio Garcia: Tiene razón usted como más simple sí. Tiene razón, está como más simple. 102. 102 de P. ¿102 de PDF, verdad? ¿Si tienen todo CPF, verdad? No se pierde nada.
+42:53 Estrella Medina Solano: Sí.
+42:54 Rogelio Garcia: No sé pero nada.
+42:57 Estrella Medina Solano: O sea. O sea, como de ese apartado 2 especificación técnica. Ese ya ya se los dejo a ustedes, pues de lo que requieran, como especificación técnica o definitivamente si lo tienen en otro formato, en otro, adelante, o sea, aunque si hay cosas que yo reviso con en este caso con Wilson velázquez, que él es de la parte técnica.
+43:06 Rogelio Garcia: Mhm.
+43:21 Estrella Medina Solano: O sea, como de ese apartado 2 especificación técnica, ese ya se se los dejo a ustedes después de lo que requieran como especificación técnica o definitivamente si lo tienen en otro formato, en otro adelante. O sea, aunque si hay cosas que yo reviso con en este caso con Wilson Velázquez, que les. De la parte técnica. De la parte técnica. Mayormente, yo reviso la especificación funcional. Mayormente yo reviso la especificación funcional.
+43:29 Rogelio Garcia: Okay. ¿Y aquí? Y aquí yo lo separé por áreas, pero me gustó mucho ese formato. Sí, aquí yo lo separé por áreas, pero me gustó mucho ese formato. Es que yo creo que ahora el otro formato que. Es que yo creo que ahora el otro formato que me mandaste. Es que yo regalo el otro formato que me mandaste.
+43:43 Estrella Medina Solano: No, sí, sí. No, es así.
+43:45 Rogelio Garcia: Por. Porque Bronco.
+43:45 Estrella Medina Solano: Me acuerdo que te había mandado un varios ejemplos.
+43:47 Rogelio Garcia: Work a bro.
+43:49 Estrella Medina Solano: Me acuerdo que te había mandado un varios ejemplos.
+43:51 Rogelio Garcia: That is.
+43:51 Estrella Medina Solano: No. Pero ya el último fue fuiste. Pero ya el último fue fuiste.
+43:59 Rogelio Garcia: Con. ¿Con World be happy? Ahorita con esta magia. Don't worry happy ahorita con esta magia.
+44:03 Estrella Medina Solano: Mhm.
+44:07 Rogelio Garcia: Y.
+44:51 Rogelio Garcia: Mhm.
+45:26 Rogelio Garcia: He's all. Lo ha debatido mucha información entonces. Bueno, al final aquí ya te va a parecer, pues como en tu formato y. Lo ha debatido mucha información entonces. Bueno, al final aquí ya te va a parecer, pues como en tu forma.
+45:34 Estrella Medina Solano: Mhm.
+45:35 Rogelio Garcia: Le he metido mucha información, entonces bueno, al final aquí ya te va a aparecer, pues como en tu formato. y. Aquí también, como te comentaba, ya está haciendo como versionamiento, mire. Aquí también, como te comentaba, ya está haciendo como versionamiento, mira.
+45:41 Estrella Medina Solano: O K. Okay.
+45:43 Rogelio Garcia: Lo que dice, pues es pendiente de aceptación. ¿Aquí ya la aceptación es último, pasito, que ahorita lo estoy trabajando porque ya una vez que lo termine, haz de cuenta que le vas a dar como aceptar o validar o lo que tú quieras y ya de ahí lo va a subir a asure, entonces ya va a subir a asure, va a documentar todo, se podría decir ya validado, aprobado va a poner justamente también aquí lo que qui?
+46:01 Estrella Medina Solano: Hello.
+46:09 Rogelio Garcia: Lo que dice, pues es pendiente de aceptación. Aquí ya la aceptación es último pasito. Ahorita lo estoy trabajando porque ya una vez que lo termine, haz de cuenta que le vas a dar como aceptar o validar o lo que tú quieras y ya de ahí lo va a subir a Azure. Entonces ya va a subirlo a Azure va a documentar todo, se podría decir ya validado, aprobado. Va a poner justamente también aquí lo que quiero hacer es lo que platicábamos de guía general, como las subtareas. Se podría decir y llega a subtarlas como tú previamente, aquí ya asignaste, se podría decir que personas, por ejemplo.
+46:14 Estrella Medina Solano: Mhm. ¿Ya las va asignando entonces?
+46:25 Rogelio Garcia: Y va a poner justamente también aquí lo que quiero hacer es lo que platicábamos de ya generar como las subtareas, se podría decir y esas subtareas como tú previamente aquí ya asignaste, se podría decir que personas. ¿Por ejemplo? Por ejemplo. ¿Exactamente que también no sé cómo opines que una vez que te haga esto no lo hago automático, si no te pregunte, oye, a quién le vas a asignar esto?
+46:27 Estrella Medina Solano: Ya las va asignando entonces. Sí, porque este de ahí me gustaría, igual revisar las tareas que genere con el equipo.
+46:38 Rogelio Garcia: ¿Exactamente, que también no sé cómo opines que una vez que te haga esto no lo hago automático, sino te pregunte, oye, a quién le vas a asignar esto? Ah, qué chévere está súper padre.
+46:46 Estrella Medina Solano: Sí, porque este de ahí me gustaría igual revisar las tareas que genere con el equipo. Por o sea, como en un planning este, por ejemplo, decir lo va a hacer Eric o lo va a hacer imer o lo va a hacer Carlos o lo va a hacer Wilson. Ajá e ir.
+46:49 Rogelio Garcia: qué chévere, está súper padre.
+47:02 Estrella Medina Solano: Por, o sea, como en un planning, este, por ejemplo, decir lo va a hacer Eric o lo va a hacer Imer, o lo va a hacer Carlos o lo va a hacer Wilson. Ajá. E ir a ir revisando que se tiene que hacer para cada cosa. Ir a ir revisando que se tiene que hacer para cada cosa. Y ya luego, pues que se cargue. Y ya luego, pues que se cargue.
+47:11 Rogelio Garcia: Yeah. Y no sé puede. Can you help weather? Libre.
+47:45 Rogelio Garcia: Y aquí también te puedo poner, te puedo poner una planeación en el sentido, por ejemplo, no sé qué te gustaría medir horas storypoints o a lo mejor que empiecen tal fecha. Sí, aquí también te puedo poner que puedo poner una planeación en el sentido, por ejemplo, no sé qué te gustaría medir, horas, story points o a lo mejor que empiecen tal fecha.
+48:00 Estrella Medina Solano: En horas es que todos los cronogramas los estoy manejando en horas.
+48:06 Rogelio Garcia: En.
+48:06 Estrella Medina Solano: En horas, es que todos los cronogramas los estoy manejando en horas.
+48:06 Rogelio Garcia: En estas horas. ¿En estas horas quieres que te la calcule o que tú se las pongas? ¿Estas horas quieres que te la calcule o que tú se las pongas?
+48:10 Estrella Medina Solano: Si. Si quieres este, ese sería el segundo paso. ¿Te muestro cómo cómo tengo actualmente la calculadora? Si quieres, este ese sería el segundo paso, te muestro cómo tengo actualmente la calculadora.
+48:22 Rogelio Garcia: Chévere no me encanta cómo estamos conectando, porque de aquí ya justo me vas a dar la calculadora y este.
+48:23 Estrella Medina Solano: Sí.
+48:31 Rogelio Garcia: No me encanta como estamos conectando porque de aquí ya justo me vas a dar la calculadora y este. ¿Sí, no, pues yo le digo, ya puso la calculadora o si quieres pásamela y aquí de una vez la la ponemos? Sí.
+48:37 Estrella Medina Solano: Que la revise. Ajá, sí, de una te la pasas, ajá.
+48:38 Rogelio Garcia: Sí, no, pues ya le digo, ya usa la calculadora o si quieres, pásamela y aquí de una vez la ponemos. Sí. ¿Pues, y ya le digo que la analice y ya cómo hacer en esa calculadora? Pues que haga un aproximado de los de las horas y este que lo ponga por tarea. Y una y transcribe seguimos.
+48:42 Estrella Medina Solano: Que la revise, ajá, sí, de una te la paso, ajá. Exacto. Sí, es que justo así lo tengo. ¿Has de cuenta? Tengo epicafish Ur historia de usuario, supuestos precondiciones, tareas. Se supone que así está.
+48:55 Rogelio Garcia: Y ya le digo que la analice y ya con base en esa calculadora, pues que haga un aproximado de los de las horas y este que lo ponga por tarea y una transcripción.
+49:05 Estrella Medina Solano: Exacto, sí, es que justo así lo tengo. Haz de cuenta, tengo épica, fecha, historia de usuario, supuestos, precondiciones, tareas. Se supone que así está, pero sí te lo paso en un ratito.
+49:07 Rogelio Garcia: Sí.
+49:09 Estrella Medina Solano: Se supone que así está, pero sí te lo paso en un ratito.
+49:10 Rogelio Garcia: O K entonces, aquí ya me voy a quedar a Planeación aquí todavía no le voy a poner esto. Ok, entonces aquí ya valía quedó la planeación, aquí todavía no le voy a poner esto. Pero ahorita seguimos la planeación y asignen. Pero ahorita seguimos la planeación y asignen.
+49:48 Rogelio Garcia: L. Listo, ya quedaron en cola varias revisiones. Listo, ya quedaron en cola varias revisiones. Y. No sé cómo lo ves, que te digo que la idea es seguir como que este como paila o se podría decir pasito a pasito, que sea como más fácil y por ejemplo para unirse o no para los que son de negocio no tienen que ver todo esto, ellos literal, nada más les abriría la parte de preguntas y pues su pregunta ya la contestarían, la AG.
+49:59 Estrella Medina Solano: Superbién. Súper bien. Mhm.
+50:18 Rogelio Garcia: No sé cómo lo ves, que te digo que la idea es seguir como que este como paila o se puede decir pasito a pasito, que sea como más fácil. Y por ejemplo, para Wilson o para los que son de negocio no tienen que ver todo esto. Ellos literal nada más les abriría la parte de preguntas y pues su pregunta. No la contestarían, le agregaría. ¿Ya la contestarían, la agregarían? Y también tendría en este dermax, ahorita esto lo voy a arreglar para que se pueda ver bien ya el chat, o sea que no tanto esto y este y al final este tiene acceso a todo lo que está el contexto de acá y como te comentaba también tú le puedes mandar que controlen lo de acá, o sea le puedes decir no sé, por ejemplo.
+50:35 Estrella Medina Solano: O K. O K.
+50:43 Rogelio Garcia: Y también tendrían este derma. Ahorita este lo voy a arreglar para que se pueda ver bien ya el chat, o sea que no tanto esto y este y al final este tiene acceso a todo lo que está el contexto de acá. Y como te comentaba, también tú le puedes mandar que controle lo de acá, o sea, le puedes decir no sé. Por ejemplo, cuando asignas a las personas le puedes decir, Oye, todo lo de no sé de Android, así es lo que se lo a Juan Carlos, todo lo de Cuba al a Michel y tal entonces ya aquí desde aquí ya lo vas a poder. A este se podría decir que automáticamente lo hace, ya no tienes que andarle moviendo aquí.
+51:00 Estrella Medina Solano: Es que. O K o K. Okay, okay.
+51:03 Rogelio Garcia: Por ejemplo, cuando asignas a las personas le puedes decir, oye, todo lo de no sé de Android, así díselo a a Juan Carlos, todo lo de Cua a Michel y tal. Entonces ya aquí desde aquí ya lo vas a poder, este se podría decir que automáticamente lo hace, ya no tienes que andarle moviendo aquí. También creo que estaba guardando yo un historial para que tengas toda esta parte. También creo que estaba guardando yo un historial para que tengas toda esta parte. Pero bueno, hasta.
+51:11 Estrella Medina Solano: Te digo. Te digo que tengo hay hay 3. Este, así como está ahorita, sin sin nada de lo que comentamos, pero ya tengo 3 historias de usuario pendientes, entonces lo puedo empezar a utilizar con esas clases, historias de usuario YY nada, pues ya de ahí este te voy diciendo que el encuentro.
+51:12 Rogelio Garcia: Pero bueno. Sí.
+51:31 Estrella Medina Solano: Te digo que tengo hay 3 este así como está ahorita, sin nada de lo que comentamos, pero ya tengo 3 historias de usuario pendientes, entonces lo puedo empezar a utilizar con esas 3 historias de usuario y nada, pues ya de ahí este te voy diciendo. El encuentro. ¿Que le encuentro?
+51:33 Rogelio Garcia: Sí.
+51:33 Estrella Medina Solano: Sí puedo hacer eso. ¿O sería mejor que me esperara?
+51:37 Rogelio Garcia: Me parece producto que sí nada más. Espérame a que acaben de cargar estos, yo le calculo 1:01 más o menos.
+51:37 Estrella Medina Solano: ¿Puedo hacer eso o sería mejor que me esperara? ¿Ah, bueno, sí, sí, sí, vale?
+51:45 Rogelio Garcia: Me parece el proyecto que sí, nada más espérenme que acaben de cargar estos. Yo le calculo 1 hora más o menos.
+51:46 Estrella Medina Solano: bueno, sí.
+51:46 Rogelio Garcia: Unas. ¿Unas 2 horas dejamos unas pruebas rápido y pero sí, ahorita nada, 2 horas ya queda, YY ya para que justo?
+51:47 Estrella Medina Solano: Al.
+51:56 Rogelio Garcia: Unas 2 horas déjame algunas prueguitas rápido y pero sí, ahorita unas 2 horas ya queda y ya para que justo. Gracias. Gracias. Estaré chévere. Ajá, sí, justo para que ya los empieces aquí, como agregar entonces, aquí también tienes la parte de mi trabajo donde aquí aparece, pero solo lo tuyo.
+52:03 Estrella Medina Solano: Pero ahí va. Por ahí va. Mhm.
+52:12 Rogelio Garcia: Pues estaría chévere, ajá. Sí, justo para que ya los empieces aquí como agregar. Entonces aquí también tienes la parte de mi trabajo, donde aquí aparece, pero solo lo tuyo.
+52:14 Estrella Medina Solano: Sí.
+52:14 Rogelio Garcia: Y aquí es todo el líquido. Y aquí es todo el equipo. ¿Qué otra cosa puerto requerimiento? ¿Ah, tú te acuerdas de que para agregarlo es desde aquí importar en azure o un manual? Le das aquí, lo buscas y listo.
+52:24 Estrella Medina Solano: Sí. Va, que va. Va, te va.
+52:29 Rogelio Garcia: ¿Y qué otra cosa importar requerimiento? Entonces, acuérdate que para agregarlo es desde aquí importar en Azure o en manual. Le das aquí, lo buscas y listo.
+52:30 Estrella Medina Solano: Y lo voy usando, ya lo tengo, ya lo voy usando de una vez.
+52:33 Rogelio Garcia: Sí. ¿Dónde?
+52:34 Carolina Franco Espinosa: Hola, entonces, yo también lo puedo usar.
+52:34 Rogelio Garcia: ¿Dónde fui?
+52:35 Estrella Medina Solano: Pues lo voy usando, ya lo tengo, ya lo voy usando de una vez.
+52:36 Rogelio Garcia: No worries.
+52:36 Estrella Medina Solano: A ver.
+52:37 Carolina Franco Espinosa: Hola, entonces yo también lo puedo usar.
+52:38 Rogelio Garcia: Sí. Sí, sí, sí.
+52:39 Carolina Franco Espinosa: Sí, así ya, ya ya me metí al como al link este, entonces me espero al ratito, porque yo también tengo ahí, como unas historias pendientes.
+52:39 Rogelio Garcia: sí. Claro, con gusto, sí, la idea también es que se los quiero poner como en modo APP para que lo puedan abrir también desde su celular y ya más fácil.
+52:50 Carolina Franco Espinosa: Sí, así ya me metí ya como al link, este entonces me espero al ratito porque yo también tengo ahí como unas historias pendientes.
+52:51 Estrella Medina Solano: Y no. Bueno.
+52:52 Carolina Franco Espinosa: A. Ay caray.
+52:57 Rogelio Garcia: Claro, con gusto sí, la idea también es que los quiero poner como en modo app para que lo puedan abiertamente desde su celular y ya más fácil.
+52:58 Carolina Franco Espinosa: Caray.
+53:01 Rogelio Garcia: ¿Menen o algo así? Algo así.
+53:08 Carolina Franco Espinosa: Bueno, pero es que ahí tendré que tener conectado también a ashur. Bueno, pero es que ahí tendría que tener conectado también a Shure.
+53:13 Estrella Medina Solano: Mhm.
+53:13 Rogelio Garcia: Come.
+53:13 Carolina Franco Espinosa: Y todo. Y todo, mhm.
+53:17 Estrella Medina Solano: ¿La sesión de Ashley, no?
+53:18 Rogelio Garcia: Llama a la. Llama a la sesión de Azure.
+53:20 Carolina Franco Espinosa: Ajá.
+53:21 Rogelio Garcia: Llama a la sesión de azul.
+53:21 Estrella Medina Solano: En el celular. En el celular.
+53:23 Rogelio Garcia: Sí, pero sí tienes, por ejemplo, el Outlook o el el teams o lo que sea, ya tienes la cuenta con esa ajá.
+53:28 Carolina Franco Espinosa: Ajá. ¿Ah o K?
+53:31 Rogelio Garcia: Sí, pero si tienes, por ejemplo, el Outlook o el Teams o lo que sea, ya tienes la cuenta con esa, ajá.
+53:32 Carolina Franco Espinosa: Okay.
+53:33 Rogelio Garcia: Y entonces, nada más que acabe esto tantito y les aviso, va. Sí, entonces nada más que acabe esto tantito y les aviso, va.
+53:38 Estrella Medina Solano: Bueno, muchas gracias.
+53:39 Carolina Franco Espinosa: Gracias Roger.
+53:40 Estrella Medina Solano: Bueno, muchas gracias.
+53:40 Rogelio Garcia: No un gusto.
+53:41 Carolina Franco Espinosa: Gracias, Roger.
+53:41 Rogelio Garcia: No, un gusto.
+53:42 Estrella Medina Solano: ¿Nos vemos?
+53:43 Rogelio Garcia: Esta tarde.
+53:43 Estrella Medina Solano: Vemos. Vemos.
+53:44 Rogelio Garcia: Okay.
+53:44 Carolina Franco Espinosa: Ahí.
+53:45 Estrella Medina Solano: Bye.
+53:46 Rogelio Garcia: No.
+  
