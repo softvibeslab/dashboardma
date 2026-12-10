@@ -32,3 +32,5 @@
 |---|---|---|---|
 | T01 | RED | `node --test test/v4-discovery-estimate.test.js` | `buildDiscoveryEstimate` es `undefined`, no una función. |
 | T01 | GREEN | `node --test test/v4-discovery-estimate.test.js test/v4-discovery-report.test.js test/v4-discovery-render-safety.test.js test/v4-calculator.test.js` | 22/22 pass. Chrome: `test/v4-discovery-page-browser.test.js` 3/3, incluida la pestaña Estimación y el chat sin calendario. |
+| T02 | RED | `node --test test/v4-discovery-estimate.test.js` | Preguntar por HU-01 respondía «Ese dato no está en este informe.» |
+| T02 | GREEN | `node --test test/v4-discovery-estimate.test.js test/v4-discovery-page-browser.test.js` | 2/2 y Chrome 4/4. La pestaña lista front 9.20 h y back 2.30 h de HU-01. El chat cita esa historia. La copia del cliente no muestra 9.20. |

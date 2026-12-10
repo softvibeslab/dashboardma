@@ -105,7 +105,9 @@ export function buildDiscoveryEstimate({storyId='HU —',stories=[],criticality=
  const factors={unitTesting:'0.10',technicalDependencies:'0.05',perSide:true,copiedFromSpreadsheet:false,note:'10% de unitarias y 5% de dependencias, cada uno sobre su lado. No se copia el error de la plantilla Excel. Propuesto IA. Cita: Factores.'};
  const validation={vistoBueno:null,ajuste:null,estado:'Propuesto IA',note:'Sin visto bueno de desarrollo. Sigue en Propuesto IA. Cita: Validación de desarrollo.'};
  const hours=approvedHours?`Horas aprobadas propuestas: ${approvedHours} h. Front y back van separados. Cita: Estimación PERT. Propuesto IA.`:'No hay horas O/M/P aprobadas en este informe. Cita: Estimación PERT. Propuesto IA.';
- const talk={scopeId:String(storyId),deleted:false,hours,factors:factors.note,path:path.note,matrix:matrix.note,delivery:delivery.note,capacity:capacity.note,validation:validation.note,missing:'Ese dato no está en este informe.',otherCase:`Este chat solo habla de ${storyId}.`};
+ const sideText=(label,side)=>side.status==='estimada'?`${label} ${side.totalHours} h`:`${label} pendiente`;
+ const lines=Object.fromEntries(rows.map(row=>[row.id,`${row.id}: ${sideText('front',row.front)}, ${sideText('back',row.back)}. ${row.aprobado==='Sí'?'Entra al total.':'No entra al total.'} Propuesto IA. Cita: Estimación PERT.`]));
+ const talk={scopeId:String(storyId),deleted:false,hours,lines,factors:factors.note,path:path.note,matrix:matrix.note,delivery:delivery.note,capacity:capacity.note,validation:validation.note,missing:'Ese dato no está en este informe.',otherCase:`Este chat solo habla de ${storyId}.`};
  return {label:'Propuesto IA',stories:rows.map(({front,back,...rest})=>({...rest,front:{status:front.status,pertHours:front.pertHours,unitTestingHours:front.unitTestingHours,dependencyHours:front.dependencyHours,totalHours:front.totalHours},back:{status:back.status,pertHours:back.pertHours,unitTestingHours:back.unitTestingHours,dependencyHours:back.dependencyHours,totalHours:back.totalHours}})),approvedHours,factors,criticalPath:path,capacity,matrix,delivery,validation,talk};
 }
 
@@ -116,6 +118,10 @@ export function routeEnrichQuestion(talk, question){
  const mentioned=n.match(/\bhu\s*(\d+)/);
  const scopeFold=scope.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
  if(mentioned&&!scopeFold.includes(mentioned[1]))return {text:talk?.otherCase||`Este chat solo habla de ${scope}.`,cites:[]};
+ const tokens=new Set(n.split(/[^a-z0-9-]+/).filter(Boolean));
+ for(const [id,line] of Object.entries(talk?.lines||{})){
+  if(tokens.has(String(id).toLowerCase()))return {text:line,cites:['Estimación PERT']};
+ }
  if(/semana|calendario|fecha/.test(n))return {text:talk?.capacity||'',cites:['Capacidad y semanas']};
  if(/critic|matriz|prueba/.test(n))return {text:talk?.matrix||'',cites:['Matriz de pruebas']};
  if(/ruta|camino/.test(n))return {text:talk?.path||'',cites:['Ruta crítica']};

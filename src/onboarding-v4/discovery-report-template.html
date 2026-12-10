@@ -1024,11 +1024,20 @@ for (const [k, label, count] of TABS) {
   const E = DATA.estimate;
   if (!p || !E) return;
   const line = (title, text) => el('section', { class: 'card' }, el('h2', { text: title }), el('p', { text: text || '' }));
+  const sideCell = side => !side || side.status === 'pendiente' ? 'Pendiente' : side.status === 'invalida' ? 'Revisar' : (side.totalHours || '—') + ' h';
+  const stories = Array.isArray(E.stories) ? E.stories : [];
+  const table = stories.length ? el('table', { class: 'dt', 'data-estimate-table': '' },
+    el('thead', null, el('tr', null, ['Historia', 'Aprobado', 'Front', 'Back'].map(h => el('th', { text: h })))),
+    el('tbody', null, stories.map(s => el('tr', { 'data-estimate-row': s.id },
+      el('td', { text: s.id }), el('td', { text: s.aprobado }), el('td', { text: sideCell(s.front) }), el('td', { text: sideCell(s.back) }))))) : null;
+  const pathSteps = E.criticalPath && Array.isArray(E.criticalPath.steps) ? E.criticalPath.steps : [];
   p.append(
     el('p', { class: 'sub', text: 'Cifras «Propuesto IA». No son cotización hasta el visto bueno de desarrollo y la confirmación de los factores.' }),
     line('Estimación PERT', E.talk ? E.talk.hours : 'La versión del cliente no incluye horas.'),
+    table,
     line('Factores', E.factors && E.factors.note),
-    line('Ruta crítica', E.criticalPath && E.criticalPath.note),
+    el('section', { class: 'card' }, el('h2', { text: 'Ruta crítica' }), el('p', { text: (E.criticalPath && E.criticalPath.note) || '' }),
+      pathSteps.length ? el('ol', { 'data-critical-path': '' }, pathSteps.map(id => el('li', { text: id }))) : null),
     line('Capacidad y semanas', E.capacity && E.capacity.note),
     line('Entrega al cliente', E.delivery && E.delivery.note),
     line('Matriz de pruebas', E.matrix && E.matrix.note),

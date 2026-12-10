@@ -56,4 +56,9 @@ test('the chat cites this report and does not invent a calendar or another case'
  assert.doesNotMatch(other.text,/11\.50/);
  const gone=routeEnrichQuestion({...estimate.talk,deleted:true},'rearma el html');
  assert.match(gone.text,/eliminado/i);
+ const one=routeEnrichQuestion(buildDiscoveryEstimate({storyId:'HU 4850',stories:[story('HU-01','Sí',side('8','8','8'),side('2','2','2'))]}).talk,'detalle de HU-01');
+ assert.match(one.text,/9\.20/);
+ assert.match(one.text,/2\.30/);
+ assert.match(one.text,/Propuesto IA/);
+ assert.ok(one.cites.includes('Estimación PERT'));
 });

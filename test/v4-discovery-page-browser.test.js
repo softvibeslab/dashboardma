@@ -120,3 +120,26 @@ test('internal_page_turns_on_assignment_board_when_published_with_board',{timeou
  assert.equal(await evaluate('!!document.querySelector("#p-tareas [data-board-retry]")'),true,'tablero activo con estado y reintento');
  assert.deepEqual(exceptions,[]);
 });
+
+test('estimate tab lists front and back for each story',{timeout:120000},async t=>{
+ const {composeDiscoveryData,renderDiscoveryPage,clientDiscoveryData}=await import('../src/onboarding-v4/discovery-data.js');
+ const {syntheticAnalysis,caseWithAzure}=await import('../test-support/v4-discovery-fixture.js');
+ const analysis={...syntheticAnalysis,plan:{...syntheticAnalysis.plan,stories:[{id:'HU-01',titulo:'Badge',aprobado:'Sí',front:{o:'8',m:'8',p:'8'},back:{o:'2',m:'2',p:'2'}}],steps:[{id:'back-api',hours:'2.30',dependsOn:[]},{id:'front-ui',hours:'9.20',dependsOn:['back-api']}]}};
+ const data=composeDiscoveryData(caseWithAzure(),{analysis});
+ const {evaluate,exceptions}=await openPage(t,renderDiscoveryPage(data));
+ await evaluate(`document.getElementById('t-estimacion').click()`);
+ const text=await evaluate('document.getElementById("p-estimacion").textContent');
+ assert.match(text,/HU-01/);
+ assert.match(text,/9\.20 h/);
+ assert.match(text,/2\.30 h/);
+ assert.equal(await evaluate('document.querySelector("[data-critical-path]").textContent'),'back-apifront-ui');
+ await evaluate(`document.getElementById('enrichAsk').click()`);
+ await evaluate(`document.querySelector('[data-enrich-form] input').value='detalle de HU-01'; document.querySelector('[data-enrich-form]').requestSubmit()`);
+ assert.match(await evaluate('document.querySelector("[data-enrich-log]").textContent'),/9\.20/);
+ const client=clientDiscoveryData(data,{createdAt:'2026-12-10T00:00:00.000Z',expiresAt:'2026-12-24T00:00:00.000Z'});
+ const hidden=await openPage(t,renderDiscoveryPage(client));
+ assert.equal(await hidden.evaluate('document.getElementById("p-estimacion")'),null);
+ assert.equal(await hidden.evaluate('document.body.innerText.includes("9.20")'),false);
+ assert.deepEqual(exceptions,[]);
+ assert.deepEqual(hidden.exceptions,[]);
+});
