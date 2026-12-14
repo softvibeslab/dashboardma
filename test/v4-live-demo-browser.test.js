@@ -114,7 +114,7 @@ test('live demo enters the real workspace and guides without writes',{timeout:90
  await wait('location.hash.includes('+JSON.stringify(second.id)+')','case B is active');
  await wait('window.liveDemoFetches.some(r=>r.done&&r.url.endsWith('+JSON.stringify('/cases/'+second.id+'/discovery-reports')+'))','case B observes its published report');
  await ev('window.releaseScopeHandoff()');
- await wait("document.querySelector('#enrich-handoff-panel')?.hidden===false&&document.querySelector('#enrich-handoff-panel .handoff-report strong')?.textContent==='Expediente B de demo'",'case B publication opens its own guide after the delayed case A handoff settles');
+ await wait("document.querySelector('#discovery-onboarding')?.open===true&&document.querySelector('#discovery-onboarding-title')?.textContent==='Expediente B de demo'",'case B publication opens its own discovery preparation after the delayed case A handoff settles');
  assert.equal(await ev(visible),false,'switching cases does not reopen the old live demo');
  assert.deepEqual(await ev('window.liveDemoWrites'),[],'cross-case presentation and automatic handoff remain read-only');
  assert.equal(exceptions.length,0,JSON.stringify(exceptions));

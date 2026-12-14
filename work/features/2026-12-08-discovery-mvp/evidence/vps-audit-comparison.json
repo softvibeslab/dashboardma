@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-08T10:11:14.189608+00:00",
+  "deployedRevision": "22b42c19deb111ef1da8acfea10edc5c04d12cd0",
+  "imageRevisionLabelMatchesTag": true,
+  "deployedCommitExistsInLocalGit": true,
+  "localWorktreeHead": "d9eddc43fd66e68d1e0e40641cbf1c49532a7510",
+  "remoteSourceVsDeployedCommit": {
+    "expectedFiles": 186,
+    "observedFiles": 186,
+    "changed": [],
+    "missing": [],
+    "additional": []
+  },
+  "runtimeVsDeployedCommit": {
+    "expectedFiles": 156,
+    "observedFiles": 156,
+    "changed": [],
+    "missing": [],
+    "additional": []
+  },
+  "localHeadVsDeployedSource": {
+    "expectedFiles": 186,
+    "observedFiles": 186,
+    "changed": [],
+    "missing": [],
+    "additional": []
+  },
+  "servicesVsLastDeploymentReceipt": {
+    "dashboardma-onboarding-v4": {
+      "identityUnchanged": true,
+      "healthy": true,
+      "restartCount": 0,
+      "startedAt": "2026-12-08T09:51:31.967757504Z"
+    },
+    "dashboardma-onboarding-v4-extractor": {
+      "identityUnchanged": true,
+      "healthy": true,
+      "restartCount": 0,
+      "startedAt": "2026-11-27T18:14:44.733226582Z"
+    },
+    "dashboardma-people": {
+      "identityUnchanged": true,
+      "healthy": true,
+      "restartCount": 0,
+      "startedAt": "2026-12-04T13:42:15.950482485Z"
+    },
+    "dashboardma-onboarding-v3": {
+      "identityUnchanged": true,
+      "healthy": true,
+      "restartCount": 0,
+      "startedAt": "2026-11-20T18:50:57.404079271Z"
+    },
+    "dashboardma-onboarding-v2": {
+      "identityUnchanged": true,
+      "healthy": true,
+      "restartCount": 0,
+      "startedAt": "2026-11-20T20:49:56.257874559Z"
+    }
+  },
+  "nodeVersionObserved": "v24.23.0",
+  "remoteBusinessDataRead": false,
+  "remoteSecretConfigurationRead": false,
+  "remoteMutationsPerformed": false
+}

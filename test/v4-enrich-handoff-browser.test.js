@@ -16,7 +16,7 @@ import {users as identities,actor} from '../test-support/v4-fixture.js';
 // Approved HU-2026-12-08-ENRICH-HANDOFF, ESC-01..04/07/08. No real inference:
 // the first publication transitions in the real store; manual generation uses the
 // server's documented fallback. Browser, authorization and case reads are real.
-test('published enrich connects progress, report history, deep links and contextual guide',{timeout:120000},async t=>{
+test('published enrich retains manual contextual guide alongside the operational onboarding',{timeout:120000},async t=>{
  const dir=await mkdtemp(path.join(tmpdir(),'v4-handoff-browser-'));
  const users=identities.map(u=>({...u,token:`synthetic-handoff-${u.id}-token`}));
  const store=new CaseStore({dataDir:path.join(dir,'data')});
@@ -41,16 +41,19 @@ test('published enrich connects progress, report history, deep links and context
  const wait=async(expression,label=expression)=>{for(let i=0;i<240;i++){if(await ev(expression))return;await new Promise(r=>setTimeout(r,35));}assert.fail('Browser wait: '+label+'\n'+await ev('document.body.innerText')+'\n'+await ev('JSON.stringify(window.retryResponses||[])'));};
  const click=selector=>ev(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el)throw Error('Missing selector '+${JSON.stringify(selector)});el.click();})()`);
  const visible=`!!document.querySelector('#enrich-handoff-panel') && !document.querySelector('#enrich-handoff-panel').hidden`;
+ const mvpVisible="document.querySelector('#discovery-onboarding')?.open===true";
+ const showManualGuide=async()=>{await wait(mvpVisible,'operational onboarding opens');await click('[data-discovery-action=close]');await click('[data-enrich-guide-open]');await wait(visible,'manual report guide remains available');};
  const go=async(caseId,query='')=>{await cdp('Page.navigate',{url:base+'/'+(query||'?testEntry='+Date.now())+'#case/'+caseId+'/context'},sessionId);await wait(`!!document.querySelector('[data-tab="context"]')`);};
  const screenshot=async(name,width,height)=>{await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600},sessionId);await ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');assert.equal(await ev('document.documentElement.scrollWidth'),width,'no horizontal overflow');const output=process.env.V4_HANDOFF_EVIDENCE_DIR;if(output){await mkdir(output,{recursive:true});const image=await cdp('Page.captureScreenshot',{format:'png'},sessionId);await writeFile(path.join(output,name),Buffer.from(image.data,'base64'));}};
  await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false},sessionId);
  await cdp('Page.navigate',{url:base+'/'},sessionId);await wait('!!document.querySelector("#loginForm")');
  await ev(`sessionStorage.setItem('v4-guide-hidden','1');fetch(${JSON.stringify(base+'/api/login')},{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:'synthetic-handoff-ba-token'})})`);
  await go(original.id);
+ await wait(mvpVisible,'team preparation opens during generation');await click('[data-discovery-action=close]');
  await wait(`!!document.querySelector('[data-action="analysis-progress"]')`);await click('[data-action="analysis-progress"]');await wait(`!!document.querySelector('[data-analysis-host]')`);
  assert.equal(await ev(visible),false,'running report must not present a completed guide');
  const published=await store.read(original.id);Object.assign(published.discoveryReports[0],{status:'published',stages:['recolectar','redactar','renderizar','publicar'].map(id=>({id,status:'completed'})),url:`/dashboard/enrich/cases/${original.id}/`,versionUrl:`/dashboard/enrich/cases/${original.id}/versions/${reportId}/`});await store.write(published);
- await wait(visible,'publication opens the contextual handoff');
+ await showManualGuide();
  assert.equal(await ev(`document.querySelector('#modal').open`),false,'only the completed progress dialog yields to the guide');
  assert.equal(await ev(`document.querySelector('#guide-panel')?.hidden!==false`),true,'global guide does not overlap');
  await screenshot('handoff-desktop.png',1440,1000);
@@ -62,7 +65,7 @@ test('published enrich connects progress, report history, deep links and context
  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'},sessionId);
  await wait(`!(${visible})`,'Escape closes guide');
  assert.equal(await ev(`document.activeElement?.hasAttribute('data-enrich-guide-open')`),true,'focus restored to opener');
- await go(original.id,`?guideReport=${reportId}`);await wait(visible,'explicit report link reopens after dismissal');
+ await go(original.id,`?guideReport=${reportId}`);await showManualGuide();
  assert.equal(await ev(`location.search.includes('guideReport')`),false,'entry parameter consumed after validation');
  // The explicit guide enters the existing chat without submitting a message.
  await ev(`window.handoffPosts=[];const originalFetch=window.fetch;window.fetch=(url,options={})=>{if(options.method==='POST')window.handoffPosts.push(String(url));return originalFetch(url,options);};`);
@@ -78,7 +81,7 @@ test('published enrich connects progress, report history, deep links and context
  // Manual report generation, including leaving its tab while it finishes.
  await go(manual.id);await click('[data-tab="report"]');await wait(`!!document.querySelector('[data-report-history-generate]')`);
  await click('[data-report-history-generate]');
- await wait(visible,'manual publication opens the same guide');
+ await showManualGuide();
  assert.ok(await ev(`document.querySelector('#enrich-handoff-panel').innerText.includes('DEMO-02')`));
  // A retry from the progress dialog must also resume publication observation.
  const retry=await store.read(original.id);
@@ -92,10 +95,11 @@ test('published enrich connects progress, report history, deep links and context
  await wait('window.retryResponses.some(r=>r.method==="POST")','retry response arrives');
  const response=await ev('window.retryResponses.find(r=>r.method==="POST")');assert.ok([200,202].includes(response.status),JSON.stringify(response));
  await server.discoveryReports.drain();assert.equal((await store.read(original.id)).discoveryReports.at(-1).status,'published');
- await wait(visible,'retried publication opens the contextual handoff');
+ await showManualGuide();
  // A deep link for a different case cannot open a guide or silently generate.
  await go(manual.id,`?guideReport=${reportId}`);
- await wait(`(${visible}) || !!document.querySelector('#message:not([hidden])')`,'mismatched report handled');
+ await wait(mvpVisible,'mismatched report opens isolated error surface');
+ await wait("document.querySelector('#discovery-onboarding').innerText.includes('Versión no encontrada')",'mismatched report handled without substitution');
  assert.notEqual(await ev(`document.querySelector('#enrich-handoff-panel')?.dataset.handoffState`),'ready','mismatched report is not a ready handoff');
  assert.equal(exceptions.length,0,JSON.stringify(exceptions));
 });

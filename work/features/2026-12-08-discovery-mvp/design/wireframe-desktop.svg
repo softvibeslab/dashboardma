@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="3250" viewBox="0 0 1560 3250" role="img" aria-labelledby="title desc"><title id="title">Discovery MVP · escritorio · tres pasos</title><desc id="desc">Diseño propuesto con datos sintéticos: equipo durante generación, selección exacta del reporte, preguntas una a una con colaboración externa y resumen para revisar planeación.</desc><style>text{font-family:Segoe UI,Arial,sans-serif;fill:#182033}.muted{fill:#526178}.white{fill:white}.blue{fill:#1d4ed8}</style>
+<rect x="0" y="0" width="1560" height="3250" rx="0" fill="#f2f6fb" stroke="none"/>
+<text x="60" y="43.0" font-size="29" font-weight="650">Del reporte a un equipo que puede continuar</text>
+<text x="60" y="72.0" font-size="13" font-weight="650" style="fill:#526178">DISEÑO PROPUESTO · 8 dic 2026 · Datos sintéticos · No representa funcionalidad publicada</text>
+<text x="60" y="100.0" font-size="18" font-weight="650">PASO 1 · PREPARA EL EQUIPO</text>
+<rect x="60" y="120" width="1440" height="650" rx="12" fill="white" stroke="#bfcee3"/>
+<rect x="60" y="120" width="1440" height="66" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="84" y="150.0" font-size="19" font-weight="650" style="fill:#1d4ed8">mobilityapps</text>
+<text x="260" y="149.0" font-size="16" font-weight="650">Discovery · Consulta de disponibilidad</text>
+<text x="260" y="169.0" font-size="11" font-weight="400" style="fill:#526178">Expediente sintético · misma sesión y permisos</text>
+<rect x="1302" y="131" width="174" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="1316" y="159.0" font-size="13" font-weight="650" style="fill:#1d4ed8">Cerrar y retomar</text>
+<rect x="84" y="202" width="446" height="56" rx="10" fill="#eaf1fc" stroke="#bfcee3"/>
+<rect x="96" y="216" width="30" height="28" rx="14" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="108" y="235.0" font-size="11" font-weight="650" style="fill:white">1</text>
+<text x="137" y="225.0" font-size="15" font-weight="650" style="fill:#1d4ed8">Equipo</text>
+<text x="137" y="242.0" font-size="11" font-weight="400" style="fill:#526178">Participación</text>
+<rect x="546" y="202" width="446" height="56" rx="10" fill="#f2f6fb" stroke="#bfcee3"/>
+<rect x="558" y="216" width="30" height="28" rx="14" fill="white" stroke="white"/>
+<text x="570" y="235.0" font-size="11" font-weight="650" style="fill:#526178">2</text>
+<text x="599" y="225.0" font-size="15" font-weight="650" style="fill:#182033">Preguntas</text>
+<text x="599" y="242.0" font-size="11" font-weight="400" style="fill:#526178">Reporte y respuestas</text>
+<rect x="1008" y="202" width="446" height="56" rx="10" fill="#f2f6fb" stroke="#bfcee3"/>
+<rect x="1020" y="216" width="30" height="28" rx="14" fill="white" stroke="white"/>
+<text x="1032" y="235.0" font-size="11" font-weight="650" style="fill:#526178">3</text>
+<text x="1061" y="225.0" font-size="15" font-weight="650" style="fill:#182033">Resumen</text>
+<text x="1061" y="242.0" font-size="11" font-weight="400" style="fill:#526178">Planeación</text>
+<text x="84" y="291.0" font-size="13" font-weight="400" style="fill:#526178">Paso 1 de 3 · Puedes preparar la participación mientras se genera el reporte.</text>
+<rect x="84" y="316" width="888" height="329" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="108" y="351.0" font-size="21" font-weight="650">¿Qué áreas participan y quién coordina cada una?</text>
+<text x="108" y="378.0" font-size="13" font-weight="400" style="fill:#526178">Esto organiza la participación. Las preguntas se asignan después, de forma explícita.</text>
+<text x="108" y="418.0" font-size="12" font-weight="650">Área participante</text>
+<rect x="108" y="428" width="376" height="42" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="120" y="455.0" font-size="14" font-weight="400">Producto</text>
+<text x="506" y="418.0" font-size="12" font-weight="650">Responsable sugerido</text>
+<rect x="506" y="428" width="378" height="42" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="518" y="455.0" font-size="14" font-weight="400">Alex Rivera · interno</text>
+<text x="108" y="504.0" font-size="12" font-weight="650">Área participante</text>
+<rect x="108" y="514" width="376" height="42" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="120" y="541.0" font-size="14" font-weight="400">Backend</text>
+<text x="506" y="504.0" font-size="12" font-weight="650">Responsable sugerido</text>
+<rect x="506" y="514" width="378" height="42" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="518" y="541.0" font-size="14" font-weight="400">Sam Vega · interno</text>
+<rect x="108" y="577" width="178" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="122" y="605.0" font-size="13" font-weight="650" style="fill:#1d4ed8">+ Añadir área</text>
+<rect x="680" y="577" width="268" height="44" rx="8" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="694" y="605.0" font-size="13" font-weight="650" style="fill:white">Guardar participación</text>
+<rect x="996" y="316" width="480" height="329" rx="12" fill="#f2f6fb" stroke="#bfcee3"/>
+<rect x="1020" y="340" width="180" height="28" rx="14" fill="#eaf1fc" stroke="#eaf1fc"/>
+<text x="1032" y="359.0" font-size="11" font-weight="650" style="fill:#1d4ed8">REPORTE EN CURSO</text>
+<text x="1020" y="398.0" font-size="22" font-weight="650">Analizando el contexto</text>
+<text x="1020" y="430.0" font-size="14" font-weight="400" style="fill:#526178">El avance corresponde al estado real del proceso; no se</text>
+<text x="1020" y="450.3" font-size="14" font-weight="400" style="fill:#526178">inventa un porcentaje.</text>
+<text x="1020" y="502.0" font-size="14" font-weight="400">✓ Fuentes disponibles</text>
+<text x="1020" y="527.2" font-size="14" font-weight="400">• Preparación del reporte en curso</text>
+<text x="1020" y="552.4" font-size="14" font-weight="400">○ Preguntas disponibles al publicar</text>
+<rect x="84" y="664" width="1392" height="66" rx="9" fill="#e8f4ee" stroke="#e8f4ee"/>
+<text x="108" y="691.0" font-size="14" font-weight="650" style="fill:#24624a">Participación guardada</text>
+<text x="108" y="714.0" font-size="13" font-weight="400" style="fill:#526178">El contenido analizado permanece igual. No se asignan preguntas ni se amplían permisos.</text>
+<rect x="1167" y="675" width="285" height="44" rx="8" fill="#edf0f5" stroke="#bfcee3"/>
+<text x="1181" y="703.0" font-size="13" font-weight="650" style="fill:#526178">Ir a preguntas · al publicar</text>
+<text x="60" y="840.0" font-size="18" font-weight="650">PASO 2 · ELIGE LAS PREGUNTAS DEL REPORTE</text>
+<rect x="60" y="860" width="1440" height="650" rx="12" fill="white" stroke="#bfcee3"/>
+<rect x="60" y="860" width="1440" height="66" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="84" y="890.0" font-size="19" font-weight="650" style="fill:#1d4ed8">mobilityapps</text>
+<text x="260" y="889.0" font-size="16" font-weight="650">Discovery · Consulta de disponibilidad</text>
+<text x="260" y="909.0" font-size="11" font-weight="400" style="fill:#526178">Expediente sintético · misma sesión y permisos</text>
+<rect x="1302" y="871" width="174" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="1316" y="899.0" font-size="13" font-weight="650" style="fill:#1d4ed8">Cerrar y retomar</text>
+<rect x="84" y="942" width="446" height="56" rx="10" fill="#f2f6fb" stroke="#bfcee3"/>
+<rect x="96" y="956" width="30" height="28" rx="14" fill="white" stroke="white"/>
+<text x="108" y="975.0" font-size="11" font-weight="650" style="fill:#526178">1</text>
+<text x="137" y="965.0" font-size="15" font-weight="650" style="fill:#182033">Equipo</text>
+<text x="137" y="982.0" font-size="11" font-weight="400" style="fill:#526178">Participación</text>
+<rect x="546" y="942" width="446" height="56" rx="10" fill="#eaf1fc" stroke="#bfcee3"/>
+<rect x="558" y="956" width="30" height="28" rx="14" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="570" y="975.0" font-size="11" font-weight="650" style="fill:white">2</text>
+<text x="599" y="965.0" font-size="15" font-weight="650" style="fill:#1d4ed8">Preguntas</text>
+<text x="599" y="982.0" font-size="11" font-weight="400" style="fill:#526178">Reporte y respuestas</text>
+<rect x="1008" y="942" width="446" height="56" rx="10" fill="#f2f6fb" stroke="#bfcee3"/>
+<rect x="1020" y="956" width="30" height="28" rx="14" fill="white" stroke="white"/>
+<text x="1032" y="975.0" font-size="11" font-weight="650" style="fill:#526178">3</text>
+<text x="1061" y="965.0" font-size="15" font-weight="650" style="fill:#182033">Resumen</text>
+<text x="1061" y="982.0" font-size="11" font-weight="400" style="fill:#526178">Planeación</text>
+<text x="84" y="1031.0" font-size="13" font-weight="400" style="fill:#526178">Paso 2 de 3 · Antes de responder, revisa y confirma un único lote de preguntas de esta versión.</text>
+<rect x="84" y="1052" width="200" height="28" rx="14" fill="#e8f4ee" stroke="#e8f4ee"/>
+<text x="96" y="1071.0" font-size="11" font-weight="650" style="fill:#24624a">REPORTE v2 · VIGENTE</text>
+<text x="304" y="1072.0" font-size="13" font-weight="400" style="fill:#526178">Origen: versión exacta del reporte · Ver reporte ↗</text>
+<rect x="84" y="1098" width="910" height="288" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="108" y="1130.0" font-size="20" font-weight="650">Preguntas propuestas</text>
+<text x="108" y="1154.0" font-size="12" font-weight="400" style="fill:#526178">2 seleccionadas de 5 propuestas · Máximo 40 por lote</text>
+<rect x="108" y="1170" width="22" height="22" rx="4" fill="#eaf1fc" stroke="#bfcee3"/>
+<text x="111" y="1187.0" font-size="15" font-weight="650" style="fill:#1d4ed8">☑</text>
+<text x="146" y="1187.0" font-size="15" font-weight="650">¿Qué rango de fecha debe permitir la consulta?</text>
+<text x="146" y="1210.0" font-size="12" font-weight="400" style="fill:#526178">Producto · Pendiente de incorporar</text>
+<rect x="108" y="1231" width="22" height="22" rx="4" fill="#eaf1fc" stroke="#bfcee3"/>
+<text x="111" y="1248.0" font-size="15" font-weight="650" style="fill:#1d4ed8">☑</text>
+<text x="146" y="1248.0" font-size="15" font-weight="650">¿Cómo se muestran los datos sin conectividad?</text>
+<text x="146" y="1271.0" font-size="12" font-weight="400" style="fill:#526178">Backend · Pendiente de incorporar</text>
+<rect x="108" y="1292" width="22" height="22" rx="4" fill="#eaf1fc" stroke="#bfcee3"/>
+<text x="111" y="1309.0" font-size="15" font-weight="650" style="fill:#1d4ed8">☐</text>
+<text x="146" y="1309.0" font-size="15" font-weight="650">¿Quién valida una excepción operativa?</text>
+<text x="146" y="1332.0" font-size="12" font-weight="400" style="fill:#526178">Producto · No seleccionada</text>
+<rect x="1018" y="1098" width="458" height="288" rx="12" fill="#f2f6fb" stroke="#bfcee3"/>
+<text x="1042" y="1133.0" font-size="19" font-weight="650">Una selección, trazable al origen</text>
+<text x="1042" y="1166.0" font-size="14" font-weight="400" style="fill:#526178">Revisa el lote antes de incorporarlo. La versión del</text>
+<text x="1042" y="1186.3" font-size="14" font-weight="400" style="fill:#526178">reporte y su procedencia quedan asociadas a las</text>
+<text x="1042" y="1206.6" font-size="14" font-weight="400" style="fill:#526178">preguntas.</text>
+<text x="1042" y="1250.0" font-size="14" font-weight="400" style="fill:#526178">Si una pregunta equivalente ya existe, se reutiliza y</text>
+<text x="1042" y="1270.3" font-size="14" font-weight="400" style="fill:#526178">conserva su respuesta.</text>
+<rect x="1042" y="1325" width="330" height="28" rx="14" fill="#eaf1fc" stroke="#eaf1fc"/>
+<text x="1054" y="1344.0" font-size="11" font-weight="650" style="fill:#1d4ed8">1 existente · respuesta conservada</text>
+<rect x="84" y="1404" width="1392" height="80" rx="12" fill="#eaf1fc" stroke="#bfcee3"/>
+<text x="108" y="1435.0" font-size="14" font-weight="650">La incorporación no responde ni asigna automáticamente.</text>
+<text x="108" y="1459.0" font-size="12" font-weight="400" style="fill:#526178">Después del primer lote, el recorrido usa las preguntas actuales del expediente.</text>
+<rect x="1015" y="1420" width="194" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="1029" y="1448.0" font-size="13" font-weight="650" style="fill:#1d4ed8">Revisar selección</text>
+<rect x="1221" y="1420" width="231" height="44" rx="8" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="1235" y="1448.0" font-size="13" font-weight="650" style="fill:white">Incorporar 2 preguntas</text>
+<text x="60" y="1580.0" font-size="18" font-weight="650">PASO 2 · RESUELVE UNA PREGUNTA A LA VEZ</text>
+<rect x="60" y="1600" width="1440" height="730" rx="12" fill="white" stroke="#bfcee3"/>
+<rect x="60" y="1600" width="1440" height="66" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="84" y="1630.0" font-size="19" font-weight="650" style="fill:#1d4ed8">mobilityapps</text>
+<text x="260" y="1629.0" font-size="16" font-weight="650">Discovery · Consulta de disponibilidad</text>
+<text x="260" y="1649.0" font-size="11" font-weight="400" style="fill:#526178">Expediente sintético · misma sesión y permisos</text>
+<rect x="1302" y="1611" width="174" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="1316" y="1639.0" font-size="13" font-weight="650" style="fill:#1d4ed8">Cerrar y retomar</text>
+<rect x="84" y="1682" width="446" height="56" rx="10" fill="#f2f6fb" stroke="#bfcee3"/>
+<rect x="96" y="1696" width="30" height="28" rx="14" fill="white" stroke="white"/>
+<text x="108" y="1715.0" font-size="11" font-weight="650" style="fill:#526178">1</text>
+<text x="137" y="1705.0" font-size="15" font-weight="650" style="fill:#182033">Equipo</text>
+<text x="137" y="1722.0" font-size="11" font-weight="400" style="fill:#526178">Participación</text>
+<rect x="546" y="1682" width="446" height="56" rx="10" fill="#eaf1fc" stroke="#bfcee3"/>
+<rect x="558" y="1696" width="30" height="28" rx="14" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="570" y="1715.0" font-size="11" font-weight="650" style="fill:white">2</text>
+<text x="599" y="1705.0" font-size="15" font-weight="650" style="fill:#1d4ed8">Preguntas</text>
+<text x="599" y="1722.0" font-size="11" font-weight="400" style="fill:#526178">Reporte y respuestas</text>
+<rect x="1008" y="1682" width="446" height="56" rx="10" fill="#f2f6fb" stroke="#bfcee3"/>
+<rect x="1020" y="1696" width="30" height="28" rx="14" fill="white" stroke="white"/>
+<text x="1032" y="1715.0" font-size="11" font-weight="650" style="fill:#526178">3</text>
+<text x="1061" y="1705.0" font-size="15" font-weight="650" style="fill:#182033">Resumen</text>
+<text x="1061" y="1722.0" font-size="11" font-weight="400" style="fill:#526178">Planeación</text>
+<text x="84" y="1771.0" font-size="13" font-weight="400" style="fill:#526178">Equipo guardado · 3 preguntas incorporadas · 1 respondida · 1 en espera externa · 1 por revisar</text>
+<rect x="84" y="1796" width="258" height="446" rx="12" fill="#f2f6fb" stroke="#bfcee3"/>
+<text x="104" y="1828.0" font-size="17" font-weight="650">Preguntas del recorrido</text>
+<rect x="100" y="1852" width="226" height="74" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="114" y="1879.0" font-size="13" font-weight="650">01 · Rango de fecha</text>
+<text x="114" y="1902.0" font-size="11" font-weight="400" style="fill:#526178">Respuesta confirmada</text>
+<rect x="100" y="1941" width="226" height="74" rx="8" fill="#eaf1fc" stroke="#bfcee3"/>
+<text x="114" y="1968.0" font-size="13" font-weight="650">02 · Sin conectividad</text>
+<text x="114" y="1991.0" font-size="11" font-weight="400" style="fill:#526178">Asignada · por responder</text>
+<rect x="100" y="2030" width="226" height="74" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="114" y="2057.0" font-size="13" font-weight="650">03 · Excepción operativa</text>
+<text x="114" y="2080.0" font-size="11" font-weight="400" style="fill:#526178">Espera externa</text>
+<text x="104" y="2155.0" font-size="11" font-weight="400" style="fill:#526178">Reporte v2 · origen conservado</text>
+<text x="104" y="2188.0" font-size="12" font-weight="400" style="fill:#526178">Las ediciones de las preguntas no</text>
+<text x="104" y="2205.4" font-size="12" font-weight="400" style="fill:#526178">invalidan este recorrido.</text>
+<rect x="366" y="1796" width="658" height="446" rx="12" fill="white" stroke="#bfcee3"/>
+<rect x="390" y="1815" width="160" height="28" rx="14" fill="#eaf1fc" stroke="#eaf1fc"/>
+<text x="402" y="1834.0" font-size="11" font-weight="650" style="fill:#1d4ed8">PREGUNTA 2 DE 3</text>
+<text x="390" y="1873.0" font-size="19" font-weight="650">¿Cómo se muestran los datos sin conectividad?</text>
+<text x="390" y="1905.0" font-size="12" font-weight="400" style="fill:#526178">Origen: reporte v2 · Responsable actual: Sam Vega</text>
+<text x="390" y="1942.0" font-size="13" font-weight="650" style="fill:#1d4ed8">Responder    |    Asignar o tomar    |    Invitar externo</text>
+<text x="390" y="1981.0" font-size="12" font-weight="650">Área responsable</text>
+<rect x="390" y="1991" width="288" height="42" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="402" y="2018.0" font-size="14" font-weight="400">Backend</text>
+<text x="700" y="1981.0" font-size="12" font-weight="650">Persona responsable</text>
+<rect x="700" y="1991" width="300" height="42" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="712" y="2018.0" font-size="14" font-weight="400">Sam Vega</text>
+<text x="390" y="2054.0" font-size="12" font-weight="650">Respuesta y fundamento</text>
+<rect x="390" y="2065" width="610" height="73" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="404" y="2091.0" font-size="13" font-weight="400" style="fill:#526178">Mostrar la última información disponible e indicar</text>
+<text x="404" y="2113.0" font-size="13" font-weight="400" style="fill:#526178">su fecha. Confirmar el plazo con el área operativa.</text>
+<rect x="390" y="2163" width="190" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="404" y="2191.0" font-size="13" font-weight="650" style="fill:#1d4ed8">Guardar borrador</text>
+<rect x="594" y="2163" width="220" height="44" rx="8" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="608" y="2191.0" font-size="13" font-weight="650" style="fill:white">Confirmar respuesta</text>
+<text x="827" y="2190.0" font-size="11" font-weight="400" style="fill:#526178">Según permisos</text>
+<rect x="1048" y="1796" width="428" height="446" rx="12" fill="#eaf1fc" stroke="#bfcee3"/>
+<text x="1072" y="1830.0" font-size="19" font-weight="650">Invitar a una persona</text>
+<text x="1072" y="1867.0" font-size="12" font-weight="650">Contacto externo activo</text>
+<rect x="1072" y="1877" width="380" height="42" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="1084" y="1904.0" font-size="14" font-weight="400">Luna Sol · Operación externa</text>
+<text x="1072" y="1936.0" font-size="12" font-weight="650">Preguntas invitadas en este caso</text>
+<text x="1072" y="1960.0" font-size="12" font-weight="400">✓ 03 · ¿Quién valida una excepción operativa?</text>
+<text x="1072" y="1999.0" font-size="12" font-weight="400" style="fill:#526178">El enlace también permite consultar otras preguntas a las</text>
+<text x="1072" y="2016.4" font-size="12" font-weight="400" style="fill:#526178">que esta persona ya esté invitada.</text>
+<rect x="1072" y="2063" width="380" height="65" rx="8" fill="#fff5df" stroke="#fff5df"/>
+<text x="1084" y="2086.0" font-size="12" font-weight="650" style="fill:#805d18">Crear un enlace nuevo revoca los anteriores</text>
+<text x="1084" y="2109.0" font-size="12" font-weight="400" style="fill:#805d18">de esta persona. No se envía automáticamente.</text>
+<rect x="1072" y="2148" width="380" height="44" rx="8" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="1086" y="2176.0" font-size="13" font-weight="650" style="fill:white">Crear enlace personal</text>
+<text x="1072" y="2218.0" font-size="11" font-weight="400" style="fill:#526178">Después: copiar enlace · caducidad visible</text>
+<rect x="84" y="2263" width="200" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="98" y="2291.0" font-size="13" font-weight="650" style="fill:#1d4ed8">← Pregunta anterior</text>
+<rect x="300" y="2263" width="194" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="314" y="2291.0" font-size="13" font-weight="650" style="fill:#1d4ed8">Siguiente pregunta</text>
+<rect x="1206" y="2263" width="270" height="44" rx="8" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="1220" y="2291.0" font-size="13" font-weight="650" style="fill:white">Volver al resumen →</text>
+<text x="526" y="2290.0" font-size="13" font-weight="400" style="fill:#526178">Puedes volver aunque haya respuestas externas pendientes.</text>
+<text x="60" y="2360.0" font-size="18" font-weight="650">PASO 3 · REVISA EL RESUMEN Y LA PLANEACIÓN</text>
+<rect x="60" y="2380" width="1440" height="650" rx="12" fill="white" stroke="#bfcee3"/>
+<rect x="60" y="2380" width="1440" height="66" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="84" y="2410.0" font-size="19" font-weight="650" style="fill:#1d4ed8">mobilityapps</text>
+<text x="260" y="2409.0" font-size="16" font-weight="650">Discovery · Consulta de disponibilidad</text>
+<text x="260" y="2429.0" font-size="11" font-weight="400" style="fill:#526178">Expediente sintético · misma sesión y permisos</text>
+<rect x="1302" y="2391" width="174" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="1316" y="2419.0" font-size="13" font-weight="650" style="fill:#1d4ed8">Cerrar y retomar</text>
+<rect x="84" y="2462" width="446" height="56" rx="10" fill="#f2f6fb" stroke="#bfcee3"/>
+<rect x="96" y="2476" width="30" height="28" rx="14" fill="white" stroke="white"/>
+<text x="108" y="2495.0" font-size="11" font-weight="650" style="fill:#526178">1</text>
+<text x="137" y="2485.0" font-size="15" font-weight="650" style="fill:#182033">Equipo</text>
+<text x="137" y="2502.0" font-size="11" font-weight="400" style="fill:#526178">Participación</text>
+<rect x="546" y="2462" width="446" height="56" rx="10" fill="#f2f6fb" stroke="#bfcee3"/>
+<rect x="558" y="2476" width="30" height="28" rx="14" fill="white" stroke="white"/>
+<text x="570" y="2495.0" font-size="11" font-weight="650" style="fill:#526178">2</text>
+<text x="599" y="2485.0" font-size="15" font-weight="650" style="fill:#182033">Preguntas</text>
+<text x="599" y="2502.0" font-size="11" font-weight="400" style="fill:#526178">Reporte y respuestas</text>
+<rect x="1008" y="2462" width="446" height="56" rx="10" fill="#eaf1fc" stroke="#bfcee3"/>
+<rect x="1020" y="2476" width="30" height="28" rx="14" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="1032" y="2495.0" font-size="11" font-weight="650" style="fill:white">3</text>
+<text x="1061" y="2485.0" font-size="15" font-weight="650" style="fill:#1d4ed8">Resumen</text>
+<text x="1061" y="2502.0" font-size="11" font-weight="400" style="fill:#526178">Planeación</text>
+<text x="84" y="2551.0" font-size="13" font-weight="400" style="fill:#526178">Paso 3 de 3 · Las tareas pendientes siguen visibles; el avance del recorrido no equivale a aprobación.</text>
+<rect x="84" y="2576" width="336" height="92" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="106" y="2617.0" font-size="28" font-weight="650" style="fill:#1d4ed8">2</text>
+<text x="106" y="2647.0" font-size="13" font-weight="400" style="fill:#526178">Áreas participantes</text>
+<rect x="436" y="2576" width="336" height="92" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="458" y="2617.0" font-size="28" font-weight="650" style="fill:#1d4ed8">3</text>
+<text x="458" y="2647.0" font-size="13" font-weight="400" style="fill:#526178">Preguntas incorporadas</text>
+<rect x="788" y="2576" width="336" height="92" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="810" y="2617.0" font-size="28" font-weight="650" style="fill:#1d4ed8">1</text>
+<text x="810" y="2647.0" font-size="13" font-weight="400" style="fill:#526178">Respuesta externa pendiente</text>
+<rect x="1140" y="2576" width="336" height="92" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="1162" y="2617.0" font-size="28" font-weight="650" style="fill:#1d4ed8">1</text>
+<text x="1162" y="2647.0" font-size="13" font-weight="400" style="fill:#526178">Aportación por revisar</text>
+<rect x="84" y="2690" width="662" height="218" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="108" y="2725.0" font-size="20" font-weight="650">Lo que falta para continuar</text>
+<text x="108" y="2759.0" font-size="14" font-weight="400">• Revisar la aportación de Luna Sol.</text>
+<text x="108" y="2782.8" font-size="14" font-weight="400">• Confirmar el plazo de disponibilidad sin conexión.</text>
+<text x="108" y="2806.6" font-size="14" font-weight="400">• Contrastar las dependencias en la planeación.</text>
+<rect x="108" y="2860" width="270" height="28" rx="14" fill="#fff5df" stroke="#fff5df"/>
+<text x="120" y="2879.0" font-size="11" font-weight="650" style="fill:#805d18">Pendiente de revisión humana</text>
+<rect x="770" y="2690" width="706" height="218" rx="12" fill="#eaf1fc" stroke="#bfcee3"/>
+<text x="794" y="2725.0" font-size="20" font-weight="650">Hermes ayuda a revisar la planeación</text>
+<text x="794" y="2758.0" font-size="14" font-weight="400" style="fill:#526178">Preparar una consulta con el equipo, las preguntas y los pendientes actuales del</text>
+<text x="794" y="2778.3" font-size="14" font-weight="400" style="fill:#526178">expediente.</text>
+<rect x="794" y="2804" width="658" height="45" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="808" y="2832.0" font-size="13" font-weight="400" style="fill:#526178">«Revisa coherencia, dependencias y datos faltantes…»</text>
+<rect x="794" y="2861" width="255" height="44" rx="8" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="808" y="2889.0" font-size="13" font-weight="650" style="fill:white">Abrir consulta con Hermes</text>
+<text x="1064" y="2887.0" font-size="12" font-weight="400" style="fill:#526178">Sin enviar ni aprobar</text>
+<rect x="84" y="2935" width="228" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="98" y="2963.0" font-size="13" font-weight="650" style="fill:#1d4ed8">Revisar preguntas</text>
+<rect x="328" y="2935" width="228" height="44" rx="8" fill="white" stroke="#bfcee3"/>
+<text x="342" y="2963.0" font-size="13" font-weight="650" style="fill:#1d4ed8">Abrir planeación</text>
+<rect x="1218" y="2935" width="258" height="44" rx="8" fill="#1d4ed8" stroke="#1d4ed8"/>
+<text x="1232" y="2963.0" font-size="13" font-weight="650" style="fill:white">Volver al dashboard</text>
+<text x="84" y="3009.0" font-size="12" font-weight="400" style="fill:#526178">Cerrar y retomar conserva las acciones guardadas. Una edición pendiente usa su control de guardar o descartar.</text>
+<text x="60" y="3080.0" font-size="17" font-weight="650">ESTADOS QUE NO ROMPEN EL RECORRIDO</text>
+<rect x="60" y="3100" width="460" height="120" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="78" y="3127.0" font-size="15" font-weight="650">Sin preguntas</text>
+<text x="78" y="3153.0" font-size="13" font-weight="400" style="fill:#526178">Mostrar el resumen del reporte y continuar al resumen. No</text>
+<text x="78" y="3171.8" font-size="13" font-weight="400" style="fill:#526178">inventar preguntas.</text>
+<rect x="550" y="3100" width="460" height="120" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="568" y="3127.0" font-size="15" font-weight="650">Error o conflicto</text>
+<text x="568" y="3153.0" font-size="13" font-weight="400" style="fill:#526178">Conservar edición y selección. Reconsultar el estado; no</text>
+<text x="568" y="3171.8" font-size="13" font-weight="400" style="fill:#526178">repetir escrituras a ciegas.</text>
+<rect x="1040" y="3100" width="460" height="120" rx="12" fill="white" stroke="#bfcee3"/>
+<text x="1058" y="3127.0" font-size="15" font-weight="650">Reporte anterior o sin acceso</text>
+<text x="1058" y="3153.0" font-size="13" font-weight="400" style="fill:#526178">Explicar el estado. Antes de adoptar, exigir vigencia y</text>
+<text x="1058" y="3171.8" font-size="13" font-weight="400" style="fill:#526178">permisos; después, usar mapping guardado.</text>
+</svg>

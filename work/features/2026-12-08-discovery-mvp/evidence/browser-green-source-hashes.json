@@ -1,0 +1,14 @@
+{
+  "exitCode": 0,
+  "sameSourcesDuringRun": true,
+  "sources": {
+    "public/onboarding-v4/app.js": "64144a8381d39af597811c006d74cbbbcc521b36055ccc7250d20ca723e050a4",
+    "public/onboarding-v4/discovery-onboarding.js": "a8c9c09ad95cda97a4e2bff62400c80df553c3aaad9adc273f1a645801e44b5c",
+    "public/onboarding-v4/discovery-onboarding.css": "03887ff5ef821b40a31ad5266d890696e81919e3622b3a586460eb55ac5415bc",
+    "src/onboarding-v4/server.js": "9f57a77ab72e70803fff9eddf571e93f14415ef5b1610d3514fa080cffc832bf",
+    "src/onboarding-v4/discovery-onboarding.js": "0e7037a48ee0361567b36d2859bfb2603685dd4391404a45b6cf9fd880095f82",
+    "test/v4-discovery-onboarding-browser.test.js": "43800a3c1697198eaf271e72df1c5fcb39cc4f2fd340e411586dc9b2a11aef72"
+  },
+  "test": "node --test test/v4-discovery-onboarding-browser.test.js",
+  "scope": "Synthetic loopback server and temporary CaseStore; no production access."
+}

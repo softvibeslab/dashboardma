@@ -50,6 +50,7 @@ import {QuestionGuestService} from './question-guests.js';
 import {QuestionNotificationService} from './question-notifications.js';
 import {ReportAccess} from './report-access.js';
 import {DiscoveryReportService} from './discovery-report.js';
+import {DiscoveryOnboardingService} from './discovery-onboarding.js';
 import {DiscoveryShares,SHARE_UNAVAILABLE_PAGE,rateLimiter} from './discovery-shares.js';
 import {analysisProgress} from './analysis-progress.js';
 import {buildStageProgress} from './stage-progress.js';
@@ -162,6 +163,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  const autoEnrich=new AutoEnrichService({store,config:enrichConfig,vault:vaultIngest,ecosystem,questions,contextFiles});
  // Reporte de descubrimiento publicado por requerimiento Azure (feature 2026-12-03).
  const discoveryReports=new DiscoveryReportService({store,users,catalog,authorizeAzure,profile:track('discovery-report'),publishRoot:path.join(dataDir,'published-reports'),basePath});
+ const discoveryOnboarding=new DiscoveryOnboardingService({store,catalog,users,teamDirectory:directory,discoveryReports,authorizeAzure,view});
  const planning=new PlanningService({store,catalog,users,teamDirectory:directory,authorizeAzure});
  const notifications=new QuestionNotificationService({policy:{approved:true,version:1,thresholds:[{id:'due-soon',offsetMs:86400000},{id:'overdue',offsetMs:0}]},...questionNotificationOptions,caseStore:store});
  const notificationReady=notifications.recover();
@@ -472,6 +474,19 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
       const input=await parseBody(req);const next=await store.serial(async()=>{const state=await get(id);await catalog.resolve(state,actor);const next=applyCheckpointAction(state,input,actor,users);if(next.revision!==state.revision)await store.write(next);return next;});return send(res,200,await view(next,actor));
      }
      // Planeación y versiones publicadas: autorización de caso y destino en los servicios.
+     if(tail==='/participation'){
+      if(url.search)fail(400,'query','Parámetros inválidos.');
+      if(req.method==='GET')return send(res,200,await discoveryOnboarding.participation(id,actor));
+      if(req.method==='POST')return send(res,200,await discoveryOnboarding.saveParticipation(id,actor,await parseBody(req)));
+     }
+     if(tail==='/discovery-onboarding'&&req.method==='GET'){
+      if([...url.searchParams.keys()].some(k=>k!=='reportId')||url.searchParams.getAll('reportId').length>1)fail(400,'query','Parámetros inválidos.');
+      return send(res,200,await discoveryOnboarding.get(id,actor,url.searchParams.has('reportId')?{reportId:url.searchParams.get('reportId')}:{}));
+     }
+     if(tail==='/discovery-onboarding/adopt'&&req.method==='POST'){
+      if(url.search)fail(400,'query','Parámetros inválidos.');
+      return send(res,200,await discoveryOnboarding.adopt(id,actor,await parseBody(req)));
+     }
      if(tail==='/planning'&&req.method==='GET')return send(res,200,await planning.view(id,actor));
      if(tail==='/planning'&&req.method==='POST')return send(res,200,await planning.act(id,actor,await parseBody(req)));
      if(tail==='/delivery/azure-drafts'&&req.method==='POST'){const result=await planning.createAzureDraft(id,actor,await parseBody(req));return send(res,result.replay?200:201,result);}
@@ -687,7 +702,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
     fail(404,'not-found','Ruta no disponible.');
    }
    if(!['GET','HEAD'].includes(req.method))fail(404,'not-found','Ruta no disponible.');
-   const asset={'/':'index.html','/index.html':'index.html','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/accesos-reportes':'report-access.html','/report-access.js':'report-access.js','/report-access.css':'report-access.css','/azure-token.js':'azure-token.js','/azure-token.css':'azure-token.css','/admin-azure.js':'admin-azure.js','/app.js':'app.js','/guest/':'guest/index.html','/guest/index.html':'guest/index.html','/guest/app.js':'guest/app.js','/guest/styles.css':'guest/styles.css','/azure-target-ui.js':'azure-target-ui.js','/my-areas.js':'my-areas.js','/enrich-handoff.js':'enrich-handoff.js','/enrich-handoff.css':'enrich-handoff.css','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/analysis-panel.js':'analysis-panel.js','/report.js':'report.js','/planning-ui.js':'planning-ui.js','/planning.css':'planning.css','/context-profile-ui.js':'context-profile-ui.js','/document-connection-ui.js':'document-connection-ui.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
+   const asset={'/':'index.html','/index.html':'index.html','/admin':'admin.html','/admin.html':'admin.html','/admin.js':'admin.js','/accesos-reportes':'report-access.html','/report-access.js':'report-access.js','/report-access.css':'report-access.css','/azure-token.js':'azure-token.js','/azure-token.css':'azure-token.css','/admin-azure.js':'admin-azure.js','/app.js':'app.js','/guest/':'guest/index.html','/guest/index.html':'guest/index.html','/guest/app.js':'guest/app.js','/guest/styles.css':'guest/styles.css','/azure-target-ui.js':'azure-target-ui.js','/my-areas.js':'my-areas.js','/discovery-onboarding.js':'discovery-onboarding.js','/discovery-onboarding.css':'discovery-onboarding.css','/enrich-handoff.js':'enrich-handoff.js','/enrich-handoff.css':'enrich-handoff.css','/guide.js':'guide.js','/context.js':'context.js','/ecosystem-ui.js':'ecosystem-ui.js','/ecosystem-ui.css':'ecosystem-ui.css','/attachment-viewer.js':'attachment-viewer.js','/attachment-viewer.css':'attachment-viewer.css','/styles.css':'styles.css','/chat.js':'chat.js','/chat.css':'chat.css','/question-workspace.js':'question-workspace.js','/question-workspace.css':'question-workspace.css','/context-ui-utils.js':'context-ui-utils.js','/context-files-ui.js':'context-files-ui.js','/context-graph-ui.js':'context-graph-ui.js','/proposal-review-ui.js':'proposal-review-ui.js','/context-workspace.css':'context-workspace.css','/discovery.js':'discovery.js','/analysis-panel.js':'analysis-panel.js','/report.js':'report.js','/planning-ui.js':'planning-ui.js','/planning.css':'planning.css','/context-profile-ui.js':'context-profile-ui.js','/document-connection-ui.js':'document-connection-ui.js','/report-print.css':'report-print.css'}[route];if(!asset)fail(404,'not-found','Archivo no disponible.');
    let data=await readFile(path.join(root,'public/onboarding-v4',asset));
    if(asset.endsWith('.html'))data=Buffer.from(data.toString().replaceAll('__V4_BASE__',basePath));
    res.writeHead(200,{'content-type':asset.endsWith('.js')?'text/javascript; charset=utf-8':asset.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8','cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:data);
@@ -695,7 +710,7 @@ export function createV4Server({dataDir=path.join(root,'data/onboarding-v4'),use
  });
  server.requestTimeout=70000;server.headersTimeout=15000;
  server.documentConnections=documentConnections;server.guests=guests;server.discoveryReports=discoveryReports;server.planning=planning;server.notifications=notifications;server.runQuestionNotifications=async()=>{await notificationReady;for(const c of await store.list()){await notifications.evaluate(c.id);await notifications.dispatch(c.id);}};
- server.chat=chat;server.questions=questions;server.contextFiles=contextFiles;server.contextGraphs=contextGraphs;server.proposalReview=proposalReview;
+ server.chat=chat;server.questions=questions;server.contextFiles=contextFiles;server.contextGraphs=contextGraphs;server.proposalReview=proposalReview;server.discoveryOnboarding=discoveryOnboarding;
  let notificationTimer=null,notificationTickRunning=false;
  server.on('listening',()=>{if(notifications.mode!=='disabled'){const tick=async()=>{if(notificationTickRunning)return;notificationTickRunning=true;try{await server.runQuestionNotifications();}catch{/* Durable pending rows remain visible for retry/reconciliation. */}finally{notificationTickRunning=false;}};notificationTimer=setInterval(tick,60000);notificationTimer.unref();void tick();}});
  server.on('close',()=>{clearInterval(notificationTimer);chat.events.removeAllListeners();});
