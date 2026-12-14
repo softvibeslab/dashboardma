@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Informe del equipo · dashboardma · 9 de diciembre de 2026</title>
+<style>
+:root{--navy:#162e50;--bg:#f2f6fb;--accent:#1d4ed8;--ink:#14213a;--mut:#5b6b85;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--card:#fff;--line:#d8e1ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:28px 24px}header h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:#c7d4ea}
+main{max-width:980px;margin:0 auto;padding:24px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0 0 20px}
+h2{margin:0 0 12px;font-size:19px;color:var(--navy)}h3{font-size:16px;margin:18px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf0f9;color:var(--navy)}
+.t{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}.mut{background:#64748b}
+.flow{font-family:ui-monospace,Menlo,monospace;background:#0f1f38;color:#d6e4ff;padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;white-space:pre}
+.note{border-left:4px solid var(--accent);background:#eef4ff;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.alert{border-left:4px solid var(--bad);background:#fef2f2;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+ol li,ul li{margin:4px 0}code{background:#eaf0f9;padding:1px 5px;border-radius:4px;font-size:13px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 30px}
+@media print{header{background:#fff;color:#000}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>Informe del equipo · dashboardma</h1><p>Corte: 9 de diciembre de 2026 · avances del 27 de noviembre al 9 de diciembre · uso interno (sesión corporativa)</p></header>
+<main>
+
+<section id="resumen"><h2>Resumen</h2>
+<ul>
+<li>Onboarding V4 ya cubre el ciclo completo: importar de Azure → enriquecer con IA → reporte versionado → preguntas, criterios y responsables → planeación con calculadora DEV (PERT) → revisión.</li>
+<li><strong>La calculadora DEV (PERT) está en producción.</strong> Faltan la calculadora de cronograma, la regla del 5% y la escritura de tareas en Azure.</li>
+<li>El 8 de diciembre se publicó la <strong>guía del agente después del enrich</strong> y una demo guiada de 8 escenas dentro de V4.</li>
+<li><span class="t bad">Incidente abierto</span> Un análisis automático falló con <code>generation-failed</code> el 9 de diciembre; la causa aún no está identificada (ver la sección «Incidente»).</li>
+</ul></section>
+
+<section id="entregas"><h2>Qué se generó</h2>
+<table><thead><tr><th>Fecha</th><th>Entrega</th><th>Estado</th></tr></thead><tbody>
+<tr><td>3 dic</td><td>E1–E6: bóveda de adjuntos de Azure, enriquecimiento automático al importar, indicadores de tokens, brief del caso y expediente HTML imprimible</td><td><span class="t ok">Publicado</span></td></tr>
+<tr><td>2–3 dic</td><td>Descubrimiento antes de Azure: reporte, PDF por audiencia, aprobación con cita y vínculo al ticket</td><td><span class="t ok">Publicado</span></td></tr>
+<tr><td>3–4 dic</td><td>Aportes de reuniones: reportes versionados, planeación/WBS, calculadora DEV, borrador para Azure, multiorganización</td><td><span class="t ok">Publicado</span> v4-prod-2026-12-04b</td></tr>
+<tr><td>4 dic</td><td>Personas externas con link de invitado para responder sus preguntas (UAT 16/16 aprobada por el PO)</td><td><span class="t ok">Cerrado</span></td></tr>
+<tr><td>4 dic</td><td>Políticas de acceso a reportes, formulario de token Azure por organización, scroll del progreso</td><td><span class="t ok">Publicado</span></td></tr>
+<tr><td>8 dic</td><td>Guía del agente tras el enrich y demo guiada (8 escenas)</td><td><span class="t ok">Publicado</span> UAT de consulta con SSO real</td></tr>
+<tr><td>8 dic</td><td>Módulo privado de coordinación de marketing</td><td><span class="t warn">Solo local</span></td></tr>
+<tr><td>9 dic</td><td>MA Vibes: estrategia, modelos DFY/DWY/DIY, embudo, KPI, ROI, presentación «ocho frentes»</td><td><span class="t ok">Publicado</span> (código sin commit)</td></tr>
+</tbody></table></section>
+
+<section id="calculadoras"><h2>¿Ya están las calculadoras?</h2>
+<h3><span class="t ok">Listo</span> Calculadora DEV (PERT)</h3>
+<ul>
+<li>Fórmula PERT (Optimista + 4 × Probable + Pesimista) / 6, más 10% de pruebas unitarias. Verificada contra el PDF DEV.</li>
+<li>Sin redondeos intermedios; se muestran 2 decimales.</li>
+<li>Separa el subtotal de tareas aprobadas del de pendientes.</li>
+<li>El ajuste por dependencias es manual y se confirma aparte.</li>
+<li>Si las unitarias ya están desglosadas como tareas, bloquea el 10% para no contarlas dos veces.</li>
+</ul>
+<h3><span class="t warn">Pendiente</span></h3>
+<ul>
+<li>Calculadora del <strong>cronograma general</strong> (hoy las fechas son manuales).</li>
+<li>Regla del <strong>5%</strong>: falta que se defina.</li>
+<li>Conversión de horas a días o sprints.</li>
+<li>Calculadora de contexto del WBS de SFA (horas manuales).</li>
+<li>Escribir las tareas en Azure (A2): hoy solo se genera un borrador descargable.</li>
+</ul>
+<div class="note">En MA Vibes existen además calculadoras de ROI y de proyección. Son de negocio, no de estimación de desarrollo.</div></section>
+
+<section id="flujo"><h2>Flujo: del enrich a las preguntas en V4</h2>
+<p><code>3567</code> es el ID del ticket de Azure. <code>/dashboard/enrich/3567/</code> es un alias que apunta al último reporte publicado del expediente V4 ligado a ese ticket, con la misma sesión corporativa.</p>
+<div class="flow">Azure 3567 ──Traer de Azure──▶ Expediente V4 ──Generar versión──▶ /dashboard/enrich/3567/
+                                     ▲                                  │
+                                     └──── Guía del reporte / enlace ◀──┘</div>
+<h3>A. Generar el enrich</h3>
+<ol>
+<li>En <a href="/dashboard/onboarding-v4/">Onboarding V4</a>: <strong>Traer de Azure</strong> con el ID (o <strong>＋ Nuevo requerimiento</strong> en modo Descubrimiento y subir documentos). Al importar se guardan los adjuntos y arranca el enriquecimiento automático.</li>
+<li>En <strong>Contexto</strong>: revisar fuentes, agregar archivos o links y pulsar <strong>Analizar contexto</strong>.</li>
+<li>En <strong>Reporte</strong>: <strong>Generar nueva versión</strong>. Un popup muestra el avance y al terminar se publica en <code>/dashboard/enrich/&lt;id&gt;/</code>. Cada versión es inmutable y lleva su hash.</li>
+<li>Se abre sola la <strong>Guía del reporte</strong>: fuentes → preguntas → criterios → responsables y revisión.</li>
+</ol>
+<h3>B. Pestañas del reporte</h3>
+<p>Resumen · Bloqueantes y preguntas · <strong>Tareas (Fase 6)</strong> · Criterios y pruebas · Fases · Reglas, roles y riesgos · Documento de requerimientos. En <code>#tareas</code>, la tarjeta «Responsables por área» lee y escribe en la API de asignaciones de V4 con la misma sesión; por defecto el responsable es el líder del área y solo los asignadores pueden cambiarlo.</p>
+<h3>C. Contestar las preguntas en V4</h3>
+<div class="note">Las preguntas del reporte son <strong>propuestas</strong>. No se convierten solas en preguntas operativas: hay que incorporarlas.</div>
+<ol>
+<li>En el expediente: <strong>Entender y enriquecer con IA → Diagnóstico / Propuesta</strong>. Marcar puntos y <strong>Incorporar puntos seleccionados</strong>.</li>
+<li>Asignar <strong>Área</strong> y <strong>Persona responsable</strong> y <strong>Guardar asignación</strong>. Si la pregunta está libre en la bandeja del área, alguien del área puede <strong>Tomar pregunta</strong>.</li>
+<li>El responsable, en <strong>Preguntas</strong>, escribe <strong>Respuesta</strong> y <strong>Fundamento</strong> (puede usar <strong>Consultar a Hermes</strong>), pulsa <strong>Guardar borrador</strong> y al final <strong>Confirmar respuesta</strong>. Solo la confirmación resuelve una pregunta bloqueante.</li>
+<li><strong>Externos</strong>: se dan de alta en <strong>Equipo</strong> y reciben un link de invitado; solo ven sus preguntas y responden como borrador que confirma alguien interno.</li>
+<li>Al responder, el reporte queda como «Esta versión requiere revisión». Para reflejar las respuestas hay que <strong>Generar nueva versión</strong>. El HTML histórico nunca se modifica.</li>
+</ol>
+<h3>D. Después</h3>
+<p>Planeación (WBS → revisión → calculadora PERT → calendario manual) → Revisión y aceptación → <strong>Pasar a Azure</strong> (abre el formulario de Azure y vincula el ID; V4 no crea el ticket).</p></section>
+
+<section id="incidente"><h2>Incidente abierto: análisis detenido (generation-failed)</h2>
+<div class="alert"><strong>Síntoma:</strong> «El análisis se detuvo (generation-failed)». Caso «Badge Circulo Darnel Android», importado el 9 de diciembre a las 17:11 UTC; falló en la primera de 8 etapas a los 7 segundos.</div>
+<ul>
+<li><strong>Causa: sin identificar.</strong> El mediador de Hermes recibió la petición y la marcó como fallida, pero V4 no guarda el error original y el registro del proceso se borra al terminar.</li>
+<li><strong>Descartado:</strong> la credencial de Hermes. El error <code>refresh_token_reused</code> que aparece en el servidor es de julio de 2026; después hubo un refresco correcto el 6 de diciembre y análisis terminados el 4 de diciembre.</li>
+<li><strong>Por confirmar:</strong> si el modelo configurado en Hermes cambió respecto al que el mediador de V4 tiene fijo.</li>
+<li><strong>Siguiente paso:</strong> reanudar la etapa desde el caso y leer el registro del mediador mientras corre. Las fuentes se conservan; la etapa lleva 1 de 3 intentos.</li>
+</ul></section>
+
+<section id="riesgos"><h2>Riesgos y pendientes</h2>
+<table><thead><tr><th>Tema</th><th>Detalle</th></tr></thead><tbody>
+<tr><td>Ramas sin subir</td><td><code>feat/v4-enrich-agent-handoff-20261208</code> y <code>feat/marketing-team-dashboard-20261208</code> no están en <code>origin</code>; <code>origin/main</code> se quedó en el 4 de diciembre aunque producción ya tiene lo del 8.</td></tr>
+<tr><td>MA Vibes sin versionar</td><td>Páginas, calculadoras de ROI/proyección y recibos de publicación sin commit.</td></tr>
+<tr><td>UAT parcial</td><td>En producción solo se probó la consulta; cerrar/reabrir la guía, incorporar, asignar y aprobar no se validaron con sesión real.</td></tr>
+<tr><td>Mensaje de error</td><td>V4 muestra <code>generation-failed</code> cuando falla el proveedor y no guarda la causa original; conviene mostrar «Hermes no disponible» y registrarla.</td></tr>
+<tr><td>Gobernanza</td><td>El verificador sigue en INCOMPLETO: falta instalar el harness en el producto.</td></tr>
+</tbody></table></section>
+</main>
+<footer>dashboardma · informe interno · generado el 9 de diciembre de 2026</footer>
+</body>
+</html>
