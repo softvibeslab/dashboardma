@@ -1,0 +1,53 @@
+{
+  "caseId": "8b45be19-9fe9-432b-8924-fd40d5a92121",
+  "report": {
+    "id": "e4973a5d-05f0-43c4-a4d4-0b220a892c57",
+    "status": "published",
+    "version": 1,
+    "startedAt": "2026-12-04T20:38:25.284Z",
+    "finishedAt": "2026-12-04T20:42:26.835Z",
+    "url": "/dashboard/enrich/3567/",
+    "versionUrl": "/dashboard/enrich/cases/8b45be19-9fe9-432b-8924-fd40d5a92121/versions/e4973a5d-05f0-43c4-a4d4-0b220a892c57/",
+    "stages": [
+      {
+        "id": "recolectar",
+        "status": "completed",
+        "finishedAt": "2026-12-04T20:38:25.336Z"
+      },
+      {
+        "id": "redactar",
+        "status": "completed",
+        "finishedAt": "2026-12-04T20:42:26.758Z",
+        "reason": "partial:preguntas,datos"
+      },
+      {
+        "id": "renderizar",
+        "status": "completed",
+        "finishedAt": "2026-12-04T20:42:26.792Z"
+      },
+      {
+        "id": "publicar",
+        "status": "completed",
+        "finishedAt": "2026-12-04T20:42:26.835Z"
+      }
+    ]
+  },
+  "files": [
+    {
+      "suffix": "cases/8b45be19-9fe9-432b-8924-fd40d5a92121/e4973a5d-05f0-43c4-a4d4-0b220a892c57/index.html",
+      "bytes": 100813,
+      "sha256": "6317c5435695aef57d085c26102243e32239ebcfdf6871c087b530b30dbbc859",
+      "hashMatches": true
+    },
+    {
+      "suffix": "3567/index.html",
+      "bytes": 100813,
+      "sha256": "6317c5435695aef57d085c26102243e32239ebcfdf6871c087b530b30dbbc859",
+      "hashMatches": true
+    }
+  ],
+  "readAt": "2026-12-04T20:43:30.877Z",
+  "deployedImage": "dashboardma-onboarding-v4:bcc3edb4a7bb67f870d6a85c88f3074fffa02308",
+  "enrichRouterRule": "Host(`iamobilityappsinc.com`) && PathRegexp(`^/dashboard/enrich/[0-9]+(/|$)`)",
+  "finding": "The deployed enrich router admits numeric paths only; the version URL starts /dashboard/enrich/cases/. Both exact version and numeric alias files exist and match the stored content hash."
+}

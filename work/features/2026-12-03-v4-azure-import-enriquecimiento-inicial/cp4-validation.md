@@ -74,3 +74,9 @@ Hallazgos del gate (deduplicados; confirmados por ejecución directa, no especul
 5. Commits `bf1ca37` (E6) y `a953fe9` (E5+T19) con asunto en español (la regla pide commits en inglés) (bajo) — decisión pendiente: no se reescribe historia publicada por cuenta propia.
 
 **Veredicto TRUST 5: NO PASA para cierre (CP5)** — las entregas E1–E6 pasan los gates técnicos (build, suite completa 503/503, evidencia TDD por par o excepción declarada, seguridad y trazabilidad), pero la iniciativa no puede cerrarse sin los pendientes del punto 4.
+
+## Validación adicional en vivo — 2026-12-04
+
+Solicitud del usuario: probar importación Azure 3567, generar análisis y reporte, y documentar resultados. [Informe de esta ejecución](evidence/2026-12-04-azure-3567/cp4-live-run.md) · [Dashboard QA](evidence/2026-12-04-azure-3567/qa-dashboard.html).
+
+Importación, análisis 8/8 y reporte generado por alias comprobados. Cierre de esta nueva ejecución: **blocked**, por ocho hallazgos documentados y gobernanza local incompleta. Suite local: 632/632; producción usa un commit diferente, identificado en la evidencia. No se modificó código, infraestructura ni aceptación funcional. El cierre histórico citado en CP5 permanece como antecedente de su versión; esta ejecución registra el resultado del desplegado observado el 2026-12-04.
