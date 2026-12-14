@@ -1,0 +1,20 @@
+%% Diseño propuesto — pendiente de aprobación. Datos simulados.
+%% No representa funcionalidad publicada ni autoriza implementación.
+flowchart TD
+    A[Área del reporte: contar tareas padre y subtareas] --> B{¿Hay una tarea padre<br/>o una subtarea?}
+    B -- No: 0 / 0 --> C[Omitir el área de Responsables por área]
+    B -- Sí --> D{¿Hay una elección previa<br/>para el área en el reporte?}
+    D -- Sí --> E[Conservar la elección<br/>Persona o Sin asignar explícito]
+    D -- No --> F[Usar responsable de respaldo configurado<br/>Ejemplo simulado: Responsable de respaldo]
+    E --> G[Mostrar la misma tabla<br/>Scroll horizontal en móvil<br/>Área · Área de Equipo · Persona<br/>Tareas · Subtareas · Último cambio]
+    F --> G
+    G --> H[Conservar el selector actual<br/>La opción Sin asignar sigue permitida]
+    P[Decisión de contrato pendiente:<br/>la fuente del líder global aún no está aclarada.<br/>El modelo actual solo tiene areaOwner por reporte.] -. alcance de esta propuesta .-> D
+    classDef decision fill:#fff8e6,stroke:#ba9951,color:#182033;
+    classDef preserved fill:#e9f4ee,stroke:#6b9d80,color:#182033;
+    classDef normal fill:#eef3fa,stroke:#9dafc7,color:#182033;
+    classDef note fill:#fff8e6,stroke:#ba9951,color:#6e4900,stroke-dasharray:4 3;
+    class B,D decision;
+    class E,G preserved;
+    class A,C,F,H normal;
+    class P note;
